@@ -42,27 +42,27 @@ class IndexedManifoldPointIdTest {
 	void create() {
 		var id = new IndexedManifoldPointId(0, 1, 0);
 		
-		Assertions.assertEquals(0, id.referenceEdgeIndex);
-		Assertions.assertEquals(1, id.incidentEdgeIndex);
-		Assertions.assertEquals(0, id.incidentVertexIndex);
-		Assertions.assertEquals(false, id.flipped);
+		Assertions.assertEquals(0, id.referenceEdgeIndex());
+		Assertions.assertEquals(1, id.incidentEdgeIndex());
+		Assertions.assertEquals(0, id.incidentVertexIndex());
+		Assertions.assertEquals(false, id.flipped());
 		
-		Assertions.assertEquals(0, id.getReferenceEdgeIndex());
-		Assertions.assertEquals(1, id.getIncidentEdgeIndex());
-		Assertions.assertEquals(0, id.getIncidentVertexIndex());
-		Assertions.assertEquals(false, id.isFlipped());
+		Assertions.assertEquals(0, id.referenceEdgeIndex());
+		Assertions.assertEquals(1, id.incidentEdgeIndex());
+		Assertions.assertEquals(0, id.incidentVertexIndex());
+		Assertions.assertEquals(false, id.flipped());
 		
 		id = new IndexedManifoldPointId(1, 2, 3, true);
 		
-		Assertions.assertEquals(1, id.referenceEdgeIndex);
-		Assertions.assertEquals(2, id.incidentEdgeIndex);
-		Assertions.assertEquals(3, id.incidentVertexIndex);
-		Assertions.assertEquals(true, id.flipped);
+		Assertions.assertEquals(1, id.referenceEdgeIndex());
+		Assertions.assertEquals(2, id.incidentEdgeIndex());
+		Assertions.assertEquals(3, id.incidentVertexIndex());
+		Assertions.assertEquals(true, id.flipped());
 		
-		Assertions.assertEquals(1, id.getReferenceEdgeIndex());
-		Assertions.assertEquals(2, id.getIncidentEdgeIndex());
-		Assertions.assertEquals(3, id.getIncidentVertexIndex());
-		Assertions.assertEquals(true, id.isFlipped());
+		Assertions.assertEquals(1, id.referenceEdgeIndex());
+		Assertions.assertEquals(2, id.incidentEdgeIndex());
+		Assertions.assertEquals(3, id.incidentVertexIndex());
+		Assertions.assertEquals(true, id.flipped());
 	}
 	
 	/**
@@ -136,9 +136,9 @@ class IndexedManifoldPointIdTest {
 		var id = new IndexedManifoldPointId(0, 1, 0);
 		IndexedManifoldPointId copy = id.copy();
 		
-		Assertions.assertEquals(id.incidentEdgeIndex, copy.incidentEdgeIndex);
-		Assertions.assertEquals(id.incidentVertexIndex, copy.incidentVertexIndex);
-		Assertions.assertEquals(id.referenceEdgeIndex, copy.referenceEdgeIndex);
-		Assertions.assertEquals(id.flipped, copy.flipped);
+		Assertions.assertEquals(id.incidentEdgeIndex(), copy.incidentEdgeIndex());
+		Assertions.assertEquals(id.incidentVertexIndex(), copy.incidentVertexIndex());
+		Assertions.assertEquals(id.referenceEdgeIndex(), copy.referenceEdgeIndex());
+		Assertions.assertEquals(id.flipped(), copy.flipped());
 	}
 }

@@ -43,7 +43,7 @@ class StaticValueAABBExpansionMethodTest {
 	void expand() {
 		var method = new StaticValueAABBExpansionMethod<Object>(4);
 		
-		Assertions.assertEquals(4.0, method.getExpansion());
+		Assertions.assertEquals(4.0, method.expansion());
 		
 		var aabb = new AABB(0,0,0,0);
 		method.expand(null, aabb);

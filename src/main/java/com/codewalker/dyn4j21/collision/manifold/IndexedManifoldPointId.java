@@ -44,20 +44,13 @@ import com.codewalker.dyn4j21.geometry.Shape;
  * @version 6.0.0
  * @since 1.0.0
  * @see ManifoldPointId#DISTANCE
+ * @param referenceEdgeIndex the index of the edge on the reference convex; the reference
+ * edge is the edge that is most perpendicular to the collision normal
+ * @param incidentEdgeIndex the index of the edge on the incident convex
+ * @param incidentVertexIndex the index of the deepest collision point of the incident edge
+ * @param flipped true if the reference and incident edges were swapped
  */
-public class IndexedManifoldPointId implements ManifoldPointId {
-	/** The index of the edge on the reference convex */
-	protected final int referenceEdgeIndex;
-	
-	/** The index of the edge on the incident convex */
-	protected final int incidentEdgeIndex;
-	
-	/** The index of the vertex on the incident convex */
-	protected final int incidentVertexIndex;
-	
-	/** Whether the reference and incident features flipped */
-	protected final boolean flipped;
-	
+public record IndexedManifoldPointId(int referenceEdgeIndex, int incidentEdgeIndex, int incidentVertexIndex, boolean flipped) implements ManifoldPointId {
 	/**
 	 * Optional constructor.
 	 * @param referenceEdgeIndex the reference edge index
@@ -70,68 +63,15 @@ public class IndexedManifoldPointId implements ManifoldPointId {
 	}
 	
 	/**
-	 * Full constructor.
-	 * @param referenceEdgeIndex the reference edge index
-	 * @param incidentEdgeIndex the incident edge index
-	 * @param incidentVertexIndex the incident vertex index
-	 * @param flipped whether the reference and incident features flipped
-	 */
-	public IndexedManifoldPointId(int referenceEdgeIndex, int incidentEdgeIndex, int incidentVertexIndex, boolean flipped) {
-		this.referenceEdgeIndex = referenceEdgeIndex;
-		this.incidentEdgeIndex = incidentEdgeIndex;
-		this.incidentVertexIndex = incidentVertexIndex;
-		this.flipped = flipped;
-	}
-	
-	/**
-	 * Copy constructor.
-	 * @param id the id to copy
-	 */
-	protected IndexedManifoldPointId(IndexedManifoldPointId id) {
-		this.referenceEdgeIndex = id.referenceEdgeIndex;
-		this.incidentEdgeIndex = id.incidentEdgeIndex;
-		this.incidentVertexIndex = id.incidentVertexIndex;
-		this.flipped = id.flipped;
-	}
-	
-	/**
 	 * {@inheritDoc}
+	 * <p>
+	 * Returns a new, equal {@link IndexedManifoldPointId}.
 	 * @since 6.0.0
 	 * @return {@link IndexedManifoldPointId}
 	 */
 	@Override
 	public IndexedManifoldPointId copy() {
-		return new IndexedManifoldPointId(this);
-	}
-	
-	/* (non-Javadoc)
-	 * @see java.lang.Object#equals(java.lang.Object)
-	 */
-	@Override
-	public boolean equals(Object other) {
-		if (other == null) return false;
-		if (other == this) return true;
-		if (other instanceof IndexedManifoldPointId o) {
-			if (this.referenceEdgeIndex == o.referenceEdgeIndex
-			 && this.incidentEdgeIndex == o.incidentEdgeIndex
-			 && this.incidentVertexIndex == o.incidentVertexIndex
-			 && this.flipped == o.flipped) {
-				return true;
-			}
-		}
-		return false;
-	}
-	
-	/* (non-Javadoc)
-	 * @see java.lang.Object#hashCode()
-	 */
-	@Override
-	public int hashCode() {
-		int hash = this.referenceEdgeIndex;
-		hash = 37 * hash + this.incidentEdgeIndex;
-		hash = 37 * hash + this.incidentVertexIndex;
-		hash = 37 * hash + (this.flipped ? 1231 : 1237);
-		return hash;
+		return new IndexedManifoldPointId(this.referenceEdgeIndex, this.incidentEdgeIndex, this.incidentVertexIndex, this.flipped);
 	}
 	
 	/* (non-Javadoc)
@@ -139,49 +79,10 @@ public class IndexedManifoldPointId implements ManifoldPointId {
 	 */
 	@Override
 	public String toString() {
-		var sb = new StringBuilder();
-		sb.append("IndexedManifoldPointId[ReferenceEdge=").append(this.referenceEdgeIndex)
-		.append("|IncidentEdge=").append(this.incidentEdgeIndex)
-		.append("|IncidentVertex=").append(this.incidentVertexIndex)
-		.append("|IsFlipped=").append(this.flipped)
-		.append("]");
-		return sb.toString();
-	}
-
-	/**
-	 * Returns the reference edge index of this manifold
-	 * on the {@link Shape}.
-	 * <p>
-	 * The reference edge is the edge that is most perpendicular to the collision normal.
-	 * @return int
-	 */
-	public int getReferenceEdgeIndex() {
-		return this.referenceEdgeIndex;
-	}
-
-	/**
-	 * Returns the incident edge index of this manifold
-	 * on the other {@link Shape}.
-	 * @return int
-	 */
-	public int getIncidentEdgeIndex() {
-		return this.incidentEdgeIndex;
-	}
-
-	/**
-	 * Returns the index of the deepest collision point of the incident edge of this manifold on
-	 * the other {@link Shape}.
-	 * @return int
-	 */
-	public int getIncidentVertexIndex() {
-		return this.incidentVertexIndex;
-	}
-
-	/**
-	 * Returns true if the reference edge and incident edges were swapped.
-	 * @return boolean
-	 */
-	public boolean isFlipped() {
-		return this.flipped;
+		return "IndexedManifoldPointId[ReferenceEdge=" + this.referenceEdgeIndex
+			+ "|IncidentEdge=" + this.incidentEdgeIndex
+			+ "|IncidentVertex=" + this.incidentVertexIndex
+			+ "|IsFlipped=" + this.flipped
+			+ "]";
 	}
 }

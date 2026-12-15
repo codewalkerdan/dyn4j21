@@ -41,11 +41,11 @@ class CategoryFilterTest {
 	@Test
 	void create() {
 		var f = new CategoryFilter();
-		Assertions.assertEquals(1, f.category);
-		Assertions.assertEquals(Long.MAX_VALUE, f.mask);
+		Assertions.assertEquals(1, f.category());
+		Assertions.assertEquals(Long.MAX_VALUE, f.mask());
 		
-		Assertions.assertEquals(1, f.getCategory());
-		Assertions.assertEquals(Long.MAX_VALUE, f.getMask());
+		Assertions.assertEquals(1, f.category());
+		Assertions.assertEquals(Long.MAX_VALUE, f.mask());
 	}
 	
 	/**
@@ -130,7 +130,7 @@ class CategoryFilterTest {
 		CategoryFilter copy = filter.copy();
 		
 		Assertions.assertNotSame(filter, copy);
-		Assertions.assertEquals(filter.category, copy.category);
-		Assertions.assertEquals(filter.mask, copy.mask);
+		Assertions.assertEquals(filter.category(), copy.category());
+		Assertions.assertEquals(filter.mask(), copy.mask());
 	}
 }

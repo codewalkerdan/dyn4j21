@@ -89,54 +89,29 @@ package com.codewalker.dyn4j21.collision;
  * @author William Bittle
  * @version 6.0.0
  * @since 1.0.0
+ * @param category the category bits
+ * @param mask the mask bits
  */
-public final class CategoryFilter implements Filter {
-	/** The category this object is in */
-	protected final long category;
-	
-	/** The categories this object can collide with */
-	protected final long mask;
-	
+public record CategoryFilter(long category, long mask) implements Filter {
 	/**
 	 * Default constructor.
 	 * <p>
 	 * By default the category is 1 and the mask is all categories.
 	 */
 	public CategoryFilter() {
-		this.category = 1;
-		this.mask = Long.MAX_VALUE;
-	}
-	
-	/**
-	 * Full constructor.
-	 * @param category the category bits
-	 * @param mask the mask bits
-	 */
-	public CategoryFilter(long category, long mask) {
-		super();
-		this.category = category;
-		this.mask = mask;
-	}
-	
-	/**
-	 * Copy constructor.
-	 * @param filter the filter to copy
-	 * @since 6.0.0
-	 */
-	protected CategoryFilter(CategoryFilter filter) {
-		super();
-		this.category = filter.category;
-		this.mask = filter.mask;
+		this(1, Long.MAX_VALUE);
 	}
 	
 	/**
 	 * {@inheritDoc}
+	 * <p>
+	 * Returns a new, equal {@link CategoryFilter}.
 	 * @return {@link CategoryFilter}
 	 * @since 6.0.0
 	 */
 	@Override
 	public CategoryFilter copy() {
-		return new CategoryFilter(this);
+		return new CategoryFilter(this.category, this.mask);
 	}
 	
 	/**
@@ -164,54 +139,10 @@ public final class CategoryFilter implements Filter {
 	}
 	
 	/* (non-Javadoc)
-	 * @see java.lang.Object#equals(java.lang.Object)
-	 */
-	@Override
-	public boolean equals(Object obj) {
-		if (obj == null) return false;
-		if (obj == this) return true;
-		if (obj instanceof CategoryFilter filter) {
-			return filter.category == this.category && filter.mask == this.mask;
-		}
-		return false;
-	}
-	
-	/* (non-Javadoc)
-	 * @see java.lang.Object#hashCode()
-	 */
-	@Override
-	public int hashCode() {
-		int hash = 17;
-		hash = hash * 31 + (int)((this.category >>> 32) ^ this.category);
-		hash = hash * 31 + (int)((this.mask >>> 32) ^ this.mask);
-		return hash;
-	}
-	
-	/* (non-Javadoc)
 	 * @see java.lang.Object#toString()
 	 */
 	@Override
 	public String toString() {
-		var sb = new StringBuilder();
-		sb.append("CategoryFilter[Category=").append(this.category)
-		.append("|Mask=").append(this.mask)
-		.append("]");
-		return sb.toString();
-	}
-	
-	/**
-	 * Returns the category bits.
-	 * @return long the category bits
-	 */
-	public long getCategory() {
-		return this.category;
-	}
-	
-	/**
-	 * Returns the mask bits.
-	 * @return long the mask bits
-	 */
-	public long getMask() {
-		return this.mask;
+		return "CategoryFilter[Category=" + this.category + "|Mask=" + this.mask + "]";
 	}
 }

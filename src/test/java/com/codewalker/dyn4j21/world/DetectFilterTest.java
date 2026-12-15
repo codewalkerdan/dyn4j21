@@ -50,37 +50,37 @@ class DetectFilterTest {
 				false,
 				null);
 
-		Assertions.assertFalse(filter.isIgnoreSensorsEnabled());
-		Assertions.assertFalse(filter.IsIgnoreDisabledEnabled());
-		Assertions.assertNull(filter.getFilter());
+		Assertions.assertFalse(filter.ignoreSensors());
+		Assertions.assertFalse(filter.ignoreDisabled());
+		Assertions.assertNull(filter.filter());
 
 		filter = new DetectFilter<>(
 				true,
 				false,
 				null);
 
-		Assertions.assertTrue(filter.isIgnoreSensorsEnabled());
-		Assertions.assertFalse(filter.IsIgnoreDisabledEnabled());
-		Assertions.assertNull(filter.getFilter());
+		Assertions.assertTrue(filter.ignoreSensors());
+		Assertions.assertFalse(filter.ignoreDisabled());
+		Assertions.assertNull(filter.filter());
 		
 		filter = new DetectFilter<>(
 				false,
 				true,
 				null);
 
-		Assertions.assertFalse(filter.isIgnoreSensorsEnabled());
-		Assertions.assertTrue(filter.IsIgnoreDisabledEnabled());
-		Assertions.assertNull(filter.getFilter());
+		Assertions.assertFalse(filter.ignoreSensors());
+		Assertions.assertTrue(filter.ignoreDisabled());
+		Assertions.assertNull(filter.filter());
 		
 		filter = new DetectFilter<>(
 				false,
 				false,
 				Filter.DEFAULT_FILTER);
 
-		Assertions.assertFalse(filter.isIgnoreSensorsEnabled());
-		Assertions.assertFalse(filter.IsIgnoreDisabledEnabled());
-		Assertions.assertNotNull(filter.getFilter());
-		Assertions.assertEquals(Filter.DEFAULT_FILTER, filter.getFilter());
+		Assertions.assertFalse(filter.ignoreSensors());
+		Assertions.assertFalse(filter.ignoreDisabled());
+		Assertions.assertNotNull(filter.filter());
+		Assertions.assertEquals(Filter.DEFAULT_FILTER, filter.filter());
 	}
 	
 	/**

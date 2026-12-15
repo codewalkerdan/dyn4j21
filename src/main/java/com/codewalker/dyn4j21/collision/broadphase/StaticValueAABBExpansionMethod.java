@@ -32,31 +32,14 @@ import com.codewalker.dyn4j21.geometry.AABB;
  * @version 4.1.0
  * @since 4.1.0
  * @param <T> the object type
+ * @param expansion the static amount each {@link AABB} is expanded by
  */
-public final class StaticValueAABBExpansionMethod<T> implements AABBExpansionMethod<T> {
-	private final double expansion;
-	
-	/**
-	 * Minimal constructor.
-	 * @param expansion the expansion amount
-	 */
-	public StaticValueAABBExpansionMethod(double expansion) {
-		this.expansion = expansion;
-	}
-	
+public record StaticValueAABBExpansionMethod<T>(double expansion) implements AABBExpansionMethod<T> {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.broadphase.AABBExpansionMethod#expand(java.lang.Object, com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	@Override
 	public void expand(T object, AABB aabb) {
 		aabb.expand(this.expansion);
-	}
-	
-	/**
-	 * Returns the static expansion value.
-	 * @return double
-	 */
-	public double getExpansion() {
-		return this.expansion;
 	}
 }

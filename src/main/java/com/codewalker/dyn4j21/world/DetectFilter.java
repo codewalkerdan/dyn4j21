@@ -35,30 +35,11 @@ import com.codewalker.dyn4j21.collision.Fixture;
  * @since 4.0.0
  * @param <T> the {@link CollisionBody} type
  * @param <E> the {@link Fixture} type
+ * @param ignoreSensors true if fixtures flagged as sensors should be ignored
+ * @param ignoreDisabled true if disabled bodies/fixtures should be ignored
+ * @param filter the {@link Filter} to filter fixtures; can be null
  */
-public class DetectFilter<T extends CollisionBody<E>, E extends Fixture> {
-	/** True if fixtures flagged as sensors should be ignored */
-	private final boolean ignoreSensorsEnabled; 
-	
-	/** True if disabled bodies/fixtures should be ignored */
-	private final boolean ignoreDisabledEnabled;
-	
-	/** A {@link Filter} to filter fixtures */
-	private final Filter filter;
-
-	/**
-	 * Minimal constructor.
-	 * @param ignoreSensors true if fixtures flagged as sensors should be ignored
-	 * @param ignoreDisabled true if disabled bodies/fixtures should be ignored
-	 * @param filter the {@link Filter} to filter fixtures; can be null
-	 */
-	public DetectFilter(boolean ignoreSensors, boolean ignoreDisabled, Filter filter) {
-		super();
-		this.ignoreSensorsEnabled = ignoreSensors;
-		this.ignoreDisabledEnabled = ignoreDisabled;
-		this.filter = filter;
-	}
-
+public record DetectFilter<T extends CollisionBody<E>, E extends Fixture>(boolean ignoreSensors, boolean ignoreDisabled, Filter filter) {
 	/**
 	 * Returns true if the given {@link CollisionBody} and {@link Fixture} is
 	 * allowed to be in the results of the query.
@@ -68,12 +49,12 @@ public class DetectFilter<T extends CollisionBody<E>, E extends Fixture> {
 	 */
 	public boolean isAllowed(T body, E fixture) {
 		// check for inactive
-		if (this.ignoreDisabledEnabled && !body.isEnabled()) {
+		if (this.ignoreDisabled && !body.isEnabled()) {
 			return false;
 		}
 		
 		// check for sensor
-		if (this.ignoreSensorsEnabled && fixture.isSensor()) {
+		if (this.ignoreSensors && fixture.isSensor()) {
 			return false;
 		}
 		
@@ -83,29 +64,5 @@ public class DetectFilter<T extends CollisionBody<E>, E extends Fixture> {
 		}
 		
 		return true;
-	}
-
-	/**
-	 * Returns true if sensor fixtures should be ignored.
-	 * @return boolean
-	 */
-	public boolean isIgnoreSensorsEnabled() {
-		return this.ignoreSensorsEnabled;
-	}
-
-	/**
-	 * Returns true if disabled bodies should be ignored.
-	 * @return boolean
-	 */
-	public boolean IsIgnoreDisabledEnabled() {
-		return this.ignoreDisabledEnabled;
-	}
-
-	/**
-	 * Returns the fixture-level filter.
-	 * @return {@link Filter}
-	 */
-	public Filter getFilter() {
-		return this.filter;
 	}
 }

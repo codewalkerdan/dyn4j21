@@ -153,10 +153,10 @@ public final class DouglasPeucker extends VertexClusterReduction implements Simp
 		// check the farthest point's distance - if it's higher than the minimum
 		// distance epsilon, then we need to subdivide the polyline since we can't
 		// reduce here (we might be able to reduce elsewhere)
-		if (fv.distance >= epsilon) {
+		if (fv.distance() >= epsilon) {
 			// sub-divide and run the algo on each half
-			List<Vector2> aReduced = this.douglasPeucker(polyline.subList(0, fv.index + 1), tree);
-			List<Vector2> bReduced = this.douglasPeucker(polyline.subList(fv.index, size), tree);
+			List<Vector2> aReduced = this.douglasPeucker(polyline.subList(0, fv.index() + 1), tree);
+			List<Vector2> bReduced = this.douglasPeucker(polyline.subList(fv.index(), size), tree);
 			
 			// recombine the reduced polylines
 			result.addAll(aReduced.subList(0, aReduced.size() - 1));
@@ -170,8 +170,8 @@ public final class DouglasPeucker extends VertexClusterReduction implements Simp
 				// those sub-polylines
 				
 				// sub-divide and run the algo on each half
-				List<Vector2> aReduced = this.douglasPeucker(polyline.subList(0, fv.index + 1), tree);
-				List<Vector2> bReduced = this.douglasPeucker(polyline.subList(fv.index, size), tree);
+				List<Vector2> aReduced = this.douglasPeucker(polyline.subList(0, fv.index() + 1), tree);
+				List<Vector2> bReduced = this.douglasPeucker(polyline.subList(fv.index(), size), tree);
 				
 				// recombine the reduced polylines
 				result.addAll(aReduced.subList(0, aReduced.size() - 1));
@@ -280,22 +280,8 @@ public final class DouglasPeucker extends VertexClusterReduction implements Simp
 	 * @author William Bittle
 	 * @version 4.2.0
 	 * @since 4.2.0
+	 * @param index the index in the polyline
+	 * @param distance the distance from the line
 	 */
-	private final class FarthestVertex {
-		/** The index */
-		final int index;
-		
-		/** The distance */
-		final double distance;
-		
-		/**
-		 * Minimal constructor.
-		 * @param index the index in the polyline
-		 * @param distance the distance from the line
-		 */
-		public FarthestVertex(int index, double distance) {
-			this.index = index;
-			this.distance = distance;
-		}
-	}
+	private record FarthestVertex(int index, double distance) {}
 }
