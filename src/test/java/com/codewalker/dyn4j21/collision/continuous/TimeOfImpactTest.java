@@ -41,8 +41,8 @@ public class TimeOfImpactTest {
 	 */
 	@Test
 	public void create() {
-		Separation sep = new Separation();
-		TimeOfImpact toi = new TimeOfImpact(0.0, sep);
+		var sep = new Separation();
+		var toi = new TimeOfImpact(0.0, sep);
 		
 		Assertions.assertEquals(0.0, toi.getTime());
 		Assertions.assertNotNull(toi.getSeparation());
@@ -54,8 +54,8 @@ public class TimeOfImpactTest {
 	 */
 	@Test
 	public void getSet() {
-		Separation sep = new Separation();
-		TimeOfImpact toi = new TimeOfImpact();
+		var sep = new Separation();
+		var toi = new TimeOfImpact();
 		
 		toi.setTime(1.0);
 		toi.setSeparation(sep);
@@ -70,8 +70,8 @@ public class TimeOfImpactTest {
 	 */
 	@Test
 	public void copy() {
-		Separation sep = new Separation();
-		TimeOfImpact toi = new TimeOfImpact();
+		var sep = new Separation();
+		var toi = new TimeOfImpact();
 		
 		toi.setTime(1.0);
 		toi.setSeparation(sep);
@@ -87,8 +87,8 @@ public class TimeOfImpactTest {
 	 */
 	@Test
 	public void tostring() {
-		Separation sep = new Separation();
-		TimeOfImpact toi = new TimeOfImpact();
+		var sep = new Separation();
+		var toi = new TimeOfImpact();
 		
 		toi.setTime(1.0);
 		toi.setSeparation(sep);

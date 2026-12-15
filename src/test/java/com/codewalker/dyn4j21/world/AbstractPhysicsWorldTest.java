@@ -161,7 +161,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void createSuccess() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Assertions.assertNotNull(w.bodies);
 		Assertions.assertNotNull(w.bodiesUnmodifiable);
@@ -215,8 +215,8 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void addBody() {
-		TestWorld w = new TestWorld();
-		Body b = new Body();
+		var w = new TestWorld();
+		var b = new Body();
 		b.addFixture(Geometry.createCapsule(1.0, 0.5));
 		
 		Assertions.assertFalse(w.constraintGraph.containsBody(b));
@@ -231,10 +231,10 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void addJoint() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b1 = new Body(); b1.addFixture(Geometry.createCapsule(1.0, 0.5));
-		Body b2 = new Body(); b2.addFixture(Geometry.createCapsule(1.0, 0.5));
+		var b1 = new Body(); b1.addFixture(Geometry.createCapsule(1.0, 0.5));
+		var b2 = new Body(); b2.addFixture(Geometry.createCapsule(1.0, 0.5));
 		
 		Joint<Body> j = new AngleJoint<>(b1, b2);
 		
@@ -273,7 +273,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void addNullJoint() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.addJoint((Joint<Body>) null));
 	}
 
@@ -282,11 +282,11 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void addJointFromOtherWorld() {
-		TestWorld w1 = new TestWorld();
-		TestWorld w2 = new TestWorld();
+		var w1 = new TestWorld();
+		var w2 = new TestWorld();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		Joint<Body> j = new AngleJoint<>(b1, b2);
 		
 		w1.addBody(b1);
@@ -301,10 +301,10 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void addSameJointToSameWorld() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		Joint<Body> j = new AngleJoint<>(b1, b2);
 		
 		w.addBody(b1);
@@ -319,10 +319,10 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void addJointWithoutBodies() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		Joint<Body> j = new AngleJoint<>(b1, b2);
 		
 		// you must add the bodies first
@@ -334,7 +334,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getJointsAndAdd() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> w.getJoints().add(new AngleJoint<>(new Body(), new Body())));
 	}
 
@@ -343,7 +343,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getJointsAndRemove() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> w.getJoints().remove(0));
 	}
 
@@ -352,10 +352,10 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getJointAtIndex() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		Joint<Body> j = new AngleJoint<>(b1, b2);
 		
 		w.addBody(b1);
@@ -370,7 +370,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getJointAtNegativeIndex() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.getJoint(-1));
 	}
 
@@ -379,7 +379,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getJointAtBadIndex() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.getJoint(1));
 	}
 	
@@ -388,12 +388,12 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getJointCount() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Assertions.assertEquals(0, w.getJointCount());
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		Joint<Body> j = new AngleJoint<>(b1, b2);
 		
 		w.addBody(b1);
@@ -408,13 +408,13 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getJointIterator() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Assertions.assertNotNull(w.getJointIterator());
 		
 		// setup the bodies
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		
 		// add them to the world
 		w.addBody(b1);
@@ -452,11 +452,11 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getJointIteratorFailure() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the bodies
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		
 		// add them to the world
 		w.addBody(b1);
@@ -520,10 +520,10 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void containsJoint() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		
 		// add them to the world
 		w.addBody(b1);
@@ -543,7 +543,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void removeJointNegativeIndex() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.removeJoint(-1));
 	}
 	
@@ -552,7 +552,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void removeJointBadIndex() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.removeJoint(2));
 	}
 	
@@ -561,7 +561,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void removeJoint() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// test removing a null body
 		boolean success = w.removeJoint((Joint<Body>) null);
@@ -570,8 +570,8 @@ public class AbstractPhysicsWorldTest {
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -605,8 +605,8 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void removeAllJoints() {
-		TestWorld w = new TestWorld();
-		DestructionListenerCounter dlc = new DestructionListenerCounter();
+		var w = new TestWorld();
+		var dlc = new DestructionListenerCounter();
 		w.addDestructionListener(dlc);
 		
 		// test removing a null body
@@ -616,8 +616,8 @@ public class AbstractPhysicsWorldTest {
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -674,14 +674,14 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void fixtureModification() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
 
-		Body b1 = new Body(); BodyFixture f1 = b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); BodyFixture f2 = b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); BodyFixture f1 = b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); BodyFixture f2 = b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -766,7 +766,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void listeners() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		ContactListener<Body> cl = new ContactListenerAdapter<>();
 		StepListener<Body> sl = new StepListenerAdapter<>();
@@ -917,7 +917,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getSetAccumulatedTime() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Assertions.assertEquals(0.0, w.getAccumulatedTime());
 		
@@ -946,7 +946,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getSetValueMixer() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Assertions.assertEquals(ValueMixer.DEFAULT_MIXER, w.getValueMixer());
 		
@@ -968,7 +968,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void setNullVaueMixer() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setValueMixer(null));
 	}
 	
@@ -977,7 +977,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getSetContactConstraintSolver() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		ContactConstraintSolver<Body> ccs = new ContactConstraintSolver<>() {
 			@Override
@@ -997,7 +997,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void setNullContactConstraintSolver() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setContactConstraintSolver(null));
 	}
 	
@@ -1006,11 +1006,11 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getSetGravity() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Assertions.assertEquals(PhysicsWorld.EARTH_GRAVITY, w.getGravity());
 		
-		Vector2 g = new Vector2(0.0, -10.0);
+		var g = new Vector2(0.0, -10.0);
 		w.setGravity(g);
 		Assertions.assertEquals(g, w.getGravity());
 	}
@@ -1020,7 +1020,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void setNullGravity() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		w.setGravity(0.0, -4.0);
 		
 		w.setGravity(null);
@@ -1035,7 +1035,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void setNullCCDBroadphaseDetector() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setContinuousCollisionDetectionBroadphaseDetector(null));
 	}
 	
@@ -1044,9 +1044,9 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getAndSetCCDBroadphaseDetector() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b = new Body();
+		var b = new Body();
 		b.addFixture(Geometry.createCircle(1.0));
 		w.addBody(b);
 		
@@ -1071,11 +1071,11 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void isJoined() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
-		Body b3 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
+		var b3 = new Body();
 		
 		w.addBody(b1);
 		w.addBody(b2);
@@ -1106,16 +1106,16 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void isJointCollisionAllowed() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
+		var aj = new AngleJoint<Body>(b1, b2);
 		
 		w.addJoint(rj);
 		w.addJoint(aj);
@@ -1134,10 +1134,10 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getJoinedBodies() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		
 		w.addBody(b1);
 		w.addBody(b2);
@@ -1161,10 +1161,10 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getJointsForBody() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		
 		w.addBody(b1);
 		w.addBody(b2);
@@ -1188,14 +1188,14 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getInContactBodies() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
 		
-		Body b1 = new Body();
+		var b1 = new Body();
 		BodyFixture f1 = b1.addFixture(c1);
-		Body b2 = new Body();
+		var b2 = new Body();
 		b2.addFixture(c2);
 		
 		b1.setMass(MassType.NORMAL);
@@ -1236,14 +1236,14 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getContacts() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
 		
-		Body b1 = new Body();
+		var b1 = new Body();
 		b1.addFixture(c1);
-		Body b2 = new Body();
+		var b2 = new Body();
 		b2.addFixture(c2);
 		
 		b1.setMass(MassType.NORMAL);
@@ -1268,14 +1268,14 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void isInContact() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
 		
-		Body b1 = new Body();
+		var b1 = new Body();
 		b1.addFixture(c1);
-		Body b2 = new Body();
+		var b2 = new Body();
 		b2.addFixture(c2);
 		
 		b1.setMass(MassType.NORMAL);
@@ -1298,10 +1298,10 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getJoinedBodiesMulti() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		
 		w.addBody(b1);
 		w.addBody(b2);
@@ -1323,10 +1323,10 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getInContactBodiesMulti() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		
 		b1.addFixture(Geometry.createRectangle(15.0, 1.0));
 		b1.setMass(MassType.NORMAL);
@@ -1353,8 +1353,8 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void setSettings() {
-		TestWorld w = new TestWorld();
-		Settings s = new Settings();
+		var w = new TestWorld();
+		var s = new Settings();
 		s.setLinearTolerance(10000.0);
 		w.setSettings(s);
 		Assertions.assertNotSame(s, w.getSettings());
@@ -1366,7 +1366,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void setNullSettings() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		w.getSettings().setAngularTolerance(4.0);
 		
 		w.setSettings(null);
@@ -1380,9 +1380,9 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getSetTimeOfImpactSolver() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		ForceCollisionTimeOfImpactSolver<Body> tois = new ForceCollisionTimeOfImpactSolver<>();
+		var tois = new ForceCollisionTimeOfImpactSolver<Body>();
 		w.setTimeOfImpactSolver(tois);
 		
 		Assertions.assertEquals(tois, w.getTimeOfImpactSolver());
@@ -1393,7 +1393,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void setNullTimeOfImpactSolver() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setTimeOfImpactSolver(null));
 	}
 	
@@ -1402,7 +1402,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getTimeStep() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Assertions.assertNotNull(w.getTimeStep());
 		
@@ -1420,12 +1420,12 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void isEmpty() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Assertions.assertTrue(w.isEmpty());
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
 		
 		w.addBody(b1);
@@ -1447,7 +1447,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void getSetUpdateRequired() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Assertions.assertTrue(w.isUpdateRequired());
 		
@@ -1465,21 +1465,21 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void shift() {
-		TestWorld w = new TestWorld();
-		AxisAlignedBounds bounds = new AxisAlignedBounds(20, 20);
+		var w = new TestWorld();
+		var bounds = new AxisAlignedBounds(20, 20);
 		w.setBounds(bounds);
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		PinJoint<Body> joint = new PinJoint<>(b1, new Vector2());
+		var joint = new PinJoint<Body>(b1, new Vector2());
 		
 		w.addJoint(joint);
 		
@@ -1494,8 +1494,8 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void update() {
-		Settings s = new Settings();
-		TestWorld w = new TestWorld();
+		var s = new Settings();
+		var w = new TestWorld();
 		
 		// update using enough elapsed time to make a step happen
 		boolean stepped = w.update(s.getStepFrequency());
@@ -1526,8 +1526,8 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void updatev() {
-		TestWorld w = new TestWorld();
-		StepListenerCounter sl = new StepListenerCounter();
+		var w = new TestWorld();
+		var sl = new StepListenerCounter();
 		w.addStepListener(sl);
 		
 		// a step is always taken unless the update time
@@ -1548,8 +1548,8 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void stepInt() {
-		TestWorld w = new TestWorld();
-		StepListenerCounter sl = new StepListenerCounter();
+		var w = new TestWorld();
+		var sl = new StepListenerCounter();
 		w.addStepListener(sl);
 		
 		// make sure the specified number of steps are taken
@@ -1569,8 +1569,8 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void stepIntElapsed() {
-		TestWorld w = new TestWorld();
-		StepListenerCounter sl = new StepListenerCounter();
+		var w = new TestWorld();
+		var sl = new StepListenerCounter();
 		w.addStepListener(sl);
 		
 		// make sure the specified number of steps are taken
@@ -1597,11 +1597,11 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void removeBody() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the destruction listener
-		ContactListenerCounter cl = new ContactListenerCounter();
-		DestructionListenerCounter dl = new DestructionListenerCounter();
+		var cl = new ContactListenerCounter();
+		var dl = new DestructionListenerCounter();
 		w.addContactListener(cl);
 		w.addDestructionListener(dl);
 		
@@ -1616,8 +1616,8 @@ public class AbstractPhysicsWorldTest {
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -1723,17 +1723,17 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void removeBodyAtIndex() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the destruction listener
-		DestructionListenerCounter dl = new DestructionListenerCounter();
+		var dl = new DestructionListenerCounter();
 		w.addDestructionListener(dl);
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -1838,10 +1838,10 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void removeBodyMemoryLeak() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the destruction listener
-		DestructionListenerCounter dl = new DestructionListenerCounter();
+		var dl = new DestructionListenerCounter();
 		w.addDestructionListener(dl);
 		
 		// test removing a null body
@@ -1855,8 +1855,8 @@ public class AbstractPhysicsWorldTest {
 		// setup the bodies
 		Convex c1 = Geometry.createSquare(1.0);
 		Convex c2 = Geometry.createSquare(1.0);
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		b1.translate(0.5, 1.1);
 		
 		// add them to the world
@@ -1929,17 +1929,17 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void removeAll() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the listener
-		DestructionListenerCounter dl = new DestructionListenerCounter();
+		var dl = new DestructionListenerCounter();
 		w.addDestructionListener(dl);
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// setup the joint
 		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
@@ -1971,19 +1971,19 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void removeAllBodies() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the listener
-		ContactListenerCounter cl = new ContactListenerCounter();
-		DestructionListenerCounter dl = new DestructionListenerCounter();
+		var cl = new ContactListenerCounter();
+		var dl = new DestructionListenerCounter();
 		w.addContactListener(cl);
 		w.addDestructionListener(dl);
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// setup the joint
 		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
@@ -2059,14 +2059,14 @@ public class AbstractPhysicsWorldTest {
 		// This method sets up the above scenario and is successful if it DOES NOT throw
 		// an IllegalStateException
 		
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b1 = new Body();
+		var b1 = new Body();
 		b1.addFixture(Geometry.createCircle(1.0));
 		b1.setMass(MassType.NORMAL);
 		w.addBody(b1);
 		
-		Body b2 = new Body();
+		var b2 = new Body();
 		b2.addFixture(Geometry.createCircle(1.0));
 		b2.setMass(MassType.NORMAL);
 		w.addBody(b2);
@@ -2077,7 +2077,7 @@ public class AbstractPhysicsWorldTest {
 		
 		// force the problem case
 		w.getContinuousCollisionDetectionBroadphaseDetector().setUpdated(b1);
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.translate(10, 10);
 		b2.setTransform(tx);
 		b2.getPreviousTransform().set(b2.getTransform());
@@ -2091,7 +2091,7 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void disabledAndSensor() {
-		TestWorld world = new TestWorld();
+		var world = new TestWorld();
 		world.setGravity(World.ZERO_GRAVITY);
 		
 		Convex c1 = Geometry.createUnitCirclePolygon(6, 0.7);
@@ -2099,23 +2099,23 @@ public class AbstractPhysicsWorldTest {
 		Convex c3 = Geometry.createCircle(1.0);
 		Convex c4 = Geometry.createSquare(1.2);
 		
-		Body b1 = new Body();
+		var b1 = new Body();
 		b1.addFixture(c1);
 		b1.setMass(MassType.NORMAL);
 		world.addBody(b1);
 		
-		Body b2 = new Body();
+		var b2 = new Body();
 		BodyFixture f2 = b2.addFixture(c2);
 		f2.setSensor(true);
 		b2.setMass(MassType.NORMAL);
 		world.addBody(b2);
 		
-		Body b3 = new Body();
+		var b3 = new Body();
 		b3.addFixture(c3);
 		b3.setMass(MassType.NORMAL);
 		world.addBody(b3);
 		
-		Body b4 = new Body();
+		var b4 = new Body();
 		b4.addFixture(c4);
 		b4.setMass(MassType.NORMAL);
 		world.addBody(b4);
@@ -2158,17 +2158,17 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void sensorRemovalShouldNotClearAtRestState() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		w.setGravity(0.0, 0.0);
 		
-		Body b1 = new Body();
+		var b1 = new Body();
 		BodyFixture bf = b1.addFixture(Geometry.createCircle(1.0));
 		bf.setSensor(true);
 		b1.translate(-0.5, 0.0);
 		b1.setMass(MassType.INFINITE);
 		w.addBody(b1);
 		
-		Body b2 = new Body();
+		var b2 = new Body();
 		b2.addFixture(Geometry.createCircle(1.0));
 		b2.translate(0.4, 0.0);
 		b2.setMass(MassType.NORMAL);
@@ -2218,11 +2218,11 @@ public class AbstractPhysicsWorldTest {
 	 */
 	@Test
 	public void solvedFlag() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		w.setGravity(0.0, 0.0);
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		BodyFixture bf1 = b1.addFixture(Geometry.createSquare(0.5));
 		BodyFixture bf2 = b2.addFixture(Geometry.createSquare(0.5));
 		

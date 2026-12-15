@@ -162,7 +162,7 @@ public final class ContactConstraint<T extends PhysicsBody> implements Shiftable
 			// get the manifold point
 			ManifoldPoint point = points.get(l);
 			// create a contact from the manifold point
-			SolvableContact newContact = new SolvableContact(point.getId(),
+			var newContact = new SolvableContact(point.getId(),
                   point.getPoint(), 
                   point.getDepth(), 
                   body1.getLocalPoint(point.getPoint()), 
@@ -224,7 +224,7 @@ public final class ContactConstraint<T extends PhysicsBody> implements Shiftable
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("ContactConstraint[").append(super.toString())
 		  .append("|Body1=").append(this.pair.getFirst().getBody().hashCode())
 		  .append("|Fixture1=").append(this.pair.getFirst().getFixture().hashCode())

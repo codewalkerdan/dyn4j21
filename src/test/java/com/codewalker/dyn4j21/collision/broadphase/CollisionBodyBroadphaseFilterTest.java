@@ -42,15 +42,15 @@ public class CollisionBodyBroadphaseFilterTest {
 	 */
 	@Test
 	public void isAllowed() {
-		CollisionBodyBroadphaseFilter<TestCollisionBody> filter = new CollisionBodyBroadphaseFilter<>();
+		var filter = new CollisionBodyBroadphaseFilter<TestCollisionBody>();
 		
 		Assertions.assertFalse(filter.isAllowed(null, null));
 		Assertions.assertTrue(filter.isAllowed(null, new TestCollisionBody()));
 		Assertions.assertTrue(filter.isAllowed(new TestCollisionBody(), null));
 		Assertions.assertTrue(filter.isAllowed(new TestCollisionBody(), new TestCollisionBody()));
 		
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		
 		Assertions.assertTrue(filter.isAllowed(ct1, ct2));
 		Assertions.assertTrue(filter.isAllowed(ct2, ct1));

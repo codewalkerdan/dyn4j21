@@ -41,11 +41,11 @@ public class ExpandingSimplexEdgeTest {
 	 */
 	@Test
 	public void createSuccess() {
-		Vector2 a = new Vector2(-1.0, -1.0);
-		Vector2 b = new Vector2(2.0, -1.0);
-		Vector2 c = new Vector2(0.0, 2.0);
+		var a = new Vector2(-1.0, -1.0);
+		var b = new Vector2(2.0, -1.0);
+		var c = new Vector2(0.0, 2.0);
 		
-		ExpandingSimplexEdge edge = new ExpandingSimplexEdge(a, b, 1);
+		var edge = new ExpandingSimplexEdge(a, b, 1);
 		
 		Assertions.assertEquals(-1.0, edge.point1.x, 1e-3);
 		Assertions.assertEquals(-1.0, edge.point1.y, 1e-3);
@@ -96,13 +96,13 @@ public class ExpandingSimplexEdgeTest {
 	 */
 	@Test
 	public void compareTo() {
-		Vector2 a = new Vector2(-1.0, -1.0);
-		Vector2 b = new Vector2(2.0, -1.0);
-		Vector2 c = new Vector2(0.0, 2.0);
+		var a = new Vector2(-1.0, -1.0);
+		var b = new Vector2(2.0, -1.0);
+		var c = new Vector2(0.0, 2.0);
 		
-		ExpandingSimplexEdge edge1 = new ExpandingSimplexEdge(a, b, 1);
-		ExpandingSimplexEdge edge2 = new ExpandingSimplexEdge(b, c, 1);
-		ExpandingSimplexEdge edge3 = new ExpandingSimplexEdge(c, a, 1);
+		var edge1 = new ExpandingSimplexEdge(a, b, 1);
+		var edge2 = new ExpandingSimplexEdge(b, c, 1);
+		var edge3 = new ExpandingSimplexEdge(c, a, 1);
 		
 		Assertions.assertEquals(-1, edge1.compareTo(edge2));
 		Assertions.assertEquals(1, edge2.compareTo(edge1));
@@ -117,10 +117,10 @@ public class ExpandingSimplexEdgeTest {
 	 */
 	@Test
 	public void tostring() {
-		Vector2 a = new Vector2(-1.0, -1.0);
-		Vector2 b = new Vector2(2.0, -1.0);
+		var a = new Vector2(-1.0, -1.0);
+		var b = new Vector2(2.0, -1.0);
 		
-		ExpandingSimplexEdge edge1 = new ExpandingSimplexEdge(a, b, 1);
+		var edge1 = new ExpandingSimplexEdge(a, b, 1);
 		
 		Assertions.assertNotNull(edge1.toString());
 	}

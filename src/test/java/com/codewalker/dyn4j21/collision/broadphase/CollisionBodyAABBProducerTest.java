@@ -43,7 +43,7 @@ public class CollisionBodyAABBProducerTest {
 	 */
 	@Test
 	public void computeNull() {
-		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<>();
+		var producer = new CollisionBodyAABBProducer<TestCollisionBody>();
 		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null));
 	}
 	
@@ -52,7 +52,7 @@ public class CollisionBodyAABBProducerTest {
 	 */
 	@Test
 	public void computeNullBody() {
-		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<>();
+		var producer = new CollisionBodyAABBProducer<TestCollisionBody>();
 		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null, new AABB(0,0,0,0)));
 	}
 	
@@ -61,7 +61,7 @@ public class CollisionBodyAABBProducerTest {
 	 */
 	@Test
 	public void computeNullResult() {
-		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<>();
+		var producer = new CollisionBodyAABBProducer<TestCollisionBody>();
 		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(new TestCollisionBody(), null));
 	}
 	
@@ -70,7 +70,7 @@ public class CollisionBodyAABBProducerTest {
 	 */
 	@Test
 	public void computeNullBoth() {
-		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<>();
+		var producer = new CollisionBodyAABBProducer<TestCollisionBody>();
 		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null, null));
 	}
 	
@@ -79,10 +79,10 @@ public class CollisionBodyAABBProducerTest {
 	 */
 	@Test
 	public void computeSuccess() {
-		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<>();
+		var producer = new CollisionBodyAABBProducer<TestCollisionBody>();
 		
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		
 		AABB aabb1 = ct1.createAABB();
 		AABB aabb2 = ct2.createAABB();

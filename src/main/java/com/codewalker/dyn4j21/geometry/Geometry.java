@@ -227,7 +227,7 @@ public final class Geometry {
 		}
 		
 		// otherwise perform the average
-		Vector2 ac = new Vector2();
+		var ac = new Vector2();
 		for (int i = 0; i < size; i++) {
 			Vector2 point = points.get(i);
 			
@@ -272,7 +272,7 @@ public final class Geometry {
 		}
 		
 		// otherwise perform the average
-		Vector2 ac = new Vector2();
+		var ac = new Vector2();
 		for (int i = 0; i < size; i++) {
 			Vector2 point = points[i];
 			
@@ -311,7 +311,7 @@ public final class Geometry {
 		int size = points.size();
 		
 		// otherwise perform the computation
-		Vector2 center = new Vector2();
+		var center = new Vector2();
 		double area = 0.0;
 		// loop through the vertices
 		for (int i = 0; i < size; i++) {
@@ -359,7 +359,7 @@ public final class Geometry {
 		Vector2 ac = Geometry.getAverageCenter(points);
 		int size = points.length;
 
-		Vector2 center = new Vector2();
+		var center = new Vector2();
 		double area = 0.0;
 		// loop through the vertices
 		for (int i = 0; i < size; i++) {
@@ -670,9 +670,9 @@ public final class Geometry {
 		if (height <= 0.0)
 			throw new ValueOutOfRangeException("height", height, ValueOutOfRangeException.MUST_BE_GREATER_THAN, 0.0);
 		
-		Vector2 top = new Vector2(0.0, height);
-		Vector2 left = new Vector2(0.0, 0.0);
-		Vector2 right = new Vector2(mirror ? -width : width, 0.0);
+		var top = new Vector2(0.0, height);
+		var left = new Vector2(0.0, 0.0);
+		var right = new Vector2(mirror ? -width : width, 0.0);
 		Triangle triangle;
 		if (mirror) {
 			// make sure it has anti-clockwise winding
@@ -718,11 +718,11 @@ public final class Geometry {
 		if (height <= 0.0)
 			throw new ValueOutOfRangeException("height", height, ValueOutOfRangeException.MUST_BE_GREATER_THAN, 0.0);
 		
-		Vector2 top = new Vector2(0.0, height);
-		Vector2 left = new Vector2(-width * 0.5, 0.0);
-		Vector2 right = new Vector2(width * 0.5, 0.0);
+		var top = new Vector2(0.0, height);
+		var left = new Vector2(-width * 0.5, 0.0);
+		var right = new Vector2(width * 0.5, 0.0);
 		// create the triangle
-		Triangle triangle = new Triangle(top, left, right);
+		var triangle = new Triangle(top, left, right);
 		Vector2 center = triangle.getCenter();
 		triangle.translate(-center.x, -center.y);
 		return triangle;
@@ -795,8 +795,8 @@ public final class Geometry {
 		if (length <= 0.0)
 			throw new ValueOutOfRangeException("length", length, ValueOutOfRangeException.MUST_BE_GREATER_THAN, 0.0);
 			
-		Vector2 start = new Vector2(-length * 0.5, 0.0);
-		Vector2 end = new Vector2(length * 0.5, 0.0);
+		var start = new Vector2(-length * 0.5, 0.0);
+		var end = new Vector2(length * 0.5, 0.0);
 		return new Segment(start, end);
 	}
 	
@@ -813,8 +813,8 @@ public final class Geometry {
 		if (length <= 0.0)
 			throw new ValueOutOfRangeException("length", length, ValueOutOfRangeException.MUST_BE_GREATER_THAN, 0.0);
 		
-		Vector2 start = new Vector2(0.0, -length * 0.5);
-		Vector2 end = new Vector2(0.0, length * 0.5);
+		var start = new Vector2(0.0, -length * 0.5);
+		var end = new Vector2(0.0, length * 0.5);
 		return new Segment(start, end);
 	}
 	
@@ -872,7 +872,7 @@ public final class Geometry {
 	 * @since 3.1.5
 	 */
 	public static final Slice createSliceAtOrigin(double radius, double theta) {
-		Slice slice = new Slice(radius, theta);
+		var slice = new Slice(radius, theta);
 		slice.translate(-slice.center.x, -slice.center.y);
 		return slice;
 	}
@@ -924,7 +924,7 @@ public final class Geometry {
 	 * @since 3.1.5
 	 */
 	public static final HalfEllipse createHalfEllipseAtOrigin(double width, double height) {
-		HalfEllipse half = new HalfEllipse(width, height);
+		var half = new HalfEllipse(width, height);
 		Vector2 c = half.getCenter();
 		half.translate(-c.x, -c.y);
 		return half;
@@ -1599,7 +1599,7 @@ public final class Geometry {
 		// find the minimum y-coordinate vertex in the first polygon
 		// (in the case of a tie, use the minimum x-coordinate vertex)
 		int i = 0, j = 0;
-		Vector2 min = new Vector2(Double.MAX_VALUE, Double.MAX_VALUE);
+		var min = new Vector2(Double.MAX_VALUE, Double.MAX_VALUE);
 		for (int k = 0; k < c1; k++) {
 			Vector2 v = p1v[k];
 			if (v.y < min.y) {
@@ -2026,7 +2026,7 @@ public final class Geometry {
 			if (p2 == null)
 				throw new NullElementException("points", i + 1);
 			
-			Link link = new Link(
+			var link = new Link(
 					p0 != null ? p0.copy() : null, 
 					p1.copy(), 
 					p2.copy(),
@@ -2043,7 +2043,7 @@ public final class Geometry {
 			Vector2 p2 = vertices[0].copy();
 			Vector2 p3 = vertices[1].copy();
 			
-			Link link = new Link(p0, p1, p2, p3);
+			var link = new Link(p0, p1, p2, p3);
 			links.add(link);
 		}
 		

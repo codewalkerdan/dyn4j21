@@ -61,7 +61,7 @@ public class ListenerAdaptersTest {
 	public void boundsListenerAdapter() {
 		// test that nothing happens, even with null
 		// there's nothing to assert except for successful operation
-		BoundsListenerAdapter<Body, BodyFixture> bla = new BoundsListenerAdapter<>();
+		var bla = new BoundsListenerAdapter<Body, BodyFixture>();
 		bla.outside(null);
 		bla.outside(new Body());
 	}
@@ -72,8 +72,8 @@ public class ListenerAdaptersTest {
 	@Test
 	public void collisionListenerAdapter() {
 		// test that nothing happens, even with null
-		CollisionListenerAdapter<Body, BodyFixture> cla = new CollisionListenerAdapter<>();
-		WorldCollisionData<Body> data = new WorldCollisionData<>(
+		var cla = new CollisionListenerAdapter<Body, BodyFixture>();
+		var data = new WorldCollisionData<Body>(
 				new BasicCollisionPair<>(
 						new BasicCollisionItem<>(null, null), 
 						new BasicCollisionItem<>(null, null)));
@@ -94,8 +94,8 @@ public class ListenerAdaptersTest {
 	@Test
 	public void contactListenerAdapter() {
 		// test that nothing happens, even with null
-		ContactListenerAdapter<Body> cla = new ContactListenerAdapter<>();
-		WorldCollisionData<Body> data = new WorldCollisionData<>(
+		var cla = new ContactListenerAdapter<Body>();
+		var data = new WorldCollisionData<Body>(
 				new BasicCollisionPair<>(
 						new BasicCollisionItem<>(null, null), 
 						new BasicCollisionItem<>(null, null)));
@@ -146,8 +146,8 @@ public class ListenerAdaptersTest {
 	@Test
 	public void destructionListenerAdapter() {
 		// test that nothing happens, even with null
-		DestructionListenerAdapter<Body> dla = new DestructionListenerAdapter<>();
-		ContactConstraint<Body> cc = new ContactConstraint<>(new BasicCollisionPair<>(null, null));
+		var dla = new DestructionListenerAdapter<Body>();
+		var cc = new ContactConstraint<Body>(new BasicCollisionPair<>(null, null));
 		Joint<Body> j = new AngleJoint<>(new Body(), new Body());
 		
 		// nothing to assert since they are no-ops with no effect any where
@@ -167,9 +167,9 @@ public class ListenerAdaptersTest {
 	@Test
 	public void stepListenerAdapter() {
 		// test that nothing happens, even with null
-		StepListenerAdapter<Body> sla = new StepListenerAdapter<>();
-		TimeStep ts = new TimeStep(0.3);
-		World<Body> w = new World<>();
+		var sla = new StepListenerAdapter<Body>();
+		var ts = new TimeStep(0.3);
+		var w = new World<Body>();
 		
 		// nothing to assert since they are no-ops with no effect any where
 		sla.begin(null, w);
@@ -199,9 +199,9 @@ public class ListenerAdaptersTest {
 	@Test
 	public void timeOfImpactListenerAdapter() {
 		// test that nothing happens, even with null
-		TimeOfImpactListenerAdapter<Body> sla = new TimeOfImpactListenerAdapter<>();
-		Body b = new Body();
-		BodyFixture f = new BodyFixture(Geometry.createCircle(0.5));
+		var sla = new TimeOfImpactListenerAdapter<Body>();
+		var b = new Body();
+		var f = new BodyFixture(Geometry.createCircle(0.5));
 		
 		Assertions.assertTrue(sla.collision(null, null));
 		Assertions.assertTrue(sla.collision(null, null, null, null));

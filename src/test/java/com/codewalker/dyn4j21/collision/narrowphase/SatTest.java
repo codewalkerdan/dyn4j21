@@ -44,11 +44,11 @@ public class SatTest {
 	 */
 	@Test
 	public void containsPolygonCompletely() {
-		Sat sat = new Sat();
-		Containment c = new Containment();
+		var sat = new Sat();
+		var c = new Containment();
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Convex p1 = Geometry.createUnitCirclePolygon(5, 0.4);
 		Convex p2 = Geometry.createUnitCirclePolygon(5, 0.2);
@@ -65,11 +65,11 @@ public class SatTest {
 	 */
 	@Test
 	public void doesNotContainPolygon() {
-		Sat sat = new Sat();
-		Containment c = new Containment();
+		var sat = new Sat();
+		var c = new Containment();
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		tx2.translate(0.3, 0);
 		
 		Convex p1 = Geometry.createUnitCirclePolygon(5, 0.4);
@@ -87,11 +87,11 @@ public class SatTest {
 	 */
 	@Test
 	public void containPolygonButNotInclusive() {
-		Sat sat = new Sat();
-		Containment c = new Containment();
+		var sat = new Sat();
+		var c = new Containment();
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		tx2.translate(0.2, 0);
 		
 		Convex p1 = Geometry.createUnitCirclePolygon(5, 0.4);
@@ -109,11 +109,11 @@ public class SatTest {
 	 */
 	@Test
 	public void samePolygon() {
-		Sat sat = new Sat();
-		Containment c = new Containment();
+		var sat = new Sat();
+		var c = new Containment();
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Convex p1 = Geometry.createUnitCirclePolygon(5, 0.4);
 		Convex p2 = Geometry.createUnitCirclePolygon(5, 0.4);
@@ -130,11 +130,11 @@ public class SatTest {
 	 */
 	@Test
 	public void differentPolygons() {
-		Sat sat = new Sat();
-		Containment c = new Containment();
+		var sat = new Sat();
+		var c = new Containment();
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Convex p1 = Geometry.createUnitCirclePolygon(5, 0.4);
 		Convex p2 = Geometry.createSquare(1.0);
@@ -151,11 +151,11 @@ public class SatTest {
 	 */
 	@Test
 	public void differentPolygonsNoContainment() {
-		Sat sat = new Sat();
-		Containment c = new Containment();
+		var sat = new Sat();
+		var c = new Containment();
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		tx1.translate(0.2, 0);
 		
 		Convex p1 = Geometry.createUnitCirclePolygon(5, 0.4);
@@ -173,11 +173,11 @@ public class SatTest {
 	 */
 	@Test
 	public void slice() {
-		Sat sat = new Sat();
-		Containment c = new Containment();
+		var sat = new Sat();
+		var c = new Containment();
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Convex p1 = Geometry.createUnitCirclePolygon(5, 0.4);
 		Convex p2 = Geometry.createSlice(0.2, Math.toRadians(30));
@@ -203,11 +203,11 @@ public class SatTest {
 	 */
 	@Test
 	public void sliceNoContainment() {
-		Sat sat = new Sat();
-		Containment c = new Containment();
+		var sat = new Sat();
+		var c = new Containment();
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Convex p1 = Geometry.createUnitCirclePolygon(5, 0.4);
 		Convex p2 = Geometry.createSlice(0.5, Math.toRadians(30));
@@ -224,11 +224,11 @@ public class SatTest {
 	 */
 	@Test
 	public void segmentSegment() {
-		Sat sat = new Sat();
-		Containment c = new Containment();
+		var sat = new Sat();
+		var c = new Containment();
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		// exact overlap
 		Convex p1 = Geometry.createSegment(new Vector2(1.0, 1.0));
@@ -255,11 +255,11 @@ public class SatTest {
 	 */
 	@Test
 	public void circleCircle() {
-		Sat sat = new Sat();
-		Containment c = new Containment();
+		var sat = new Sat();
+		var c = new Containment();
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		// exact overlap
 		Convex p1 = Geometry.createCircle(1.0);
@@ -301,11 +301,11 @@ public class SatTest {
 	 */
 	@Test
 	public void segmentCircle() {
-		Sat sat = new Sat();
-		Containment c = new Containment();
+		var sat = new Sat();
+		var c = new Containment();
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Convex c1 = Geometry.createSegment(new Vector2(0.0, 0.4));
 		Convex c2 = Geometry.createCircle(0.6);
@@ -336,11 +336,11 @@ public class SatTest {
 	 */
 	@Test
 	public void capsuleCircle() {
-		Sat sat = new Sat();
-		Containment c = new Containment();
+		var sat = new Sat();
+		var c = new Containment();
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Convex c1 = Geometry.createCapsule(1.0, 0.5);
 		Convex c2 = Geometry.createCircle(0.6);

@@ -60,7 +60,7 @@ public class WoundTest {
 	 */
 	@Test
 	public void getRadiusCenter() {
-		Vector2 c = new Vector2(1.0, 0.0);
+		var c = new Vector2(1.0, 0.0);
 		
 		Polygon p = Geometry.createUnitCirclePolygon(5, 0.5);
 		Assertions.assertEquals(1.434, p.getRadius(c), 1.0e-3);

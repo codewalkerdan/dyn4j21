@@ -41,12 +41,12 @@ public class BasicCollisionPairCollisionItemTest {
 	 */
 	@Test
 	public void create() {
-		TestCollisionBody body1 = new TestCollisionBody();
-		Fixture fixture1 = new Fixture(Geometry.createCircle(0.5));
-		TestCollisionBody body2 = new TestCollisionBody();
-		Fixture fixture2 = new Fixture(Geometry.createCircle(0.5));
+		var body1 = new TestCollisionBody();
+		var fixture1 = new Fixture(Geometry.createCircle(0.5));
+		var body2 = new TestCollisionBody();
+		var fixture2 = new Fixture(Geometry.createCircle(0.5));
 		
-		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> pair = new BasicCollisionPair<>(
+		var pair = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
 				new BasicCollisionItem<>(body1, fixture1), 
 				new BasicCollisionItem<>(body2, fixture2));
 		
@@ -63,18 +63,18 @@ public class BasicCollisionPairCollisionItemTest {
 	 */
 	@Test
 	public void hashcodeEquals() {
-		TestCollisionBody body1 = new TestCollisionBody();
-		Fixture fixture1 = new Fixture(Geometry.createCircle(0.5));
-		TestCollisionBody body2 = new TestCollisionBody();
-		Fixture fixture2 = new Fixture(Geometry.createCircle(0.5));
+		var body1 = new TestCollisionBody();
+		var fixture1 = new Fixture(Geometry.createCircle(0.5));
+		var body2 = new TestCollisionBody();
+		var fixture2 = new Fixture(Geometry.createCircle(0.5));
 		
-		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> pair1 = new BasicCollisionPair<>(
+		var pair1 = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
 				new BasicCollisionItem<>(body1, fixture1), 
 				new BasicCollisionItem<>(body2, fixture2));
-		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> pair2 = new BasicCollisionPair<>(
+		var pair2 = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
 				new BasicCollisionItem<>(body2, fixture2), 
 				new BasicCollisionItem<>(body1, fixture1));
-		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> pair3 = new BasicCollisionPair<>(
+		var pair3 = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
 				new BasicCollisionItem<>(body1, fixture1), 
 				new BasicCollisionItem<>(body1, fixture1));
 		
@@ -90,12 +90,12 @@ public class BasicCollisionPairCollisionItemTest {
 	 */
 	@Test
 	public void copy() {
-		TestCollisionBody body1 = new TestCollisionBody();
-		Fixture fixture1 = new Fixture(Geometry.createCircle(0.5));
-		TestCollisionBody body2 = new TestCollisionBody();
-		Fixture fixture2 = new Fixture(Geometry.createCircle(0.5));
+		var body1 = new TestCollisionBody();
+		var fixture1 = new Fixture(Geometry.createCircle(0.5));
+		var body2 = new TestCollisionBody();
+		var fixture2 = new Fixture(Geometry.createCircle(0.5));
 		
-		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> pair = new BasicCollisionPair<>(
+		var pair = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
 				new BasicCollisionItem<>(body1, fixture1), 
 				new BasicCollisionItem<>(body2, fixture2));
 		

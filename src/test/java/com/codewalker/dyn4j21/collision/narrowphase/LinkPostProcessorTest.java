@@ -56,13 +56,13 @@ public class LinkPostProcessorTest {
 	 */
 	@Test
 	public void typeDetectionIgnore() {
-		LinkPostProcessor lpp = new LinkPostProcessor();
+		var lpp = new LinkPostProcessor();
 		
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createCircle(1.0);
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
-		Penetration p = new Penetration();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
+		var p = new Penetration();
 		
 		p.setDepth(2.0);
 		p.setNormal(new Vector2(-1.0, 2.0));
@@ -81,8 +81,8 @@ public class LinkPostProcessorTest {
 	 */
 	//@Test
 	public void convexConcave() {
-		Gjk gjk = new Gjk();
-		LinkPostProcessor lpp = new LinkPostProcessor();
+		var gjk = new Gjk();
+		var lpp = new LinkPostProcessor();
 		
 		//             o
 		//            /
@@ -98,9 +98,9 @@ public class LinkPostProcessorTest {
 		
 		Convex c1 = links.get(1);
 		Convex c2 = Geometry.createSquare(0.5);
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
-		Penetration p = new Penetration();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
+		var p = new Penetration();
 		
 		tx2.translate(-1.25, 0.1);
 		
@@ -131,8 +131,8 @@ public class LinkPostProcessorTest {
 	 */
 	//@Test
 	public void concaveConvex() {
-		Gjk gjk = new Gjk();
-		LinkPostProcessor lpp = new LinkPostProcessor();
+		var gjk = new Gjk();
+		var lpp = new LinkPostProcessor();
 		
 		// o
 		//  \
@@ -148,9 +148,9 @@ public class LinkPostProcessorTest {
 		
 		Convex c1 = links.get(1);
 		Convex c2 = Geometry.createSquare(0.5);
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
-		Penetration p = new Penetration();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
+		var p = new Penetration();
 		
 		tx2.translate(1.20, 0.1);
 		
@@ -185,8 +185,8 @@ public class LinkPostProcessorTest {
 	 */
 	@Test
 	public void failureWidthTwoWayLinksInVersionsPriorTo_4_2_0() {
-		Gjk gjk = new Gjk();
-		LinkPostProcessor lpp = new LinkPostProcessor();
+		var gjk = new Gjk();
+		var lpp = new LinkPostProcessor();
 		
 		// Tests when the center of the other object is on the wrong
 		// side of the link shape, so it chooses the wrong normal
@@ -202,9 +202,9 @@ public class LinkPostProcessorTest {
 		
 		Convex link = links.get(1);
 		Convex rect = Geometry.createRectangle(0.1, 2.0);
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
-		Penetration p = new Penetration();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
+		var p = new Penetration();
 		
  		tx2.rotate(Math.toRadians(30));
  		tx2.translate(-0.1, 0.85);
@@ -231,8 +231,8 @@ public class LinkPostProcessorTest {
 	 */
 	@Test
 	public void caseMiddleConvexConvex() {
-		Gjk gjk = new Gjk();
-		LinkPostProcessor lpp = new LinkPostProcessor();
+		var gjk = new Gjk();
+		var lpp = new LinkPostProcessor();
 
 		// middle segment convex-convex
 		//   0----0
@@ -250,9 +250,9 @@ public class LinkPostProcessorTest {
 		Convex link = links.get(1);
 		Convex square = Geometry.createSquare(0.5);
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
-		Penetration p = new Penetration();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
+		var p = new Penetration();
 		
  		tx2.translate(0.749, 0.0);
 		
@@ -342,8 +342,8 @@ public class LinkPostProcessorTest {
 	 */
 	@Test
 	public void caseMiddleConcaveConcave() {
-		Gjk gjk = new Gjk();
-		LinkPostProcessor lpp = new LinkPostProcessor();
+		var gjk = new Gjk();
+		var lpp = new LinkPostProcessor();
 		
 		// middle segment concave-concave
 		// 0        0
@@ -361,9 +361,9 @@ public class LinkPostProcessorTest {
 		Convex link = links.get(1);
 		Convex square = Geometry.createSquare(0.5);
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
-		Penetration p = new Penetration();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
+		var p = new Penetration();
 		
  		tx2.translate(-0.749, 0.0);
 		
@@ -484,8 +484,8 @@ public class LinkPostProcessorTest {
 	 */
 	@Test
 	public void caseMiddleConvexConcave() {
-		Gjk gjk = new Gjk();
-		LinkPostProcessor lpp = new LinkPostProcessor();
+		var gjk = new Gjk();
+		var lpp = new LinkPostProcessor();
 		
 		// middle segment convex-concave
 		// 0
@@ -504,9 +504,9 @@ public class LinkPostProcessorTest {
 		Convex link = links.get(1);
 		Convex square = Geometry.createSquare(0.5);
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
-		Penetration p = new Penetration();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
+		var p = new Penetration();
 		
  		tx2.translate(-0.749, 0.0);
 		
@@ -598,8 +598,8 @@ public class LinkPostProcessorTest {
 	 */
 	@Test
 	public void caseMiddleConcaveConvex() {
-		Gjk gjk = new Gjk();
-		LinkPostProcessor lpp = new LinkPostProcessor();
+		var gjk = new Gjk();
+		var lpp = new LinkPostProcessor();
 		
 		// middle segment concave-convex
 		//          0
@@ -618,9 +618,9 @@ public class LinkPostProcessorTest {
 		Convex link = links.get(1);
 		Convex square = Geometry.createSquare(0.5);
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
-		Penetration p = new Penetration();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
+		var p = new Penetration();
 		
  		tx2.translate(-0.749, 0.0);
 		
@@ -712,8 +712,8 @@ public class LinkPostProcessorTest {
 	 */
 	@Test
 	public void caseRightConcave() {
-		Gjk gjk = new Gjk();
-		LinkPostProcessor lpp = new LinkPostProcessor();
+		var gjk = new Gjk();
+		var lpp = new LinkPostProcessor();
 		
 		// 0        0
 		// +\      /+
@@ -730,9 +730,9 @@ public class LinkPostProcessorTest {
 		Convex link = links.get(0);
 		Convex square = Geometry.createSquare(0.5);
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
-		Penetration p = new Penetration();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
+		var p = new Penetration();
 		
  		tx2.translate(0.26, 0.0);
 		
@@ -795,8 +795,8 @@ public class LinkPostProcessorTest {
 	 */
 	@Test
 	public void caseLeftConcave() {
-		Gjk gjk = new Gjk();
-		LinkPostProcessor lpp = new LinkPostProcessor();
+		var gjk = new Gjk();
+		var lpp = new LinkPostProcessor();
 		
 		// 0        0
 		// +\      /+
@@ -813,9 +813,9 @@ public class LinkPostProcessorTest {
 		Convex link = links.get(2);
 		Convex square = Geometry.createSquare(0.5);
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
-		Penetration p = new Penetration();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
+		var p = new Penetration();
 		
  		tx2.translate(-0.26, 0.0);
 		
@@ -878,8 +878,8 @@ public class LinkPostProcessorTest {
 	 */
 	@Test
 	public void caseRightConvex() {
-		Gjk gjk = new Gjk();
-		LinkPostProcessor lpp = new LinkPostProcessor();
+		var gjk = new Gjk();
+		var lpp = new LinkPostProcessor();
 
 		//   0----0
 		//  /++++++\
@@ -896,9 +896,9 @@ public class LinkPostProcessorTest {
 		Convex link = links.get(0);
 		Convex square = Geometry.createSquare(0.5);
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
-		Penetration p = new Penetration();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
+		var p = new Penetration();
 		
  		tx2.translate(0.749, 0.0);
 		
@@ -989,8 +989,8 @@ public class LinkPostProcessorTest {
 	 */
 	@Test
 	public void caseLeftConvex() {
-		Gjk gjk = new Gjk();
-		LinkPostProcessor lpp = new LinkPostProcessor();
+		var gjk = new Gjk();
+		var lpp = new LinkPostProcessor();
 
 		//   0----0
 		//  /++++++\
@@ -1007,9 +1007,9 @@ public class LinkPostProcessorTest {
 		Convex link = links.get(2);
 		Convex square = Geometry.createSquare(0.5);
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
-		Penetration p = new Penetration();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
+		var p = new Penetration();
 		
  		tx2.translate(-0.749, 0.0);
 		
@@ -1100,8 +1100,8 @@ public class LinkPostProcessorTest {
 	 */
 	@Test
 	public void noPreviousOrNext() {
-		Gjk gjk = new Gjk();
-		LinkPostProcessor lpp = new LinkPostProcessor();
+		var gjk = new Gjk();
+		var lpp = new LinkPostProcessor();
 
 		//   0----0
 		//  /++++++\
@@ -1116,9 +1116,9 @@ public class LinkPostProcessorTest {
 		Convex link = links.get(0);
 		Convex square = Geometry.createSquare(0.5);
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
-		Penetration p = new Penetration();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
+		var p = new Penetration();
 		
  		tx2.translate(-0.749, 0.0);
 		

@@ -48,7 +48,7 @@ public class IslandTest {
 	 */
 	@Test
 	public void createSuccess() {
-		Island<Body> island = new Island<>();
+		var island = new Island<Body>();
 		Assertions.assertNotNull(island.bodies);
 		Assertions.assertNotNull(island.contactConstraints);
 		Assertions.assertNotNull(island.joints);
@@ -59,7 +59,7 @@ public class IslandTest {
 	 */
 	@Test
 	public void createInvalidInitialCapacity() {
-		Island<Body> island = new Island<>(-1, 0);
+		var island = new Island<Body>(-1, 0);
 		Assertions.assertNotNull(island.bodies);
 		Assertions.assertNotNull(island.contactConstraints);
 		Assertions.assertNotNull(island.joints);
@@ -70,12 +70,12 @@ public class IslandTest {
 	 */
 	@Test
 	public void add() {
-		Island<Body> i = new Island<>();
+		var i = new Island<Body>();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
-		AngleJoint<Body> j1 = new AngleJoint<>(b1, b2);
-		ContactConstraint<Body> c1 = new ContactConstraint<>(
+		var b1 = new Body();
+		var b2 = new Body();
+		var j1 = new AngleJoint<Body>(b1, b2);
+		var c1 = new ContactConstraint<Body>(
 				new BasicCollisionPair<>(
 						new BasicCollisionItem<>(
 							new Body(), 
@@ -110,7 +110,7 @@ public class IslandTest {
 	 */
 	@Test
 	public void clear() {
-		Island<Body> i = new Island<>();
+		var i = new Island<Body>();
 		
 		i.add(new Body());
 		i.add(new AngleJoint<>(new Body(), new Body()));

@@ -161,7 +161,7 @@ public class VertexClusterReduction extends AbstractSimplifier implements Simpli
 				}
 			}
 			
-			SimplePolygonVertex vertex = new SimplePolygonVertex(n, v1);
+			var vertex = new SimplePolygonVertex(n, v1);
 			vertex.next = null;
 			vertex.prev = prev;
 			

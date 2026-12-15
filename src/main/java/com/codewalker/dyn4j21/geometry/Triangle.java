@@ -80,7 +80,7 @@ public class Triangle extends Polygon implements Convex, Wound, Shape, Transform
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Triangle[").append(super.toString()).append("]");
 		return sb.toString();
 	}

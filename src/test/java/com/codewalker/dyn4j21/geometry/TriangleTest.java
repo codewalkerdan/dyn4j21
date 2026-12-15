@@ -79,7 +79,7 @@ public class TriangleTest {
 	 */
 	@Test
 	public void tostring() {
-		Triangle t = new Triangle(
+		var t = new Triangle(
 			new Vector2( 0.0,  0.5),
 			new Vector2(-0.5, -0.5),
 			new Vector2( 0.5, -0.5)
@@ -96,15 +96,15 @@ public class TriangleTest {
 	 */
 	@Test
 	public void contains() {
-		Triangle t = new Triangle(
+		var t = new Triangle(
 			new Vector2( 0.0,  0.5),
 			new Vector2(-0.5, -0.5),
 			new Vector2( 0.5, -0.5)
 		);
-		Transform tx = new Transform();
+		var tx = new Transform();
 		
 		// outside
-		Vector2 p = new Vector2(1.0, 1.0);
+		var p = new Vector2(1.0, 1.0);
 		Assertions.assertFalse(t.contains(p, tx));
 		
 		// inside
@@ -138,7 +138,7 @@ public class TriangleTest {
 	 */
 	@Test
 	public void copy() {
-		Triangle tri = new Triangle(
+		var tri = new Triangle(
 				new Vector2( 0.0,  0.5),
 				new Vector2(-0.5, -0.5),
 				new Vector2( 0.5, -0.5)

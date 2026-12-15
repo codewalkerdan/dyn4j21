@@ -77,8 +77,8 @@ public class SequentialImpulsesTest {
 	 */
 	@Test
 	public void restitutionVelocity() {
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		BodyFixture bf1 = b1.addFixture(Geometry.createSquare(0.5));
 		BodyFixture bf2 = b2.addFixture(Geometry.createSquare(0.5));
 		CollisionPair<CollisionItem<Body, BodyFixture>> cp = new BasicCollisionPair<>(
@@ -92,20 +92,20 @@ public class SequentialImpulsesTest {
 		b1.translate(0.0, 0.45);
 		b1.setLinearVelocity(0.0, vy);
 		
-		Settings settings = new Settings();
-		TimeStep step = new TimeStep(settings.getStepFrequency());
+		var settings = new Settings();
+		var step = new TimeStep(settings.getStepFrequency());
 		ContactUpdateHandler handler = new CustomContactUpdateHandler();
-		ContactConstraint<Body> cc = new ContactConstraint<>(cp);
+		var cc = new ContactConstraint<Body>(cp);
 		
 		NarrowphaseDetector np = new Gjk();
-		Penetration penetration = new Penetration();
+		var penetration = new Penetration();
 		np.detect(bf1.getShape(), b1.getTransform(), bf2.getShape(), b2.getTransform(), penetration);
 		
 		ManifoldSolver ms = new ClippingManifoldSolver();
-		Manifold manifold = new Manifold();
+		var manifold = new Manifold();
 		ms.getManifold(penetration, bf1.getShape(), b1.getTransform(), bf2.getShape(), b2.getTransform(), manifold);
 		
-		SequentialImpulses<Body> si = new SequentialImpulses<>();
+		var si = new SequentialImpulses<Body>();
 		List<ContactConstraint<Body>> ccs = new ArrayList<>();
 		ccs.add(cc);
 		
@@ -132,8 +132,8 @@ public class SequentialImpulsesTest {
 	 */
 	@Test
 	public void illConditioned() {
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		BodyFixture bf1 = b1.addFixture(Geometry.createSquare(0.5));
 		BodyFixture bf2 = b2.addFixture(Geometry.createSquare(0.5));
 		CollisionPair<CollisionItem<Body, BodyFixture>> cp = new BasicCollisionPair<>(
@@ -147,20 +147,20 @@ public class SequentialImpulsesTest {
 		b1.translate(0.49995, 0.49995);
 		b1.setLinearVelocity(0.0, -1.5);
 		
-		Settings settings = new Settings();
-		TimeStep step = new TimeStep(settings.getStepFrequency());
+		var settings = new Settings();
+		var step = new TimeStep(settings.getStepFrequency());
 		ContactUpdateHandler handler = new CustomContactUpdateHandler();
-		ContactConstraint<Body> cc = new ContactConstraint<>(cp);
+		var cc = new ContactConstraint<Body>(cp);
 		
 		NarrowphaseDetector np = new Gjk();
-		Penetration penetration = new Penetration();
+		var penetration = new Penetration();
 		np.detect(bf1.getShape(), b1.getTransform(), bf2.getShape(), b2.getTransform(), penetration);
 		
 		ManifoldSolver ms = new ClippingManifoldSolver();
-		Manifold manifold = new Manifold();
+		var manifold = new Manifold();
 		ms.getManifold(penetration, bf1.getShape(), b1.getTransform(), bf2.getShape(), b2.getTransform(), manifold);
 		
-		SequentialImpulses<Body> si = new SequentialImpulses<>();
+		var si = new SequentialImpulses<Body>();
 		List<ContactConstraint<Body>> ccs = new ArrayList<>();
 		ccs.add(cc);
 		

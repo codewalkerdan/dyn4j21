@@ -105,7 +105,7 @@ public class Link extends Segment implements Convex, Wound, Shape, Transformable
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Link[").append(super.toString())
 		.append("|Length=").append(this.length)
 		.append("]");

@@ -41,8 +41,8 @@ public class SimplePolygonVertexTest {
 	 */
 	@Test
 	public void create() {
-		Vector2 p1 = new Vector2(1.0, 2.0);
-		SimplePolygonVertex vertex = new SimplePolygonVertex(2, p1);
+		var p1 = new Vector2(1.0, 2.0);
+		var vertex = new SimplePolygonVertex(2, p1);
 		
 		Assertions.assertSame(p1, vertex.point);
 		Assertions.assertEquals(2, vertex.index);

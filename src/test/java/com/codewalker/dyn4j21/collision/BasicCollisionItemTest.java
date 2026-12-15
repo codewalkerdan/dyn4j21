@@ -41,9 +41,9 @@ public class BasicCollisionItemTest {
 	 */
 	@Test
 	public void create() {
-		TestCollisionBody body = new TestCollisionBody();
-		Fixture fixture = new Fixture(Geometry.createCircle(0.5));
-		BasicCollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<>(body, fixture);
+		var body = new TestCollisionBody();
+		var fixture = new Fixture(Geometry.createCircle(0.5));
+		var item = new BasicCollisionItem<TestCollisionBody, Fixture>(body, fixture);
 		
 		Assertions.assertEquals(body, item.getBody());
 		Assertions.assertEquals(fixture, item.getFixture());
@@ -56,9 +56,9 @@ public class BasicCollisionItemTest {
 	 */
 	@Test
 	public void copy() {
-		TestCollisionBody body = new TestCollisionBody();
-		Fixture fixture = new Fixture(Geometry.createCircle(0.5));
-		BasicCollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<>(body, fixture);
+		var body = new TestCollisionBody();
+		var fixture = new Fixture(Geometry.createCircle(0.5));
+		var item = new BasicCollisionItem<TestCollisionBody, Fixture>(body, fixture);
 		
 		BasicCollisionItem<TestCollisionBody, Fixture> copy = item.copy();
 		

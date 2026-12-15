@@ -41,25 +41,25 @@ public class RotationTest {
 	 */
 	@Test
 	public void create() {
-		Rotation r1 = new Rotation();
+		var r1 = new Rotation();
 		// should default to zero angle
 		Assertions.assertEquals(1.0, r1.cost, 1.0e-6);
 		Assertions.assertEquals(0.0, r1.sint, 1.0e-6);
 		Assertions.assertNotNull(r1.toString());
 		
-		Rotation r2 = new Rotation(Math.PI);
+		var r2 = new Rotation(Math.PI);
 		Assertions.assertEquals(-1.0, r2.cost, 1.0e-6);
 		Assertions.assertEquals(0.0, r2.sint, 1.0e-6);
 		
-		Rotation r3 = new Rotation(-1.0, 0.0);
+		var r3 = new Rotation(-1.0, 0.0);
 		Assertions.assertEquals(-1.0, r3.cost);
 		Assertions.assertEquals(0.0, r3.sint);
 		
-		Rotation r4 = new Rotation(1.0);
+		var r4 = new Rotation(1.0);
 		Assertions.assertEquals(Math.cos(1.0), r4.cost, 1.0e-6);
 		Assertions.assertEquals(Math.sin(1.0), r4.sint, 1.0e-6);
 		
-		Rotation r5 = new Rotation(r4);
+		var r5 = new Rotation(r4);
 		Assertions.assertEquals(Math.cos(1.0), r5.cost, 1.0e-6);
 		Assertions.assertEquals(Math.sin(1.0), r5.sint, 1.0e-6);
 
@@ -71,13 +71,13 @@ public class RotationTest {
 		Assertions.assertEquals(1.0, r9.cost, 1.0e-6);
 		Assertions.assertEquals(0.0, r9.sint, 1.0e-6);
 		
-		Vector2 v1 = new Vector2(5, -5);
+		var v1 = new Vector2(5, -5);
 		
 		Rotation r7 = Rotation.of(v1);
 		Assertions.assertEquals(Math.cos(Math.toRadians(-45)), r7.cost, 1.0e-6);
 		Assertions.assertEquals(Math.sin(Math.toRadians(-45)), r7.sint, 1.0e-6);
 		
-		Transform t1 = new Transform();
+		var t1 = new Transform();
 		t1.setRotation(-1.0);
 		t1.translate(-10, -20); // translation should not affect the result
 		
@@ -127,7 +127,7 @@ public class RotationTest {
 	public void testIsUnit() {
 		// For any angle, the corresponding {@link Rotation} is always a unit vector
 		for (int i=0;i<1000;i++) {
-			Rotation r = new Rotation(Math.toRadians(i));
+			var r = new Rotation(Math.toRadians(i));
 			Assertions.assertEquals(1.0, r.dot(r), 1.0e-6);
 		}
 	}
@@ -137,7 +137,7 @@ public class RotationTest {
 	 */
 	@Test
 	public void copy() {
-		Rotation r = new Rotation(1.0, 3.0);
+		var r = new Rotation(1.0, 3.0);
 		Rotation rc = r.copy();
 		
 		Assertions.assertFalse(r == rc);
@@ -150,7 +150,7 @@ public class RotationTest {
 	 */
 	@Test
 	public void equals() {
-		Rotation r = new Rotation(2.0);
+		var r = new Rotation(2.0);
 		
 		Assertions.assertTrue(r.equals(r));
 		Assertions.assertTrue(r.equals(r.copy()));
@@ -181,9 +181,9 @@ public class RotationTest {
 	 */
 	@Test
 	public void set() {
-		Rotation r = new Rotation(2.0);
+		var r = new Rotation(2.0);
 		
-		Rotation r2 = new Rotation(3.0);
+		var r2 = new Rotation(3.0);
 		r.set(r2);
 		
 		Assertions.assertFalse(r == r2);
@@ -206,7 +206,7 @@ public class RotationTest {
 	 */
 	@Test
 	public void get() {
-		Rotation r = new Rotation(1.5);
+		var r = new Rotation(1.5);
 		
 		Assertions.assertEquals(Math.cos(1.5), r.getCost());
 		Assertions.assertEquals(Math.sin(1.5), r.getSint());
@@ -217,7 +217,7 @@ public class RotationTest {
 	 */
 	@Test
 	public void toAngle() {
-		Rotation r = new Rotation(0.0, -1.0);
+		var r = new Rotation(0.0, -1.0);
 		
 		Assertions.assertEquals(-Math.PI / 2, r.toRadians(), 1.0e-6);
 		Assertions.assertEquals(-90, r.toDegrees(), 1.0e-6);
@@ -233,7 +233,7 @@ public class RotationTest {
 	 */
 	@Test
 	public void toVector() {
-		Rotation r = new Rotation(Math.toRadians(30));
+		var r = new Rotation(Math.toRadians(30));
 		Vector2 v1 = r.toVector();
 		Vector2 v2 = r.toVector(2.5);
 		
@@ -249,9 +249,9 @@ public class RotationTest {
 	 */
 	@Test
 	public void dot() {
-		Rotation r1 = new Rotation(1.0, 0.0);
-		Rotation r2 = new Rotation(0.0, 1.0);
-		Vector2 v = new Vector2(0.0, -5.0);
+		var r1 = new Rotation(1.0, 0.0);
+		var r2 = new Rotation(0.0, 1.0);
+		var v = new Vector2(0.0, -5.0);
 		
 		Assertions.assertEquals(0.0, r1.dot(r2), 1.0e-6);
 		Assertions.assertEquals(-1.0, r1.dot(r2.getRotated90()), 1.0e-6);
@@ -267,9 +267,9 @@ public class RotationTest {
 	 */
 	@Test
 	public void cross() {
-		Rotation r1 = new Rotation(1.0, 0.0);
-		Rotation r2 = new Rotation(0.0, 1.0);
-		Vector2 v = new Vector2(-5.0, 0.0);
+		var r1 = new Rotation(1.0, 0.0);
+		var r2 = new Rotation(0.0, 1.0);
+		var v = new Vector2(-5.0, 0.0);
 		
 		Assertions.assertEquals(1.0, r1.cross(r2), 1.0e-6);
 		Assertions.assertEquals(0.0, r1.cross(r2.getRotated90()), 1.0e-6);
@@ -284,7 +284,7 @@ public class RotationTest {
 	 */
 	@Test
 	public void isIdentity() {
-		Rotation r = new Rotation();
+		var r = new Rotation();
 		
 		Assertions.assertTrue(r.isIdentity());
 		Assertions.assertTrue(r.isIdentity(1.0e-6));
@@ -303,13 +303,13 @@ public class RotationTest {
 	 */
 	@Test
 	public void inverse() {
-		Rotation r1 = new Rotation(0.0);
+		var r1 = new Rotation(0.0);
 
 		r1.inverse();
 		Assertions.assertEquals(1.0, r1.cost, 1.0e-6);
 		Assertions.assertEquals(0.0, r1.sint, 1.0e-6);
 		
-		Rotation r2 = new Rotation(Math.PI / 2.0);
+		var r2 = new Rotation(Math.PI / 2.0);
 		Rotation r3 = r2.copy();
 		
 		r2.inverse();
@@ -331,7 +331,7 @@ public class RotationTest {
 	 */
 	@Test
 	public void rotate() {
-		Rotation r1 = new Rotation(Math.toRadians(0));
+		var r1 = new Rotation(Math.toRadians(0));
 		
 		r1.rotate(Math.toRadians(90));
 		Assertions.assertEquals(0.0, r1.cost, 1.0e-6);
@@ -341,7 +341,7 @@ public class RotationTest {
 		Assertions.assertEquals(-1.0, r1.cost, 1.0e-6);
 		Assertions.assertEquals( 0.0, r1.sint, 1.0e-6);
 		
-		Rotation r2 = new Rotation(Math.toRadians(45));
+		var r2 = new Rotation(Math.toRadians(45));
 		
 		r2.rotate(Math.toRadians(63));
 		Assertions.assertEquals(-0.309, r2.cost, 1.0e-3);
@@ -351,7 +351,7 @@ public class RotationTest {
 		Assertions.assertEquals(-0.731, r2.cost, 1.0e-3);
 		Assertions.assertEquals( 0.682, r2.sint, 1.0e-3);
 		
-		Rotation r3 = new Rotation(Math.toRadians(60));
+		var r3 = new Rotation(Math.toRadians(60));
 		
 		Assertions.assertEquals(0.500, r3.cost, 1.0e-3);
 		Assertions.assertEquals(0.866, r3.sint, 1.0e-3);
@@ -399,7 +399,7 @@ public class RotationTest {
 	@Test
 	public void getRotated() {
 		Rotation temp;
-		Rotation r1 = new Rotation(Math.toRadians(0));
+		var r1 = new Rotation(Math.toRadians(0));
 		
 		temp = r1.getRotated(Math.toRadians(90));
 		Assertions.assertEquals(0.0, temp.cost, 1.0e-6);
@@ -409,7 +409,7 @@ public class RotationTest {
 		Assertions.assertEquals(-1.0, temp.cost, 1.0e-6);
 		Assertions.assertEquals( 0.0, temp.sint, 1.0e-6);
 		
-		Rotation r2 = new Rotation(Math.toRadians(45));
+		var r2 = new Rotation(Math.toRadians(45));
 		
 		temp = r2.getRotated(Math.toRadians(63));
 		Assertions.assertEquals(-0.309, temp.cost, 1.0e-3);
@@ -419,7 +419,7 @@ public class RotationTest {
 		Assertions.assertEquals(0.276, temp.cost, 1.0e-3);
 		Assertions.assertEquals(0.961, temp.sint, 1.0e-3);
 		
-		Rotation r3 = new Rotation(Math.toRadians(60));
+		var r3 = new Rotation(Math.toRadians(60));
 		
 		Assertions.assertEquals(0.500, r3.cost, 1.0e-3);
 		Assertions.assertEquals(0.866, r3.sint, 1.0e-3);
@@ -458,14 +458,14 @@ public class RotationTest {
 	 */
 	@Test
 	public void compare() {
-		Rotation r1 = new Rotation(Math.toRadians(10));
-		Rotation r2 = new Rotation(Math.toRadians(100));
-		Rotation r3 = new Rotation(Math.toRadians(100));
-		Rotation r4 = new Rotation(Math.toRadians(-50));
-		Rotation r5 = new Rotation(Math.toRadians(110 + 10 * 360));
+		var r1 = new Rotation(Math.toRadians(10));
+		var r2 = new Rotation(Math.toRadians(100));
+		var r3 = new Rotation(Math.toRadians(100));
+		var r4 = new Rotation(Math.toRadians(-50));
+		var r5 = new Rotation(Math.toRadians(110 + 10 * 360));
 		
-		Vector2 v1 = new Vector2(Math.toRadians(-65));
-		Vector2 v2 = new Vector2(Math.toRadians(120));
+		var v1 = new Vector2(Math.toRadians(-65));
+		var v2 = new Vector2(Math.toRadians(120));
 		v1.multiply(4.5);
 		v2.multiply(0.75);
 		
@@ -490,14 +490,14 @@ public class RotationTest {
 	 */
 	@Test
 	public void getRotationBetween() {
-		Rotation r1 = new Rotation(Math.toRadians(10));
-		Rotation r2 = new Rotation(Math.toRadians(100));
-		Rotation r3 = new Rotation(Math.toRadians(100));
-		Rotation r4 = new Rotation(Math.toRadians(-50));
-		Rotation r5 = new Rotation(Math.toRadians(110 + 10 * 360));
+		var r1 = new Rotation(Math.toRadians(10));
+		var r2 = new Rotation(Math.toRadians(100));
+		var r3 = new Rotation(Math.toRadians(100));
+		var r4 = new Rotation(Math.toRadians(-50));
+		var r5 = new Rotation(Math.toRadians(110 + 10 * 360));
 		
-		Vector2 v1 = new Vector2(Math.toRadians(-65));
-		Vector2 v2 = new Vector2(Math.toRadians(120));
+		var v1 = new Vector2(Math.toRadians(-65));
+		var v2 = new Vector2(Math.toRadians(120));
 		v1.multiply(4.5);
 		v2.multiply(0.75);
 		

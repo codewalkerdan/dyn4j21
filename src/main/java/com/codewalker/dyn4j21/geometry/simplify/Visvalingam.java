@@ -169,7 +169,7 @@ public final class Visvalingam extends VertexClusterReduction implements Simplif
 		Vector2 v1 = polygon.get(0);
 		Vector2 v2 = polygon.get(1);
 		
-		AreaTrackedVertex vertex = new AreaTrackedVertex(0, v1);
+		var vertex = new AreaTrackedVertex(0, v1);
 		vertex.area = this.getTriangleArea(v0, v1, v2);
 		vertex.next = null;
 		vertex.prev = null;

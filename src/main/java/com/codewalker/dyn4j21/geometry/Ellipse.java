@@ -141,7 +141,7 @@ public class Ellipse extends AbstractShape implements Convex, Shape, Transformab
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Ellipse[").append(super.toString())
 		.append("|Width=").append(this.getWidth())
 		.append("|Height=").append(this.getHeight())
@@ -456,8 +456,8 @@ public class Ellipse extends AbstractShape implements Convex, Shape, Transformab
 		double x0 = xmin;
 		double x1 = xmax;
 
-		final Vector2 q = new Vector2(px, py);
-		final Vector2 p = new Vector2();
+		final var q = new Vector2(px, py);
+		final var p = new Vector2();
 		
 		final double aa = a * a;
 		final double ba = b / a;

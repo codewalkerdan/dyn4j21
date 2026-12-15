@@ -48,14 +48,14 @@ public class PinJointSimulationTest {
 	 */
 	@Test
 	public void fixedLinearVelocity() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		
-		Body body = new Body();
+		var body = new Body();
 		body.addFixture(Geometry.createCircle(1.0));
 		body.setMass(MassType.FIXED_LINEAR_VELOCITY);
 		w.addBody(body);
 		
-		PinJoint<Body> pj = new PinJoint<>(body, new Vector2(0.5, 0.0));
+		var pj = new PinJoint<Body>(body, new Vector2(0.5, 0.0));
 		w.addJoint(pj);
 		
 		pj.setTarget(new Vector2(0.7, 0.5));
@@ -74,9 +74,9 @@ public class PinJointSimulationTest {
 	 */
 	@Test
 	public void noSpringDamper() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		
-		Body body = new Body();
+		var body = new Body();
 		body.addFixture(Geometry.createCircle(1.0));
 		body.setMass(MassType.NORMAL);
 		w.addBody(body);
@@ -84,7 +84,7 @@ public class PinJointSimulationTest {
 		Assertions.assertEquals(0.0, body.getWorldCenter().x);
 		Assertions.assertEquals(0.0, body.getWorldCenter().y);
 		
-		PinJoint<Body> pj = new PinJoint<>(body, new Vector2(0.0, 0.0));
+		var pj = new PinJoint<Body>(body, new Vector2(0.0, 0.0));
 		pj.setSpringEnabled(false);
 		pj.setSpringDamperEnabled(false);
 		pj.setMaximumSpringForceEnabled(false);

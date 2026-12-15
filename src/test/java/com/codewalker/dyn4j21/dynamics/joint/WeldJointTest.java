@@ -42,9 +42,9 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createSuccess() {
-		Vector2 p = new Vector2(2.0, 4.0);
+		var p = new Vector2(2.0, 4.0);
 		
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, p);
+		var wj = new WeldJoint<Body>(b1, b2, p);
 		
 		Assertions.assertEquals(p, wj.getAnchor1());
 		Assertions.assertEquals(p, wj.getAnchor2());
@@ -113,7 +113,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void isSpringEnabled() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		Assertions.assertFalse(wj.isSpringEnabled());
 		
 		wj.setSpringFrequency(1.0);
@@ -134,7 +134,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void isSpringDamperEnabled() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		Assertions.assertFalse(wj.isSpringDamperEnabled());
 		
 		wj.setSpringFrequency(1.0);
@@ -161,7 +161,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringDampingRatio() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		
 		wj.setSpringDampingRatio(0.0);
 		Assertions.assertEquals(0.0, wj.getSpringDampingRatio());
@@ -211,7 +211,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setNegativeDampingRatio() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setSpringDampingRatio(-1.0));
 	}
 	
@@ -220,7 +220,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setDampingRatioGreaterThan1() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setSpringDampingRatio(2.0));
 	}
 	
@@ -229,7 +229,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringFrequency() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		
 		wj.setSpringFrequency(0.0);
 		Assertions.assertEquals(0.0, wj.getSpringFrequency());
@@ -289,7 +289,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringMode() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		// test mode swapping
 		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, wj.getSpringMode());
 		wj.setSpringStiffness(0.3);
@@ -303,7 +303,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringStiffnessNegative() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setSpringStiffness(-0.3));
 	}
 
@@ -312,7 +312,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringStiffness() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		
 		wj.setSpringStiffness(0.0);
 		Assertions.assertEquals(0.0, wj.getSpringStiffness());
@@ -370,7 +370,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringFrequencyNegative() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setSpringFrequency(-0.3));
 	}
 
@@ -379,7 +379,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringMaximumForceNegative() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setMaximumSpringTorque(-1.0));
 	}
 	
@@ -388,7 +388,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringMaximumForce() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		
 		wj.setMaximumSpringTorque(0.0);
 		Assertions.assertEquals(0.0, wj.getMaximumSpringTorque());
@@ -447,7 +447,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void computeSpringStiffnessFrequency() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		wj.setSpringEnabled(true);
 		wj.setSpringDamperEnabled(true);
 		wj.setSpringFrequency(8.0);
@@ -474,7 +474,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setUpperLimitSuccess() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		wj.setUpperLimit(Math.toRadians(10));
 		
 		Assertions.assertEquals(Math.toRadians(10), wj.getUpperLimit(), 1e-6);
@@ -485,7 +485,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLowerLimit() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		wj.setLowerLimit(Math.toRadians(-10));
 		
 		Assertions.assertEquals(Math.toRadians(-10), wj.getLowerLimit(), 1e-6);
@@ -496,7 +496,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setUpperAndLowerLimits() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		wj.setLimits(Math.toRadians(-30), Math.toRadians(20));
 		
 		Assertions.assertEquals(Math.toRadians(-30), wj.getLowerLimit(), 1e-6);
@@ -508,7 +508,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setUpperAndLowerLimitsToSameValue() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		wj.setLimits(Math.toRadians(30));
 		
 		Assertions.assertEquals(Math.toRadians(30), wj.getLowerLimit(), 1e-6);
@@ -520,7 +520,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsReferenceAngle() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		
 		Assertions.assertEquals(0.0, wj.getLimitsReferenceAngle());
 	
@@ -534,7 +534,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsReferenceAngleSleep() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(wj.isLimitsEnabled());
@@ -567,7 +567,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitEnabledSleep() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(wj.isLimitsEnabled());
@@ -615,7 +615,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsSameSleep() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(wj.isLimitsEnabled());
@@ -696,7 +696,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsDifferentSleep() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(wj.isLimitsEnabled());
@@ -777,7 +777,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLowerLimitSleep() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(wj.isLimitsEnabled());
@@ -830,7 +830,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setUpperLimitSleep() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(wj.isLimitsEnabled());
@@ -883,7 +883,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsEnabledSameSleep() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(wj.isLimitsEnabled());
@@ -939,7 +939,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsEnabledDifferentSleep() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is enabled
 		Assertions.assertFalse(wj.isLimitsEnabled());
@@ -1020,7 +1020,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsEnabledSleep() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2());
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(wj.isLimitsEnabled());
@@ -1070,7 +1070,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void shift() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2(-3.0, 0.5));
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2(-3.0, 0.5));
 		
 		Assertions.assertEquals(-3.0, wj.getAnchor1().x);
 		Assertions.assertEquals(0.5, wj.getAnchor1().y);
@@ -1091,7 +1091,7 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void copy() {
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2(-3.0, 0.5));
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2(-3.0, 0.5));
 		wj.setCollisionAllowed(true);
 		wj.setLimits(2, 5);
 		wj.setLimitsEnabled(true);
@@ -1223,10 +1223,10 @@ public class WeldJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void copyFailed() {
-		TestBody b1 = new TestBody();
-		TestBody b2 = new TestBody();
+		var b1 = new TestBody();
+		var b2 = new TestBody();
 		
-		WeldJoint<Body> wj = new WeldJoint<>(b1, b2, new Vector2(-3.0, 0.5));
+		var wj = new WeldJoint<Body>(b1, b2, new Vector2(-3.0, 0.5));
 		
 		Assertions.assertThrows(ClassCastException.class, () -> wj.copy());
 	}

@@ -46,10 +46,10 @@ public class DetectResultTest {
 	 */
 	@Test
 	public void createSuccess() {
-		DetectResult<Body, BodyFixture> dr = new DetectResult<>();
-		ConvexCastResult<Body, BodyFixture> ccr = new ConvexCastResult<>();
-		ConvexDetectResult<Body, BodyFixture> cdr = new ConvexDetectResult<>();
-		RaycastResult<Body, BodyFixture> rr = new RaycastResult<>();
+		var dr = new DetectResult<Body, BodyFixture>();
+		var ccr = new ConvexCastResult<Body, BodyFixture>();
+		var cdr = new ConvexDetectResult<Body, BodyFixture>();
+		var rr = new RaycastResult<Body, BodyFixture>();
 		
 		// the body-fixture will be null
 		// but the other detail is final and non-null
@@ -75,20 +75,20 @@ public class DetectResultTest {
 	 */
 	@Test
 	public void set() {
-		Body body = new Body();
-		BodyFixture bf = new BodyFixture(Geometry.createCircle(0.5));
+		var body = new Body();
+		var bf = new BodyFixture(Geometry.createCircle(0.5));
 		
-		DetectResult<Body, BodyFixture> dr = new DetectResult<>();
-		ConvexCastResult<Body, BodyFixture> ccr = new ConvexCastResult<>();
-		ConvexDetectResult<Body, BodyFixture> cdr = new ConvexDetectResult<>();
-		RaycastResult<Body, BodyFixture> rr = new RaycastResult<>();
+		var dr = new DetectResult<Body, BodyFixture>();
+		var ccr = new ConvexCastResult<Body, BodyFixture>();
+		var cdr = new ConvexDetectResult<Body, BodyFixture>();
+		var rr = new RaycastResult<Body, BodyFixture>();
 		
 		// NOTE: the goal of this test is not to test the xxx.copy(xxx) methods of
 		// the constituent objects, so we're just setting a value to test that
 		// the result.setXXX method worked
-		TimeOfImpact toi = new TimeOfImpact(); toi.setTime(0.5);
-		Penetration pen = new Penetration(); pen.setDepth(5.0);
-		Raycast ray = new Raycast(); ray.setDistance(4.0);
+		var toi = new TimeOfImpact(); toi.setTime(0.5);
+		var pen = new Penetration(); pen.setDepth(5.0);
+		var ray = new Raycast(); ray.setDistance(4.0);
 
 		dr.setBody(body);
 		dr.setFixture(bf);
@@ -126,20 +126,20 @@ public class DetectResultTest {
 	 */
 	@Test
 	public void copy() {
-		Body body = new Body();
-		BodyFixture bf = new BodyFixture(Geometry.createCircle(0.5));
+		var body = new Body();
+		var bf = new BodyFixture(Geometry.createCircle(0.5));
 		
-		DetectResult<Body, BodyFixture> dr = new DetectResult<>();
-		ConvexCastResult<Body, BodyFixture> ccr = new ConvexCastResult<>();
-		ConvexDetectResult<Body, BodyFixture> cdr = new ConvexDetectResult<>();
-		RaycastResult<Body, BodyFixture> rr = new RaycastResult<>();
+		var dr = new DetectResult<Body, BodyFixture>();
+		var ccr = new ConvexCastResult<Body, BodyFixture>();
+		var cdr = new ConvexDetectResult<Body, BodyFixture>();
+		var rr = new RaycastResult<Body, BodyFixture>();
 		
 		// NOTE: the goal of this test is not to test the xxx.copy(xxx) methods of
 		// the constituent objects, so we're just setting a value to test that
 		// the result.setXXX method worked
-		TimeOfImpact toi = new TimeOfImpact(); toi.setTime(0.5);
-		Penetration pen = new Penetration(); pen.setDepth(5.0);
-		Raycast ray = new Raycast(); ray.setDistance(4.0);
+		var toi = new TimeOfImpact(); toi.setTime(0.5);
+		var pen = new Penetration(); pen.setDepth(5.0);
+		var ray = new Raycast(); ray.setDistance(4.0);
 
 		dr.setBody(body);
 		dr.setFixture(bf);
@@ -227,14 +227,14 @@ public class DetectResultTest {
 	 */
 	@Test
 	public void compareTo() {
-		Body body = new Body();
-		BodyFixture bf = new BodyFixture(Geometry.createCircle(0.5));
+		var body = new Body();
+		var bf = new BodyFixture(Geometry.createCircle(0.5));
 		
-		ConvexCastResult<Body, BodyFixture> ccr = new ConvexCastResult<>();
-		RaycastResult<Body, BodyFixture> rr = new RaycastResult<>();
+		var ccr = new ConvexCastResult<Body, BodyFixture>();
+		var rr = new RaycastResult<Body, BodyFixture>();
 		
-		TimeOfImpact toi = new TimeOfImpact(); toi.setTime(0.5);
-		Raycast ray = new Raycast(); ray.setDistance(4.0);
+		var toi = new TimeOfImpact(); toi.setTime(0.5);
+		var ray = new Raycast(); ray.setDistance(4.0);
 
 		ccr.setBody(body);
 		ccr.setFixture(bf);

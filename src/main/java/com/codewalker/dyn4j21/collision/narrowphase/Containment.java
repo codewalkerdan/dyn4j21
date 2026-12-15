@@ -78,7 +78,7 @@ public class Containment implements Copyable<Containment> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Containment[IsAContainedInB=").append(this.aContainedInB)
 		.append("|IsBContainedInA=").append(this.bContainedInA)
 		.append("]");

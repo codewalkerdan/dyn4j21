@@ -47,13 +47,13 @@ public class MotorJointSimulationTest {
 	 */
 	@Test
 	public void simple() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createCircle(0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -61,7 +61,7 @@ public class MotorJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -70,7 +70,7 @@ public class MotorJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		MotorJoint<Body> mj = new MotorJoint<>(g, b);
+		var mj = new MotorJoint<Body>(g, b);
 		mj.setLinearTarget(new Vector2(0.0, 3.0));
 		mj.setAngularTarget(Math.toRadians(30));
 		mj.setMaximumForce(0.0);

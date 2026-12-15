@@ -74,7 +74,7 @@ public class MassTest {
 	 */
 	@Test
 	public void createSuccess() {
-		Mass m = new Mass(new Vector2(), 1.0, 1.0);
+		var m = new Mass(new Vector2(), 1.0, 1.0);
 		Assertions.assertTrue(m.getCenter().equals(new Vector2()));
 		Assertions.assertEquals(m.getMass(), 1.0);
 		Assertions.assertEquals(m.getInertia(), 1.0);
@@ -86,7 +86,7 @@ public class MassTest {
 	 */
 	@Test
 	public void createInfinite() {
-		Mass m = new Mass(new Vector2(), 0, 0);
+		var m = new Mass(new Vector2(), 0, 0);
 		Assertions.assertTrue(m.isInfinite());
 		Assertions.assertTrue(m.getCenter().equals(new Vector2()));
 		Assertions.assertEquals(m.getMass(), 0.0);
@@ -99,7 +99,7 @@ public class MassTest {
 	 */
 	@Test
 	public void createFixedLinearVelocity() {
-		Mass m = new Mass(new Vector2(), 0, 1.0);
+		var m = new Mass(new Vector2(), 0, 1.0);
 		Assertions.assertFalse(m.isInfinite());
 		Assertions.assertEquals(MassType.FIXED_LINEAR_VELOCITY, m.getType());
 		Assertions.assertTrue(m.getCenter().equals(new Vector2()));
@@ -113,7 +113,7 @@ public class MassTest {
 	 */
 	@Test
 	public void createFixedAngularVelocity() {
-		Mass m = new Mass(new Vector2(), 1.0, 0.0);
+		var m = new Mass(new Vector2(), 1.0, 0.0);
 		Assertions.assertFalse(m.isInfinite());
 		Assertions.assertEquals(MassType.FIXED_ANGULAR_VELOCITY, m.getType());
 		Assertions.assertTrue(m.getCenter().equals(new Vector2()));
@@ -138,8 +138,8 @@ public class MassTest {
 	 */
 	@Test
 	public void createCopy() {
-		Mass m = new Mass(new Vector2(1.0, 0.0), 2.0, 1.0);
-		Mass m2 = new Mass(m);
+		var m = new Mass(new Vector2(1.0, 0.0), 2.0, 1.0);
+		var m2 = new Mass(m);
 		
 		Assertions.assertNotSame(m, m2);
 		Assertions.assertNotSame(m.getCenter(), m2.getCenter());
@@ -167,9 +167,9 @@ public class MassTest {
 	 */
 	@Test
 	public void createList() {
-		Mass m1 = new Mass(new Vector2( 1.0,  1.0), 3.00, 1.00);
-		Mass m2 = new Mass(new Vector2(-1.0,  0.0), 0.50, 0.02);
-		Mass m3 = new Mass(new Vector2( 1.0, -2.0), 2.00, 3.00);
+		var m1 = new Mass(new Vector2( 1.0,  1.0), 3.00, 1.00);
+		var m2 = new Mass(new Vector2(-1.0,  0.0), 0.50, 0.02);
+		var m3 = new Mass(new Vector2( 1.0, -2.0), 2.00, 3.00);
 		List<Mass> masses = new ArrayList<>();
 		masses.add(m1);
 		masses.add(m2);
@@ -189,9 +189,9 @@ public class MassTest {
 	 */
 	@Test
 	public void createListInfinite() {
-		Mass m1 = new Mass();
-		Mass m2 = new Mass();
-		Mass m3 = new Mass();
+		var m1 = new Mass();
+		var m2 = new Mass();
+		var m3 = new Mass();
 		List<Mass> masses = new ArrayList<>();
 		masses.add(m1);
 		masses.add(m2);
@@ -212,7 +212,7 @@ public class MassTest {
 	 */
 	@Test
 	public void createListOneElement() {
-		Mass m1 = new Mass(new Vector2(), 1.0, 2.0);
+		var m1 = new Mass(new Vector2(), 1.0, 2.0);
 		List<Mass> masses = new ArrayList<>();
 		masses.add(m1);
 		Mass m = Mass.create(masses);
@@ -261,8 +261,8 @@ public class MassTest {
 	 */
 	@Test
 	public void createListNullElement() {
-		Mass m1 = new Mass(new Vector2(), 1.0, 2.0);
-		Mass m2 = new Mass(new Vector2(), 2.0, 7.0);
+		var m1 = new Mass(new Vector2(), 1.0, 2.0);
+		var m2 = new Mass(new Vector2(), 2.0, 7.0);
 		List<Mass> masses = new ArrayList<>();
 		masses.add(m1);
 		masses.add(null);
@@ -316,7 +316,7 @@ public class MassTest {
 	 */
 	@Test
 	public void setNullType() {
-		Mass m = new Mass();
+		var m = new Mass();
 		Assertions.assertThrows(NullPointerException.class, () -> m.setType(null));
 	}
 
@@ -326,7 +326,7 @@ public class MassTest {
 	 */
 	@Test
 	public void setTypeIgnored() {
-		Mass m = new Mass();
+		var m = new Mass();
 		Assertions.assertEquals(MassType.INFINITE, m.getType());
 		
 		// you can't override the type of mass when it's already infinite
@@ -406,8 +406,8 @@ public class MassTest {
 	 */
 	@Test
 	public void equals() {
-		Mass m1 = new Mass();
-		Mass m2 = new Mass();
+		var m1 = new Mass();
+		var m2 = new Mass();
 		
 		Assertions.assertEquals(m1, m2);
 		Assertions.assertEquals(m1.hashCode(), m2.hashCode());
@@ -417,7 +417,7 @@ public class MassTest {
 		Assertions.assertEquals(m2.hashCode(), m2.hashCode());
 		Assertions.assertFalse(m1 == m2);
 		
-		Mass m3 = new Mass(new Vector2(), 5, 1);
+		var m3 = new Mass(new Vector2(), 5, 1);
 		Assertions.assertFalse(m1.equals(m3));
 		Assertions.assertFalse(m1.hashCode() == m3.hashCode());
 		Assertions.assertFalse(m1.equals((Mass)null));

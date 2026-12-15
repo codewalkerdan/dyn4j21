@@ -324,7 +324,7 @@ public class RevoluteJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("RevoluteJoint[").append(super.toString())
 		  .append("|Anchor=").append(this.getAnchor1())
 		  .append("|IsMotorEnabled=").append(this.motorEnabled)
@@ -406,7 +406,7 @@ public class RevoluteJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 			double axialImpulse = this.motorImpulse + this.lowerLimitImpulse - this.upperLimitImpulse;
 			
 			// warm start
-			Vector2 impulse = new Vector2(this.impulse.x, this.impulse.y);
+			var impulse = new Vector2(this.impulse.x, this.impulse.y);
 			this.body1.getLinearVelocity().subtract(impulse.product(invM1));
 			this.body1.setAngularVelocity(this.body1.getAngularVelocity() - invI1 * (this.r1.cross(impulse) + axialImpulse));
 			this.body2.getLinearVelocity().add(impulse.product(invM2));
@@ -562,7 +562,7 @@ public class RevoluteJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 		linearError = p.getMagnitude();
 
 		// compute the K matrix
-		Matrix22 K = new Matrix22();
+		var K = new Matrix22();
 		K.m00 = invM1 + invM2 + r1.y * r1.y * invI1 + r2.y * r2.y * invI2;
 		K.m01 = -invI1 * r1.x * r1.y - invI2 * r2.x * r2.y; 
 		K.m10 = this.K.m01;

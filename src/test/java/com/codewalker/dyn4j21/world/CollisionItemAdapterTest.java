@@ -55,8 +55,8 @@ public class CollisionItemAdapterTest {
 	 */
 	@Test
 	public void getAndSet() {
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
 		BodyFixture b2f1 = b2.addFixture(Geometry.createCircle(0.5));
 		
@@ -77,11 +77,11 @@ public class CollisionItemAdapterTest {
 	 */
 	@Test
 	public void equalsAndHashcode() {
-		CollisionItemAdapter<Body, BodyFixture> item1 = new CollisionItemAdapter<>();
-		CollisionItemAdapter<Body, BodyFixture> item2 = new CollisionItemAdapter<>();
+		var item1 = new CollisionItemAdapter<Body, BodyFixture>();
+		var item2 = new CollisionItemAdapter<Body, BodyFixture>();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
 		BodyFixture b2f1 = b2.addFixture(Geometry.createCircle(0.5));
 		
@@ -103,7 +103,7 @@ public class CollisionItemAdapterTest {
 	 */
 	@Test
 	public void copy() {
-		Body b1 = new Body();
+		var b1 = new Body();
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
 		
 		CollisionItemAdapter<Body, BodyFixture> c1 = this.item.copy();
@@ -128,10 +128,10 @@ public class CollisionItemAdapterTest {
 	 */
 	@Test
 	public void create() {
-		Body b1 = new Body();
+		var b1 = new Body();
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
 		
-		CollisionItemAdapter<Body, BodyFixture> ci = new CollisionItemAdapter<>();
+		var ci = new CollisionItemAdapter<Body, BodyFixture>();
 		Assertions.assertNull(ci.getBody());
 		Assertions.assertNull(ci.getFixture());
 		
@@ -145,10 +145,10 @@ public class CollisionItemAdapterTest {
 	 */
 	@Test
 	public void set() {
-		Body b1 = new Body();
+		var b1 = new Body();
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
 		
-		CollisionItemAdapter<Body, BodyFixture> ci = new CollisionItemAdapter<>(b1, b1f1);
+		var ci = new CollisionItemAdapter<Body, BodyFixture>(b1, b1f1);
 		
 		this.item.set(ci);
 		Assertions.assertSame(this.item.getBody(), ci.getBody());

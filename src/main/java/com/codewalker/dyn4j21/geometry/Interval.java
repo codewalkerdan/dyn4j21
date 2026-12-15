@@ -79,7 +79,7 @@ public class Interval implements Copyable<Interval> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("[").append(this.min).append(", ").append(this.max).append("]");
 		return sb.toString();
 	}

@@ -86,7 +86,7 @@ public final class AxisAlignedBounds extends AbstractBounds implements Bounds, T
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("AxisAlignedBounds[Width=").append(this.aabb.getWidth())
 		.append("|Height=").append(this.aabb.getHeight())
 		.append("|Translation=").append(this.getTranslation())

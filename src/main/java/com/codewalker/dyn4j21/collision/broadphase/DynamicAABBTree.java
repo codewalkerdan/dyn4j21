@@ -139,7 +139,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 		// expand the aabb
 		this.aabbExpansionMethod.expand(obj, this.updatedAABB);
 		// create a new node for the body
-		DynamicAABBTreeLeaf<T> node = new DynamicAABBTreeLeaf<>(obj);
+		var node = new DynamicAABBTreeLeaf<T>(obj);
 		node.aabb.set(this.updatedAABB);
 		// add the proxy to the map
 		this.leaves.put(obj, node);
@@ -416,7 +416,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 			return;
 		}
 		
-		AABB temp = new AABB(0,0,0,0);
+		var temp = new AABB(0,0,0,0);
 		
 		// get the new node's aabb
 		AABB itemAABB = item.aabb;
@@ -488,7 +488,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 		// now that we have found a suitable place, insert a new root
 		// node for node and item
 		DynamicAABBTreeNode parent = node.parent;
-		DynamicAABBTreeNode newParent = new DynamicAABBTreeNode();
+		var newParent = new DynamicAABBTreeNode();
 		newParent.parent = node.parent;
 //		newParent.aabb = node.aabb.getUnion(itemAABB);
 //		newParent.aabb.set(node.aabb.getUnion(itemAABB));

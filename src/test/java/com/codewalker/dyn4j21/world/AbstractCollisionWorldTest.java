@@ -115,7 +115,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void createSuccess() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertNotNull(w.bodies);
 		Assertions.assertNotNull(w.bodiesUnmodifiable);
 		Assertions.assertNull(w.bounds);
@@ -142,9 +142,9 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void addBody() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b = new Body();
+		var b = new Body();
 		b.addFixture(Geometry.createCapsule(1.0, 0.5));
 		
 		Assertions.assertNull(b.getOwner());
@@ -169,7 +169,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void addNullBody() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.addBody((Body) null));
 	}
 	
@@ -179,8 +179,8 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void addSameBodyToSameWorld() {
-		TestWorld w = new TestWorld();
-		Body b1 = new Body();
+		var w = new TestWorld();
+		var b1 = new Body();
 		w.addBody(b1);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> w.addBody(b1));
 	}
@@ -191,9 +191,9 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void addBodyFromOtherWorld() {
-		TestWorld w1 = new TestWorld();
-		TestWorld w2 = new TestWorld();
-		Body b1 = new Body();
+		var w1 = new TestWorld();
+		var w2 = new TestWorld();
+		var b1 = new Body();
 		w1.addBody(b1);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> w2.addBody(b1));
 	}
@@ -203,13 +203,13 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void removeAllBodies() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		Assertions.assertNull(b1.getOwner());
 		Assertions.assertNull(b1.getFixtureModificationHandler());
@@ -257,10 +257,10 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void containsBody() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		
 		// add them to the world
 		w.addBody(b1);
@@ -277,7 +277,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void removeBodyNegativeIndex() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.removeBody(-1));
 	}
 	
@@ -286,7 +286,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void removeBodyBadIndex() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.removeBody(2));
 	}
 	
@@ -295,13 +295,13 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void removeBody() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -350,13 +350,13 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getBodies() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -370,7 +370,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getBodiesAndRemove() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> w.getBodies().remove(0));
 	}
 
@@ -379,7 +379,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getBodiesAndAdd() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> w.getBodies().add(new Body()));
 	}
 	
@@ -388,10 +388,10 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getBodyAtIndex() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		
 		// add them to the world
 		w.addBody(b1);
@@ -406,7 +406,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getBodyAtNegativeIndex() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.getBody(-1));
 	}
 	
@@ -415,7 +415,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getBodyAtBadIndex() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.getBody(2));
 	}
 	
@@ -424,11 +424,11 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getBodyCount() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the bodies
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		
 		// add them to the world
 		w.addBody(b1);
@@ -442,13 +442,13 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void isEmpty() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Assertions.assertTrue(w.isEmpty());
 		
 		// setup the bodies
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		
 		// add them to the world
 		w.addBody(b1);
@@ -462,13 +462,13 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getBodyIterator() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Assertions.assertNotNull(w.getBodyIterator());
 		
 		// setup the bodies
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		
 		// add them to the world
 		w.addBody(b1);
@@ -500,11 +500,11 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getBodyIteratorFailure() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the bodies
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		
 		// add them to the world
 		w.addBody(b1);
@@ -562,10 +562,10 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getAndSetBounds() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertNull(w.getBounds());
 		
-		AxisAlignedBounds bounds = new AxisAlignedBounds(10, 10);
+		var bounds = new AxisAlignedBounds(10, 10);
 		w.setBounds(bounds);
 		
 		Assertions.assertNotNull(w.getBounds());
@@ -579,9 +579,9 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getAndSetBroadphaseDetector() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Body b = new Body();
+		var b = new Body();
 		b.addFixture(Geometry.createCircle(1.0));
 		w.addBody(b);
 		
@@ -612,7 +612,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void setNullBroadphaseDetector() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setBroadphaseDetector(null));
 	}
 	
@@ -621,12 +621,12 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getAndSetBroadphaseFilter() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		BroadphaseCollisionDataFilter<Body, BodyFixture> original = w.getBroadphaseCollisionDataFilter();
 		Assertions.assertNotNull(original);
 		
-		CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture> filter = new CollisionBodyBroadphaseCollisionDataFilter<>();
+		var filter = new CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture>();
 		w.setBroadphaseCollisionDataFilter(filter);
 		
 		Assertions.assertSame(filter, w.getBroadphaseCollisionDataFilter());
@@ -638,7 +638,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void setNullBroadphaseFilter() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setBroadphaseCollisionDataFilter(null));
 	}
 	
@@ -647,7 +647,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getAndSetNarrowphaseDetector() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		NarrowphaseDetector original = w.getNarrowphaseDetector();
 		Assertions.assertNotNull(original);
@@ -664,7 +664,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void setNullNarrowphaseDetector() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setNarrowphaseDetector(null));
 	}
 
@@ -673,7 +673,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getAndSetNarrowphasePostProcessor() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		NarrowphasePostProcessor original = w.getNarrowphasePostProcessor();
 		Assertions.assertNotNull(original);
@@ -690,7 +690,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void setNullNarrowphasePostProcessor() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setNarrowphasePostProcessor(null));
 	}
 	
@@ -699,7 +699,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void setManifoldSolver() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		ManifoldSolver original = w.getManifoldSolver();
 		Assertions.assertNotNull(original);
@@ -716,7 +716,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void setNullManifoldSolver() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setManifoldSolver(null));
 	}
 	
@@ -726,7 +726,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void setTimeOfImpactDetector() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		TimeOfImpactDetector original = w.getTimeOfImpactDetector();
 		Assertions.assertNotNull(original);
@@ -744,7 +744,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void setNullTimeOfImpactDetector() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setTimeOfImpactDetector(null));
 	}
 	
@@ -754,7 +754,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void setRaycastDetector() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		w.setRaycastDetector(new Gjk());
 		
 		RaycastDetector original = w.getRaycastDetector();
@@ -773,7 +773,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void setNullRaycastDetector() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setRaycastDetector(null));
 	}
 	
@@ -782,15 +782,15 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void shift() {
-		TestWorld w = new TestWorld();
-		AxisAlignedBounds bounds = new AxisAlignedBounds(20, 20);
+		var w = new TestWorld();
+		var bounds = new AxisAlignedBounds(20, 20);
 		w.setBounds(bounds);
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -837,15 +837,15 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getCollisionData() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
 		Convex c3 = Geometry.createCircle(2.0);
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
-		Body b3 = new Body(); b3.addFixture(c3); b3.setMass(MassType.INFINITE); b3.translate(-5.0, 0.0);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b3 = new Body(); b3.addFixture(c3); b3.setMass(MassType.INFINITE); b3.translate(-5.0, 0.0);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -899,14 +899,14 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getCollisionDataIterator() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -936,9 +936,9 @@ public class AbstractCollisionWorldTest {
 		
 		// test with a broadphase only collision
 		Convex c3 = Geometry.createCircle(1.0);
-		Body b3 = new Body(); b3.addFixture(c3); b3.setMass(MassType.INFINITE); b3.translate(-5.0, 0.0);
+		var b3 = new Body(); b3.addFixture(c3); b3.setMass(MassType.INFINITE); b3.translate(-5.0, 0.0);
 		Convex c4 = Geometry.createCircle(1.0);
-		Body b4 = new Body(); b4.addFixture(c4); b4.setMass(MassType.INFINITE); b4.translate(-3.5, 1.5);
+		var b4 = new Body(); b4.addFixture(c4); b4.setMass(MassType.INFINITE); b4.translate(-3.5, 1.5);
 		
 		w.addBody(b3);
 		w.addBody(b4);
@@ -1010,14 +1010,14 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getCollisionDataIteratorFailure() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -1052,14 +1052,14 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void fixtureModification() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
 
-		Body b1 = new Body(); BodyFixture f1 = b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); BodyFixture f1 = b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -1131,7 +1131,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void listeners() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		BoundsListener<Body, BodyFixture> bl = new BoundsListenerAdapter<>();
 		CollisionListener<Body, BodyFixture> cl = new CollisionListenerAdapter<>();
@@ -1200,11 +1200,11 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void getSetUserData() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Assertions.assertNull(w.userData);
 		
-		Object obj = new Object();
+		var obj = new Object();
 		w.setUserData(obj);
 		
 		Assertions.assertNotNull(w.getUserData());
@@ -1220,7 +1220,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void detectBroadphaseFilterNotAllowed() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		w.setBroadphaseCollisionDataFilter(new CollisionBodyBroadphaseCollisionDataFilter<>() {
 			@Override
 			public boolean isAllowed(Body body1, BodyFixture fixture1, Body body2, BodyFixture fixture2) {
@@ -1234,8 +1234,8 @@ public class AbstractCollisionWorldTest {
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.INFINITE);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.INFINITE);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.INFINITE);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.INFINITE);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -1257,14 +1257,14 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void detectNoLongerColliding() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.INFINITE);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.INFINITE);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.INFINITE);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.INFINITE);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -1303,8 +1303,8 @@ public class AbstractCollisionWorldTest {
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -1318,14 +1318,14 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void detectWithListeners() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -1393,15 +1393,15 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void detectWithFixtureModification() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 0.5);
 		Convex c3 = Geometry.createCircle(0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.addFixture(c3); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.addFixture(c3); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -1454,8 +1454,8 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void detectWithBounds() {
-		TestWorld w = new TestWorld();
-		BoundsListenerCounter bl = new BoundsListenerCounter();
+		var w = new TestWorld();
+		var bl = new BoundsListenerCounter();
 		
 		w.setBounds(new AxisAlignedBounds(10, 10));
 		w.addBoundsListener(bl);
@@ -1466,8 +1466,8 @@ public class AbstractCollisionWorldTest {
 		Convex c3 = Geometry.createCircle(0.5);
 		c3.translate(1, 0);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.addFixture(c3); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.addFixture(c3); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -1499,14 +1499,14 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void detectWithDisabled() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createCircle(0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// add them to the world
 		w.addBody(b1);
@@ -1538,19 +1538,19 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void detectAABB() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		long m1 = 1;
 		long m2 = 2;
 		long m3 = 4;
-		CategoryFilter cf = new CategoryFilter(m1, m1 | m2);
+		var cf = new CategoryFilter(m1, m1 | m2);
 		b1.getFixture(0).setFilter(cf);
 		b2.getFixture(0).setFilter(cf);
 		
@@ -1560,13 +1560,13 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
+		var filter = new DetectFilter<Body, BodyFixture>(
 				true,
 				true,
 				null);
 		
 		// test standard detect
-		AABB aabb = new AABB(-2.0, -2.0, 2.0, 2.0);
+		var aabb = new AABB(-2.0, -2.0, 2.0, 2.0);
 		List<DetectResult<Body, BodyFixture>> results = w.detect(aabb, filter);
 		Assertions.assertEquals(2, results.size());
 		
@@ -1589,7 +1589,7 @@ public class AbstractCollisionWorldTest {
 		Assertions.assertEquals(1, results.size());
 		
 		// test filter
-		CategoryFilter cf2 = new CategoryFilter(m3, m3);
+		var cf2 = new CategoryFilter(m3, m3);
 		filter = new DetectFilter<>(
 				true,
 				true,
@@ -1605,19 +1605,19 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void detectAABBAgainstSingleBody() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		long m1 = 1;
 		long m2 = 2;
 		long m3 = 4;
-		CategoryFilter cf = new CategoryFilter(m1, m1 | m2);
+		var cf = new CategoryFilter(m1, m1 | m2);
 		b1.getFixture(0).setFilter(cf);
 		b2.getFixture(0).setFilter(cf);
 		
@@ -1627,13 +1627,13 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
+		var filter = new DetectFilter<Body, BodyFixture>(
 				true,
 				true,
 				null);
 		
 		// test standard detect
-		AABB aabb = new AABB(-2.0, -2.0, 2.0, 2.0);
+		var aabb = new AABB(-2.0, -2.0, 2.0, 2.0);
 		List<DetectResult<Body, BodyFixture>> results = w.detect(aabb, b1, filter);
 		Assertions.assertEquals(1, results.size());
 		
@@ -1660,7 +1660,7 @@ public class AbstractCollisionWorldTest {
 		Assertions.assertEquals(0, results.size());
 		
 		// test filter
-		CategoryFilter cf2 = new CategoryFilter(m3, m3);
+		var cf2 = new CategoryFilter(m3, m3);
 		filter = new DetectFilter<>(
 				true,
 				true,
@@ -1688,8 +1688,8 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void detectAABBIterator() {
-		TestWorld w = new TestWorld();
-		AABB aabb = new AABB(-2.0, -2.0, 2.0, 2.0);
+		var w = new TestWorld();
+		var aabb = new AABB(-2.0, -2.0, 2.0, 2.0);
 		
 		// test getting an iterator for an empty world
 		Iterator<DetectResult<Body, BodyFixture>> it = w.detectIterator(aabb, null);
@@ -1702,8 +1702,8 @@ public class AbstractCollisionWorldTest {
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		b1.translate(-1.0, 1.0);
 		
@@ -1734,14 +1734,14 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void detectAABBIteratorFailures() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		b1.translate(-1.0, 1.0);
 		
@@ -1752,7 +1752,7 @@ public class AbstractCollisionWorldTest {
 		// since the list based methods are built on top of the iterator methods
 		// we only need to test the failure cases for the iterator methods
 		
-		AABB aabb = new AABB(-2.0, -2.0, 2.0, 2.0);
+		var aabb = new AABB(-2.0, -2.0, 2.0, 2.0);
 		Iterator<DetectResult<Body, BodyFixture>> it = w.detectIterator(aabb, null);
 		
 		// test remove method
@@ -1810,19 +1810,19 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void detectConvex() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		long m1 = 1;
 		long m2 = 2;
 		long m3 = 4;
-		CategoryFilter cf = new CategoryFilter(m1, m1 | m2);
+		var cf = new CategoryFilter(m1, m1 | m2);
 		b1.getFixture(0).setFilter(cf);
 		b2.getFixture(0).setFilter(cf);
 		
@@ -1832,13 +1832,13 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
+		var filter = new DetectFilter<Body, BodyFixture>(
 				true,
 				true,
 				null);
 		
 		Convex convex = Geometry.createCircle(0.5);
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.translate(-0.5, 0.0);
 		
 		// test standard detect
@@ -1859,7 +1859,7 @@ public class AbstractCollisionWorldTest {
 		b2.getFixture(0).setSensor(false);
 		
 		// test filter
-		CategoryFilter cf2 = new CategoryFilter(m3, m3);
+		var cf2 = new CategoryFilter(m3, m3);
 		filter = new DetectFilter<>(
 				true,
 				true,
@@ -1885,19 +1885,19 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void detectConvexAgainstSingleBody() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		long m1 = 1;
 		long m2 = 2;
 		long m3 = 4;
-		CategoryFilter cf = new CategoryFilter(m1, m1 | m2);
+		var cf = new CategoryFilter(m1, m1 | m2);
 		b1.getFixture(0).setFilter(cf);
 		b2.getFixture(0).setFilter(cf);
 		
@@ -1907,13 +1907,13 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
+		var filter = new DetectFilter<Body, BodyFixture>(
 				true,
 				true,
 				null);
 		
 		Convex convex = Geometry.createCircle(0.5);
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.translate(-0.5, 0.0);
 		
 		// test standard detect
@@ -1943,7 +1943,7 @@ public class AbstractCollisionWorldTest {
 		Assertions.assertEquals(1, results.size());
 		
 		// test filter
-		CategoryFilter cf2 = new CategoryFilter(m3, m3);
+		var cf2 = new CategoryFilter(m3, m3);
 		filter = new DetectFilter<>(
 				true,
 				true,
@@ -1970,10 +1970,10 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void detectContexIterator() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Convex convex = Geometry.createCircle(0.5);
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.translate(-0.5, 0.0);
 		
 		// test getting an iterator for an empty world
@@ -1987,8 +1987,8 @@ public class AbstractCollisionWorldTest {
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		b1.translate(-1.0, 1.0);
 		
@@ -2019,14 +2019,14 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void detectConvexIteratorFailures() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		b1.translate(-1.0, 1.0);
 		
@@ -2038,7 +2038,7 @@ public class AbstractCollisionWorldTest {
 		// we only need to test the failure cases for the iterator methods
 		
 		Convex convex = Geometry.createCircle(0.5);
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.translate(-0.5, 0.0);
 		
 		Iterator<ConvexDetectResult<Body, BodyFixture>> it = w.detectIterator(convex, tx, null);
@@ -2098,19 +2098,19 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void raycast() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		long m1 = 1;
 		long m2 = 2;
 		long m3 = 4;
-		CategoryFilter cf = new CategoryFilter(m1, m1 | m2);
+		var cf = new CategoryFilter(m1, m1 | m2);
 		b1.getFixture(0).setFilter(cf);
 		b2.getFixture(0).setFilter(cf);
 		
@@ -2120,12 +2120,12 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
+		var filter = new DetectFilter<Body, BodyFixture>(
 				true,
 				true,
 				null);
 		
-		Ray ray = new Ray(new Vector2(-1, -1),  new Vector2(1, 1));
+		var ray = new Ray(new Vector2(-1, -1),  new Vector2(1, 1));
 		
 		// test standard detect
 		List<RaycastResult<Body, BodyFixture>> results = w.raycast(ray, Double.MAX_VALUE, filter);
@@ -2145,7 +2145,7 @@ public class AbstractCollisionWorldTest {
 		b2.getFixture(0).setSensor(false);
 		
 		// test filter
-		CategoryFilter cf2 = new CategoryFilter(m3, m3);
+		var cf2 = new CategoryFilter(m3, m3);
 		filter = new DetectFilter<>(
 				true,
 				true,
@@ -2207,20 +2207,20 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void raycastAgainstSingleBody() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 0.5);
 		Convex c3 = Geometry.createCircle(0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); BodyFixture f3 = b1.addFixture(c3); f3.getShape().translate(0.75, 0.75); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); BodyFixture f3 = b1.addFixture(c3); f3.getShape().translate(0.75, 0.75); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		long m1 = 1;
 		long m2 = 2;
 		long m3 = 4;
-		CategoryFilter cf = new CategoryFilter(m1, m1 | m2);
+		var cf = new CategoryFilter(m1, m1 | m2);
 		b1.getFixture(0).setFilter(cf);
 		b1.getFixture(1).setFilter(cf);
 		b2.getFixture(0).setFilter(cf);
@@ -2231,12 +2231,12 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
+		var filter = new DetectFilter<Body, BodyFixture>(
 				true,
 				true,
 				null);
 		
-		Ray ray = new Ray(new Vector2(-1, -1),  new Vector2(1, 1));
+		var ray = new Ray(new Vector2(-1, -1),  new Vector2(1, 1));
 		
 		// test standard detect
 		List<RaycastResult<Body, BodyFixture>> results = w.raycast(ray, Double.MAX_VALUE, b1, filter);
@@ -2261,7 +2261,7 @@ public class AbstractCollisionWorldTest {
 		b1.getFixture(0).setSensor(false);
 		
 		// test filter
-		CategoryFilter cf2 = new CategoryFilter(m3, m3);
+		var cf2 = new CategoryFilter(m3, m3);
 		filter = new DetectFilter<>(
 				true,
 				true,
@@ -2321,9 +2321,9 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void raycastIterator() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
-		Ray ray = new Ray(new Vector2(-1, -1),  new Vector2(1, 1));
+		var ray = new Ray(new Vector2(-1, -1),  new Vector2(1, 1));
 		
 		// test getting an iterator for an empty world
 		Iterator<RaycastResult<Body, BodyFixture>> it = w.raycastIterator(ray, Double.MAX_VALUE, null);
@@ -2336,8 +2336,8 @@ public class AbstractCollisionWorldTest {
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		b1.translate(1.0, 1.0);
 		
@@ -2368,14 +2368,14 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void raycastIteratorFailures() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		b1.translate(1.0, 1.0);
 		
@@ -2386,7 +2386,7 @@ public class AbstractCollisionWorldTest {
 		// since the list based methods are built on top of the iterator methods
 		// we only need to test the failure cases for the iterator methods
 		
-		Ray ray = new Ray(new Vector2(-1, -1),  new Vector2(1, 1));
+		var ray = new Ray(new Vector2(-1, -1),  new Vector2(1, 1));
 		
 		Iterator<RaycastResult<Body, BodyFixture>> it = w.raycastIterator(ray, 0.0, null);
 		
@@ -2445,7 +2445,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void convexCast() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
@@ -2453,13 +2453,13 @@ public class AbstractCollisionWorldTest {
 		Convex c3 = Geometry.createCircle(0.5);
 		c3.translate(0.75, 0.75);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.addFixture(c3); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.addFixture(c3); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		long m1 = 1;
 		long m2 = 2;
 		long m3 = 4;
-		CategoryFilter cf = new CategoryFilter(m1, m1 | m2);
+		var cf = new CategoryFilter(m1, m1 | m2);
 		b1.getFixture(0).setFilter(cf);
 		b2.getFixture(0).setFilter(cf);
 		b1.getFixture(1).setFilter(cf);
@@ -2470,15 +2470,15 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
+		var filter = new DetectFilter<Body, BodyFixture>(
 				true,
 				true,
 				null);
 		
 		Convex convex = Geometry.createRectangle(0.5, 0.5);
-		Transform tx = new Transform(); 
+		var tx = new Transform(); 
 		tx.translate(-1.0, -1.0);
-		Vector2 dp = new Vector2(3, 3);
+		var dp = new Vector2(3, 3);
 		double da = Math.toRadians(45);
 		
 		// test standard detect
@@ -2499,7 +2499,7 @@ public class AbstractCollisionWorldTest {
 		b2.getFixture(0).setSensor(false);
 		
 		// test filter
-		CategoryFilter cf2 = new CategoryFilter(m3, m3);
+		var cf2 = new CategoryFilter(m3, m3);
 		filter = new DetectFilter<>(
 				true,
 				true,
@@ -2563,7 +2563,7 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void convexCastAgainstSingleBody() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
@@ -2571,13 +2571,13 @@ public class AbstractCollisionWorldTest {
 		Convex c3 = Geometry.createCircle(0.5);
 		c3.translate(0.75, 0.75);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.addFixture(c3); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.addFixture(c3); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		long m1 = 1;
 		long m2 = 2;
 		long m3 = 4;
-		CategoryFilter cf = new CategoryFilter(m1, m1 | m2);
+		var cf = new CategoryFilter(m1, m1 | m2);
 		b1.getFixture(0).setFilter(cf);
 		b2.getFixture(0).setFilter(cf);
 		b1.getFixture(1).setFilter(cf);
@@ -2588,15 +2588,15 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
+		var filter = new DetectFilter<Body, BodyFixture>(
 				true,
 				true,
 				null);
 		
 		Convex convex = Geometry.createRectangle(0.5, 0.5);
-		Transform tx = new Transform(); 
+		var tx = new Transform(); 
 		tx.translate(-1.0, -1.0);
-		Vector2 dp = new Vector2(3, 3);
+		var dp = new Vector2(3, 3);
 		double da = Math.toRadians(45);
 		
 		// test standard detect
@@ -2617,7 +2617,7 @@ public class AbstractCollisionWorldTest {
 		b1.getFixture(0).setSensor(false);
 		
 		// test filter
-		CategoryFilter cf2 = new CategoryFilter(m3, m3);
+		var cf2 = new CategoryFilter(m3, m3);
 		filter = new DetectFilter<>(
 				true,
 				true,
@@ -2669,12 +2669,12 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void convexCastIterator() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 		
 		Convex convex = Geometry.createRectangle(0.5, 0.5);
-		Transform tx = new Transform(); 
+		var tx = new Transform(); 
 		tx.translate(-1.0, -1.0);
-		Vector2 dp = new Vector2(3, 3);
+		var dp = new Vector2(3, 3);
 		double da = Math.toRadians(45);
 		
 		// test getting an iterator for an empty world
@@ -2685,8 +2685,8 @@ public class AbstractCollisionWorldTest {
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		b1.translate(1.0, 1.0);
 		
@@ -2710,14 +2710,14 @@ public class AbstractCollisionWorldTest {
 	 */
 	@Test
 	public void convexCastIteratorFailures() {
-		TestWorld w = new TestWorld();
+		var w = new TestWorld();
 
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 0.5);
 
-		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
-		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
+		var b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
+		var b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		b1.translate(1.0, 1.0);
 		
@@ -2729,9 +2729,9 @@ public class AbstractCollisionWorldTest {
 		// we only need to test the failure cases for the iterator methods
 		
 		Convex convex = Geometry.createRectangle(0.5, 0.5);
-		Transform tx = new Transform(); 
+		var tx = new Transform(); 
 		tx.translate(-1.0, -1.0);
-		Vector2 dp = new Vector2(3, 3);
+		var dp = new Vector2(3, 3);
 		double da = Math.toRadians(45);
 		
 		Iterator<ConvexCastResult<Body, BodyFixture>> it = w.convexCastIterator(convex, tx, dp, da, null);

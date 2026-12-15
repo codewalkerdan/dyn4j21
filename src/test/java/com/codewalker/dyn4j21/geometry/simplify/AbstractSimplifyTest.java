@@ -48,7 +48,7 @@ public class AbstractSimplifyTest {
 	 */
 	protected Vector2[] load(InputStream stream) {
 		if (stream == null) return null;
-		BufferedReader br = new BufferedReader(new InputStreamReader(stream));
+		var br = new BufferedReader(new InputStreamReader(stream));
 		return parse(br);
 	}
 	
@@ -76,7 +76,7 @@ public class AbstractSimplifyTest {
 					String[] xy = line.split("\\s");
 					double x = Double.parseDouble(xy[0].trim());
 					double y = Double.parseDouble(xy[1].trim());
-					Vector2 p = new Vector2(x, y);
+					var p = new Vector2(x, y);
 					points[i - 1] = p;
 				}
 				i++;

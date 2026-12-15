@@ -50,7 +50,7 @@ public class BodyTest {
 	@BeforeEach
 	public void setup() {
 		// create a body and set everything we can
-		Body body = new Body();
+		var body = new Body();
 		body.addFixture(Geometry.createCircle(Math.toRadians(30)));
 		body.addFixture(Geometry.createSquare(1.0));
 		body.setAngularDamping(1.0);
@@ -82,7 +82,7 @@ public class BodyTest {
 	 */
 	@Test
 	public void create() {
-		Body b = new Body();
+		var b = new Body();
 		
 		// these field should be defaulted
 		Assertions.assertEquals(PhysicsBody.DEFAULT_ANGULAR_DAMPING, b.angularDamping);

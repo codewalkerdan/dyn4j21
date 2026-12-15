@@ -40,10 +40,10 @@ public class BasicCollisionPairCollisionBodyTest {
 	 */
 	@Test
 	public void create() {
-		TestCollisionBody body1 = new TestCollisionBody();
-		TestCollisionBody body2 = new TestCollisionBody();
+		var body1 = new TestCollisionBody();
+		var body2 = new TestCollisionBody();
 		
-		BasicCollisionPair<TestCollisionBody> pair = new BasicCollisionPair<>(body1, body2);
+		var pair = new BasicCollisionPair<TestCollisionBody>(body1, body2);
 		
 		Assertions.assertEquals(body1, pair.getFirst());
 		Assertions.assertEquals(body2, pair.getSecond());
@@ -56,12 +56,12 @@ public class BasicCollisionPairCollisionBodyTest {
 	 */
 	@Test
 	public void hashcodeEquals() {
-		TestCollisionBody body1 = new TestCollisionBody();
-		TestCollisionBody body2 = new TestCollisionBody();
+		var body1 = new TestCollisionBody();
+		var body2 = new TestCollisionBody();
 		
-		BasicCollisionPair<TestCollisionBody> pair1 = new BasicCollisionPair<>(body1, body2);
-		BasicCollisionPair<TestCollisionBody> pair2 = new BasicCollisionPair<>(body2, body1);
-		BasicCollisionPair<TestCollisionBody> pair3 = new BasicCollisionPair<>(body1, body1);
+		var pair1 = new BasicCollisionPair<TestCollisionBody>(body1, body2);
+		var pair2 = new BasicCollisionPair<TestCollisionBody>(body2, body1);
+		var pair3 = new BasicCollisionPair<TestCollisionBody>(body1, body1);
 		
 		Assertions.assertEquals(pair1.hashCode(), pair2.hashCode());
 		Assertions.assertTrue(pair1.equals(pair1));
@@ -75,10 +75,10 @@ public class BasicCollisionPairCollisionBodyTest {
 	 */
 	@Test
 	public void copy() {
-		TestCollisionBody body1 = new TestCollisionBody();
-		TestCollisionBody body2 = new TestCollisionBody();
+		var body1 = new TestCollisionBody();
+		var body2 = new TestCollisionBody();
 		
-		BasicCollisionPair<TestCollisionBody> pair = new BasicCollisionPair<>(body1, body2);
+		var pair = new BasicCollisionPair<TestCollisionBody>(body1, body2);
 		
 		BasicCollisionPair<TestCollisionBody> copy = pair.copy();
 		

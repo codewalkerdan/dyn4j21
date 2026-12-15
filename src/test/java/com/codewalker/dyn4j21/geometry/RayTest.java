@@ -64,8 +64,8 @@ public class RayTest {
 	 */
 	@Test
 	public void create() {
-		Vector2 s = new Vector2(1.0, 2.0);
-		Ray r = new Ray(s, Math.toRadians(10));
+		var s = new Vector2(1.0, 2.0);
+		var r = new Ray(s, Math.toRadians(10));
 		
 		Assertions.assertSame(s, r.getStart());
 		Assertions.assertEquals(s.x, r.getStart().x, 1e-3);
@@ -81,7 +81,7 @@ public class RayTest {
 	 */
 	@Test
 	public void createFromOrigin() {
-		Ray r = new Ray(Math.toRadians(10));
+		var r = new Ray(Math.toRadians(10));
 		
 		Assertions.assertEquals(0.0, r.getStart().x, 1e-3);
 		Assertions.assertEquals(0.0, r.getStart().y, 1e-3);
@@ -96,7 +96,7 @@ public class RayTest {
 	 */
 	@Test
 	public void setStartNull() {
-		Ray r = new Ray(Math.toRadians(30));
+		var r = new Ray(Math.toRadians(30));
 		Assertions.assertThrows(NullPointerException.class, () -> r.setStart(null));
 	}
 
@@ -105,7 +105,7 @@ public class RayTest {
 	 */
 	@Test
 	public void setDirectionNull() {
-		Ray r = new Ray(Math.toRadians(30));
+		var r = new Ray(Math.toRadians(30));
 		Assertions.assertThrows(NullPointerException.class, () -> r.setDirection(null));
 	}
 
@@ -114,7 +114,7 @@ public class RayTest {
 	 */
 	@Test
 	public void setDirectionZero() {
-		Ray r = new Ray(Math.toRadians(30));
+		var r = new Ray(Math.toRadians(30));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> r.setDirection(new Vector2()));
 	}
 	
@@ -123,8 +123,8 @@ public class RayTest {
 	 */
 	@Test
 	public void setDirection() {
-		Vector2 s = new Vector2(1.0, 2.0);
-		Ray r = new Ray(s, Math.toRadians(10));
+		var s = new Vector2(1.0, 2.0);
+		var r = new Ray(s, Math.toRadians(10));
 		
 		Assertions.assertSame(s, r.getStart());
 		Assertions.assertEquals(s.x, r.getStart().x, 1e-3);
@@ -157,7 +157,7 @@ public class RayTest {
 	 */
 	@Test
 	public void copy() {
-		Ray ray = new Ray(new Vector2(1, 1), Math.toRadians(30));
+		var ray = new Ray(new Vector2(1, 1), Math.toRadians(30));
 		Ray copy = ray.copy();
 		
 		Assertions.assertNotSame(ray, copy);

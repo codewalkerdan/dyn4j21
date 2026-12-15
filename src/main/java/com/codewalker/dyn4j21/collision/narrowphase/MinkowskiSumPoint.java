@@ -60,7 +60,7 @@ public class MinkowskiSumPoint {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("MinkowskiSum.Point[Point=").append(this.point)
 		.append("|SupportPoint1=").append(this.supportPoint1)
 		.append("|SupportPoint2=").append(this.supportPoint2)

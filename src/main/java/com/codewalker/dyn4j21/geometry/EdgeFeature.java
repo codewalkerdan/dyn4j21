@@ -92,7 +92,7 @@ public final class EdgeFeature extends Feature {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("EdgeFeature[Vertex1=").append(this.vertex1)
 		.append("|Vertex2=").append(this.vertex2)
 		.append("|Edge=").append(this.edge)

@@ -83,7 +83,7 @@ final class SegmentTree {
 			return;
 		}
 		
-		AABB temp = new AABB(0,0,0,0);
+		var temp = new AABB(0,0,0,0);
 		
 		// get the new node's aabb
 		AABB itemAABB = item.aabb;
@@ -155,7 +155,7 @@ final class SegmentTree {
 		// now that we have found a suitable place, insert a new root
 		// node for node and item
 		SegmentTreeNode parent = node.parent;
-		SegmentTreeNode newParent = new SegmentTreeNode();
+		var newParent = new SegmentTreeNode();
 		newParent.parent = node.parent;
 		newParent.aabb.union(node.aabb, itemAABB);
 		newParent.height = node.height + 1;

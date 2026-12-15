@@ -138,7 +138,7 @@ public class PairwiseTypedFallbackCondition extends TypedFallbackCondition imple
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("PairwiseTypedFallbackCondition[")
 		  .append("Type1=").append(this.type1.getName())
 		  .append("|IsStrict1=").append(this.strict1)

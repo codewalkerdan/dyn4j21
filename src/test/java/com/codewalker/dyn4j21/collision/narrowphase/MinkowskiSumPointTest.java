@@ -41,10 +41,10 @@ public class MinkowskiSumPointTest {
 	 */
 	@Test
 	public void createSuccess() {
-		Vector2 p1 = new Vector2(0.0, 0.0);
-		Vector2 p2 = new Vector2(1.0, 1.0);
+		var p1 = new Vector2(0.0, 0.0);
+		var p2 = new Vector2(1.0, 1.0);
 		
-		MinkowskiSumPoint msp = new MinkowskiSumPoint(p1, p2);
+		var msp = new MinkowskiSumPoint(p1, p2);
 		
 		Assertions.assertEquals(p1, msp.getSupportPoint1());
 		Assertions.assertEquals(p2, msp.getSupportPoint2());

@@ -40,7 +40,7 @@ public class CategoryFilterTest {
 	 */
 	@Test
 	public void create() {
-		CategoryFilter f = new CategoryFilter();
+		var f = new CategoryFilter();
 		Assertions.assertEquals(1, f.category);
 		Assertions.assertEquals(Long.MAX_VALUE, f.mask);
 		
@@ -53,23 +53,23 @@ public class CategoryFilterTest {
 	 */
 	@Test
 	public void equalsAndHashCode() {
-		CategoryFilter f1 = new CategoryFilter();
-		CategoryFilter f2 = new CategoryFilter();
+		var f1 = new CategoryFilter();
+		var f2 = new CategoryFilter();
 		
 		Assertions.assertTrue(f1.equals(f2));
 		Assertions.assertEquals(f1.hashCode(), f2.hashCode());
 		
-		CategoryFilter f3 = new CategoryFilter(1, 2);
+		var f3 = new CategoryFilter(1, 2);
 		
 		Assertions.assertFalse(f1.equals(f3));
 		Assertions.assertFalse(f1.hashCode() == f3.hashCode());
 		
-		CategoryFilter f4 = new CategoryFilter(1, 2);
+		var f4 = new CategoryFilter(1, 2);
 		
 		Assertions.assertTrue(f3.equals(f4));
 		Assertions.assertEquals(f3.hashCode(), f4.hashCode());
 		
-		CategoryFilter f5 = new CategoryFilter(1, 3);
+		var f5 = new CategoryFilter(1, 3);
 		
 		Assertions.assertFalse(f3.equals(f5));
 		
@@ -85,13 +85,13 @@ public class CategoryFilterTest {
 	public void filter() {
 		// category 1
 		// can collide with any category
-		CategoryFilter f1 = new CategoryFilter(1, Long.MAX_VALUE);
+		var f1 = new CategoryFilter(1, Long.MAX_VALUE);
 		// category 2
 		// can collide with category 1 and 2
-		CategoryFilter f2 = new CategoryFilter(2, 3);
+		var f2 = new CategoryFilter(2, 3);
 		// category 3
 		// can collide with category 1, 2, and 3
-		CategoryFilter f3 = new CategoryFilter(4, 7);
+		var f3 = new CategoryFilter(4, 7);
 		
 		// allowed
 		Assertions.assertTrue(f1.isAllowed(f2));
@@ -117,7 +117,7 @@ public class CategoryFilterTest {
 	 */
 	@Test
 	public void tostring() {
-		CategoryFilter f1 = new CategoryFilter();
+		var f1 = new CategoryFilter();
 		Assertions.assertNotNull(f1.toString());
 	}
 	
@@ -126,7 +126,7 @@ public class CategoryFilterTest {
 	 */
 	@Test
 	public void copy() {
-		CategoryFilter filter = new CategoryFilter(1, 5);
+		var filter = new CategoryFilter(1, 5);
 		CategoryFilter copy = filter.copy();
 		
 		Assertions.assertNotSame(filter, copy);

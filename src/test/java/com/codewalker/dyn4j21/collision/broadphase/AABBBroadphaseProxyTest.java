@@ -42,7 +42,7 @@ public class AABBBroadphaseProxyTest {
 	 */
 	@Test
 	public void helpers() {
-		AABBBroadphaseProxy<TestCollisionBody> proxy = new AABBBroadphaseProxy<>(new TestCollisionBody());
+		var proxy = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
 		Assertions.assertNotNull(proxy.toString());
 	}
 	
@@ -51,11 +51,11 @@ public class AABBBroadphaseProxyTest {
 	 */
 	@Test
 	public void compareTo() {
-		AABBBroadphaseProxy<TestCollisionBody> proxy1 = new AABBBroadphaseProxy<>(new TestCollisionBody());
-		AABBBroadphaseProxy<TestCollisionBody> proxy2 = new AABBBroadphaseProxy<>(new TestCollisionBody());
-		AABBBroadphaseProxy<TestCollisionBody> proxy3 = new AABBBroadphaseProxy<>(new TestCollisionBody());
-		AABBBroadphaseProxy<TestCollisionBody> proxy4 = new AABBBroadphaseProxy<>(new TestCollisionBody());
-		AABBBroadphaseProxy<TestCollisionBody> proxy5 = new AABBBroadphaseProxy<>(new TestCollisionBody());
+		var proxy1 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
+		var proxy2 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
+		var proxy3 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
+		var proxy4 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
+		var proxy5 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
 		
 		proxy1.aabb.set(new AABB(0, 0, 10, 10));
 		proxy2.aabb.set(new AABB(1, 1, 2, 2));

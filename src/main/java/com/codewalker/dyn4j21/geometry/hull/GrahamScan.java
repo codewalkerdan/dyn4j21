@@ -78,7 +78,7 @@ public class GrahamScan extends AbstractHullGenerator implements HullGenerator {
 		}
 		
 		// create the comparator for the array
-		ReferencePointComparator pc = new ReferencePointComparator(minY);
+		var pc = new ReferencePointComparator(minY);
 		// sort the array by angle
 		Arrays.sort(points, pc);
 		

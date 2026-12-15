@@ -579,8 +579,8 @@ public class GeometryTest {
 	 */
 	@Test
 	public void createTriangleNullPoint() {
-		Vector2 p1 = new Vector2(1.0, 0.0);
-		Vector2 p2 = new Vector2(0.5, 1.0);
+		var p1 = new Vector2(1.0, 0.0);
+		var p2 = new Vector2(0.5, 1.0);
 		// should fail since the vertices list contains null items
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.createTriangle(p1, p2, null));
 	}
@@ -590,9 +590,9 @@ public class GeometryTest {
 	 */
 	@Test
 	public void createTriangle() {
-		Vector2 p1 = new Vector2(1.0, 0.0);
-		Vector2 p2 = new Vector2(0.5, 1.0);
-		Vector2 p3 = new Vector2(-0.5, 1.0);
+		var p1 = new Vector2(1.0, 0.0);
+		var p2 = new Vector2(0.5, 1.0);
+		var p3 = new Vector2(-0.5, 1.0);
 		Triangle t = Geometry.createTriangle(p1, p2, p3);
 		
 		// the points should not be the same instances		
@@ -606,9 +606,9 @@ public class GeometryTest {
 	 */
 	@Test
 	public void createTriangleAtOrigin() {
-		Vector2 p1 = new Vector2(1.0, 0.0);
-		Vector2 p2 = new Vector2(0.5, 1.0);
-		Vector2 p3 = new Vector2(-0.5, 1.0);
+		var p1 = new Vector2(1.0, 0.0);
+		var p2 = new Vector2(0.5, 1.0);
+		var p3 = new Vector2(-0.5, 1.0);
 		Triangle t = Geometry.createTriangleAtOrigin(p1, p2, p3);
 		
 		// the points should not be the same instances
@@ -2082,10 +2082,10 @@ public class GeometryTest {
 	 */
 	@Test
 	public void createLinksWrap() {
-		Vector2 a = new Vector2(0.0, 0.0);
-		Vector2 b = new Vector2(2.4, 0.0);
-		Vector2 c = new Vector2(2.4, 1.6);
-		Vector2 d = new Vector2(0.0, 1.6);
+		var a = new Vector2(0.0, 0.0);
+		var b = new Vector2(2.4, 0.0);
+		var c = new Vector2(2.4, 1.6);
+		var d = new Vector2(0.0, 1.6);
 		List<Link> links = Geometry.createLinks(Arrays.asList(a, b, c, d), true);
 		
 		Assertions.assertEquals(4, links.size());
@@ -2252,7 +2252,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void polygonIntersection() {
-		Polygon p1 = new Polygon(
+		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
 				new Vector2(4.0, 3.0),
@@ -2260,7 +2260,7 @@ public class GeometryTest {
 				new Vector2(2.0, 5.0),
 				new Vector2(-2.0, 5.0),
 				new Vector2(-4.0, 3.75));
-		Polygon p2 = new Polygon(
+		var p2 = new Polygon(
 				new Vector2(1.0, 0.0),
 				new Vector2(3.0, 1.0),
 				new Vector2(3.25, 3.75),
@@ -2269,8 +2269,8 @@ public class GeometryTest {
 				new Vector2(-2.5, 4.5),
 				new Vector2(-2.75, 3.25),
 				new Vector2(-2.5, 1.5));
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Polygon result = Geometry.getIntersection(p1, tx1, p2, tx2);
 		
@@ -2307,7 +2307,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void polygonIntersectionVertexOnEdgeA() {
-		Polygon p1 = new Polygon(
+		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
 				new Vector2(4.0, 3.0),
@@ -2315,7 +2315,7 @@ public class GeometryTest {
 				new Vector2(2.0, 5.0),
 				new Vector2(-2.0, 5.0),
 				new Vector2(-2.6, 4.0));
-		Polygon p2 = new Polygon(
+		var p2 = new Polygon(
 				new Vector2(1.0, 0.0),
 				new Vector2(3.0, 1.0),
 				new Vector2(3.25, 3.75),
@@ -2324,8 +2324,8 @@ public class GeometryTest {
 				new Vector2(-2.5, 4.5),
 				new Vector2(-2.75, 3.25),
 				new Vector2(-2.5, 1.5));
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Polygon result = Geometry.getIntersection(p1, tx1, p2, tx2);
 		
@@ -2360,7 +2360,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void polygonIntersectionVertexOnEdgeB() {
-		Polygon p1 = new Polygon(
+		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
 				new Vector2(4.0, 3.0),
@@ -2368,7 +2368,7 @@ public class GeometryTest {
 				new Vector2(2.0, 5.0),
 				new Vector2(-2.0, 5.0),
 				new Vector2(-4.0, 3.75));
-		Polygon p2 = new Polygon(
+		var p2 = new Polygon(
 				new Vector2(1.0, 0.0),
 				new Vector2(3.0, 1.0),
 				new Vector2(3.25, 3.75),
@@ -2377,8 +2377,8 @@ public class GeometryTest {
 				new Vector2(-2.5, 4.5),
 				new Vector2(-2.75, 3.25),
 				new Vector2(-2.5, 1.5));
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Polygon result = Geometry.getIntersection(p1, tx1, p2, tx2);
 		
@@ -2413,7 +2413,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void polygonIntersectionCoincidentVertexA() {
-		Polygon p1 = new Polygon(
+		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
 				new Vector2(4.0, 3.0),
@@ -2421,7 +2421,7 @@ public class GeometryTest {
 				new Vector2(2.0, 5.0),
 				new Vector2(-2.0, 5.0),
 				new Vector2(-2.75, 3.25));
-		Polygon p2 = new Polygon(
+		var p2 = new Polygon(
 				new Vector2(1.0, 0.0),
 				new Vector2(3.0, 1.0),
 				new Vector2(3.25, 3.75),
@@ -2430,8 +2430,8 @@ public class GeometryTest {
 				new Vector2(-2.5, 4.5),
 				new Vector2(-2.75, 3.25),
 				new Vector2(-2.5, 1.5));
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Polygon result = Geometry.getIntersection(p1, tx1, p2, tx2);
 		
@@ -2466,7 +2466,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void polygonIntersectionCoincidentVertexB() {
-		Polygon p1 = new Polygon(
+		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
 				new Vector2(4.0, 3.0),
@@ -2474,7 +2474,7 @@ public class GeometryTest {
 				new Vector2(2.0, 5.0),
 				new Vector2(-2.0, 5.0),
 				new Vector2(-4.0, 3.75));
-		Polygon p2 = new Polygon(
+		var p2 = new Polygon(
 				new Vector2(1.0, 0.0),
 				new Vector2(3.0, 1.0),
 				new Vector2(3.25, 3.75),
@@ -2483,8 +2483,8 @@ public class GeometryTest {
 				new Vector2(-2.5, 4.5),
 				new Vector2(-2.75, 3.25),
 				new Vector2(-2.5, 1.5));
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Polygon result = Geometry.getIntersection(p1, tx1, p2, tx2);
 		
@@ -2519,7 +2519,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void polygonIntersectionColinearEdgeB() {
-		Polygon p1 = new Polygon(
+		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
 				new Vector2(4.0, 3.0),
@@ -2527,7 +2527,7 @@ public class GeometryTest {
 				new Vector2(2.0, 5.0),
 				new Vector2(-2.0, 5.0),
 				new Vector2(-4.0, 3.75));
-		Polygon p2 = new Polygon(
+		var p2 = new Polygon(
 				new Vector2(1.0, 0.0),
 				new Vector2(3.0, 1.0),
 				new Vector2(3.25, 3.75),
@@ -2537,8 +2537,8 @@ public class GeometryTest {
 				new Vector2(-2.5, 4.5),
 				new Vector2(-2.75, 3.25),
 				new Vector2(-2.5, 1.5));
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Polygon result = Geometry.getIntersection(p1, tx1, p2, tx2);
 		
@@ -2575,7 +2575,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void polygonIntersectionEdgeTouching() {
-		Polygon p1 = new Polygon(
+		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
 				new Vector2(4.0, 3.0),
@@ -2583,13 +2583,13 @@ public class GeometryTest {
 				new Vector2(2.0, 5.0),
 				new Vector2(-2.0, 5.0),
 				new Vector2(-4.0, 3.75));
-		Polygon p2 = new Polygon(
+		var p2 = new Polygon(
 				new Vector2(-1.0, 5.0),
 				new Vector2(1.0, 5.0),
 				new Vector2(1.0, 6.0),
 				new Vector2(-1.0, 6.0));
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Polygon result = Geometry.getIntersection(p1, tx1, p2, tx2);
 		
@@ -2603,7 +2603,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void polygonIntersectionVertexTouching() {
-		Polygon p1 = new Polygon(
+		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
 				new Vector2(4.0, 3.0),
@@ -2611,13 +2611,13 @@ public class GeometryTest {
 				new Vector2(2.0, 5.0),
 				new Vector2(-2.0, 5.0),
 				new Vector2(-4.0, 3.75));
-		Polygon p2 = new Polygon(
+		var p2 = new Polygon(
 				new Vector2(2.0, 5.0),
 				new Vector2(4.0, 5.0),
 				new Vector2(4.0, 6.0),
 				new Vector2(2.0, 6.0));
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Polygon result = Geometry.getIntersection(p1, tx1, p2, tx2);
 		
@@ -2631,7 +2631,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void polygonIntersectionVertexTouchingCoincident() {
-		Polygon p1 = new Polygon(
+		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
 				new Vector2(4.0, 3.0),
@@ -2639,13 +2639,13 @@ public class GeometryTest {
 				new Vector2(2.0, 5.0),
 				new Vector2(-2.0, 5.0),
 				new Vector2(-4.0, 3.75));
-		Polygon p2 = new Polygon(
+		var p2 = new Polygon(
 				new Vector2(2.0, 5.0),
 				new Vector2(4.0, 5.0),
 				new Vector2(1.0, 6.0),
 				new Vector2(-1.0, 6.0));
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Polygon result = Geometry.getIntersection(p1, tx1, p2, tx2);
 		
@@ -2658,7 +2658,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void polygonIntersectionNoIntersection() {
-		Polygon p1 = new Polygon(
+		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
 				new Vector2(4.0, 3.0),
@@ -2666,13 +2666,13 @@ public class GeometryTest {
 				new Vector2(2.0, 5.0),
 				new Vector2(-2.0, 5.0),
 				new Vector2(-4.0, 3.75));
-		Polygon p2 = new Polygon(
+		var p2 = new Polygon(
 				new Vector2(3.0, 5.0),
 				new Vector2(5.0, 5.0),
 				new Vector2(5.0, 6.0),
 				new Vector2(3.0, 6.0));
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Polygon result = Geometry.getIntersection(p1, tx1, p2, tx2);
 		
@@ -2685,7 +2685,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void polygonIntersectionContainment() {
-		Polygon p1 = new Polygon(
+		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
 				new Vector2(4.0, 3.0),
@@ -2693,13 +2693,13 @@ public class GeometryTest {
 				new Vector2(2.0, 5.0),
 				new Vector2(-2.0, 5.0),
 				new Vector2(-4.0, 3.75));
-		Polygon p2 = new Polygon(
+		var p2 = new Polygon(
 				new Vector2(-1.0, 2.0),
 				new Vector2( 1.0, 2.0),
 				new Vector2( 1.0, 3.0),
 				new Vector2(-1.0, 3.0));
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		Polygon result = Geometry.getIntersection(p1, tx1, p2, tx2);
 		

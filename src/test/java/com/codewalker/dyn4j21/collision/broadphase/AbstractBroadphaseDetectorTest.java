@@ -120,7 +120,7 @@ public class AbstractBroadphaseDetectorTest {
 	 */
 	@Test
 	public void createSuccess() {
-		BP bp = new BP(this.broadphaseFilter, this.aabbProducer, this.aabbExpansionMethod);
+		var bp = new BP(this.broadphaseFilter, this.aabbProducer, this.aabbExpansionMethod);
 		
 		Assertions.assertFalse(bp.isUpdateTrackingEnabled());
 		Assertions.assertEquals(this.broadphaseFilter, bp.getBroadphaseFilter());
@@ -133,7 +133,7 @@ public class AbstractBroadphaseDetectorTest {
 	 */
 	@Test
 	public void updateTracking() {
-		BP bp = new BP(this.broadphaseFilter, this.aabbProducer, this.aabbExpansionMethod);
+		var bp = new BP(this.broadphaseFilter, this.aabbProducer, this.aabbExpansionMethod);
 		
 		Assertions.assertFalse(bp.isUpdateTrackingEnabled());
 		
@@ -149,10 +149,10 @@ public class AbstractBroadphaseDetectorTest {
 	 */
 	@Test
 	public void detectConvexAndTransform() {
-		BP bp = new BP(this.broadphaseFilter, this.aabbProducer, this.aabbExpansionMethod);
+		var bp = new BP(this.broadphaseFilter, this.aabbProducer, this.aabbExpansionMethod);
 		
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
 		ct1.translate(-2.0, 0.0);
 		ct2.translate(-1.0, 1.0);
 		

@@ -192,7 +192,7 @@ public final class CategoryFilter implements Filter {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("CategoryFilter[Category=").append(this.category)
 		.append("|Mask=").append(this.mask)
 		.append("]");

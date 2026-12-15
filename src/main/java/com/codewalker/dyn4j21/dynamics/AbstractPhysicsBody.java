@@ -178,7 +178,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Body[HashCode=").append(this.hashCode()).append("|Fixtures={");
 		// append all the shapes
 		int size = this.fixtures.size();
@@ -235,7 +235,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 			throw new ArgumentNullException("convex");
 		
 		// create the fixture
-		BodyFixture fixture = new BodyFixture(convex);
+		var fixture = new BodyFixture(convex);
 		// set the properties
 		fixture.setDensity(density);
 		fixture.setFriction(friction);
@@ -960,7 +960,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	 */
 	@Override
 	public AABB createSweptAABB() {
-		AABB aabb = new AABB(0,0,0,0);
+		var aabb = new AABB(0,0,0,0);
 		this.computeSweptAABB(this.transform0, this.transform, aabb);
 		return aabb;
 	}
@@ -970,7 +970,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	 */
 	@Override
 	public AABB createSweptAABB(Transform initialTransform, Transform finalTransform) {
-		AABB aabb = new AABB(0,0,0,0);
+		var aabb = new AABB(0,0,0,0);
 		this.computeSweptAABB(initialTransform, finalTransform, aabb);
 		return aabb;
 	}
@@ -1188,7 +1188,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	@Override
 	public Vector2 getAccumulatedForce() {
 		int fSize = this.forces.size();
-		Vector2 force = new Vector2();
+		var force = new Vector2();
 		for (int i = 0; i < fSize; i++) {
 			Vector2 tf = this.forces.get(i).force;
 			force.add(tf);

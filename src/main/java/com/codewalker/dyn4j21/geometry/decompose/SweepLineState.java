@@ -72,7 +72,7 @@ final class SweepLineState {
 		int size = points.length;
 		
 		// create a priority queue for the vertices
-		PriorityQueue<SweepLineVertex> queue = new PriorityQueue<>(size);
+		var queue = new PriorityQueue<SweepLineVertex>(size);
 		
 		SweepLineVertex rootVertex = null;
 		SweepLineVertex prevVertex = null;
@@ -86,7 +86,7 @@ final class SweepLineState {
 			Vector2 point = points[i];
 			
 			// create the vertex for this point
-			SweepLineVertex vertex = new SweepLineVertex(point, i);
+			var vertex = new SweepLineVertex(point, i);
 			// default the type to regular
 			vertex.type = SweepLineVertexType.REGULAR;
 			vertex.prev = prevVertex;
@@ -116,7 +116,7 @@ final class SweepLineState {
 			queue.offer(vertex);
 			
 			// create the next edge
-			SweepLineEdge e = new SweepLineEdge(this.referenceY);
+			var e = new SweepLineEdge(this.referenceY);
 			// the first vertex is this vertex
 			e.v0 = vertex;
 			

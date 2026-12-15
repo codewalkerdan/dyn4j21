@@ -1335,7 +1335,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 		this.contactCollisions.clear();
 		
 		// a resuable handler for begin/persist/end contact event handling
-		WarmStartHandler wsh = new WarmStartHandler();
+		var wsh = new WarmStartHandler();
 		
 		// if the iterator has returned something then it's made it past
 		// the manifold stage and is ready to become a contact constraint
@@ -1555,14 +1555,14 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 		T minBody = null;
 		
 		// used to save a few allocations
-		CollisionItemAdapter<T, BodyFixture> reusableItem = new CollisionItemAdapter<>();
+		var reusableItem = new CollisionItemAdapter<T, BodyFixture>();
 		
 		// loop over all the other bodies to find the minimum TOI
 		for (int i = 0; i < size; i++) {
 			// get the other body
 			T body2 = others.get(i);
 
-			TimeOfImpact toi = new TimeOfImpact();
+			var toi = new TimeOfImpact();
 			int fc1 = body1.getFixtureCount();
 			int fc2 = body2.getFixtureCount();
 

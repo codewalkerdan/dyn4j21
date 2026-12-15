@@ -69,9 +69,9 @@ public class PolygonRectangleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void detectSat() {
-		Penetration p = new Penetration();
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var p = new Penetration();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		Vector2 n = null;
 		
@@ -139,9 +139,9 @@ public class PolygonRectangleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void detectGjk() {
-		Penetration p = new Penetration();
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var p = new Penetration();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		Vector2 n = null;
 		
@@ -209,10 +209,10 @@ public class PolygonRectangleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void gjkDistance() {
-		Separation s = new Separation();
+		var s = new Separation();
 		
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		Vector2 n, p1, p2;
 		
@@ -296,11 +296,11 @@ public class PolygonRectangleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void getClipManifold() {
-		Manifold m = new Manifold();
-		Penetration p = new Penetration();
+		var m = new Manifold();
+		var p = new Penetration();
 		
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		ManifoldPoint mp1, mp2;
 		Vector2 p1, p2;
@@ -412,12 +412,12 @@ public class PolygonRectangleTest extends AbstractNarrowphaseShapeTest {
 		Convex c1 = Geometry.createUnitCirclePolygon(5, 0.1);
 		Convex c2 = Geometry.createRectangle(20.0, 0.5);
 		
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		t1.translate(0.0, 0.34510565162951545);
 		
-		Separation s = new Separation();
+		var s = new Separation();
 		boolean separated = this.gjk.distance(c1, t1, c2, t2, s);
 		
 		// make sure its considered separated

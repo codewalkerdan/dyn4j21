@@ -87,7 +87,7 @@ public class Raycast implements Shiftable, Copyable<Raycast> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Raycast[Point=").append(this.point)
 		.append("|Normal=").append(this.normal)
 		.append("|Distance=").append(this.distance)

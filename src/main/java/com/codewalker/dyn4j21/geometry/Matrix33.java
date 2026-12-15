@@ -196,7 +196,7 @@ public class Matrix33 implements Copyable<Matrix33> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("[").append(this.m00).append(" ").append(this.m01).append(" ").append(this.m02).append("][")
 		.append(this.m10).append(" ").append(this.m11).append(" ").append(this.m12).append("][")
 		.append(this.m20).append(" ").append(this.m21).append(" ").append(this.m22).append("]");
@@ -438,7 +438,7 @@ public class Matrix33 implements Copyable<Matrix33> {
 	 * @return {@link Matrix33} a new matrix contianing the transpose
 	 */
 	public Matrix33 getTranspose() {
-		Matrix33 rm = new Matrix33();
+		var rm = new Matrix33();
 		rm.m00 = this.m00; rm.m01 = this.m10; rm.m02 = this.m20;
 		rm.m10 = this.m01; rm.m11 = this.m11; rm.m12 = this.m21;
 		rm.m20 = this.m02; rm.m21 = this.m12; rm.m22 = this.m22;
@@ -522,7 +522,7 @@ public class Matrix33 implements Copyable<Matrix33> {
 			det = 0.0;
 		}
 		
-		Vector3 r = new Vector3();
+		var r = new Vector3();
 		
 		double m00 =  this.m11 * this.m22 - this.m12 * this.m21;
 		double m01 = -this.m01 * this.m22 + this.m21 * this.m02;
@@ -561,7 +561,7 @@ public class Matrix33 implements Copyable<Matrix33> {
 			det = 0.0;
 		}
 		
-		Vector2 r = new Vector2();
+		var r = new Vector2();
 		r.x = det * (this.m11 * b.x - this.m01 * b.y);
 		r.y = det * (this.m00 * b.y - this.m10 * b.x);
 		return r;

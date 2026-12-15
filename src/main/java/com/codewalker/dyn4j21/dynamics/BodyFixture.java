@@ -112,7 +112,7 @@ public class BodyFixture extends Fixture implements DataContainer {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("BodyFixture[HashCode=").append(this.hashCode())
 		.append("|Shape=").append(this.shape)
 		.append("|Filter=").append(this.filter)

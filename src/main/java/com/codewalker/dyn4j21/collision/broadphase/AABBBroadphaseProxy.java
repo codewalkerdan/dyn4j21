@@ -96,7 +96,7 @@ final class AABBBroadphaseProxy<T> implements Comparable<AABBBroadphaseProxy<T>>
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("SapProxy[Item=").append(this.item)
 		  .append("|AABB=").append(this.aabb.toString())
 		  .append("]");

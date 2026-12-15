@@ -45,8 +45,8 @@ public class ForceSimulationTest {
 	 */
 	@Test
 	public void applyTimed() {
-		World<Body> w = new World<>();
-		Body b = new Body();
+		var w = new World<Body>();
+		var b = new Body();
 		b.addFixture(Geometry.createCircle(1.0));
 		b.setMass(MassType.NORMAL);
 		

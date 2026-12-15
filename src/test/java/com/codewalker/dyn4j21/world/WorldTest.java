@@ -46,12 +46,12 @@ public class WorldTest {
 	 */
 	@Test
 	public void createCollisionData() {
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		BodyFixture f1 = b1.addFixture(Geometry.createCircle(0.5));
 		BodyFixture f2 = b2.addFixture(Geometry.createCircle(0.5));
 		
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		WorldCollisionData<Body> data = w.createCollisionData(new BasicCollisionPair<>(
 				new BasicCollisionItem<>(b1, f1),
 				new BasicCollisionItem<>(b2, f2)));

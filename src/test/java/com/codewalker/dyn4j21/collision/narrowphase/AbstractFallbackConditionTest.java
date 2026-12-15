@@ -56,11 +56,11 @@ public class AbstractFallbackConditionTest {
 	 */
 	@Test
 	public void create() {
-		TestCondition tc1 = new TestCondition(1);
+		var tc1 = new TestCondition(1);
 		
 		Assertions.assertEquals(1, tc1.getSortIndex());
 		
-		TestTypedFallbackCondition tc2 = new TestTypedFallbackCondition();
+		var tc2 = new TestTypedFallbackCondition();
 		
 		Assertions.assertEquals(0, tc2.getSortIndex());
 	}
@@ -70,11 +70,11 @@ public class AbstractFallbackConditionTest {
 	 */
 	@Test
 	public void getSortIndex() {
-		TestCondition tc1 = new TestCondition(1);
-		TestCondition tc2 = new TestCondition(2);
-		TestCondition tc3 = new TestCondition(5);
-		TestCondition tc4 = new TestCondition(-1);
-		TestCondition tc5 = new TestCondition(2);
+		var tc1 = new TestCondition(1);
+		var tc2 = new TestCondition(2);
+		var tc3 = new TestCondition(5);
+		var tc4 = new TestCondition(-1);
+		var tc5 = new TestCondition(2);
 		
 		Assertions.assertEquals(1, tc1.getSortIndex());
 		Assertions.assertEquals(2, tc2.getSortIndex());
@@ -88,11 +88,11 @@ public class AbstractFallbackConditionTest {
 	 */
 	@Test
 	public void compareTo() {
-		TestCondition tc1 = new TestCondition(1);
-		TestCondition tc2 = new TestCondition(2);
-		TestCondition tc3 = new TestCondition(5);
-		TestCondition tc4 = new TestCondition(-1);
-		TestCondition tc5 = new TestCondition(2);
+		var tc1 = new TestCondition(1);
+		var tc2 = new TestCondition(2);
+		var tc3 = new TestCondition(5);
+		var tc4 = new TestCondition(-1);
+		var tc5 = new TestCondition(2);
 		
 		Assertions.assertTrue(tc1.compareTo(tc4) > 0);
 		Assertions.assertTrue(tc4.compareTo(tc1) < 0);

@@ -71,7 +71,7 @@ public class TimeStep {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Step[DeltaTime=").append(this.dt)
 		.append("|InverseDeltaTime=").append(this.invdt)
 		.append("|PreviousDeltaTime=").append(this.dt0)

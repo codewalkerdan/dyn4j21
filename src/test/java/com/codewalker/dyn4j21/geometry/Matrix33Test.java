@@ -40,7 +40,7 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void createFull() {
-		Matrix33 m = new Matrix33(1.0, 2.0, 1.0,
+		var m = new Matrix33(1.0, 2.0, 1.0,
 				                 -3.0, 8.0, 2.0,
 				                  1.0, 5.0, -1.0);
 		Assertions.assertEquals(1.0, m.m00);
@@ -61,7 +61,7 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void createFullArray() {
-		Matrix33 m = new Matrix33(new double[] {1.0, 2.0, 1.0,
+		var m = new Matrix33(new double[] {1.0, 2.0, 1.0,
                                                -3.0, 8.0, 2.0,
                                                 1.0, 5.0, -1.0});
 		Assertions.assertEquals(1.0, m.m00);
@@ -98,13 +98,13 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void equalsHashcode() {
-		Matrix33 m = new Matrix33(1.0, 2.0, 1.0,
+		var m = new Matrix33(1.0, 2.0, 1.0,
 				                 -3.0, 8.0, 2.0,
 				                  1.0, 5.0, -1.0);
 		
 		Assertions.assertTrue(m.equals(m));
 		
-		Matrix33 m2 = new Matrix33(m);
+		var m2 = new Matrix33(m);
 		
 		Assertions.assertNotSame(m, m2);
 		Assertions.assertTrue(m.equals(m2));
@@ -126,12 +126,12 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void copy() {
-		Matrix33 m1 = new Matrix33(0.0, 1.0, -1.0,
+		var m1 = new Matrix33(0.0, 1.0, -1.0,
 				                   2.0, -1.0, 3.0,
 				                   3.0, 2.5, 0.5);
 		
 		// make a copy
-		Matrix33 m2 = new Matrix33(m1);
+		var m2 = new Matrix33(m1);
 		// test the values
 		Assertions.assertEquals(m2.m00, m1.m00);
 		Assertions.assertEquals(m2.m01, m1.m01);
@@ -149,10 +149,10 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void add() {
-		Matrix33 m1 = new Matrix33(0.0, 2.0, 0.0,
+		var m1 = new Matrix33(0.0, 2.0, 0.0,
 				                   3.0, 1.0, 1.0,
 				                   2.0, 0.0, -1.0);
-		Matrix33 m2 = new Matrix33(1.0, 1.0, 3.0,
+		var m2 = new Matrix33(1.0, 1.0, 3.0,
 				                   0.0, 4.0, 1.0,
 				                   2.0, 2.0, 1.0);
 		m1.add(m2);
@@ -173,10 +173,10 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void sum() {
-		Matrix33 m1 = new Matrix33(0.0, 2.0, 0.0,
+		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
-		Matrix33 m2 = new Matrix33(1.0, 1.0, 3.0,
+		var m2 = new Matrix33(1.0, 1.0, 3.0,
 		                           0.0, 4.0, 1.0,
 		                           2.0, 2.0, 1.0);
 		Matrix33 m3 = m1.sum(m2);
@@ -199,10 +199,10 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void subtract() {
-		Matrix33 m1 = new Matrix33(0.0, 2.0, 0.0,
+		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
-		Matrix33 m2 = new Matrix33(1.0, 1.0, 3.0,
+		var m2 = new Matrix33(1.0, 1.0, 3.0,
 		                           0.0, 4.0, 1.0,
 		                           2.0, 2.0, 1.0);
 		m1.subtract(m2);
@@ -223,10 +223,10 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void difference() {
-		Matrix33 m1 = new Matrix33(0.0, 2.0, 0.0,
+		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
-		Matrix33 m2 = new Matrix33(1.0, 1.0, 3.0,
+		var m2 = new Matrix33(1.0, 1.0, 3.0,
 		                           0.0, 4.0, 1.0,
 		                           2.0, 2.0, 1.0);
 		Matrix33 m3 = m1.difference(m2);
@@ -249,10 +249,10 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void multiplyMatrix() {
-		Matrix33 m1 = new Matrix33(0.0, 2.0, 0.0,
+		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
-		Matrix33 m2 = new Matrix33(1.0, 1.0, 3.0,
+		var m2 = new Matrix33(1.0, 1.0, 3.0,
 		                           0.0, 4.0, 1.0,
 		                           2.0, 2.0, 1.0);
 		m1.multiply(m2);
@@ -272,10 +272,10 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void productMatrix() {
-		Matrix33 m1 = new Matrix33(0.0, 2.0, 0.0,
+		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
-		Matrix33 m2 = new Matrix33(1.0, 1.0, 3.0,
+		var m2 = new Matrix33(1.0, 1.0, 3.0,
 		                           0.0, 4.0, 1.0,
 		                           2.0, 2.0, 1.0);
 		Matrix33 m3 = m1.product(m2);
@@ -297,10 +297,10 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void multiplyVector() {
-		Matrix33 m1 = new Matrix33(0.0, 2.0, 0.0,
+		var m1 = new Matrix33(0.0, 2.0, 0.0,
 				                   3.0, 1.0, 1.0,
 				                   2.0, 0.0, -1.0);
-		Vector3 v1 = new Vector3(1.0, -1.0, 2.0);
+		var v1 = new Vector3(1.0, -1.0, 2.0);
 		
 		m1.multiply(v1);
 		Assertions.assertEquals(-2.0, v1.x);
@@ -313,10 +313,10 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void productVector() {
-		Matrix33 m1 = new Matrix33(0.0, 2.0, 0.0,
+		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
-		Vector3 v1 = new Vector3(1.0, -1.0, 2.0);
+		var v1 = new Vector3(1.0, -1.0, 2.0);
 		
 		Vector3 v2 = m1.product(v1);
 		Assertions.assertEquals(-2.0, v2.x);
@@ -331,10 +331,10 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void multiplyVectorT() {
-		Matrix33 m1 = new Matrix33(0.0, 2.0, 0.0,
+		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
-		Vector3 v1 = new Vector3(1.0, -1.0, 2.0);
+		var v1 = new Vector3(1.0, -1.0, 2.0);
 		
 		m1.multiplyT(v1);
 		Assertions.assertEquals( 1.0, v1.x);
@@ -347,10 +347,10 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void productVectorT() {
-		Matrix33 m1 = new Matrix33(0.0, 2.0, 0.0,
+		var m1 = new Matrix33(0.0, 2.0, 0.0,
                                    3.0, 1.0, 1.0,
                                    2.0, 0.0, -1.0);
-		Vector3 v1 = new Vector3(1.0, -1.0, 2.0);
+		var v1 = new Vector3(1.0, -1.0, 2.0);
 		
 		Vector3 v2 = m1.productT(v1);
 		Assertions.assertEquals( 1.0, v2.x);
@@ -365,7 +365,7 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void multiplyScalar() {
-		Matrix33 m1 = new Matrix33(0.0, 2.0, 0.0,
+		var m1 = new Matrix33(0.0, 2.0, 0.0,
                                    3.0, 1.0, 1.0,
                                    2.0, 0.0, -1.0);
 		m1.multiply(2.0);
@@ -385,7 +385,7 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void productScalar() {
-		Matrix33 m1 = new Matrix33(0.0, 2.0, 0.0,
+		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
 		Matrix33 m2 = m1.product(2.0);
@@ -407,7 +407,7 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void identity() {
-		Matrix33 m1 = new Matrix33(0.0, 2.0, 0.0,
+		var m1 = new Matrix33(0.0, 2.0, 0.0,
                                    3.0, 1.0, 1.0,
                                    2.0, 0.0, -1.0);
 		m1.identity();
@@ -427,7 +427,7 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void transpose() {
-		Matrix33 m1 = new Matrix33(0.0, 2.0, 0.0,
+		var m1 = new Matrix33(0.0, 2.0, 0.0,
                                    3.0, 1.0, 1.0,
                                    2.0, 0.0, -1.0);
 		m1.transpose();
@@ -447,7 +447,7 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void getTranspose() {
-		Matrix33 m1 = new Matrix33(0.0, 2.0, 0.0,
+		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
 		Matrix33 m2 = m1.getTranspose();
@@ -469,7 +469,7 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void determinant() {
-		Matrix33 m1 = new Matrix33(1.0, 0.0, 5.0,
+		var m1 = new Matrix33(1.0, 0.0, 5.0,
                                    2.0, 1.0, 6.0,
                                    3.0, 4.0, 0.0);
 		double det = m1.determinant();
@@ -481,7 +481,7 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void invert() {
-		Matrix33 m1 = new Matrix33(1.0, 0.0, 5.0,
+		var m1 = new Matrix33(1.0, 0.0, 5.0,
                                    2.0, 1.0, 6.0,
                                    3.0, 4.0, 0.0);
 		m1.invert();
@@ -502,7 +502,7 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void getInverse() {
-		Matrix33 m1 = new Matrix33(1.0, 0.0, 5.0,
+		var m1 = new Matrix33(1.0, 0.0, 5.0,
 		                           2.0, 1.0, 6.0,
 		                           3.0, 4.0, 0.0);
 		Matrix33 m2 = m1.getInverse();
@@ -525,10 +525,10 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void solve22() {
-		Matrix33 A = new Matrix33(3.0, -1.0, 0.0,
+		var A = new Matrix33(3.0, -1.0, 0.0,
                 			     -1.0, -1.0, 0.0,
                 			      0.0,  0.0, 0.0);
-		Vector2 b = new Vector2(2.0, 6.0);
+		var b = new Vector2(2.0, 6.0);
 		Vector2 x = A.solve22(b);
 		Assertions.assertEquals(-1.0, x.x);
 		Assertions.assertEquals(-5.0, x.y);
@@ -539,10 +539,10 @@ public class Matrix33Test {
 	 */
 	@Test
 	public void solve33() {
-		Matrix33 A = new Matrix33(1.0, -3.0, 3.0,
+		var A = new Matrix33(1.0, -3.0, 3.0,
                                   2.0, 3.0, -1.0,
                                   4.0, -3.0, -1.0);
-		Vector3 b = new Vector3(-4.0, 15.0, 19.0);
+		var b = new Vector3(-4.0, 15.0, 19.0);
 		Vector3 x = A.solve33(b);
 		//(5.0, 1.0, -2.0)
 		Assertions.assertEquals( 5.0, x.x);

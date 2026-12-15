@@ -43,13 +43,13 @@ public class AdaptiveDecimalTest {
 	 */
 	@Test
 	public void create() {
-		AdaptiveDecimal ed = new AdaptiveDecimal(2);
+		var ed = new AdaptiveDecimal(2);
 		Assertions.assertEquals(0, ed.size());
 		Assertions.assertEquals(2, ed.capacity());
 		
 		ed.append(1.0);
 		
-		AdaptiveDecimal ed2 = new AdaptiveDecimal(ed);
+		var ed2 = new AdaptiveDecimal(ed);
 		Assertions.assertEquals(1, ed.size());
 		Assertions.assertEquals(2, ed.capacity());
 		
@@ -78,7 +78,7 @@ public class AdaptiveDecimalTest {
 	 */
 	@Test
 	public void size() {
-		AdaptiveDecimal ed = new AdaptiveDecimal(2);
+		var ed = new AdaptiveDecimal(2);
 		Assertions.assertEquals(0, ed.size());
 		Assertions.assertEquals(2, ed.capacity());
 		
@@ -92,7 +92,7 @@ public class AdaptiveDecimalTest {
 	 */
 	@Test
 	public void append() {
-		AdaptiveDecimal ed = new AdaptiveDecimal(5);
+		var ed = new AdaptiveDecimal(5);
 		
 		ed.append(1.0);
 		Assertions.assertEquals(1, ed.size());
@@ -115,7 +115,7 @@ public class AdaptiveDecimalTest {
 	 */
 	@Test
 	public void copy() {
-		AdaptiveDecimal ed = new AdaptiveDecimal(2);
+		var ed = new AdaptiveDecimal(2);
 		ed.append(0.1).append(15.0);
 		
 		AdaptiveDecimal copy = ed.copy();
@@ -129,7 +129,7 @@ public class AdaptiveDecimalTest {
 		Assertions.assertEquals(0.1, ed.get(0));
 		Assertions.assertEquals(15.0, ed.get(1));
 		
-		AdaptiveDecimal copy2 = new AdaptiveDecimal(5);
+		var copy2 = new AdaptiveDecimal(5);
 		copy2.set(ed);
 		
 		Assertions.assertEquals(0.1, copy2.get(0));
@@ -148,7 +148,7 @@ public class AdaptiveDecimalTest {
 	 */
 	@Test
 	public void clear() {
-		AdaptiveDecimal ed = new AdaptiveDecimal(2);
+		var ed = new AdaptiveDecimal(2);
 		ed.append(0.1).append(15.0);
 		
 		Assertions.assertEquals(2, ed.size());
@@ -163,7 +163,7 @@ public class AdaptiveDecimalTest {
 	 */
 	@Test
 	public void removeZeros() {
-		AdaptiveDecimal ed = new AdaptiveDecimal(6);
+		var ed = new AdaptiveDecimal(6);
 		
 		ed.removeZeros();
 		Assertions.assertEquals(0, ed.size());
@@ -182,7 +182,7 @@ public class AdaptiveDecimalTest {
 	 */
 	@Test
 	public void negate() {
-		AdaptiveDecimal ed = new AdaptiveDecimal(5);
+		var ed = new AdaptiveDecimal(5);
 		
 		ed.negate();
 		
@@ -210,7 +210,7 @@ public class AdaptiveDecimalTest {
 	 */
 	@Test
 	public void getEstimation() {
-		AdaptiveDecimal ed = new AdaptiveDecimal(5);
+		var ed = new AdaptiveDecimal(5);
 		
 		Assertions.assertEquals(0.0, ed.getEstimation());
 		
@@ -235,13 +235,13 @@ public class AdaptiveDecimalTest {
 	 */
 	@Test
 	public void normalize() {
-		AdaptiveDecimal ed = new AdaptiveDecimal(2);
+		var ed = new AdaptiveDecimal(2);
 		Assertions.assertEquals(0, ed.size());
 		ed.normalize();
 		
 		Assertions.assertEquals(1, ed.size());
 		
-		AdaptiveDecimal ed2 = new AdaptiveDecimal(2);
+		var ed2 = new AdaptiveDecimal(2);
 		ed2.append(1.0).append(-4.0);
 		ed2.normalize();
 		
@@ -277,34 +277,34 @@ public class AdaptiveDecimalTest {
 	 */
 	@Test
 	public void checkInvariants() {
-		AdaptiveDecimal ed1 = new AdaptiveDecimal(3);
+		var ed1 = new AdaptiveDecimal(3);
 		ed1.append(1.0).append(0.0).append(0.2);
 		Assertions.assertFalse(ed1.checkInvariants());
 
-		AdaptiveDecimal ed2 = new AdaptiveDecimal(5);
+		var ed2 = new AdaptiveDecimal(5);
 		ed2.append(-1.0).append(0.0).append(0.0).append(0.2).append(0.0);
 		Assertions.assertFalse(ed2.checkInvariants());
 
-		AdaptiveDecimal ed3 = new AdaptiveDecimal(2);
+		var ed3 = new AdaptiveDecimal(2);
 		ed3.append(1.0e-2).append(1.0e2 + 1.0e-2);
 		Assertions.assertFalse(ed3.checkInvariants());
 
-		AdaptiveDecimal ed4 = new AdaptiveDecimal(5);
+		var ed4 = new AdaptiveDecimal(5);
 		ed4.append(-1.0 / 4.0).append(0.0).append(0.0).append(4.0 + 1.0 / 4.0).append(0.0);
 		Assertions.assertFalse(ed4.checkInvariants());
 		
-		AdaptiveDecimal ed5 = new AdaptiveDecimal(5);
+		var ed5 = new AdaptiveDecimal(5);
 		ed5.append(0.0).append(1.0 / 4.0).append(0.0).append(4.0 + 32.0).append(32.0 * 32.0);
 		Assertions.assertTrue(ed5.checkInvariants());
 		ed5.ensureInvariants();
 		
-		AdaptiveDecimal ed6 = new AdaptiveDecimal(3);
+		var ed6 = new AdaptiveDecimal(3);
 		ed6.append(0.0).append(0.0).append(0.0);
 		Assertions.assertTrue(ed6.checkInvariants());
 		ed5.ensureInvariants();
 		
 		// Constant seed so we always get the same sequence of randoms
-		Random random = new Random(SEED);
+		var random = new Random(SEED);
 		final int iterations = 10000;
 		
 		AdaptiveDecimal acc = AdaptiveDecimal.valueOf(0);
@@ -385,7 +385,7 @@ public class AdaptiveDecimalTest {
 	 */
 	@Test
 	public void testState() {
-		AdaptiveDecimal ed = new AdaptiveDecimal(2);
+		var ed = new AdaptiveDecimal(2);
 		ed.append(1.0).append(0.5);
 		Assertions.assertThrows(IllegalStateException.class, () -> ed.ensureInvariants());
 	}

@@ -75,7 +75,7 @@ public class HalfEllipseTest {
 	 */
 	@Test
 	public void createSuccess() {
-		HalfEllipse he = new HalfEllipse(1.0, 2.0);
+		var he = new HalfEllipse(1.0, 2.0);
 		
 		Assertions.assertEquals(2.0, he.getHeight());
 		Assertions.assertEquals(0.5, he.getHalfWidth());
@@ -89,9 +89,9 @@ public class HalfEllipseTest {
 	 */
 	@Test
 	public void contains() {
-		HalfEllipse e = new HalfEllipse(2.0, 0.5);
-		Transform t = new Transform();
-		Vector2 p = new Vector2(0.75, 0.35);
+		var e = new HalfEllipse(2.0, 0.5);
+		var t = new Transform();
+		var p = new Vector2(0.75, 0.35);
 		
 		// shouldn't be in
 		Assertions.assertTrue(!e.contains(p, t));
@@ -139,10 +139,10 @@ public class HalfEllipseTest {
 	 */
 	@Test
 	public void project() {
-		HalfEllipse e = new HalfEllipse(2.0, 0.5);
-		Transform t = new Transform();
-		Vector2 x = new Vector2(1.0, 0.0);
-		Vector2 y = new Vector2(0.0, 1.0);
+		var e = new HalfEllipse(2.0, 0.5);
+		var t = new Transform();
+		var x = new Vector2(1.0, 0.0);
+		var y = new Vector2(0.0, 1.0);
 		
 		// try some translation
 		t.translate(1.0, 0.5);
@@ -182,10 +182,10 @@ public class HalfEllipseTest {
 	 */
 	@Test
 	public void getFarthest() {
-		HalfEllipse e = new HalfEllipse(2.0, 0.5);
-		Transform t = new Transform();
-		Vector2 x = new Vector2(1.0, 0.0);
-		Vector2 y = new Vector2(0.0, -1.0);
+		var e = new HalfEllipse(2.0, 0.5);
+		var t = new Transform();
+		var x = new Vector2(1.0, 0.0);
+		var y = new Vector2(0.0, -1.0);
 		
 		// try some translation
 		t.translate(1.0, 0.5);
@@ -221,7 +221,7 @@ public class HalfEllipseTest {
 	 */
 	@Test
 	public void getAxes() {
-		HalfEllipse e = new HalfEllipse(1.0, 0.5);
+		var e = new HalfEllipse(1.0, 0.5);
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> e.getAxes(new Vector2[] { new Vector2() }, IDENTITY));
 	}
 	
@@ -230,7 +230,7 @@ public class HalfEllipseTest {
 	 */
 	@Test
 	public void getFoci() {
-		HalfEllipse e = new HalfEllipse(1.0, 0.5);
+		var e = new HalfEllipse(1.0, 0.5);
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> e.getFoci(IDENTITY));
 	}
 	
@@ -239,7 +239,7 @@ public class HalfEllipseTest {
 	 */
 	@Test
 	public void rotate() {
-		HalfEllipse e = new HalfEllipse(1.0, 0.25);
+		var e = new HalfEllipse(1.0, 0.25);
 		
 		// rotate about center
 		e.translate(1.0, 1.0);
@@ -271,7 +271,7 @@ public class HalfEllipseTest {
 	 */
 	@Test
 	public void translate() {
-		HalfEllipse e = new HalfEllipse(1.0, 0.25);
+		var e = new HalfEllipse(1.0, 0.25);
 		
 		e.translate(1.0, -0.5);
 		
@@ -284,7 +284,7 @@ public class HalfEllipseTest {
 	 */
 	@Test
 	public void createAABB() {
-		HalfEllipse e = new HalfEllipse(1.0, 0.25);
+		var e = new HalfEllipse(1.0, 0.25);
 		
 		// using an identity transform
 		AABB aabb = e.createAABB(IDENTITY);
@@ -301,7 +301,7 @@ public class HalfEllipseTest {
 		Assertions.assertEquals(aabb.getMaxY(), aabb2.getMaxY());
 		
 		// test using a rotation and translation matrix
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.rotate(Math.toRadians(30.0));
 		tx.translate(1.0, 2.0);
 		
@@ -353,7 +353,7 @@ public class HalfEllipseTest {
 	 */
 	@Test
 	public void createMass() {
-		HalfEllipse he = new HalfEllipse(1.0, 0.5);
+		var he = new HalfEllipse(1.0, 0.5);
 		Mass mass = he.createMass(1.0);
 		
 		Assertions.assertEquals(0.392, mass.getMass(), 1e-3);
@@ -379,7 +379,7 @@ public class HalfEllipseTest {
 	 */
 	@Test
 	public void getArea() {
-		HalfEllipse he = new HalfEllipse(1.0, 0.5);
+		var he = new HalfEllipse(1.0, 0.5);
 		Assertions.assertEquals(0.392, he.getArea(), 1e-3);
 	}
 
@@ -388,7 +388,7 @@ public class HalfEllipseTest {
 	 */
 	@Test
 	public void getRadius() {
-		HalfEllipse he = new HalfEllipse(1.0, 0.5);
+		var he = new HalfEllipse(1.0, 0.5);
 		
 		Assertions.assertEquals(0.543, he.getRadius(), 1e-3);
 		
@@ -422,7 +422,7 @@ public class HalfEllipseTest {
 	 */
 	@Test
 	public void getRadiusAboveXAxisBelowEvolute() {
-		HalfEllipse he = new HalfEllipse(4.0, 4.0);
+		var he = new HalfEllipse(4.0, 4.0);
 		double x = 1;
 		double y = 0.25;
 		double d = he.getRadius(new Vector2(x, y));
@@ -435,7 +435,7 @@ public class HalfEllipseTest {
 	 */
 	@Test
 	public void copy() {
-		HalfEllipse he = new HalfEllipse(1.0, 1.0);
+		var he = new HalfEllipse(1.0, 1.0);
 		he.setUserData(new Object());
 		HalfEllipse copy = he.copy();
 		

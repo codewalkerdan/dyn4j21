@@ -125,11 +125,11 @@ public class AbstractCollisionItemTest {
 	 */
 	@Test
 	public void mapTest() {
-		HashMap<CollisionItem<TestCollisionBody, Fixture>, Object> map = new HashMap<>();
+		var map = new HashMap<CollisionItem<TestCollisionBody, Fixture>, Object>();
 		
-		Object o1 = new Object();
-		Object o2 = new Object();
-		Object o3 = new Object();
+		var o1 = new Object();
+		var o2 = new Object();
+		var o3 = new Object();
 		
 		map.put(this.item1a, o1);
 		map.put(this.item1b, o2);

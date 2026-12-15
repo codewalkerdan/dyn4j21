@@ -494,7 +494,7 @@ class AdaptiveDecimal implements Copyable<AdaptiveDecimal> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder(this.size * 10);
+		var sb = new StringBuilder(this.size * 10);
 		sb.append('[');
 		
 		for (int i = 0; i < this.size; i++) {

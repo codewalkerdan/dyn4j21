@@ -74,7 +74,7 @@ public class TestCollisionBody extends AbstractCollisionBody<Fixture> implements
 	 */
 	@Override
 	public Fixture addFixture(Convex convex) {
-		Fixture bf = new Fixture(convex);
+		var bf = new Fixture(convex);
 		super.addFixture(bf);
 		return bf;
 	}

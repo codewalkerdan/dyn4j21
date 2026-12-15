@@ -46,12 +46,12 @@ public class MinkowskiSumTest {
 	public void createSuccess() {
 		Convex c1 = Geometry.createCircle(1);
 		Convex c2 = Geometry.createCircle(1);
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		tx2.translate(1.0, 0.0);
 		
-		MinkowskiSum sum = new MinkowskiSum(c1, tx1, c2, tx2);
+		var sum = new MinkowskiSum(c1, tx1, c2, tx2);
 		
 		Assertions.assertEquals(c1, sum.getConvex1());
 		Assertions.assertEquals(tx1, sum.getTransform1());
@@ -66,10 +66,10 @@ public class MinkowskiSumTest {
 	public void tostring() {
 		Convex c1 = Geometry.createCircle(1);
 		Convex c2 = Geometry.createCircle(1);
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
-		MinkowskiSum sum = new MinkowskiSum(c1, tx1, c2, tx2);
+		var sum = new MinkowskiSum(c1, tx1, c2, tx2);
 		
 		Assertions.assertNotNull(sum.toString());
 	}
@@ -81,12 +81,12 @@ public class MinkowskiSumTest {
 	public void getSupportPoint() {
 		Convex c1 = Geometry.createCircle(1);
 		Convex c2 = Geometry.createCircle(1);
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		tx2.translate(1.0, 0.0);
 		
-		MinkowskiSum sum = new MinkowskiSum(c1, tx1, c2, tx2);
+		var sum = new MinkowskiSum(c1, tx1, c2, tx2);
 		
 		Vector2 p = sum.getSupportPoint(new Vector2(0.0, 1.0));
 		Assertions.assertEquals(-1.000, p.x, 1e-3);
@@ -112,12 +112,12 @@ public class MinkowskiSumTest {
 	public void getSupportPoints() {
 		Convex c1 = Geometry.createCircle(1);
 		Convex c2 = Geometry.createCircle(1);
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		tx2.translate(1.0, 0.0);
 		
-		MinkowskiSum sum = new MinkowskiSum(c1, tx1, c2, tx2);
+		var sum = new MinkowskiSum(c1, tx1, c2, tx2);
 		
 		MinkowskiSumPoint p = sum.getSupportPoints(new Vector2(0.0, 1.0));
 		Assertions.assertEquals(-1.000, p.point.x, 1e-3);

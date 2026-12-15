@@ -77,7 +77,7 @@ public class FallbackNarrowphaseDetectorTest {
 		NarrowphaseDetector np1 = new Sat();
 		NarrowphaseDetector np2 = new Gjk();
 		List<FallbackCondition> conditions = new ArrayList<>();
-		FallbackNarrowphaseDetector nd = new FallbackNarrowphaseDetector(np1, np2, conditions);
+		var nd = new FallbackNarrowphaseDetector(np1, np2, conditions);
 		
 		Assertions.assertEquals(np1, nd.getPrimaryNarrowphaseDetector());
 		Assertions.assertEquals(np2, nd.getFallbackNarrowphaseDetector());
@@ -105,7 +105,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 */
 	@Test
 	public void noConditions() {
-		FallbackNarrowphaseDetector detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
+		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		// try all combos
 		for (int i = 0; i < TYPES.length; i++) {
 			for (int j = i; j < TYPES.length; j++) {
@@ -121,7 +121,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 */
 	@Test
 	public void addRemoveCondition() {
-		FallbackNarrowphaseDetector detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
+		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		FallbackCondition condition = new SingleTypedFallbackCondition(Capsule.class);
 		detector.addCondition(condition);
 		Assertions.assertTrue(detector.containsCondition(condition));
@@ -143,7 +143,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 */
 	@Test
 	public void singleTypedCondition() {
-		FallbackNarrowphaseDetector detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
+		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		detector.addCondition(new SingleTypedFallbackCondition(Ellipse.class));
 		// try all combos
 		for (int i = 0; i < TYPES.length; i++) {
@@ -165,7 +165,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 */
 	@Test
 	public void singleTypedConditionStrict() {
-		FallbackNarrowphaseDetector detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
+		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		// try strict mode
 		detector.addCondition(new SingleTypedFallbackCondition(Polygon.class, true));
 		// try all combos
@@ -189,7 +189,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 */
 	@Test
 	public void singleTypedConditionOrder() {
-		FallbackNarrowphaseDetector detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
+		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		// try strict mode
 		FallbackCondition c1 = new SingleTypedFallbackCondition(Polygon.class, 1, true);
 		FallbackCondition c2 = new SingleTypedFallbackCondition(Rectangle.class, 0, true);
@@ -221,7 +221,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 */
 	@Test
 	public void pairwiseTypedCondition() {
-		FallbackNarrowphaseDetector detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
+		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		detector.addCondition(new PairwiseTypedFallbackCondition(Ellipse.class, Ellipse.class));
 		// try all combos
 		for (int i = 0; i < TYPES.length; i++) {
@@ -243,7 +243,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 */
 	@Test
 	public void pairwiseTypedConditionStrict() {
-		FallbackNarrowphaseDetector detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
+		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		detector.addCondition(new PairwiseTypedFallbackCondition(Polygon.class, Ellipse.class, true));
 		// try all combos
 		for (int i = 0; i < TYPES.length; i++) {
@@ -266,7 +266,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 */
 	@Test
 	public void pairwiseTypedConditionStrictOne() {
-		FallbackNarrowphaseDetector detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
+		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		// must be Polygon vs Polygon or subclass or Polygon or subclass vs Polygon
 		detector.addCondition(new PairwiseTypedFallbackCondition(Polygon.class, true, Polygon.class, false));
 		// try all combos
@@ -290,14 +290,14 @@ public class FallbackNarrowphaseDetectorTest {
 	 */
 	@Test
 	public void detect() {
-		FallbackNarrowphaseDetector detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
+		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		detector.addCondition(new SingleTypedFallbackCondition(Ellipse.class));
 		detector.addCondition(new SingleTypedFallbackCondition(HalfEllipse.class));
 		
 		Ellipse e = Geometry.createEllipse(1, 0.4);
 		HalfEllipse he = Geometry.createHalfEllipse(1, 0.5);
 		Rectangle r = Geometry.createSquare(1);
-		Transform tx = new Transform();
+		var tx = new Transform();
 		
 		// the detect method should throw an exception if the fallback condition doesn't
 		// execute appropriately because SAT doesn't support Ellipse or HalfEllipse
@@ -306,7 +306,7 @@ public class FallbackNarrowphaseDetectorTest {
 		Assertions.assertTrue(detector.detect(he, tx, r, tx));
 		Assertions.assertTrue(detector.detect(r, tx, he, tx));
 		
-		Penetration p = new Penetration();
+		var p = new Penetration();
 		Assertions.assertTrue(detector.detect(e, tx, r, tx, p));
 		Assertions.assertTrue(detector.detect(r, tx, e, tx, p));
 		Assertions.assertTrue(detector.detect(he, tx, r, tx, p));

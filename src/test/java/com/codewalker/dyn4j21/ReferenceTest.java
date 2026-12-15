@@ -59,14 +59,14 @@ public class ReferenceTest {
 	 */
 	@Test
 	public void testEquals() {
-		Reference<Integer> test = new Reference<>(5);
+		var test = new Reference<Integer>(5);
 		Assertions.assertEquals(new Reference<>(), new Reference<>());
 		Assertions.assertEquals(new Reference<>(5), new Reference<>(5));
 		Assertions.assertEquals(test, new Reference<>(5));
 		Assertions.assertEquals(test, test);
 		
-		Object obj = new Object();
-		Reference<Object> test2 = new Reference<>(obj);
+		var obj = new Object();
+		var test2 = new Reference<Object>(obj);
 		Assertions.assertEquals(new Reference<>(), new Reference<>());
 		Assertions.assertEquals(new Reference<>(obj), new Reference<>(obj));
 		Assertions.assertEquals(test2, new Reference<>(obj));
@@ -84,14 +84,14 @@ public class ReferenceTest {
 	 */
 	@Test
 	public void testHashcode() {
-		Reference<Integer> test = new Reference<>(5);
+		var test = new Reference<Integer>(5);
 		Assertions.assertEquals(new Reference<>().hashCode(), new Reference<>().hashCode());
 		Assertions.assertEquals(new Reference<>(5).hashCode(), new Reference<>(5).hashCode());
 		Assertions.assertEquals(test.hashCode(), new Reference<>(5).hashCode());
 		Assertions.assertEquals(test.hashCode(), test.hashCode());
 		
-		Object obj = new Object();
-		Reference<Object> test2 = new Reference<>(obj);
+		var obj = new Object();
+		var test2 = new Reference<Object>(obj);
 		Assertions.assertEquals(new Reference<>().hashCode(), new Reference<>().hashCode());
 		Assertions.assertEquals(new Reference<>(obj).hashCode(), new Reference<>(obj).hashCode());
 		Assertions.assertEquals(test2.hashCode(), new Reference<>(obj).hashCode());

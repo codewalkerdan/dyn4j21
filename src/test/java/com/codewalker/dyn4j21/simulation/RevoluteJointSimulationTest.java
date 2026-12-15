@@ -47,11 +47,11 @@ public class RevoluteJointSimulationTest {
 	 */
 	@Test
 	public void noLimitsNoMotor() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -59,7 +59,7 @@ public class RevoluteJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -68,7 +68,7 @@ public class RevoluteJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(g, b, b.getWorldCenter());
+		var rj = new RevoluteJoint<Body>(g, b, b.getWorldCenter());
 		w.addJoint(rj);
 
 		double invdt = w.getTimeStep().getInverseDeltaTime();
@@ -119,14 +119,14 @@ public class RevoluteJointSimulationTest {
 	 */
 	@Test
 	public void limits() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		w.getSettings().setAngularTolerance(0.0);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -134,7 +134,7 @@ public class RevoluteJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -143,7 +143,7 @@ public class RevoluteJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(g, b, b.getWorldCenter());
+		var rj = new RevoluteJoint<Body>(g, b, b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		rj.setLimitsEnabled(-Math.toRadians(30), Math.toRadians(30));
@@ -193,14 +193,14 @@ public class RevoluteJointSimulationTest {
 	 */
 	@Test
 	public void motorWithAndWithoutLimits() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		w.getSettings().setAngularTolerance(0.0);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -208,7 +208,7 @@ public class RevoluteJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -217,7 +217,7 @@ public class RevoluteJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(g, b, b.getWorldCenter());
+		var rj = new RevoluteJoint<Body>(g, b, b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		rj.setMaximumMotorTorque(1000);

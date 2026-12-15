@@ -40,7 +40,7 @@ public class TorqueTest {
 	 */
 	@Test
 	public void createSuccess() {
-		Torque t = new Torque();
+		var t = new Torque();
 		t = new Torque(0.2);
 		Assertions.assertEquals(0.2, t.torque);
 		Assertions.assertEquals(0.2, t.getTorque());
@@ -49,7 +49,7 @@ public class TorqueTest {
 		Assertions.assertEquals(-3.5, t.torque);
 		Assertions.assertEquals(-3.5, t.getTorque());
 		
-		Torque t2 = new Torque(t);
+		var t2 = new Torque(t);
 		Assertions.assertEquals(-3.5, t2.torque);
 		Assertions.assertEquals(-3.5, t.getTorque());
 	}
@@ -59,12 +59,12 @@ public class TorqueTest {
 	 */
 	@Test
 	public void setSuccess() {
-		Torque t = new Torque();
+		var t = new Torque();
 		t.set(0.32);
 		Assertions.assertEquals(0.32, t.torque);
 		Assertions.assertEquals(0.32, t.getTorque());
 		
-		Torque t2 = new Torque(3.42);
+		var t2 = new Torque(3.42);
 		t.set(t2);
 		Assertions.assertEquals(3.42, t.torque);
 		Assertions.assertEquals(3.42, t.getTorque());
@@ -83,7 +83,7 @@ public class TorqueTest {
 	 */
 	@Test
 	public void setNullTorque() {
-		Torque t = new Torque();
+		var t = new Torque();
 		Assertions.assertThrows(NullPointerException.class, () -> t.set(null));
 	}
 
@@ -92,7 +92,7 @@ public class TorqueTest {
 	 */
 	@Test
 	public void tostring() {
-		Torque t = new Torque();
+		var t = new Torque();
 		Assertions.assertNotNull(t.toString());
 		
 		t.set(0.32);
@@ -104,7 +104,7 @@ public class TorqueTest {
 	 */
 	@Test
 	public void isComplete() {
-		Torque t = new Torque();
+		var t = new Torque();
 		
 		// by default it should be true
 		Assertions.assertTrue(t.isComplete(0.0));
@@ -115,7 +115,7 @@ public class TorqueTest {
 	 */
 	@Test
 	public void copy() {
-		Torque to = new Torque(5);
+		var to = new Torque(5);
 		Torque tc = to.copy();
 		
 		Assertions.assertNotSame(to, tc);

@@ -99,7 +99,7 @@ public class ContactConstraintTest {
 	 */
 	@Test
 	public void create() {
-		ContactConstraint<Body> cc = new ContactConstraint<>(this.cp);
+		var cc = new ContactConstraint<Body>(this.cp);
 		
 		// test initialization state
 		Assertions.assertNotNull(cc.contacts);
@@ -159,19 +159,19 @@ public class ContactConstraintTest {
 	 */
 	@Test
 	public void update() {
-		ContactConstraint<Body> cc = new ContactConstraint<>(this.cp);
-		Settings s = new Settings();
+		var cc = new ContactConstraint<Body>(this.cp);
+		var s = new Settings();
 		
-		Manifold m = new Manifold();
+		var m = new Manifold();
 		m.setNormal(new Vector2(1.0, 1.0));
-		ManifoldPoint mp0 = new ManifoldPoint(ManifoldPointId.DISTANCE);
+		var mp0 = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		mp0.setDepth(1.0);
 		mp0.setPoint(new Vector2(2.0, 2.0));
 		m.getPoints().add(mp0);
 		
 		// test begin
 		
-		ManifoldPoint mp1 = new ManifoldPoint(new IndexedManifoldPointId(0, 0, 0));
+		var mp1 = new ManifoldPoint(new IndexedManifoldPointId(0, 0, 0));
 		mp1.setDepth(2.0);
 		mp1.setPoint(new Vector2(2.0, 3.0));
 		m.getPoints().add(mp1);
@@ -238,7 +238,7 @@ public class ContactConstraintTest {
 		m.getPoints().get(0).getPoint().x = 2.0001;
 		m.getPoints().get(1).getPoint().x = 2.0001;
 		
-		ManifoldPoint mp2 = new ManifoldPoint(new IndexedManifoldPointId(0, 0, 1));
+		var mp2 = new ManifoldPoint(new IndexedManifoldPointId(0, 0, 1));
 		mp2.setDepth(2.0);
 		mp2.setPoint(new Vector2(2.0, 3.0));
 		m.getPoints().add(0, mp2);
@@ -372,7 +372,7 @@ public class ContactConstraintTest {
 	 */
 	@Test
 	public void getSetEnabled() {
-		ContactConstraint<Body> cc = new ContactConstraint<>(this.cp);
+		var cc = new ContactConstraint<Body>(this.cp);
 		
 		cc.setEnabled(true);
 		Assertions.assertTrue(cc.isEnabled());
@@ -389,7 +389,7 @@ public class ContactConstraintTest {
 	 */
 	@Test
 	public void getSetTangentSpeed() {
-		ContactConstraint<Body> cc = new ContactConstraint<>(this.cp);
+		var cc = new ContactConstraint<Body>(this.cp);
 		
 		cc.setTangentSpeed(0.5);
 		Assertions.assertEquals(0.5, cc.getTangentSpeed());
@@ -409,19 +409,19 @@ public class ContactConstraintTest {
 	 */
 	@Test
 	public void tostring() {
-		ContactConstraint<Body> cc = new ContactConstraint<>(this.cp);
-		Settings s = new Settings();
+		var cc = new ContactConstraint<Body>(this.cp);
+		var s = new Settings();
 		
-		Manifold m = new Manifold();
+		var m = new Manifold();
 		m.setNormal(new Vector2(1.0, 1.0));
-		ManifoldPoint mp0 = new ManifoldPoint(ManifoldPointId.DISTANCE);
+		var mp0 = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		mp0.setDepth(1.0);
 		mp0.setPoint(new Vector2(2.0, 2.0));
 		m.getPoints().add(mp0);
 		
 		Assertions.assertNotNull(cc.toString());
 		
-		ManifoldPoint mp1 = new ManifoldPoint(ManifoldPointId.DISTANCE);
+		var mp1 = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		mp1.setDepth(2.0);
 		mp1.setPoint(new Vector2(3.0, 2.0));
 		m.getPoints().add(mp1);
@@ -435,18 +435,18 @@ public class ContactConstraintTest {
 	 */
 	@Test
 	public void shift() {
-		ContactConstraint<Body> cc = new ContactConstraint<>(this.cp);
-		Settings s = new Settings();
+		var cc = new ContactConstraint<Body>(this.cp);
+		var s = new Settings();
 		
-		Manifold m = new Manifold();
+		var m = new Manifold();
 		m.setNormal(new Vector2(1.0, 1.0));
 		
-		ManifoldPoint mp0 = new ManifoldPoint(ManifoldPointId.DISTANCE);
+		var mp0 = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		mp0.setDepth(1.0);
 		mp0.setPoint(new Vector2(2.0, 2.0));
 		m.getPoints().add(mp0);
 
-		ManifoldPoint mp1 = new ManifoldPoint(ManifoldPointId.DISTANCE);
+		var mp1 = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		mp1.setDepth(2.0);
 		mp1.setPoint(new Vector2(3.0, 2.0));
 		m.getPoints().add(mp1);

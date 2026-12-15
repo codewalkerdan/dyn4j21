@@ -560,7 +560,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	public V getCollisionData(T body1, E fixture1, T body2, E fixture2) {
 		if (body1 == null || body2 == null || fixture1 == null || fixture2 == null) return null;
 		
-		CollisionItemAdapter<T, E> item = new CollisionItemAdapter<>();
+		var item = new CollisionItemAdapter<T, E>();
 		
 		// makes sure the body and fixture are still part of this world
 		item.set(body1, fixture1);
@@ -687,7 +687,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 		this.broadphaseDetector.update();
 		
 		// update all AABBs in the broadphase
-		CollisionItemAdapter<T, E> bAdapter = new CollisionItemAdapter<>();
+		var bAdapter = new CollisionItemAdapter<T, E>();
 		for (int i = 0; i < bSize; i++) {
 			T body = this.bodies.get(i);
 			Transform tx = body.getTransform();
@@ -945,7 +945,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 		
 		// create a raycast result
 		RaycastResult<T, E> result = null;
-		Raycast raycast = new Raycast();
+		var raycast = new Raycast();
 
 		// filter using the broadphase first
 		Iterator<CollisionItem<T, E>> iterator = this.broadphaseDetector.raycastIterator(ray, maxLength);
@@ -999,7 +999,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 		Transform transform = body.getTransform();
 		
 		// create a raycast object to store the result
-		Raycast raycast = new Raycast();
+		var raycast = new Raycast();
 		RaycastResult<T, E> result = null;
 		
 		// loop over the fixtures finding the closest one
@@ -1042,7 +1042,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	public ConvexCastResult<T, E> convexCastClosest(Convex convex, Transform transform, Vector2 deltaPosition, double deltaAngle, T body, DetectFilter<T, E> filter) {
 		ConvexCastResult<T, E> result = null;
 		
-		final Vector2 dp2 = new Vector2();
+		final var dp2 = new Vector2();
 		double t2 = 1.0;
 
 		// find the minimum time of impact for the given convex
@@ -1061,7 +1061,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 			
 			// get the time of impact
 			Convex c = fixture.getShape();
-			TimeOfImpact toi = new TimeOfImpact();
+			var toi = new TimeOfImpact();
 			// we pass the zero vector and 0 for the change in position and angle for the body
 			// since we assume that it is not moving since this is a static test
 			if (this.timeOfImpactDetector.getTimeOfImpact(convex, transform, deltaPosition, deltaAngle, c, bodyTransform, dp2, 0.0, 0.0, t2, toi)) {
@@ -1105,19 +1105,19 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 		// compute a conservative AABB for the motion of the convex
 		double radius = convex.getRadius();
 		Vector2 startWorldCenter = transform.getTransformed(convex.getCenter());
-		AABB startAABB = new AABB(startWorldCenter, radius);
+		var startAABB = new AABB(startWorldCenter, radius);
 		
 		// linearlly interpolate to get the final transform given the
 		// change in position and angle
 		Transform finalTransform = transform.lerped(deltaPosition, deltaAngle, 1.0);
 		// get the end AABB
 		Vector2 endWorldCenter = finalTransform.getTransformed(convex.getCenter());
-		AABB endAABB = new AABB(endWorldCenter, radius);
+		var endAABB = new AABB(endWorldCenter, radius);
 		// union the AABBs to get the swept AABB
 		AABB aabb = startAABB.getUnion(endAABB);
 		
 		ConvexCastResult<T, E> min = null;
-		final Vector2 dp2 = new Vector2();
+		final var dp2 = new Vector2();
 		double t2 = 1.0;
 		
 		// use the broadphase to filter first
@@ -1138,7 +1138,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 			
 			// get the time of impact
 			Convex fixtureShape = fixture.getShape();
-			TimeOfImpact timeOfImpact = new TimeOfImpact();
+			var timeOfImpact = new TimeOfImpact();
 			// we pass the zero vector and 0 for the change in position and angle for the body
 			// since we assume that it is not moving since this is a static test
 			if (this.timeOfImpactDetector.getTimeOfImpact(
@@ -1922,14 +1922,14 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 			// compute a conservative AABB for the motion of the convex
 			double radius = convex.getRadius();
 			Vector2 startWorldCenter = transform.getTransformed(convex.getCenter());
-			AABB startAABB = new AABB(startWorldCenter, radius);
+			var startAABB = new AABB(startWorldCenter, radius);
 			
 			// linearlly interpolate to get the final transform given the
 			// change in position and angle
 			Transform finalTransform = transform.lerped(deltaPosition, deltaAngle, 1.0);
 			// get the end AABB
 			Vector2 endWorldCenter = finalTransform.getTransformed(convex.getCenter());
-			AABB endAABB = new AABB(endWorldCenter, radius);
+			var endAABB = new AABB(endWorldCenter, radius);
 			// union the AABBs to get the swept AABB
 			this.aabb = startAABB.getUnion(endAABB);
 			
@@ -1974,7 +1974,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 		 * @return boolean
 		 */
 		private boolean findNext() {
-			final Vector2 dp2 = new Vector2();
+			final var dp2 = new Vector2();
 			
 			// loop over the potential collisions
 			while (this.iterator.hasNext()) {

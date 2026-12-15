@@ -91,7 +91,7 @@ public class Manifold implements Shiftable, Copyable<Manifold> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Manifold[Normal=").append(this.normal);
 		sb.append("|Points={");
 		int size = this.points.size();

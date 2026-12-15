@@ -41,29 +41,29 @@ public class Vector2Test {
 	 */
 	@Test
 	public void create() {
-		Vector2 v1 = new Vector2();
+		var v1 = new Vector2();
 		// should default to zero
 		Assertions.assertEquals(0.0, v1.x);
 		Assertions.assertEquals(0.0, v1.y);
 		
-		Vector2 v2 = new Vector2(1.0, 2.0);
+		var v2 = new Vector2(1.0, 2.0);
 		Assertions.assertEquals(1.0, v2.x);
 		Assertions.assertEquals(2.0, v2.y);
 		
-		Vector2 v3 = new Vector2(v2);
+		var v3 = new Vector2(v2);
 		Assertions.assertFalse(v3 == v2);
 		Assertions.assertEquals(1.0, v3.x);
 		Assertions.assertEquals(2.0, v3.y);
 		
-		Vector2 v4 = new Vector2(0.0, 1.0, 2.0, 3.0);
+		var v4 = new Vector2(0.0, 1.0, 2.0, 3.0);
 		Assertions.assertEquals(2.0, v4.x);
 		Assertions.assertEquals(2.0, v4.y);
 		
-		Vector2 v5 = new Vector2(v2, v1);
+		var v5 = new Vector2(v2, v1);
 		Assertions.assertEquals(-1.0, v5.x);
 		Assertions.assertEquals(-2.0, v5.y);
 		
-		Vector2 v7 = new Vector2(Math.toRadians(30.0));
+		var v7 = new Vector2(Math.toRadians(30.0));
 		Assertions.assertEquals(1.000, v7.getMagnitude(), 1.0E-4);
 		Assertions.assertEquals(30.000, Math.toDegrees(v7.getDirection()), 1.0E-4);
 		
@@ -77,7 +77,7 @@ public class Vector2Test {
 	 */
 	@Test
 	public void copy() {
-		Vector2 v = new Vector2(1.0, 3.0);
+		var v = new Vector2(1.0, 3.0);
 		Vector2 vc = v.copy();
 		
 		Assertions.assertFalse(v == vc);
@@ -90,7 +90,7 @@ public class Vector2Test {
 	 */
 	@Test
 	public void distance() {
-		Vector2 v = new Vector2();
+		var v = new Vector2();
 		
 		Assertions.assertEquals(4.000, v.distanceSquared(2.0, 0.0), 1.0e-3);
 		Assertions.assertEquals(5.000, v.distanceSquared(2.0, -1.0), 1.0e-3);
@@ -109,7 +109,7 @@ public class Vector2Test {
 	 */
 	@Test
 	public void distanceBugInVersions_1_1_0_to_3_1_7() {
-		Vector2 v = new Vector2(1.0, 2.0);
+		var v = new Vector2(1.0, 2.0);
 		Assertions.assertEquals(2.236, v.getMagnitude(), 1.0e-3);
 		Assertions.assertEquals(2.236, v.distance(2.0, 0.0), 1.0e-3);
 		Assertions.assertEquals(0.000, v.distance(1.0, 2.0), 1.0e-3);
@@ -122,8 +122,8 @@ public class Vector2Test {
 	 */
 	@Test
 	public void tripleProduct() {
-		Vector2 v1 = new Vector2(1.0, 1.0);
-		Vector2 v2 = new Vector2(1.0, -1.0);
+		var v1 = new Vector2(1.0, 1.0);
+		var v2 = new Vector2(1.0, -1.0);
 		
 		Vector2 r = Vector2.tripleProduct(v1, v2, v2);
 		
@@ -137,7 +137,7 @@ public class Vector2Test {
 	 */
 	@Test
 	public void equals() {
-		Vector2 v = new Vector2(1.0, 2.0);
+		var v = new Vector2(1.0, 2.0);
 		
 		Assertions.assertTrue(v.equals(v));
 		Assertions.assertTrue(v.equals(v.copy()));
@@ -157,9 +157,9 @@ public class Vector2Test {
 	 */
 	@Test
 	public void set() {
-		Vector2 v = new Vector2();
+		var v = new Vector2();
 		
-		Vector2 v2 = new Vector2(1.0, -3.0);
+		var v2 = new Vector2(1.0, -3.0);
 		v.set(v2);
 		
 		Assertions.assertFalse(v == v2);
@@ -195,7 +195,7 @@ public class Vector2Test {
 	 */
 	@Test
 	public void get() {
-		Vector2 v = new Vector2(3.0, 4.0);
+		var v = new Vector2(3.0, 4.0);
 		
 		Vector2 x = v.getXComponent();
 		Vector2 y = v.getYComponent();
@@ -209,7 +209,7 @@ public class Vector2Test {
 		Assertions.assertEquals(25.000, v.getMagnitudeSquared(), 1.0e-3);
 		Assertions.assertEquals(53.130, Math.toDegrees(v.getDirection()), 1.0e-3);
 		
-		Vector2 v2 = new Vector2(-4.0, 3.0);
+		var v2 = new Vector2(-4.0, 3.0);
 		Assertions.assertEquals(90.000, Math.toDegrees(v.getAngleBetween(v2)), 1.0e-3);
 		
 		v2 = v.getLeftHandOrthogonalVector();
@@ -234,8 +234,8 @@ public class Vector2Test {
 	 */
 	@Test
 	public void add() {
-		Vector2 v1 = new Vector2(1.0, 2.0);
-		Vector2 v2 = new Vector2(-2.0, 1.0);
+		var v1 = new Vector2(1.0, 2.0);
+		var v2 = new Vector2(-2.0, 1.0);
 		
 		Vector2 v3 = v1.sum(v2);
 		Assertions.assertEquals(-1.0, v3.x);
@@ -259,8 +259,8 @@ public class Vector2Test {
 	 */
 	@Test
 	public void subtract() {
-		Vector2 v1 = new Vector2(1.0, 2.0);
-		Vector2 v2 = new Vector2(-2.0, 1.0);
+		var v1 = new Vector2(1.0, 2.0);
+		var v2 = new Vector2(-2.0, 1.0);
 		
 		Vector2 v3 = v1.difference(v2);
 		Assertions.assertEquals( 3.0, v3.x);
@@ -284,8 +284,8 @@ public class Vector2Test {
 	 */
 	@Test
 	public void to() {
-		Vector2 p1 = new Vector2(1.0, 1.0);
-		Vector2 p2 = new Vector2(0.0, 1.0);
+		var p1 = new Vector2(1.0, 1.0);
+		var p2 = new Vector2(0.0, 1.0);
 		
 		Vector2 r = p1.to(p2);
 		
@@ -303,7 +303,7 @@ public class Vector2Test {
 	 */
 	@Test
 	public void multiply() {
-		Vector2 v1 = new Vector2(2.0, 1.0);
+		var v1 = new Vector2(2.0, 1.0);
 		
 		Vector2 r = v1.product(-1.5);
 		Assertions.assertEquals(-3.0, r.x);
@@ -319,7 +319,7 @@ public class Vector2Test {
 	 */
 	@Test
 	public void divide() {
-		Vector2 v1 = new Vector2(2.0, 1.0);
+		var v1 = new Vector2(2.0, 1.0);
 
 		Vector2 r = v1.quotient(-2.0);
 		Assertions.assertEquals(-1.0, r.x);
@@ -335,8 +335,8 @@ public class Vector2Test {
 	 */
 	@Test
 	public void dot() {
-		Vector2 v1 = new Vector2(1.0, 1.0);
-		Vector2 v2 = new Vector2(0.0, 1.0);
+		var v1 = new Vector2(1.0, 1.0);
+		var v2 = new Vector2(0.0, 1.0);
 		
 		Assertions.assertEquals(1.0, v1.dot(v2));
 		// test a perpendicular vector
@@ -354,8 +354,8 @@ public class Vector2Test {
 	 */
 	@Test
 	public void cross() {
-		Vector2 v1 = new Vector2(1.0, 1.0);
-		Vector2 v2 = new Vector2(0.0, 1.0);
+		var v1 = new Vector2(1.0, 1.0);
+		var v2 = new Vector2(0.0, 1.0);
 		
 		Assertions.assertEquals(0.0, v1.cross(v1));
 		Assertions.assertEquals(1.0, v1.cross(v2));
@@ -376,8 +376,8 @@ public class Vector2Test {
 	 */
 	@Test
 	public void isOrthogonal() {
-		Vector2 v1 = new Vector2(1.0, 1.0);
-		Vector2 v2 = new Vector2(0.0, 1.0);
+		var v1 = new Vector2(1.0, 1.0);
+		var v2 = new Vector2(0.0, 1.0);
 		
 		Assertions.assertFalse(v1.isOrthogonal(v2));
 		Assertions.assertTrue(v1.isOrthogonal(v1.getLeftHandOrthogonalVector()));
@@ -396,7 +396,7 @@ public class Vector2Test {
 	 */
 	@Test
 	public void isZero() {
-		Vector2 v = new Vector2();
+		var v = new Vector2();
 		
 		Assertions.assertTrue(v.isZero());
 		
@@ -415,7 +415,7 @@ public class Vector2Test {
 	 */
 	@Test
 	public void negate() {
-		Vector2 v = new Vector2(1.0, -6.0);
+		var v = new Vector2(1.0, -6.0);
 		
 		v.negate();
 		Assertions.assertEquals(-1.0, v.x);
@@ -427,7 +427,7 @@ public class Vector2Test {
 	 */
 	@Test
 	public void zero() {
-		Vector2 v = new Vector2(1.0, -2.0);
+		var v = new Vector2(1.0, -2.0);
 		
 		v.zero();
 		Assertions.assertEquals( 0.0, v.x);
@@ -439,7 +439,7 @@ public class Vector2Test {
 	 */
 	@Test
 	public void rotate() {
-		Vector2 v = new Vector2(2.0, 1.0);
+		var v = new Vector2(2.0, 1.0);
 		
 		v.rotate(Math.toRadians(90));
 		Assertions.assertEquals(-1.000, v.x, 1.0e-3);
@@ -489,8 +489,8 @@ public class Vector2Test {
 	 */
 	@Test
 	public void project() {
-		Vector2 v1 = new Vector2(1.0, 1.0);
-		Vector2 v2 = new Vector2(0.5, 1.0);
+		var v1 = new Vector2(1.0, 1.0);
+		var v2 = new Vector2(0.5, 1.0);
 		
 		Vector2 r = v1.project(v2);
 		
@@ -509,7 +509,7 @@ public class Vector2Test {
 	 */
 	@Test
 	public void left() {
-		Vector2 v = new Vector2(11.0, 2.5);
+		var v = new Vector2(11.0, 2.5);
 		v.left();
 		
 		Assertions.assertEquals( 2.5, v.x);
@@ -521,7 +521,7 @@ public class Vector2Test {
 	 */
 	@Test
 	public void right() {
-		Vector2 v = new Vector2(11.0, 2.5);
+		var v = new Vector2(11.0, 2.5);
 		v.right();
 		
 		Assertions.assertEquals( -2.5, v.x);
@@ -533,7 +533,7 @@ public class Vector2Test {
 	 */
 	@Test
 	public void normalize() {
-		Vector2 v = new Vector2(3.0, 4.0);
+		var v = new Vector2(3.0, 4.0);
 		v.normalize();
 		
 		Assertions.assertEquals( 3.0 / 5.0, v.x, 1.0e-3);
@@ -546,8 +546,8 @@ public class Vector2Test {
 	 */
 	@Test
 	public void getAngleBetweenRange() {
-		Vector2 v1 = new Vector2(-1.0, 2.0);
-		Vector2 v2 = new Vector2(-2.0, -1.0);
+		var v1 = new Vector2(-1.0, 2.0);
+		var v2 = new Vector2(-2.0, -1.0);
 		
 		// this should return in the range of -pi,pi
 		Assertions.assertTrue(Math.abs(v1.getAngleBetween(v2)) <= Math.PI);
@@ -570,8 +570,8 @@ public class Vector2Test {
 	 */
 	@Test
 	public void interpolate() {
-		Vector2 start = new Vector2(1, 1);
-		Vector2 end = new Vector2(2, 2);
+		var start = new Vector2(1, 1);
+		var end = new Vector2(2, 2);
 		
 		// go to middle
 		start.lerp(end, 0.5);
@@ -610,7 +610,7 @@ public class Vector2Test {
 		Assertions.assertEquals(end.y, 2.0);
 		
 		/// now try the other method
-		Vector2 dest = new Vector2();
+		var dest = new Vector2();
 		
 		// go to middle
 		start.set(1, 1);
@@ -664,8 +664,8 @@ public class Vector2Test {
 	 */
 	@Test
 	public void equalsEpsilon() {
-		Vector2 v1 = new Vector2(1, 1);
-		Vector2 v2 = new Vector2(2, 2);
+		var v1 = new Vector2(1, 1);
+		var v2 = new Vector2(2, 2);
 		
 		Assertions.assertFalse(v1.equals(v2, 0.0));
 		Assertions.assertFalse(v1.equals(v2, 0.1));

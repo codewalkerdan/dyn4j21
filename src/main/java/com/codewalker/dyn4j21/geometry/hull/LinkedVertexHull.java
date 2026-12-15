@@ -53,7 +53,7 @@ final class LinkedVertexHull {
 	 * @param point the point
 	 */
 	public LinkedVertexHull(Vector2 point) {
-		LinkedVertex root = new LinkedVertex(point);
+		var root = new LinkedVertex(point);
 		this.leftMost = root;
 		this.rightMost = root;
 		this.size = 1;
@@ -64,7 +64,7 @@ final class LinkedVertexHull {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("LinkedVertexHull[Size=").append(this.size)
 		.append("|LeftMostPoint=").append(this.leftMost.point)
 		.append("|RightMostPoint=").append(this.rightMost.point);
@@ -100,7 +100,7 @@ final class LinkedVertexHull {
 		// This merge algorithm handles all cases, including point-point and point-segment without special cases.
 		// It finds the upper and lower edges that connect the two hulls such that the resulting hull remains convex
 		
-		LinkedVertexHull hull = new LinkedVertexHull();
+		var hull = new LinkedVertexHull();
 		hull.leftMost = left.leftMost;
 		hull.rightMost = right.rightMost;
 		

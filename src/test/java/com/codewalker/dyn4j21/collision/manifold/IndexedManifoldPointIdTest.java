@@ -40,7 +40,7 @@ public class IndexedManifoldPointIdTest {
 	 */
 	@Test
 	public void create() {
-		IndexedManifoldPointId id = new IndexedManifoldPointId(0, 1, 0);
+		var id = new IndexedManifoldPointId(0, 1, 0);
 		
 		Assertions.assertEquals(0, id.referenceEdgeIndex);
 		Assertions.assertEquals(1, id.incidentEdgeIndex);
@@ -70,26 +70,26 @@ public class IndexedManifoldPointIdTest {
 	 */
 	@Test
 	public void equals() {
-		IndexedManifoldPointId id1 = new IndexedManifoldPointId(0, 1, 0);
-		IndexedManifoldPointId id2 = new IndexedManifoldPointId(0, 1, 0);
+		var id1 = new IndexedManifoldPointId(0, 1, 0);
+		var id2 = new IndexedManifoldPointId(0, 1, 0);
 		
 		Assertions.assertEquals(id1, id1);
 		Assertions.assertEquals(id1, id2);
 		Assertions.assertNotSame(id1, id2);
 		
-		IndexedManifoldPointId id3 = new IndexedManifoldPointId(0, 1, 2);
+		var id3 = new IndexedManifoldPointId(0, 1, 2);
 		
 		Assertions.assertFalse(id3.equals(id2));
 		
-		IndexedManifoldPointId id4 = new IndexedManifoldPointId(0, 0, 0);
+		var id4 = new IndexedManifoldPointId(0, 0, 0);
 		
 		Assertions.assertFalse(id4.equals(id2));
 		
-		IndexedManifoldPointId id5 = new IndexedManifoldPointId(1, 0, 0);
+		var id5 = new IndexedManifoldPointId(1, 0, 0);
 		
 		Assertions.assertFalse(id5.equals(id2));
 		
-		IndexedManifoldPointId id6 = new IndexedManifoldPointId(0, 1, 0, true);
+		var id6 = new IndexedManifoldPointId(0, 1, 0, true);
 		
 		Assertions.assertFalse(id6.equals(id2));
 		
@@ -105,16 +105,16 @@ public class IndexedManifoldPointIdTest {
 	 */
 	@Test
 	public void hashcode() {
-		IndexedManifoldPointId id1 = new IndexedManifoldPointId(0, 1, 0);
-		IndexedManifoldPointId id2 = new IndexedManifoldPointId(0, 1, 0);
+		var id1 = new IndexedManifoldPointId(0, 1, 0);
+		var id2 = new IndexedManifoldPointId(0, 1, 0);
 		
 		Assertions.assertEquals(id1.hashCode(), id2.hashCode());
 		
-		IndexedManifoldPointId id3 = new IndexedManifoldPointId(0, 1, 2);
+		var id3 = new IndexedManifoldPointId(0, 1, 2);
 		
 		Assertions.assertFalse(id3.hashCode() == id1.hashCode());
 		
-		IndexedManifoldPointId id4 = new IndexedManifoldPointId(0, 1, 0, true);
+		var id4 = new IndexedManifoldPointId(0, 1, 0, true);
 		
 		Assertions.assertFalse(id4.hashCode() == id1.hashCode());
 	}
@@ -124,7 +124,7 @@ public class IndexedManifoldPointIdTest {
 	 */
 	@Test
 	public void tostring() {
-		IndexedManifoldPointId id = new IndexedManifoldPointId(0, 1, 0);
+		var id = new IndexedManifoldPointId(0, 1, 0);
 		Assertions.assertNotNull(id.toString());
 	}
 	
@@ -133,7 +133,7 @@ public class IndexedManifoldPointIdTest {
 	 */
 	@Test
 	public void copy() {
-		IndexedManifoldPointId id = new IndexedManifoldPointId(0, 1, 0);
+		var id = new IndexedManifoldPointId(0, 1, 0);
 		IndexedManifoldPointId copy = id.copy();
 		
 		Assertions.assertEquals(id.incidentEdgeIndex, copy.incidentEdgeIndex);

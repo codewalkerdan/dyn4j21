@@ -198,7 +198,7 @@ public final class RobustGeometry {
 		// At this point we have to go full out and calculate all the products with full precision
 		
 		// Re-usable buffer to store the results of the 3 cross products needed below
-		AdaptiveDecimal buffer = new AdaptiveDecimal(4);
+		var buffer = new AdaptiveDecimal(4);
 		
 		RobustGeometry.cross(acxTail, bcx, acyTail, bcy, buffer);
 		AdaptiveDecimal C1 = B.sum(buffer);

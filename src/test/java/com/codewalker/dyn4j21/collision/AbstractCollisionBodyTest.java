@@ -63,7 +63,7 @@ public class AbstractCollisionBodyTest {
 
 		@Override
 		public Fixture addFixture(Convex convex) {
-			Fixture fixture = new Fixture(convex);
+			var fixture = new Fixture(convex);
 			this.addFixture(fixture);
 			return fixture;
 		}
@@ -117,7 +117,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void create() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertNull(b.owner);
 		Assertions.assertNull(b.userData);
 		Assertions.assertTrue(b.enabled);
@@ -147,7 +147,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void addFixture() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(1.0));
 		Assertions.assertEquals(1, b.getFixtureCount());
 		
@@ -160,7 +160,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void addNullConvex() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.addFixture((Convex) null));
 	}
 	
@@ -169,7 +169,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void addNullFixture() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.addFixture((Fixture)null));
 	}
 	
@@ -179,7 +179,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void containsPoint() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Convex c1 = Geometry.createCircle(0.5);
 		Convex c2 = Geometry.createRectangle(1.0, 1.0);
 		c1.translate(0.75, 0.0);
@@ -198,12 +198,12 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void containsFixture() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Fixture f = b.addFixture(Geometry.createCircle(1.0));
 		Assertions.assertEquals(1, b.getFixtureCount());
 		Assertions.assertTrue(b.containsFixture(f));
 		
-		Fixture f2 = new Fixture(Geometry.createCircle(0.5));
+		var f2 = new Fixture(Geometry.createCircle(0.5));
 		Assertions.assertFalse(b.containsFixture(f2));
 	}
 
@@ -213,7 +213,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void createAABB() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		// create an aabb from an empty body (no fixtures)
 		AABB aabb = b.createAABB();
@@ -240,7 +240,7 @@ public class AbstractCollisionBodyTest {
 		Assertions.assertEquals(-0.5, aabb.getMinY());
 		
 		// create an aabb from more than one fixture + a different transform
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.translate(0.2, 0.5);
 		aabb = b.createAABB(tx);
 		Assertions.assertEquals(0.7, aabb.getMaxX());
@@ -255,7 +255,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getFixtureByPoint() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(1.0));
 		Fixture bf = b.addFixture(Geometry.createUnitCirclePolygon(5, 1.0));
 		bf.getShape().translate(0.5, 0);
@@ -295,7 +295,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getFixtureByIndex() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Fixture f1 = b.addFixture(Geometry.createCircle(1.0));
 		Fixture f2 = b.addFixture(Geometry.createUnitCirclePolygon(5, 1.0));
 		Fixture f3 = b.addFixture(Geometry.createUnitCirclePolygon(5, 1.0));
@@ -312,7 +312,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getFixtureCount() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Fixture f1 = b.addFixture(Geometry.createCircle(1.0));
 		b.addFixture(Geometry.createUnitCirclePolygon(5, 1.0));
 		b.addFixture(Geometry.createUnitCirclePolygon(5, 1.0));
@@ -333,7 +333,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getFixtureIterator() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		b.addFixture(Geometry.createCircle(0.4));
 		b.addFixture(Geometry.createCircle(0.3));
@@ -360,7 +360,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getFixtureIteratorFailures() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 
 		Iterator<Fixture> it = b.getFixtureIterator();
 		Assertions.assertNotNull(it);
@@ -421,14 +421,14 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getSetFixtureModificationHandler() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Fixture f1 = b.addFixture(Geometry.createCircle(0.5));
 		Fixture f2 = b.addFixture(Geometry.createCircle(0.4));
 
 		Assertions.assertNull(b.fixtureModificationHandler);
 		Assertions.assertNull(b.getFixtureModificationHandler());
 		
-		FixtureModificationCounter fmc = new FixtureModificationCounter();
+		var fmc = new FixtureModificationCounter();
 		b.setFixtureModificationHandler(fmc);
 		
 		Assertions.assertNotNull(b.fixtureModificationHandler);
@@ -472,7 +472,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getFixtures() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		Assertions.assertNotNull(b.getFixtures());
 		
@@ -493,7 +493,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getFixturesAndAdd() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> b.getFixtures().add(new Fixture(Geometry.createCircle(0.5))));
 	}
 	
@@ -502,7 +502,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getFixturesAndRemove() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> b.getFixtures().remove(0));
 	}
 	
@@ -512,7 +512,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getFixturesByPoint() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(1.0));
 		Fixture bf = b.addFixture(Geometry.createUnitCirclePolygon(5, 1.0));
 		bf.getShape().translate(0.5, 0);
@@ -539,9 +539,9 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getLocalPoint() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
-		Vector2 wsp = new Vector2();
+		var wsp = new Vector2();
 		Vector2 lsp = b.getLocalPoint(wsp);
 		
 		// test without transform
@@ -563,7 +563,7 @@ public class AbstractCollisionBodyTest {
 		// test destination variation
 		b.transform.identity();
 		wsp.zero();
-		Vector2 dest = new Vector2(1, 1);
+		var dest = new Vector2(1, 1);
 		b.getLocalPoint(wsp, dest);
 		
 		// test without transform
@@ -595,9 +595,9 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getLocalVector() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
-		Vector2 wsv = new Vector2(1.0, 1.0);
+		var wsv = new Vector2(1.0, 1.0);
 		Vector2 lsv = b.getLocalVector(wsv);
 		
 		// test without transform
@@ -619,7 +619,7 @@ public class AbstractCollisionBodyTest {
 		// test the destination variants
 		b.transform.identity();
 		wsv.set(1, 1);
-		Vector2 dest = new Vector2(2, 2);
+		var dest = new Vector2(2, 2);
 		b.getLocalVector(wsv, dest);
 		
 		// test without transform
@@ -650,12 +650,12 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getSetOwner() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		Assertions.assertNull(b.getOwner());
 		Assertions.assertNull(b.owner);
 		
-		Object o = new Object();
+		var o = new Object();
 		b.setOwner(o);
 		Assertions.assertNotNull(b.getOwner());
 		Assertions.assertNotNull(b.owner);
@@ -672,7 +672,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getSetRotationDiscRadius() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		b.setRotationDiscRadius(b.center);
 		Assertions.assertEquals(0.0, b.radius);
@@ -699,7 +699,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getSetTransform() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		Assertions.assertNotNull(b.transform);
 		Assertions.assertNotNull(b.getTransform());
@@ -709,7 +709,7 @@ public class AbstractCollisionBodyTest {
 		Assertions.assertNotNull(b.transform);
 		Assertions.assertNotNull(b.getTransform());
 		
-		Transform tx = new Transform();
+		var tx = new Transform();
 		b.setTransform(tx);
 		
 		Assertions.assertNotNull(b.transform);
@@ -731,7 +731,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getSetPreviousTransform() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		// test the default
 		Assertions.assertNotNull(b.getPreviousTransform());
@@ -756,7 +756,7 @@ public class AbstractCollisionBodyTest {
 	@Test
 	public void getSetUserData() {
 		String obj = "hello";
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		Assertions.assertNull(b.getUserData());
 		
@@ -773,7 +773,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getWorldCenter() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		Vector2 wc = b.getWorldCenter();
 		Assertions.assertEquals(0.0, wc.x);
@@ -791,9 +791,9 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getWorldPoint() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
-		Vector2 lsp = new Vector2();
+		var lsp = new Vector2();
 		Vector2 wsp = b.getWorldPoint(lsp);
 		
 		// test without transform
@@ -817,7 +817,7 @@ public class AbstractCollisionBodyTest {
 		// reset test data
 		b.translateToOrigin();
 		lsp.set(0 ,0);
-		Vector2 dest = new Vector2(1, 1);
+		var dest = new Vector2(1, 1);
 		b.getWorldPoint(lsp, dest);
 		
 		// test without transform
@@ -847,9 +847,9 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getWorldVector() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
-		Vector2 lsv = new Vector2(1.0, 1.0);
+		var lsv = new Vector2(1.0, 1.0);
 		Vector2 wsv = b.getWorldVector(lsv);
 		
 		// test without transform
@@ -874,7 +874,7 @@ public class AbstractCollisionBodyTest {
 		b.transform.setRotation(0);
 		b.transform.setTranslation(0, 0);
 		lsv.set(1 ,1);
-		Vector2 dest = new Vector2(0, 0);
+		var dest = new Vector2(0, 0);
 		b.getWorldPoint(lsv, dest);
 		
 		// test without transform
@@ -904,7 +904,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void getSetEnabled() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		Assertions.assertTrue(b.enabled);
 		Assertions.assertTrue(b.isEnabled());
@@ -926,7 +926,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void removeAllFixtures() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(1.0));
 		b.addFixture(Geometry.createRectangle(1.0, 0.5));
 		b.addFixture(Geometry.createSegment(new Vector2(1.0, -2.0)));
@@ -943,7 +943,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void removeFixture() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Fixture f = b.addFixture(Geometry.createCircle(1.0));
 		
 		// test removing the fixture
@@ -972,7 +972,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void removeFixtureNotFound() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		// test null fixture
 		boolean success = b.removeFixture((Fixture)null);
@@ -991,7 +991,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void removeFixtureByPoint() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(1.0));
 		Fixture bf = b.addFixture(Geometry.createUnitCirclePolygon(5, 1.0));
 		bf.getShape().translate(0.5, 0);
@@ -1042,7 +1042,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void removeFixtureByIndexOutOfBounds() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		// test index with empty fixture list
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> b.removeFixture(0));
 	}
@@ -1053,7 +1053,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void removeFixtureIndexNegative() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(1.0));
 		
 		// test negative index
@@ -1066,7 +1066,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void rotate() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		Assertions.assertEquals(0.0, b.getTransform().getRotationAngle());
 		
@@ -1089,7 +1089,7 @@ public class AbstractCollisionBodyTest {
 		Assertions.assertEquals(0.6339745962155612, b.getTransform().getTranslationX());
 		Assertions.assertEquals(-0.3660254037844386, b.getTransform().getTranslationY());
 		
-		Vector2 rp = new Vector2(1.0, 1.0);
+		var rp = new Vector2(1.0, 1.0);
 		b.getTransform().identity();
 		b.rotate(r, rp);
 		
@@ -1124,7 +1124,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void shiftCoordinates() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		b.shift(new Vector2(-2.0, 1.0));
 		
@@ -1139,7 +1139,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void translate() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		Assertions.assertEquals(0.0, b.getTransform().getTranslationX());
 		Assertions.assertEquals(0.0, b.getTransform().getTranslationY());
@@ -1149,7 +1149,7 @@ public class AbstractCollisionBodyTest {
 		Assertions.assertEquals(1.0, b.getTransform().getTranslationX());
 		Assertions.assertEquals(1.0, b.getTransform().getTranslationY());
 		
-		Vector2 tx = new Vector2(2.0, -1.0);
+		var tx = new Vector2(2.0, -1.0);
 		b.translate(tx);
 		Assertions.assertEquals(3.0, b.getTransform().getTranslationX());
 		Assertions.assertEquals(0.0, b.getTransform().getTranslationY());
@@ -1165,7 +1165,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void copy() {
-		TestBody tb = new TestBody();
+		var tb = new TestBody();
 		tb.setEnabled(true);
 		tb.setOwner(new Object());
 		tb.setUserData(new Object());
@@ -1226,7 +1226,7 @@ public class AbstractCollisionBodyTest {
 	 */
 	@Test
 	public void copyNotOverridden() {
-		TestBody tb = new TestBody();
+		var tb = new TestBody();
 		tb.addFixture(new TestFixture(Geometry.createCircle(1.0)));
 		
 		Assertions.assertThrows(ClassCastException.class, () -> tb.copy());

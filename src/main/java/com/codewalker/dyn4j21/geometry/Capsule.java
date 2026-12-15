@@ -181,7 +181,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Capsule[").append(super.toString())
 		.append("|Width=").append(this.length)
 		.append("|CapRadius=").append(this.capRadius)

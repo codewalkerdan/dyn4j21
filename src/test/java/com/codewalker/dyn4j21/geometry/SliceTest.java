@@ -76,7 +76,7 @@ public class SliceTest {
 	 */
 	@Test
 	public void createSuccess() {
-		Slice slice = new Slice(1.0, Math.toRadians(50));
+		var slice = new Slice(1.0, Math.toRadians(50));
 		
 		// the circle center should be the origin
 		Assertions.assertEquals(0.000, slice.getCircleCenter().x, 1.0e-3);
@@ -89,9 +89,9 @@ public class SliceTest {
 	 */
 	@Test
 	public void contains() {
-		Slice e = new Slice(1.0, Math.toRadians(50));
-		Transform t = new Transform();
-		Vector2 p = new Vector2(0.5, -0.3);
+		var e = new Slice(1.0, Math.toRadians(50));
+		var t = new Transform();
+		var p = new Vector2(0.5, -0.3);
 		
 		// shouldn't be inside
 		Assertions.assertTrue(!e.contains(p, t));
@@ -115,10 +115,10 @@ public class SliceTest {
 	 */
 	@Test
 	public void project() {
-		Slice e = new Slice(1.0, Math.toRadians(50));
-		Transform t = new Transform();
-		Vector2 x = new Vector2(1.0, 0.0);
-		Vector2 y = new Vector2(0.0, 1.0);
+		var e = new Slice(1.0, Math.toRadians(50));
+		var t = new Transform();
+		var x = new Vector2(1.0, 0.0);
+		var y = new Vector2(0.0, 1.0);
 		
 		// try some translation
 		t.translate(1.0, 0.5);
@@ -154,10 +154,10 @@ public class SliceTest {
 	 */
 	@Test
 	public void getFarthest() {
-		Slice e = new Slice(1.0, Math.toRadians(50));
-		Transform t = new Transform();
-		Vector2 x = new Vector2(1.0, 0.0);
-		Vector2 y = new Vector2(0.0, 1.0);
+		var e = new Slice(1.0, Math.toRadians(50));
+		var t = new Transform();
+		var x = new Vector2(1.0, 0.0);
+		var y = new Vector2(0.0, 1.0);
 		
 		// try some translation
 		t.translate(1.0, 0.5);
@@ -193,7 +193,7 @@ public class SliceTest {
 	 */
 	@Test
 	public void getAxes() {
-		Slice e = new Slice(1.0, Math.toRadians(50));
+		var e = new Slice(1.0, Math.toRadians(50));
 		// should be two axes + number of foci
 		Vector2[] foci = new Vector2[] {
 			new Vector2(2.0, -0.5),
@@ -215,7 +215,7 @@ public class SliceTest {
 	 */
 	@Test
 	public void getFoci() {
-		Slice e = new Slice(1.0, Math.toRadians(50));
+		var e = new Slice(1.0, Math.toRadians(50));
 		Vector2[] foci = e.getFoci(IDENTITY);
 		// should be two foci
 		Assertions.assertEquals(1, foci.length);
@@ -229,7 +229,7 @@ public class SliceTest {
 	 */
 	@Test
 	public void rotate() {
-		Slice e = new Slice(1.0, Math.toRadians(50));
+		var e = new Slice(1.0, Math.toRadians(50));
 		// note: the center is not at the origin
 		
 		// rotate about center
@@ -255,7 +255,7 @@ public class SliceTest {
 	 */
 	@Test
 	public void translate() {
-		Slice e = new Slice(1.0, Math.toRadians(50));
+		var e = new Slice(1.0, Math.toRadians(50));
 		
 		e.translate(1.0, -0.5);
 		
@@ -268,7 +268,7 @@ public class SliceTest {
 	 */
 	@Test
 	public void createAABB() {
-		Slice e = new Slice(1.0, Math.toRadians(50));
+		var e = new Slice(1.0, Math.toRadians(50));
 		
 		// using an identity transform
 		AABB aabb = e.createAABB(IDENTITY);
@@ -285,7 +285,7 @@ public class SliceTest {
 		Assertions.assertEquals(aabb.getMaxY(), aabb2.getMaxY());
 		
 		// test using a rotation and translation matrix
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.rotate(Math.toRadians(30.0));
 		tx.translate(1.0, 2.0);
 		
@@ -301,7 +301,7 @@ public class SliceTest {
 	 */
 	@Test
 	public void sliceRadius() {
-		Slice e = new Slice(1.0, Math.toRadians(50));
+		var e = new Slice(1.0, Math.toRadians(50));
 		Assertions.assertEquals(1.000, e.getSliceRadius(), 1.0e-3);
 		Assertions.assertFalse(Math.abs(1.0 - e.getRadius()) < Epsilon.E);
 		Assertions.assertFalse(Math.abs(e.getSliceRadius() - e.getRadius()) < Epsilon.E);
@@ -312,7 +312,7 @@ public class SliceTest {
 	 */
 	@Test
 	public void createMass() {
-		Slice s = new Slice(0.5, Math.toRadians(30));
+		var s = new Slice(0.5, Math.toRadians(30));
 		Mass mass = s.createMass(1.0);
 		Assertions.assertEquals(0.065, mass.getMass(), 1.0e-3);
 		Assertions.assertEquals(0.001, mass.getInertia(), 1.0e-3);
@@ -346,7 +346,7 @@ public class SliceTest {
 	 */
 	@Test
 	public void getArea() {
-		Slice s = new Slice(0.5, Math.toRadians(30));
+		var s = new Slice(0.5, Math.toRadians(30));
 		Assertions.assertEquals(0.065, s.getArea(), 1.0e-3);
 	}
 	
@@ -356,7 +356,7 @@ public class SliceTest {
 	@Test
 	public void getRadiusAtPoint() {
 		// NOTE: the center is NOT the circle center, it's the center of mass of the section
-		Slice s = new Slice(0.5, Math.toRadians(30));
+		var s = new Slice(0.5, Math.toRadians(30));
 		Assertions.assertEquals(0.329, s.getRadius(s.getCenter()), 1e-3);
 		
 		// if we rotate it about the circle center then it should be the circle radius
@@ -368,7 +368,7 @@ public class SliceTest {
 	 */
 	@Test
 	public void getRotation() {
-		Slice s = new Slice(0.5, Math.toRadians(30));
+		var s = new Slice(0.5, Math.toRadians(30));
 		Assertions.assertNotNull(s.getRotation());
 		Assertions.assertEquals(1.0, s.getRotation().cost, 1e-3);
 		Assertions.assertEquals(0.0, s.getRotation().sint, 1e-3);
@@ -387,7 +387,7 @@ public class SliceTest {
 	 */
 	@Test
 	public void copy() {
-		Slice slice = new Slice(1.0, Math.toRadians(45));
+		var slice = new Slice(1.0, Math.toRadians(45));
 		slice.setUserData(new Object());
 		Slice copy = slice.copy();
 		

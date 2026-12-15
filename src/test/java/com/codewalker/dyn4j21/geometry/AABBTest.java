@@ -52,7 +52,7 @@ public class AABBTest {
 	 */
 	@Test
 	public void createRadius() {
-		AABB aabb = new AABB(0.5);
+		var aabb = new AABB(0.5);
 		Assertions.assertEquals(-0.500, aabb.getMinX(), 1.0e-3);
 		Assertions.assertEquals(-0.500, aabb.getMinY(), 1.0e-3);
 		Assertions.assertEquals( 0.500, aabb.getMaxX(), 1.0e-3);
@@ -79,8 +79,8 @@ public class AABBTest {
 	 */
 	@Test
 	public void createCopy() {
-		AABB aabb1 = new AABB(new Vector2(-3.0, 0.0), new Vector2(-2.0, 2.0));
-		AABB aabb2 = new AABB(aabb1);
+		var aabb1 = new AABB(new Vector2(-3.0, 0.0), new Vector2(-2.0, 2.0));
+		var aabb2 = new AABB(aabb1);
 		Assertions.assertNotSame(aabb1, aabb2);
 		Assertions.assertEquals(aabb1.getMinX(), aabb2.getMinX(), 1.0E-4);
 		Assertions.assertEquals(aabb1.getMinY(), aabb2.getMinY(), 1.0E-4);
@@ -109,7 +109,7 @@ public class AABBTest {
 	 */
 	@Test
 	public void perimeter() {
-		AABB aabb = new AABB(-2.0, 0.0, 2.0, 1.0);
+		var aabb = new AABB(-2.0, 0.0, 2.0, 1.0);
 		// 4 + 1 = 5 * 2 = 10
 		Assertions.assertEquals(10.0, aabb.getPerimeter(), 1.0E-4);
 	}
@@ -119,7 +119,7 @@ public class AABBTest {
 	 */
 	@Test
 	public void area() {
-		AABB aabb = new AABB(-2.0, 0.0, 2.0, 1.0);
+		var aabb = new AABB(-2.0, 0.0, 2.0, 1.0);
 		// 4 * 1 = 4
 		Assertions.assertEquals(4.0, aabb.getArea(), 1.0E-4);
 	}
@@ -130,8 +130,8 @@ public class AABBTest {
 	@Test
 	public void union() {
 		// overlapping AABBs
-		AABB aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
-		AABB aabb2 = new AABB(-1.0, -2.0, 5.0, 0.5);
+		var aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
+		var aabb2 = new AABB(-1.0, -2.0, 5.0, 0.5);
 		
 		// test the getUnion method
 		AABB aabbr = aabb1.getUnion(aabb2);
@@ -141,7 +141,7 @@ public class AABBTest {
 		Assertions.assertEquals(1.0, aabbr.getMaxY(), 1.0E-4);
 		
 		// test the getUnion method using separated aabbs
-		AABB aabb3 = new AABB(-4.0, 2.0, -3.0, 4.0);
+		var aabb3 = new AABB(-4.0, 2.0, -3.0, 4.0);
 		aabbr = aabb1.getUnion(aabb3);
 		Assertions.assertEquals(-4.0, aabbr.getMinX(), 1.0E-4);
 		Assertions.assertEquals(0.0, aabbr.getMinY(), 1.0E-4);
@@ -166,7 +166,7 @@ public class AABBTest {
 	 */
 	@Test
 	public void expand() {
-		AABB aabb = new AABB(-2.0, 0.0, 4.0, 4.0);
+		var aabb = new AABB(-2.0, 0.0, 4.0, 4.0);
 		AABB aabb2 = aabb.getExpanded(2.0);
 		
 		Assertions.assertNotSame(aabb, aabb2);
@@ -214,18 +214,18 @@ public class AABBTest {
 	@Test
 	public void overlaps() {
 		// test overlap
-		AABB aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
-		AABB aabb2 = new AABB(-1.0, -2.0, 5.0, 2.0);
+		var aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
+		var aabb2 = new AABB(-1.0, -2.0, 5.0, 2.0);
 		Assertions.assertTrue(aabb1.overlaps(aabb2));
 		Assertions.assertTrue(aabb2.overlaps(aabb1));
 		
 		// test no overlap
-		AABB aabb3 = new AABB(3.0, 2.0, 4.0, 3.0);
+		var aabb3 = new AABB(3.0, 2.0, 4.0, 3.0);
 		Assertions.assertFalse(aabb1.overlaps(aabb3));
 		Assertions.assertFalse(aabb3.overlaps(aabb1));
 		
 		// test containment
-		AABB aabb4 = new AABB(-1.0, 0.25, 1.0, 0.75);
+		var aabb4 = new AABB(-1.0, 0.25, 1.0, 0.75);
 		Assertions.assertTrue(aabb1.overlaps(aabb4));
 		Assertions.assertTrue(aabb4.overlaps(aabb1));
 	}
@@ -236,18 +236,18 @@ public class AABBTest {
 	@Test
 	public void contains() {
 		// test overlap
-		AABB aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
-		AABB aabb2 = new AABB(-1.0, -2.0, 5.0, 2.0);
+		var aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
+		var aabb2 = new AABB(-1.0, -2.0, 5.0, 2.0);
 		Assertions.assertFalse(aabb1.contains(aabb2));
 		Assertions.assertFalse(aabb2.contains(aabb1));
 		
 		// test no overlap
-		AABB aabb3 = new AABB(3.0, 2.0, 4.0, 3.0);
+		var aabb3 = new AABB(3.0, 2.0, 4.0, 3.0);
 		Assertions.assertFalse(aabb1.contains(aabb3));
 		Assertions.assertFalse(aabb3.contains(aabb1));
 		
 		// test containment
-		AABB aabb4 = new AABB(-1.0, 0.25, 1.0, 0.75);
+		var aabb4 = new AABB(-1.0, 0.25, 1.0, 0.75);
 		Assertions.assertTrue(aabb1.contains(aabb4));
 		Assertions.assertFalse(aabb4.contains(aabb1));
 	}
@@ -258,7 +258,7 @@ public class AABBTest {
 	 */
 	@Test
 	public void getWidth() {
-		AABB aabb = new AABB(-2.0, 0.0, 1.0, 1.0);
+		var aabb = new AABB(-2.0, 0.0, 1.0, 1.0);
 		
 		Assertions.assertEquals(3.0, aabb.getWidth());
 	}
@@ -269,7 +269,7 @@ public class AABBTest {
 	 */
 	@Test
 	public void getHeight() {
-		AABB aabb = new AABB(-2.0, 0.0, 1.0, 1.0);
+		var aabb = new AABB(-2.0, 0.0, 1.0, 1.0);
 		
 		Assertions.assertEquals(1.0, aabb.getHeight());
 	}
@@ -280,7 +280,7 @@ public class AABBTest {
 	 */
 	@Test
 	public void translate() {
-		AABB aabb = new AABB(-2.0, 0.0, 1.0, 1.0);
+		var aabb = new AABB(-2.0, 0.0, 1.0, 1.0);
 		
 		AABB aabb2 = aabb.getTranslated(new Vector2(-1.0, 2.0));
 		Assertions.assertNotSame(aabb, aabb2);
@@ -309,7 +309,7 @@ public class AABBTest {
 	 */
 	@Test
 	public void containsPoint() {
-		AABB aabb = new AABB(-2.0, 0.0, 2.0, 1.0);
+		var aabb = new AABB(-2.0, 0.0, 2.0, 1.0);
 		
 		// test containment
 		Assertions.assertTrue(aabb.contains(0.0, 0.5));
@@ -330,8 +330,8 @@ public class AABBTest {
 	 */
 	@Test
 	public void intersection() {
-		AABB aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
-		AABB aabb2 = new AABB(-1.0, -2.0, 5.0, 0.5);
+		var aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
+		var aabb2 = new AABB(-1.0, -2.0, 5.0, 0.5);
 		
 		AABB aabbr = aabb1.getIntersection(aabb2);
 		Assertions.assertEquals(-1.0, aabbr.getMinX(), 1.0E-4);
@@ -340,7 +340,7 @@ public class AABBTest {
 		Assertions.assertEquals(0.5, aabbr.getMaxY(), 1.0E-4);
 		
 		// test using separated aabbs (should give a zero AABB)
-		AABB aabb3 = new AABB(-4.0, 2.0, -3.0, 4.0);
+		var aabb3 = new AABB(-4.0, 2.0, -3.0, 4.0);
 		aabbr = aabb1.getIntersection(aabb3);
 		Assertions.assertEquals(0.0, aabbr.getMinX(), 1.0E-4);
 		Assertions.assertEquals(0.0, aabbr.getMinY(), 1.0E-4);
@@ -371,7 +371,7 @@ public class AABBTest {
 	 */
 	@Test
 	public void degenerate() {
-		AABB aabb = new AABB(0.0, 0.0, 0.0, 0.0);
+		var aabb = new AABB(0.0, 0.0, 0.0, 0.0);
 		Assertions.assertTrue(aabb.isDegenerate());
 		
 		aabb = new AABB(1.0, 2.0, 1.0, 3.0);
@@ -391,9 +391,9 @@ public class AABBTest {
 	 */
 	@Test
 	public void testEquals() {
-		AABB aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
-		AABB aabb2 = new AABB(-1.0, -2.0, 5.0, 2.0);
-		AABB aabb3 = new AABB(-1.0, -2.0, 5.0, 2.0);
+		var aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
+		var aabb2 = new AABB(-1.0, -2.0, 5.0, 2.0);
+		var aabb3 = new AABB(-1.0, -2.0, 5.0, 2.0);
 		
 		Assertions.assertFalse(aabb1.equals(null));
 		Assertions.assertTrue(aabb1.equals(aabb1));
@@ -408,9 +408,9 @@ public class AABBTest {
 	 */
 	@Test
 	public void testHashcode() {
-		AABB aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
-		AABB aabb2 = new AABB(-1.0, -2.0, 5.0, 2.0);
-		AABB aabb3 = new AABB(-1.0, -2.0, 5.0, 2.0);
+		var aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
+		var aabb2 = new AABB(-1.0, -2.0, 5.0, 2.0);
+		var aabb3 = new AABB(-1.0, -2.0, 5.0, 2.0);
 		
 		Assertions.assertEquals(aabb1.hashCode(), aabb1.hashCode());
 		Assertions.assertEquals(aabb2.hashCode(), aabb3.hashCode());
@@ -422,7 +422,7 @@ public class AABBTest {
 	 */
 	@Test
 	public void testToString() {
-		AABB aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
+		var aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
 		Assertions.assertNotNull(aabb1.toString());
 	}
 	
@@ -431,8 +431,8 @@ public class AABBTest {
 	 */
 	@Test
 	public void createFromPoints() {
-		Vector2 p1 = new Vector2(1, 1);
-		Vector2 p2 = new Vector2(3, 3);
+		var p1 = new Vector2(1, 1);
+		var p2 = new Vector2(3, 3);
 		
 		AABB aabb = AABB.createFromPoints(p1, p2);
 		
@@ -454,10 +454,10 @@ public class AABBTest {
 	 */
 	@Test
 	public void setFromPoints() {
-		Vector2 p1 = new Vector2(1, 1);
-		Vector2 p2 = new Vector2(3, 3);
+		var p1 = new Vector2(1, 1);
+		var p2 = new Vector2(3, 3);
 		
-		AABB aabb = new AABB(0,0,0,0);
+		var aabb = new AABB(0,0,0,0);
 		AABB.setFromPoints(p1, p2, aabb);
 		
 		Assertions.assertEquals(1.0, aabb.getMinX());
@@ -478,7 +478,7 @@ public class AABBTest {
 	 */
 	@Test
 	public void copy() {
-		AABB aabb = new AABB(1,1,3,3);
+		var aabb = new AABB(1,1,3,3);
 		
 		AABB copy = aabb.copy();
 		
@@ -493,7 +493,7 @@ public class AABBTest {
 	 */
 	@Test
 	public void getCenter() {
-		AABB aabb = new AABB(1,1,3,3);
+		var aabb = new AABB(1,1,3,3);
 		Vector2 c = aabb.getCenter();
 		
 		Assertions.assertEquals(2.0, c.x);
@@ -505,7 +505,7 @@ public class AABBTest {
 	 */
 	@Test
 	public void zero() {
-		AABB aabb = new AABB(1,1,3,3);
+		var aabb = new AABB(1,1,3,3);
 		
 		Assertions.assertEquals(1.0, aabb.getMinX());
 		Assertions.assertEquals(1.0, aabb.getMinY());

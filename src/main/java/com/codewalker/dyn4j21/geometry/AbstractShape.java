@@ -81,7 +81,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("HashCode=").append(this.hashCode())
 		.append("|Center=").append(this.center)
 		.append("|Radius=").append(this.radius);
@@ -245,7 +245,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	 */
 	@Override
 	public AABB createAABB(Transform transform) {
-		AABB aabb = new AABB(0,0,0,0);
+		var aabb = new AABB(0,0,0,0);
 		this.computeAABB(transform, aabb);
 		return aabb;
 	}

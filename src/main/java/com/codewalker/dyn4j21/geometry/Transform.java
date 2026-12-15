@@ -86,7 +86,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("[").append(this.cost).append(" ").append(-this.sint).append(" | ").append(this.x).append("]")
 		  .append("[").append(this.sint).append(" ").append(this.cost).append(" | ").append(this.y).append("]");
 		return sb.toString();
@@ -281,7 +281,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	 * @return {@link Vector2}
 	 */
 	public Vector2 getTransformed(Vector2 vector) {
-		Vector2 tv = new Vector2();
+		var tv = new Vector2();
 		double x = vector.x;
 		double y = vector.y;
 		
@@ -319,7 +319,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	 * @return {@link Vector2}
 	 */
 	public Vector2 getInverseTransformed(Vector2 vector) {
-		Vector2 tv = new Vector2();
+		var tv = new Vector2();
 		double tx = vector.x - this.x;
 		double ty = vector.y - this.y;
 		tv.x = this.cost * tx + this.sint * ty;
@@ -357,7 +357,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	 * @return {@link Vector2}
 	 */
 	public Vector2 getTransformedR(Vector2 vector) {
-		Vector2 v = new Vector2();
+		var v = new Vector2();
 		double x = vector.x;
 		double y = vector.y;
 		v.x = this.cost * x - this.sint * y;
@@ -398,7 +398,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	 * @return {@link Vector2}
 	 */
 	public Vector2 getInverseTransformedR(Vector2 vector) {
-		Vector2 v = new Vector2();
+		var v = new Vector2();
 		double x = vector.x;
 		double y = vector.y;
 		// since the transpose of a rotation matrix is the inverse
@@ -503,7 +503,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	 * @return {@link Transform}
 	 */
 	public Transform getTranslationTransform() {
-		Transform t = new Transform(1.0, 0.0, this.x, this.y);
+		var t = new Transform(1.0, 0.0, this.x, this.y);
 		return t;
 	}
 	
@@ -588,7 +588,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	 * @return {@link Transform}
 	 */
 	public Transform getRotationTransform() {
-		Transform t = new Transform(this.cost, this.sint, 0, 0);
+		var t = new Transform(this.cost, this.sint, 0, 0);
 		return t;
 	}
 	
@@ -769,7 +769,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	 * @since 3.1.5
 	 */
 	public Transform lerped(Vector2 dp, double da, double alpha) {
-		Transform result = new Transform(this);
+		var result = new Transform(this);
 		result.rotateOnly(da * alpha);
 		result.translate(dp.x * alpha, dp.y * alpha);
 		return result;
@@ -823,7 +823,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 		// the following performs the following calculations:
 		// tx.rotate(a);
 		// tx.translate(x, y);
-		Transform tx = new Transform(Math.cos(a), Math.sin(a), x, y);
+		var tx = new Transform(Math.cos(a), Math.sin(a), x, y);
 		return tx;
 	}
 }

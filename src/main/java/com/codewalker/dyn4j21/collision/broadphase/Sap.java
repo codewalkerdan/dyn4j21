@@ -127,7 +127,7 @@ public final class Sap<T> extends AbstractBroadphaseDetector<T> implements Broad
 		// expand the aabb
 		this.aabbExpansionMethod.expand(object, this.updatedAABB);
 		// create a new node for the body
-		AABBBroadphaseProxy<T> proxy = new AABBBroadphaseProxy<>(object);
+		var proxy = new AABBBroadphaseProxy<T>(object);
 		proxy.aabb.set(this.updatedAABB);
 		// add the proxy to the map
 		this.nodes.put(object, proxy);

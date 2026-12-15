@@ -78,7 +78,7 @@ public class Penetration implements Shiftable, Copyable<Penetration> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Penetration[Normal=").append(this.normal)
 		.append("|Depth=").append(this.depth)
 		.append("]");

@@ -102,7 +102,7 @@ final class SolvableContact implements Contact, SolvedContact {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Contact[Id=").append(this.id)
 		.append("|Point=").append(this.p)
 		.append("|Depth=").append(this.depth)

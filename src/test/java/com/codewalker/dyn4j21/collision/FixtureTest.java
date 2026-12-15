@@ -60,7 +60,7 @@ public class FixtureTest {
 	@Test
 	public void getShape() {
 		Convex c = Geometry.createCircle(1.0);
-		Fixture f = new Fixture(c);
+		var f = new Fixture(c);
 		
 		Assertions.assertNotNull(f.getShape());
 		Assertions.assertEquals(c, f.getShape());
@@ -72,7 +72,7 @@ public class FixtureTest {
 	@Test
 	public void tostring() {
 		Convex c = Geometry.createCircle(1.0);
-		Fixture f = new Fixture(c);
+		var f = new Fixture(c);
 		
 		Assertions.assertNotNull(f.toString());
 	}
@@ -82,7 +82,7 @@ public class FixtureTest {
 	 */
 	@Test
 	public void getSetFilter() {
-		Fixture fixture = new Fixture(Geometry.createCircle(1.0));
+		var fixture = new Fixture(Geometry.createCircle(1.0));
 		Filter f = new CategoryFilter();
 		fixture.setFilter(f);
 		Assertions.assertEquals(f, fixture.getFilter());
@@ -93,7 +93,7 @@ public class FixtureTest {
 	 */
 	@Test
 	public void setNullFilter() {
-		Fixture fixture = new Fixture(Geometry.createCircle(1.0));
+		var fixture = new Fixture(Geometry.createCircle(1.0));
 		Assertions.assertThrows(NullPointerException.class, () -> fixture.setFilter(null));
 	}
 	
@@ -102,7 +102,7 @@ public class FixtureTest {
 	 */
 	@Test
 	public void getSetSensor() {
-		Fixture fixture = new Fixture(Geometry.createCircle(1.0));
+		var fixture = new Fixture(Geometry.createCircle(1.0));
 		// by default it should be false
 		Assertions.assertFalse(fixture.isSensor());
 		
@@ -118,7 +118,7 @@ public class FixtureTest {
 	 */
 	@Test
 	public void getSetUserData() {
-		Fixture fixture = new Fixture(Geometry.createCircle(1.0));
+		var fixture = new Fixture(Geometry.createCircle(1.0));
 		// should be initial null
 		Assertions.assertNull(fixture.getUserData());
 		
@@ -136,7 +136,7 @@ public class FixtureTest {
 	 */
 	@Test
 	public void copy() {
-		Fixture fixture = new Fixture(Geometry.createCircle(1.0));
+		var fixture = new Fixture(Geometry.createCircle(1.0));
 		fixture.setFilter(new CategoryFilter(2, 6));
 		fixture.setSensor(true);
 		fixture.setUserData(new Object());

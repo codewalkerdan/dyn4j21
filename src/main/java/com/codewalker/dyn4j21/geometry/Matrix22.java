@@ -148,7 +148,7 @@ public class Matrix22 implements Copyable<Matrix22> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("[").append(this.m00).append(" ").append(this.m01).append("][")
 		.append(this.m10).append(" ").append(this.m11).append("]");
 		return sb.toString();
@@ -447,7 +447,7 @@ public class Matrix22 implements Copyable<Matrix22> {
 		} else {
 			det = 0.0;
 		}
-		Vector2 r = new Vector2();
+		var r = new Vector2();
 		r.x = det * (this.m11 * b.x - this.m01 * b.y);
 		r.y = det * (this.m00 * b.y - this.m10 * b.x);
 		return r;

@@ -48,7 +48,7 @@ public class IntervalTest {
 	 */
 	@Test
 	public void create() {
-		Interval i = new Interval(0.0, 2.0);
+		var i = new Interval(0.0, 2.0);
 		Assertions.assertNotNull(i.toString());
 	}
 	
@@ -57,8 +57,8 @@ public class IntervalTest {
 	 */
 	@Test
 	public void createCopy() {
-		Interval i1 = new Interval(-1.0, 2.0);
-		Interval i2 = new Interval(i1);
+		var i1 = new Interval(-1.0, 2.0);
+		var i2 = new Interval(i1);
 		
 		Assertions.assertNotSame(i2, i1);
 		Assertions.assertEquals(i1.min, i2.min);
@@ -70,7 +70,7 @@ public class IntervalTest {
 	 */
 	@Test
 	public void setInvalidMax() {
-		Interval i = new Interval(0.0, 2.0);
+		var i = new Interval(0.0, 2.0);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> i.setMax(-1.0));
 	}
 	
@@ -79,7 +79,7 @@ public class IntervalTest {
 	 */
 	@Test
 	public void setMax() {
-		Interval i = new Interval(0.0, 2.0);
+		var i = new Interval(0.0, 2.0);
 		i.setMax(1.5);
 	}
 	
@@ -88,7 +88,7 @@ public class IntervalTest {
 	 */
 	@Test
 	public void setInvalidMin() {
-		Interval i = new Interval(0.0, 2.0);
+		var i = new Interval(0.0, 2.0);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> i.setMin(3.0));
 	}
 
@@ -97,7 +97,7 @@ public class IntervalTest {
 	 */
 	@Test
 	public void setMin() {
-		Interval i = new Interval(0.0, 2.0);
+		var i = new Interval(0.0, 2.0);
 		i.setMin(1.5);
 	}
 	
@@ -106,7 +106,7 @@ public class IntervalTest {
 	 */
 	@Test
 	public void includes() {
-		Interval i = new Interval(-2.5, 100.521);
+		var i = new Interval(-2.5, 100.521);
 		
 		Assertions.assertTrue(i.includesExclusive(50.0));
 		Assertions.assertTrue(!i.includesExclusive(100.521));
@@ -132,8 +132,8 @@ public class IntervalTest {
 	 */
 	@Test
 	public void overlaps() {
-		Interval i1 = new Interval(-2.0, 5.0);
-		Interval i2 = new Interval(-4.0, 1.0);
+		var i1 = new Interval(-2.0, 5.0);
+		var i2 = new Interval(-4.0, 1.0);
 		
 		Assertions.assertTrue(i1.overlaps(i2));
 		// the reverse should work also
@@ -158,8 +158,8 @@ public class IntervalTest {
 	 */
 	@Test
 	public void contains() {
-		Interval i1 = new Interval(-2.0, 5.0);
-		Interval i2 = new Interval(-1.0, 3.0);
+		var i1 = new Interval(-2.0, 5.0);
+		var i2 = new Interval(-1.0, 3.0);
 
 		// contains
 		Assertions.assertTrue(i1.containsExclusive(i2));
@@ -222,7 +222,7 @@ public class IntervalTest {
 	 */
 	@Test
 	public void clamp() {
-		Interval i = new Interval(-1.0, 6.5);
+		var i = new Interval(-1.0, 6.5);
 		
 		Assertions.assertEquals(2.0, i.clamp(2.0));
 		Assertions.assertEquals(2.0, Interval.clamp(2.0, -1.0, 6.5));
@@ -235,7 +235,7 @@ public class IntervalTest {
 	 */
 	@Test
 	public void degenerate() {
-		Interval i = new Interval(2.0, 2.0);
+		var i = new Interval(2.0, 2.0);
 		
 		Assertions.assertTrue(i.isDegenerate());
 		
@@ -254,8 +254,8 @@ public class IntervalTest {
 	 */
 	@Test
 	public void union() {
-		Interval i1 = new Interval(-2.0, 3.0);
-		Interval i2 = new Interval(-1.0, 4.0);
+		var i1 = new Interval(-2.0, 3.0);
+		var i2 = new Interval(-1.0, 4.0);
 		
 		Interval u = i1.getUnion(i2);
 		Assertions.assertEquals(-2.0, u.min);
@@ -267,7 +267,7 @@ public class IntervalTest {
 		Assertions.assertEquals(4.0, u.max);
 		
 		// test intervals that dont overlap
-		Interval i3 = new Interval(-3.0, -2.5);
+		var i3 = new Interval(-3.0, -2.5);
 		u = i1.getUnion(i3);
 		Assertions.assertEquals(-3.0, u.min);
 		Assertions.assertEquals(3.0, u.max);
@@ -288,8 +288,8 @@ public class IntervalTest {
 	 */
 	@Test
 	public void intersection() {
-		Interval i1 = new Interval(-2.0, 3.0);
-		Interval i2 = new Interval(-1.0, 4.0);
+		var i1 = new Interval(-2.0, 3.0);
+		var i2 = new Interval(-1.0, 4.0);
 		
 		Interval u = i1.getIntersection(i2);
 		Assertions.assertEquals(-1.0, u.min);
@@ -301,7 +301,7 @@ public class IntervalTest {
 		Assertions.assertEquals(3.0, u.max);
 		
 		// test intervals that dont overlap
-		Interval i3 = new Interval(-3.0, -2.5);
+		var i3 = new Interval(-3.0, -2.5);
 		u = i1.getIntersection(i3);
 		Assertions.assertEquals(0.0, u.min);
 		Assertions.assertEquals(0.0, u.max);
@@ -323,8 +323,8 @@ public class IntervalTest {
 	 */
 	@Test
 	public void distance() {
-		Interval i1 = new Interval(-2.0, 3.0);
-		Interval i2 = new Interval(-1.0, 4.0);
+		var i1 = new Interval(-2.0, 3.0);
+		var i2 = new Interval(-1.0, 4.0);
 		
 		// overlapping intervals should return 0
 		Assertions.assertEquals(0.0, i1.distance(i2));
@@ -341,7 +341,7 @@ public class IntervalTest {
 	 */
 	@Test
 	public void expand() {
-		Interval i = new Interval(-2.0, 2.0);
+		var i = new Interval(-2.0, 2.0);
 		Interval ci = null;
 		
 		// test a normal expansion
@@ -394,7 +394,7 @@ public class IntervalTest {
 	 */
 	@Test
 	public void getLength() {
-		Interval i = new Interval(-2.0, 2.0);
+		var i = new Interval(-2.0, 2.0);
 		Assertions.assertEquals(4.0, i.getLength());
 		
 		i = new Interval(-1.0, 2.0);
@@ -419,7 +419,7 @@ public class IntervalTest {
 	 */
 	@Test
 	public void copy() {
-		Interval i = new Interval(-1, 0);
+		var i = new Interval(-1, 0);
 		Interval copy = i.copy();
 		
 		Assertions.assertNotSame(i, copy);
@@ -432,8 +432,8 @@ public class IntervalTest {
 	 */
 	@Test
 	public void set() {
-		Interval i = new Interval(-1, 0);
-		Interval o = new Interval(0, 0);
+		var i = new Interval(-1, 0);
+		var o = new Interval(0, 0);
 		o.set(i);
 		
 		Assertions.assertNotSame(i, o);

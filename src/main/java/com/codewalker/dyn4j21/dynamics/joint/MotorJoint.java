@@ -211,7 +211,7 @@ public class MotorJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("MotorJoint[").append(super.toString())
 		  .append("|LinearTarget=").append(this.linearTarget)
 		  .append("|AngularTarget=").append(this.angularTarget)

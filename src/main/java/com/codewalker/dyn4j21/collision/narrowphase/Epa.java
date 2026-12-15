@@ -85,7 +85,7 @@ public class Epa implements MinkowskiPenetrationSolver {
 	 */
 	public void getPenetration(List<Vector2> simplex, MinkowskiSum minkowskiSum, Penetration penetration) {
 		// create an expandable simplex
-		ExpandingSimplex smplx = new ExpandingSimplex(simplex);
+		var smplx = new ExpandingSimplex(simplex);
 		ExpandingSimplexEdge edge = null;
 		Vector2 point = null;
 		for (int i = 0; i < this.maxIterations; i++) {

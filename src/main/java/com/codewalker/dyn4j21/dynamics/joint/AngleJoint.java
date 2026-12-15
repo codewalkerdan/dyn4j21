@@ -263,7 +263,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("AngleJoint[").append(super.toString())
 		  .append("|Ratio=").append(this.ratio)
 		  .append("|LowerLimit=").append(this.lowerLimit)

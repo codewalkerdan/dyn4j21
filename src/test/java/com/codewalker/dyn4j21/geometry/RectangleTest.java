@@ -56,7 +56,7 @@ public class RectangleTest {
 	 */
 	@Test
 	public void createSuccess() {
-		Rectangle r = new Rectangle(2.0, 2.0);
+		var r = new Rectangle(2.0, 2.0);
 		// make sure the center is 0,0
 		Assertions.assertEquals(0.000, r.center.x, 1.0e-3);
 		Assertions.assertEquals(0.000, r.center.y, 1.0e-3);
@@ -82,8 +82,8 @@ public class RectangleTest {
 	 */
 	@Test
 	public void getAxes() {
-		Rectangle r = new Rectangle(1.0, 1.0);
-		Transform t = new Transform();
+		var r = new Rectangle(1.0, 1.0);
+		var t = new Transform();
 		Vector2[] axes = r.getAxes(null, t);
 		
 		// make sure there is only two
@@ -97,7 +97,7 @@ public class RectangleTest {
 		Assertions.assertEquals(0.000, ad.dot(axes[0]), 1.0e-3);
 		
 		// test a focal point
-		Vector2 pt = new Vector2(2.0, -1.0);
+		var pt = new Vector2(2.0, -1.0);
 		axes = r.getAxes(new Vector2[] {pt}, t);
 		
 		// make sure there are 4 more axes
@@ -111,10 +111,10 @@ public class RectangleTest {
 	 */
 	@Test
 	public void contains() {
-		Rectangle r = new Rectangle(1.0, 2.0);
-		Transform t = new Transform();
+		var r = new Rectangle(1.0, 2.0);
+		var t = new Transform();
 		
-		Vector2 pt = new Vector2(2.0, 0.5);
+		var pt = new Vector2(2.0, 0.5);
 		
 		Assertions.assertTrue(!r.contains(pt, t));
 		Assertions.assertTrue(!r.contains(pt, t, false));
@@ -139,10 +139,10 @@ public class RectangleTest {
 	 */
 	@Test
 	public void project() {
-		Rectangle r = new Rectangle(2.0, 1.0);
-		Transform t = new Transform();
+		var r = new Rectangle(2.0, 1.0);
+		var t = new Transform();
 		
-		Vector2 axis = new Vector2(1.0, 0.0);
+		var axis = new Vector2(1.0, 0.0);
 		
 		Interval i = r.project(axis, t);
 		
@@ -186,7 +186,7 @@ public class RectangleTest {
 	 */
 	@Test
 	public void createMass() {
-		Rectangle r = new Rectangle(1.0, 1.0);
+		var r = new Rectangle(1.0, 1.0);
 		Mass m = r.createMass(1.5);
 		// the mass of a rectangle should be h * w * d
 		Assertions.assertEquals(1.500, m.getMass(), 1.0e-3);
@@ -207,7 +207,7 @@ public class RectangleTest {
 	 */
 	@Test
 	public void getArea() {
-		Rectangle r = new Rectangle(1.0, 1.0);
+		var r = new Rectangle(1.0, 1.0);
 		Assertions.assertEquals(1.0, r.getArea(), 1.0e-3);
 		
 		r = new Rectangle(2.5, 3.0);
@@ -219,7 +219,7 @@ public class RectangleTest {
 	 */
 	@Test
 	public void computeAABB() {
-		Rectangle r = new Rectangle(1.0, 1.0);
+		var r = new Rectangle(1.0, 1.0);
 		AABB aabb = r.createAABB();
 		Assertions.assertEquals(0.5, aabb.maxX, 1e-8);
 		Assertions.assertEquals(0.5, aabb.maxY, 1e-8);
@@ -239,7 +239,7 @@ public class RectangleTest {
 	 */
 	@Test
 	public void copy() {
-		Rectangle rect = new Rectangle(1.0, 1.0);
+		var rect = new Rectangle(1.0, 1.0);
 		rect.setUserData(new Object());
 		Rectangle copy = rect.copy();
 		

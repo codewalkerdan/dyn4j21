@@ -76,7 +76,7 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void createFull() {
-		Matrix22 m = new Matrix22(1.0, 2.0, 
+		var m = new Matrix22(1.0, 2.0, 
 				             -3.0, 8.0);
 		Assertions.assertEquals(1.0, m.m00);
 		Assertions.assertEquals(2.0, m.m01);
@@ -90,7 +90,7 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void createFullArray() {
-		Matrix22 m = new Matrix22(new double[] {1.0, 2.0, 
+		var m = new Matrix22(new double[] {1.0, 2.0, 
 				                           -3.0, 8.0});
 		Assertions.assertEquals(1.0, m.m00);
 		Assertions.assertEquals(2.0, m.m01);
@@ -103,12 +103,12 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void copy() {
-		Matrix22 m1 = new Matrix22();
+		var m1 = new Matrix22();
 		m1.m00 = 0; m1.m01 = 2;
 		m1.m10 = 1; m1.m11 = 3;
 		
 		// make a copy
-		Matrix22 m2 = new Matrix22(m1);
+		var m2 = new Matrix22(m1);
 		// test the values
 		Assertions.assertEquals(m1.m00, m2.m00);
 		Assertions.assertEquals(m1.m01, m2.m01);
@@ -121,9 +121,9 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void add() {
-		Matrix22 m1 = new Matrix22(0.0, 2.0, 
+		var m1 = new Matrix22(0.0, 2.0, 
 				               3.5, 1.2);
-		Matrix22 m2 = new Matrix22(1.3, 0.3, 
+		var m2 = new Matrix22(1.3, 0.3, 
 				               0.0, 4.5);
 		m1.add(m2);
 		// test the values
@@ -138,9 +138,9 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void sum() {
-		Matrix22 m1 = new Matrix22(0.0, 2.0, 
+		var m1 = new Matrix22(0.0, 2.0, 
 				               3.5, 1.2);
-		Matrix22 m2 = new Matrix22(1.3, 0.3, 
+		var m2 = new Matrix22(1.3, 0.3, 
 				               0.0, 4.5);
 		Matrix22 m3 = m1.sum(m2);
 		// test the values
@@ -157,9 +157,9 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void subtract() {
-		Matrix22 m1 = new Matrix22(0.0, 2.0, 
+		var m1 = new Matrix22(0.0, 2.0, 
 				               3.5, 1.2);
-		Matrix22 m2 = new Matrix22(1.3, 0.3, 
+		var m2 = new Matrix22(1.3, 0.3, 
 				               0.0, 4.5);
 		m1.subtract(m2);
 		// test the values
@@ -174,9 +174,9 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void difference() {
-		Matrix22 m1 = new Matrix22(0.0, 2.0, 
+		var m1 = new Matrix22(0.0, 2.0, 
 				               3.5, 1.2);
-		Matrix22 m2 = new Matrix22(1.3, 0.3, 
+		var m2 = new Matrix22(1.3, 0.3, 
 				               0.0, 4.5);
 		Matrix22 m3 = m1.difference(m2);
 		// test the values
@@ -193,9 +193,9 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void multiplyMatrix() {
-		Matrix22 m1 = new Matrix22(1.0, 2.0, 
+		var m1 = new Matrix22(1.0, 2.0, 
 				               3.0, 4.0);
-		Matrix22 m2 = new Matrix22(4.0, 3.0, 
+		var m2 = new Matrix22(4.0, 3.0, 
 				               2.0, 1.0);
 		m1.multiply(m2);
 		Assertions.assertEquals(8.0, m1.m00);
@@ -209,9 +209,9 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void productMatrix() {
-		Matrix22 m1 = new Matrix22(1.0, 2.0, 
+		var m1 = new Matrix22(1.0, 2.0, 
 				               3.0, 4.0);
-		Matrix22 m2 = new Matrix22(4.0, 3.0, 
+		var m2 = new Matrix22(4.0, 3.0, 
 				               2.0, 1.0);
 		Matrix22 m3 = m1.product(m2);
 		Assertions.assertEquals(8.0, m3.m00);
@@ -227,9 +227,9 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void multiplyVector() {
-		Matrix22 m1 = new Matrix22(1.0, 2.0, 
+		var m1 = new Matrix22(1.0, 2.0, 
 	                           3.0, 4.0);
-		Vector2 v1 = new Vector2(1.0, -1.0);
+		var v1 = new Vector2(1.0, -1.0);
 		m1.multiply(v1);
 		Assertions.assertEquals(-1.0, v1.x);
 		Assertions.assertEquals(-1.0, v1.y);
@@ -240,9 +240,9 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void productVector() {
-		Matrix22 m1 = new Matrix22(1.0, 2.0, 
+		var m1 = new Matrix22(1.0, 2.0, 
 	                           3.0, 4.0);
-		Vector2 v1 = new Vector2(1.0, -1.0);
+		var v1 = new Vector2(1.0, -1.0);
 		Vector2 v2 = m1.product(v1);
 		Assertions.assertEquals(-1.0, v2.x);
 		Assertions.assertEquals(-1.0, v2.y);
@@ -255,9 +255,9 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void multiplyVectorT() {
-		Matrix22 m1 = new Matrix22(1.0, 2.0, 
+		var m1 = new Matrix22(1.0, 2.0, 
 	                           3.0, 4.0);
-		Vector2 v1 = new Vector2(1.0, -1.0);
+		var v1 = new Vector2(1.0, -1.0);
 		m1.multiplyT(v1);
 		Assertions.assertEquals(-2.0, v1.x);
 		Assertions.assertEquals(-2.0, v1.y);
@@ -268,9 +268,9 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void productVectorT() {
-		Matrix22 m1 = new Matrix22(1.0, 2.0, 
+		var m1 = new Matrix22(1.0, 2.0, 
 	                           3.0, 4.0);
-		Vector2 v1 = new Vector2(1.0, -1.0);
+		var v1 = new Vector2(1.0, -1.0);
 		Vector2 v2 = m1.productT(v1);
 		Assertions.assertEquals(-2.0, v2.x);
 		Assertions.assertEquals(-2.0, v2.y);
@@ -283,7 +283,7 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void multiplyScalar() {
-		Matrix22 m1 = new Matrix22(1.0, 2.0, 
+		var m1 = new Matrix22(1.0, 2.0, 
 	                           3.0, 4.0);
 		m1.multiply(2.0);
 		Assertions.assertEquals(2.0, m1.m00);
@@ -297,7 +297,7 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void productScalar() {
-		Matrix22 m1 = new Matrix22(1.0, 2.0, 
+		var m1 = new Matrix22(1.0, 2.0, 
                 3.0, 4.0);
 		Matrix22 m2 = m1.product(2.0);
 		Assertions.assertEquals(2.0, m2.m00);
@@ -313,7 +313,7 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void identity() {
-		Matrix22 m1 = new Matrix22(1.0, 2.0, 
+		var m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		m1.identity();
 		Assertions.assertEquals(1.0, m1.m00);
@@ -327,7 +327,7 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void transpose() {
-		Matrix22 m1 = new Matrix22(1.0, 2.0, 
+		var m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		m1.transpose();
 		Assertions.assertEquals(1.0, m1.m00);
@@ -341,7 +341,7 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void getTranspose() {
-		Matrix22 m1 = new Matrix22(1.0, 2.0, 
+		var m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		Matrix22 m2 = m1.getTranspose();
 		Assertions.assertEquals(1.0, m2.m00);
@@ -357,7 +357,7 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void determinant() {
-		Matrix22 m1 = new Matrix22(1.0, 2.0, 
+		var m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		double det = m1.determinant();
 		Assertions.assertEquals(-2.0, det);
@@ -368,7 +368,7 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void invert() {
-		Matrix22 m1 = new Matrix22(1.0, 2.0, 
+		var m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		
 		m1.invert();
@@ -377,7 +377,7 @@ public class Matrix22Test {
 		Assertions.assertEquals(1.5, m1.m10);
 		Assertions.assertEquals(-0.5, m1.m11);
 		
-		Matrix22 m2 = new Matrix22();
+		var m2 = new Matrix22();
 		m1.invert(m2);
 		Assertions.assertEquals(1.0, m2.m00);
 		Assertions.assertEquals(2.0, m2.m01);
@@ -395,7 +395,7 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void getInverse() {
-		Matrix22 m1 = new Matrix22(1.0, 2.0, 
+		var m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		Matrix22 m2 = m1.getInverse();
 		Assertions.assertEquals(-2.0, m2.m00);
@@ -411,9 +411,9 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void solve() {
-		Matrix22 A = new Matrix22(3.0, -1.0, 
+		var A = new Matrix22(3.0, -1.0, 
                 			 -1.0, -1.0);
-		Vector2 b = new Vector2(2.0, 6.0);
+		var b = new Vector2(2.0, 6.0);
 		Vector2 x = A.solve(b);
 		Assertions.assertEquals(-1.0, x.x);
 		Assertions.assertEquals(-5.0, x.y);
@@ -425,7 +425,7 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void norm() {
-		Matrix22 A = new Matrix22(3.0, -1.0, 
+		var A = new Matrix22(3.0, -1.0, 
                 			 -1.0, -1.0);
 		
 		double n1 = A.norm1();
@@ -447,9 +447,9 @@ public class Matrix22Test {
 	 */
 	@Test
 	public void equals() {
-		Matrix22 A = new Matrix22(3.0, -1.0, -1.0, -1.0);
-		Matrix22 B = new Matrix22(3, -1, -1, -1);
-		Matrix22 C = new Matrix22(4, 2, 5, 0);
+		var A = new Matrix22(3.0, -1.0, -1.0, -1.0);
+		var B = new Matrix22(3, -1, -1, -1);
+		var C = new Matrix22(4, 2, 5, 0);
 		
 		Assertions.assertEquals(A, B);
 		Assertions.assertEquals(A.hashCode(), B.hashCode());

@@ -49,7 +49,7 @@ public class AxisAlignedBoundsTest {
 	 */
 	@Test
 	public void create() {
-		AxisAlignedBounds ab = new AxisAlignedBounds(10.0, 7.0);
+		var ab = new AxisAlignedBounds(10.0, 7.0);
 		Assertions.assertEquals(10.0, ab.getWidth());
 		Assertions.assertEquals(7.0, ab.getHeight());
 	}
@@ -91,7 +91,7 @@ public class AxisAlignedBoundsTest {
 	 */
 	@Test
 	public void getBounds() {
-		AxisAlignedBounds bounds = new AxisAlignedBounds(20.0, 20.0);
+		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		AABB aabb = bounds.getBounds();
 		// should be centered about the origin
@@ -114,7 +114,7 @@ public class AxisAlignedBoundsTest {
 	 */
 	@Test
 	public void print() {
-		AxisAlignedBounds bounds = new AxisAlignedBounds(20.0, 20.0);
+		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		String str = bounds.toString();
 		Assertions.assertNotNull(str);
@@ -126,11 +126,11 @@ public class AxisAlignedBoundsTest {
 	 */
 	@Test
 	public void isOutsideCircle() {
-		AxisAlignedBounds bounds = new AxisAlignedBounds(20.0, 20.0);
+		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		// create some shapes
-		Circle c = new Circle(1.0);
-		TestCollisionBody ct = new TestCollisionBody(c);
+		var c = new Circle(1.0);
+		var ct = new TestCollisionBody(c);
 		
 		// should be in
 		Assertions.assertFalse(bounds.isOutside(ct));
@@ -168,11 +168,11 @@ public class AxisAlignedBoundsTest {
 	 */
 	@Test
 	public void isOutsideEllipse() {
-		AxisAlignedBounds bounds = new AxisAlignedBounds(20.0, 20.0);
+		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		// create some shapes
-		Ellipse c = new Ellipse(1.0, 0.5);
-		TestCollisionBody ct = new TestCollisionBody(c);
+		var c = new Ellipse(1.0, 0.5);
+		var ct = new TestCollisionBody(c);
 		
 		// should be in
 		Assertions.assertFalse(bounds.isOutside(ct));
@@ -210,11 +210,11 @@ public class AxisAlignedBoundsTest {
 	 */
 	@Test
 	public void isOutsideRectangle() {
-		AxisAlignedBounds bounds = new AxisAlignedBounds(20.0, 20.0);
+		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		// create some shapes
-		Rectangle r = new Rectangle(1.0, 1.0);
-		TestCollisionBody ct = new TestCollisionBody(r);
+		var r = new Rectangle(1.0, 1.0);
+		var ct = new TestCollisionBody(r);
 		
 		// should be in
 		Assertions.assertFalse(bounds.isOutside(ct));
@@ -252,11 +252,11 @@ public class AxisAlignedBoundsTest {
 	 */
 	@Test
 	public void isOutsidePolygon() {
-		AxisAlignedBounds bounds = new AxisAlignedBounds(20.0, 20.0);
+		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		// create some shapes
 		Polygon p = Geometry.createUnitCirclePolygon(6, 0.5);
-		TestCollisionBody ct = new TestCollisionBody(p);
+		var ct = new TestCollisionBody(p);
 		
 		// should be in
 		Assertions.assertFalse(bounds.isOutside(ct));
@@ -294,15 +294,15 @@ public class AxisAlignedBoundsTest {
 	 */
 	@Test
 	public void isOutsideTriangle() {
-		AxisAlignedBounds bounds = new AxisAlignedBounds(20.0, 20.0);
+		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		// create some shapes
-		Triangle t = new Triangle(
+		var t = new Triangle(
 				new Vector2( 0.0,  0.5),
 				new Vector2(-0.5, -0.5),
 				new Vector2( 0.5, -0.5)
 			);
-		TestCollisionBody ct = new TestCollisionBody(t);
+		var ct = new TestCollisionBody(t);
 		
 		// should be in
 		Assertions.assertFalse(bounds.isOutside(ct));
@@ -340,11 +340,11 @@ public class AxisAlignedBoundsTest {
 	 */
 	@Test
 	public void isOutsideSegment() {
-		AxisAlignedBounds bounds = new AxisAlignedBounds(20.0, 20.0);
+		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		// create some shapes
-		Segment s = new Segment(new Vector2(0.5, -0.5), new Vector2(-0.5, 0.5));
-		TestCollisionBody ct = new TestCollisionBody(s);
+		var s = new Segment(new Vector2(0.5, -0.5), new Vector2(-0.5, 0.5));
+		var ct = new TestCollisionBody(s);
 		
 		// should be in
 		Assertions.assertFalse(bounds.isOutside(ct));
@@ -383,10 +383,10 @@ public class AxisAlignedBoundsTest {
 	 */
 	@Test
 	public void isOutsideAABB() {
-		AxisAlignedBounds bounds = new AxisAlignedBounds(20.0, 20.0);
+		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		// create some shapes
-		AABB aabb = new AABB(0,0,1,1);
+		var aabb = new AABB(0,0,1,1);
 		
 		// should be in
 		Assertions.assertFalse(bounds.isOutside(aabb));
@@ -431,7 +431,7 @@ public class AxisAlignedBoundsTest {
 	 */
 	@Test
 	public void copy() {
-		AxisAlignedBounds aab = new AxisAlignedBounds(1, 1);
+		var aab = new AxisAlignedBounds(1, 1);
 		AxisAlignedBounds copy = aab.copy();
 		
 		Assertions.assertNotSame(aab, copy);

@@ -405,7 +405,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("WheelJoint[").append(super.toString())
 		  .append("|WorldAnchor=").append(this.getAnchor1())
 		  .append("|Axis=").append(this.getAxis())
@@ -537,7 +537,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 			
 			// we only compute the impulse for body1 since body2's impulse is
 			// just the negative of body1's impulse
-			Vector2 P = new Vector2();
+			var P = new Vector2();
 			// perp.product(impulse) + axis.product(springImpulse)
 			P.x = this.wyAxis.x * this.impulse + axialImpulse * this.wxAxis.x;
 			P.y = this.wyAxis.y * this.impulse + axialImpulse * this.wxAxis.y;
@@ -794,7 +794,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 		}
 		
 		// apply the impulse
-		Vector2 P = new Vector2();
+		var P = new Vector2();
 		P.x = ay.x * impulse;
 		P.y = ay.y * impulse;
 		double l1 = say * impulse;
@@ -860,7 +860,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	 */
 	@Override
 	public Vector2 getReactionForce(double invdt) {
-		Vector2 force = new Vector2();
+		var force = new Vector2();
 		// compute the impulse
 		force.x = this.impulse * this.wyAxis.x + (this.springImpulse + this.lowerLimitImpulse - this.upperLimitImpulse) * this.wxAxis.x;
 		force.y = this.impulse * this.wyAxis.y + (this.springImpulse + this.lowerLimitImpulse - this.upperLimitImpulse) * this.wxAxis.y;

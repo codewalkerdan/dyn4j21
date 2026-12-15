@@ -48,11 +48,11 @@ public class PhysicsBodyBroadphaseFilterTest {
 	 */
 	@Test
 	public void enabled() {
-		World<Body> world = new World<>();
-		PhysicsBodyBroadphaseCollisionDataFilter<Body> filter = new PhysicsBodyBroadphaseCollisionDataFilter<>(world);
+		var world = new World<Body>();
+		var filter = new PhysicsBodyBroadphaseCollisionDataFilter<Body>(world);
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
 		BodyFixture b2f1 = b2.addFixture(Geometry.createCircle(0.5));
 		
@@ -80,11 +80,11 @@ public class PhysicsBodyBroadphaseFilterTest {
 	 */
 	@Test
 	public void filters() {
-		World<Body> world = new World<>();
-		PhysicsBodyBroadphaseCollisionDataFilter<Body> filter = new PhysicsBodyBroadphaseCollisionDataFilter<>(world);
+		var world = new World<Body>();
+		var filter = new PhysicsBodyBroadphaseCollisionDataFilter<Body>(world);
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
 		BodyFixture b2f1 = b2.addFixture(Geometry.createCircle(0.5));
 		
@@ -98,9 +98,9 @@ public class PhysicsBodyBroadphaseFilterTest {
 		long g2 = 2;
 		long g3 = 4;
 		
-		CategoryFilter cf1 = new CategoryFilter(g1, g1 | g2);
-		CategoryFilter cf2 = new CategoryFilter(g2, g2);
-		CategoryFilter cf3 = new CategoryFilter(g2, g1 | g2 | g3);
+		var cf1 = new CategoryFilter(g1, g1 | g2);
+		var cf2 = new CategoryFilter(g2, g2);
+		var cf3 = new CategoryFilter(g2, g1 | g2 | g3);
 		
 		b1f1.setFilter(cf1);
 		b2f1.setFilter(cf1);
@@ -128,11 +128,11 @@ public class PhysicsBodyBroadphaseFilterTest {
 	 */
 	@Test
 	public void dynamicSensor() {
-		World<Body> world = new World<>();
-		PhysicsBodyBroadphaseCollisionDataFilter<Body> filter = new PhysicsBodyBroadphaseCollisionDataFilter<>(world);
+		var world = new World<Body>();
+		var filter = new PhysicsBodyBroadphaseCollisionDataFilter<Body>(world);
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		BodyFixture f1 = b1.addFixture(Geometry.createCircle(0.5));
 		BodyFixture f2 = b2.addFixture(Geometry.createCircle(0.5));
 		
@@ -168,11 +168,11 @@ public class PhysicsBodyBroadphaseFilterTest {
 	 */
 	@Test
 	public void jointCollisionAllowed() {
-		World<Body> world = new World<>();
-		PhysicsBodyBroadphaseCollisionDataFilter<Body> filter = new PhysicsBodyBroadphaseCollisionDataFilter<>(world);
+		var world = new World<Body>();
+		var filter = new PhysicsBodyBroadphaseCollisionDataFilter<Body>(world);
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		BodyFixture f1 = b1.addFixture(Geometry.createCircle(0.5));
 		BodyFixture f2 = b2.addFixture(Geometry.createCircle(0.5));
 		

@@ -115,7 +115,7 @@ public class Ray implements Copyable<Ray> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Ray[Start=").append(this.start)
 		.append("|Direction=").append(this.getDirection())
 		.append("]");

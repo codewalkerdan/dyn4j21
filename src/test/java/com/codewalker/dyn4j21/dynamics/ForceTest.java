@@ -41,14 +41,14 @@ public class ForceTest {
 	 */
 	@Test
 	public void createSuccess() {
-		Force f = new Force();
+		var f = new Force();
 		f = new Force(0.3, 2.0);
 		Assertions.assertEquals(0.3, f.force.x);
 		Assertions.assertEquals(2.0, f.force.y);
 		Assertions.assertEquals(0.3, f.getForce().x);
 		Assertions.assertEquals(2.0, f.getForce().y);
 		
-		Force f2 = new Force(f);
+		var f2 = new Force(f);
 		Assertions.assertEquals(0.3, f2.force.x);
 		Assertions.assertEquals(2.0, f2.force.y);
 		Assertions.assertNotSame(f.force, f2.force);
@@ -68,7 +68,7 @@ public class ForceTest {
 	 */
 	@Test
 	public void setSuccess() {
-		Force f = new Force();
+		var f = new Force();
 		f.set(3.0, -2.0);
 		Assertions.assertEquals(3.0, f.force.x);
 		Assertions.assertEquals(-2.0, f.force.y);
@@ -77,7 +77,7 @@ public class ForceTest {
 		Assertions.assertEquals(2.0, f.force.x);
 		Assertions.assertEquals(1.0, f.force.y);
 		
-		Force f2 = new Force(0.5, -2.0);
+		var f2 = new Force(0.5, -2.0);
 		f.set(f2);
 		Assertions.assertEquals(0.5, f.force.x);
 		Assertions.assertEquals(-2.0, f.force.y);
@@ -105,7 +105,7 @@ public class ForceTest {
 	 */
 	@Test
 	public void setNullForce() {
-		Force f = new Force();
+		var f = new Force();
 		Assertions.assertThrows(NullPointerException.class, () -> f.set((Force) null));
 	}
 	
@@ -114,7 +114,7 @@ public class ForceTest {
 	 */
 	@Test
 	public void setNullVector() {
-		Force f = new Force();
+		var f = new Force();
 		Assertions.assertThrows(NullPointerException.class, () -> f.set((Vector2) null));
 	}
 	
@@ -123,7 +123,7 @@ public class ForceTest {
 	 */
 	@Test
 	public void tostring() {
-		Force f = new Force();
+		var f = new Force();
 		
 		Assertions.assertNotNull(f.toString());
 		
@@ -136,7 +136,7 @@ public class ForceTest {
 	 */
 	@Test
 	public void isComplete() {
-		Force f = new Force();
+		var f = new Force();
 		
 		// by default it should be true
 		Assertions.assertTrue(f.isComplete(0.0));
@@ -147,7 +147,7 @@ public class ForceTest {
 	 */
 	@Test
 	public void copy() {
-		Force fo = new Force(new Vector2(1, 1));
+		var fo = new Force(new Vector2(1, 1));
 		Force fc = fo.copy();
 		
 		Assertions.assertNotSame(fo, fc);

@@ -128,7 +128,7 @@ public class Rectangle extends Polygon implements Convex, Wound, Shape, Transfor
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Rectangle[").append(super.toString())
 		.append("|Width=").append(this.width)
 		.append("|Height=").append(this.height)

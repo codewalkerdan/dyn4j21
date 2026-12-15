@@ -41,9 +41,9 @@ public class NullAABBExpansionMethodTest {
 	 */
 	@Test
 	public void expand() {
-		NullAABBExpansionMethod<Object> method = new NullAABBExpansionMethod<>();
+		var method = new NullAABBExpansionMethod<Object>();
 		
-		AABB aabb = new AABB(0,0,0,0);
+		var aabb = new AABB(0,0,0,0);
 		method.expand(null, aabb);
 		
 		Assertions.assertEquals(0.0, aabb.getMinX());

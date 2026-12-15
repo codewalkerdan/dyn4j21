@@ -59,7 +59,7 @@ public abstract class AbstractSimplifier implements Simplifier {
 	 * @return {@link SegmentTree}
 	 */
 	protected final SegmentTree buildSegmentTree(SimplePolygonVertex start) {
-		SegmentTree tree = new SegmentTree();
+		var tree = new SegmentTree();
 		SimplePolygonVertex s = start;
 		SimplePolygonVertex v = s.next;
 		while (v != s) {
@@ -192,8 +192,8 @@ public abstract class AbstractSimplifier implements Simplifier {
 				double bd2 = b2.dot(A);
 				
 				// then compare their location on the number line for intersection
-				Interval ia = new Interval(ad1, ad2);
-				Interval ib = new Interval(bd1 < bd2 ? bd1 : bd2, bd1 > bd2 ? bd1 : bd2);
+				var ia = new Interval(ad1, ad2);
+				var ib = new Interval(bd1 < bd2 ? bd1 : bd2, bd1 > bd2 ? bd1 : bd2);
 				
 				if (ia.overlaps(ib)) {
 					return true;

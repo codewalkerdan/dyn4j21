@@ -41,11 +41,11 @@ public class StaticValueAABBExpansionMethodTest {
 	 */
 	@Test
 	public void expand() {
-		StaticValueAABBExpansionMethod<Object> method = new StaticValueAABBExpansionMethod<>(4);
+		var method = new StaticValueAABBExpansionMethod<Object>(4);
 		
 		Assertions.assertEquals(4.0, method.getExpansion());
 		
-		AABB aabb = new AABB(0,0,0,0);
+		var aabb = new AABB(0,0,0,0);
 		method.expand(null, aabb);
 		
 		Assertions.assertEquals(-2.0, aabb.getMinX());

@@ -66,7 +66,7 @@ public class TimeOfImpact implements Copyable<TimeOfImpact> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("TimeOfImpact[Time=").append(this.time)
 		.append("|Separation=").append(this.separation)
 		.append("]");

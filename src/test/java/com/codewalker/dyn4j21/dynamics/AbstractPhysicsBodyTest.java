@@ -61,7 +61,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void create() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		// these field should be defaulted
 		Assertions.assertEquals(PhysicsBody.DEFAULT_ANGULAR_DAMPING, b.angularDamping);
@@ -89,7 +89,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void accumulate() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(1.0));
 		b.setMass(MassType.NORMAL);
 		
@@ -109,7 +109,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void addFixtureByConvexBodyFixture() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		b.addFixture(Geometry.createCircle(1.0));
 		
@@ -133,7 +133,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void addFixtureWithDensityFrictionRestitution() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		b.addFixture(Geometry.createCircle(1.0), 2.0, 0.5, 0.4);
 		
@@ -157,7 +157,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void addNullConvex() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.addFixture((Convex) null));
 	}
 	
@@ -166,7 +166,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void addNullConvex2() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.addFixture((Convex) null, 0.2));
 	}
 
@@ -175,7 +175,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void addNullConvex3() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.addFixture((Convex) null, 0.2, 0.2, 0.3));
 	}
 	
@@ -184,7 +184,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void addNullFixture() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.addFixture((BodyFixture)null));
 	}
 
@@ -193,7 +193,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void apply() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(1.0));
 		b.setMass(MassType.NORMAL);
 		
@@ -265,7 +265,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void applyImpulse() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createRectangle(1.0, 1.0));
 		b.setMass(MassType.NORMAL);
 		
@@ -313,7 +313,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void applyNullForce() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyForce((Force) null));
 	}
 	
@@ -322,7 +322,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void applyNullForceVector() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyForce((Vector2) null));
 	}
 	
@@ -331,7 +331,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void applyNullTorque() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyTorque((Torque) null));
 	}
 	
@@ -341,7 +341,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void applyNullForceAtPoint() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyForce(null, new Vector2(0.0, 0.0)));
 	}
 	
@@ -351,7 +351,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void applyForceAtNullPoint() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyForce(new Vector2(0.0, 1.0), null));
 	}
 
@@ -360,7 +360,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void applyNullImpulse() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyImpulse(null));
 	}
 	
@@ -369,7 +369,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void applyNullImpulse2() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyImpulse(null, new Vector2()));
 	}
 	
@@ -378,7 +378,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void applyNullImpulsePoint() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyImpulse(new Vector2(), null));
 	}
 
@@ -387,7 +387,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void clear() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		// this should apply both a force and torque
 		b.applyForce(new Vector2(0.0, 1.0), new Vector2(2.0, 1.0));
@@ -412,7 +412,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void createSweptAABB() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		
 		// must do this so that the radius is set
@@ -428,8 +428,8 @@ public class AbstractPhysicsBodyTest {
 		Assertions.assertEquals(-2.5, aabb.getMinY());
 		Assertions.assertEquals( 0.5, aabb.getMaxY());
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform(); tx2.translate(-2.0, 0.0);
+		var tx1 = new Transform();
+		var tx2 = new Transform(); tx2.translate(-2.0, 0.0);
 		aabb = b.createSweptAABB(tx1, tx2);
 		Assertions.assertEquals(-2.5, aabb.getMinX());
 		Assertions.assertEquals( 0.5, aabb.getMaxX());
@@ -443,7 +443,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void getAccumulatedForce() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		// note: if the body has zero mass applyForce will do nothing, so we add a fixture with some mass/inertia
 		b.addFixture(Geometry.createCircle(1.0));
@@ -485,7 +485,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void getAccumulatedTorque() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		// note: if the body has zero inertia applyTorque will do nothing, so we add a fixture with some mass/inertia
 		b.addFixture(Geometry.createCircle(1.0));
@@ -516,7 +516,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void getSetLinearDamping() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		b.setLinearDamping(1.0);
 		Assertions.assertEquals(1.0, b.getLinearDamping());
@@ -530,7 +530,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void getSetAngularDamping() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		b.setAngularDamping(1.0);
 		Assertions.assertEquals(1.0, b.getAngularDamping());
@@ -545,7 +545,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void setNegativeLinearDamping() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> b.setLinearDamping(-1.0));
 	}
 	
@@ -555,7 +555,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void setNegativeAngularDamping() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> b.setAngularDamping(-2.0 * Math.PI));
 	}
 
@@ -564,7 +564,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void getSetLinearVelocity() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		b.setLinearVelocity(new Vector2(1.0, 2.0));
 		Assertions.assertEquals(1.0, b.getLinearVelocity().x);
@@ -580,7 +580,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void setNullLinearVelocity() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.setLinearVelocity(null));
 	}
 	
@@ -589,7 +589,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void getSetAngularVelocity() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		b.setAngularVelocity(2.0);
 		Assertions.assertEquals(2.0, b.getAngularVelocity());
@@ -607,7 +607,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void getChangeInPosition() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		
 		b.getPreviousTransform().set(b.getTransform());
@@ -648,7 +648,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void getChangeInOrientation() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		b.rotate(Math.toRadians(30));
 		b.setAngularVelocity(Math.toRadians(1));
@@ -809,7 +809,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void getForce() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		b.setMass(MassType.NORMAL);
 		
@@ -839,7 +839,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void getTorque() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		b.setMass(MassType.NORMAL);
 		
@@ -859,7 +859,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void getSetGravityScale() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		// test the default
 		Assertions.assertEquals(1.0, b.getGravityScale());
@@ -884,7 +884,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void getLocalCenter() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		// with no fixtures it's always the origin
 		Assertions.assertEquals(0.0, b.getLocalCenter().x);
@@ -915,13 +915,13 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void integrateVelocity() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		b.setMass(MassType.NORMAL);
 		
-		Vector2 g = new Vector2(0.0, -9.8);
-		Settings s = new Settings();
-		TimeStep ts = new TimeStep(s.getStepFrequency());
+		var g = new Vector2(0.0, -9.8);
+		var s = new Settings();
+		var ts = new TimeStep(s.getStepFrequency());
 		
 		b.integrateVelocity(g, ts, s);
 		
@@ -961,13 +961,13 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void integratePosition() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		b.setMass(MassType.NORMAL);
 		b.setLinearVelocity(new Vector2(0.0, -2.0));
 		
-		Settings s = new Settings();
-		TimeStep ts = new TimeStep(s.getStepFrequency());
+		var s = new Settings();
+		var ts = new TimeStep(s.getStepFrequency());
 		
 		b.integratePosition(ts, s);
 		
@@ -1004,12 +1004,12 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void updateAtRestTime() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		b.setMass(MassType.NORMAL);
 		
-		Settings s = new Settings();
-		TimeStep ts = new TimeStep(s.getStepFrequency());
+		var s = new Settings();
+		var ts = new TimeStep(s.getStepFrequency());
 		
 		Assertions.assertEquals(0.0, b.atRestTime);
 		
@@ -1052,7 +1052,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void getSetBullet() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		Assertions.assertFalse(b.isBullet());
 		
@@ -1068,7 +1068,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void setMass() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		// test setting the mass with no fixtures
 		b.setMass(MassType.INFINITE);
@@ -1133,7 +1133,7 @@ public class AbstractPhysicsBodyTest {
 		Assertions.assertEquals(0.0, b.mass.getInverseMass());
 		
 		// test setting the mass directly
-		Mass mass = new Mass(f2.getShape().getCenter(), 2.3, 20.3);
+		var mass = new Mass(f2.getShape().getCenter(), 2.3, 20.3);
 		b.setMass(mass);
 		Assertions.assertSame(mass, b.mass);
 		
@@ -1182,7 +1182,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void setMassType() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		// should auto generate it
 		b.setMassType(MassType.NORMAL);
 		
@@ -1204,7 +1204,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void setNullMassType() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.setMassType(null));
 	}
 
@@ -1214,7 +1214,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void setNullMass() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.setMass((Mass)null));
 	}
 
@@ -1223,7 +1223,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void isDynamic() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.addFixture(Geometry.createIsoscelesTriangle(2.0, 1.0));
 		b.setMass(MassType.NORMAL);
 		
@@ -1237,7 +1237,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void isKinematic() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		b.setLinearVelocity(new Vector2(0.0, 2.0));
 		Assertions.assertFalse(b.isDynamic());
@@ -1261,7 +1261,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void isStatic() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		Assertions.assertFalse(b.isDynamic());
 		Assertions.assertFalse(b.isKinematic());
@@ -1273,7 +1273,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void getSetAtRest() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.setAtRestDetectionEnabled(true);
 		Assertions.assertTrue(b.isAtRestDetectionEnabled());
 		b.setAtRestDetectionEnabled(false);
@@ -1307,7 +1307,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void getLinearVelocityAtPoint() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		b.linearVelocity.set(5.0, 4.0);
 		b.angularVelocity = Math.PI;
 		b.addFixture(Geometry.createEquilateralTriangle(2.0));
@@ -1316,7 +1316,7 @@ public class AbstractPhysicsBodyTest {
 		b.setMass(MassType.INFINITE);
 		b.translateToOrigin();
 		
-		Vector2 p = new Vector2(-2.0, 1.0);
+		var p = new Vector2(-2.0, 1.0);
 		
 		Vector2 vp = b.getLinearVelocity(p);
 		
@@ -1329,7 +1329,7 @@ public class AbstractPhysicsBodyTest {
 	 */
 	@Test
 	public void tostring() {
-		TestBody b = new TestBody();
+		var b = new TestBody();
 		
 		Assertions.assertNotNull(b.toString());
 		

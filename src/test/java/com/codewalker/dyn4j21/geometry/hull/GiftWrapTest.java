@@ -46,7 +46,7 @@ public class GiftWrapTest {
 	 * @return Vector2[]
 	 */
 	private Vector2[] generate(long seed) {
-		Random random = new Random(seed);
+		var random = new Random(seed);
 		// randomize the size from 4 to 100
 		int size = (int) Math.floor(random.nextDouble() * 96.0 + 4.0);
 		// create the cloud container
@@ -66,12 +66,12 @@ public class GiftWrapTest {
 	 * @param cloud The point cloud
 	 */
 	private void testCloud(Vector2[] cloud) {
-		GiftWrap gw = new GiftWrap();
+		var gw = new GiftWrap();
 		Vector2[] hull = gw.generate(cloud);
 		
 		// make sure we can create a polygon from it
 		// (this will check for convexity, winding, etc)
-		Polygon poly = new Polygon(hull);
+		var poly = new Polygon(hull);
 		
 		// make sure all the points are either on or contained in the hull
 		for (int i = 0; i < cloud.length; i++) {

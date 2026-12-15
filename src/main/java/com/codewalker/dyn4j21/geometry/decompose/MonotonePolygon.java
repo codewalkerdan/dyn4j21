@@ -58,7 +58,7 @@ final class MonotonePolygon<E> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("MonotonePolygon[Type=").append(this.type);
 		sb.append("|Vertices={");
 		int size = this.vertices.size();

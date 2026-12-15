@@ -77,7 +77,7 @@ public class AABB implements Translatable, Copyable<AABB> {
 	 * @return The one and only one valid AABB formed by A and B
 	 */
 	public static AABB createFromPoints(double point1x, double point1y, double point2x, double point2y) {
-		AABB aabb = new AABB(0,0,0,0);
+		var aabb = new AABB(0,0,0,0);
 		setFromPoints(point1x, point1y, point2x, point2y, aabb);
 		return aabb;
 	}
@@ -240,7 +240,7 @@ public class AABB implements Translatable, Copyable<AABB> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("AABB[Min=")
 		.append("(")
 		.append(this.minX)

@@ -42,7 +42,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void create() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		
 		Assertions.assertEquals(0.0, aj.getAngularTranslation());
 		Assertions.assertEquals(1.0, aj.getRatio());
@@ -69,7 +69,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setUpperLimitSuccess() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		aj.setUpperLimit(Math.toRadians(10));
 		
 		Assertions.assertEquals(Math.toRadians(10), aj.getUpperLimit(), 1e-6);
@@ -80,7 +80,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLowerLimit() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		aj.setLowerLimit(Math.toRadians(-10));
 		
 		Assertions.assertEquals(Math.toRadians(-10), aj.getLowerLimit(), 1e-6);
@@ -91,7 +91,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setUpperAndLowerLimits() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		aj.setLimits(Math.toRadians(-30), Math.toRadians(20));
 		
 		Assertions.assertEquals(Math.toRadians(-30), aj.getLowerLimit(), 1e-6);
@@ -103,7 +103,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setUpperAndLowerLimitsToSameValue() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		aj.setLimits(Math.toRadians(30));
 		
 		Assertions.assertEquals(Math.toRadians(30), aj.getLowerLimit(), 1e-6);
@@ -115,7 +115,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsReferenceAngle() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		
 		Assertions.assertEquals(0.0, aj.getLimitsReferenceAngle());
 	
@@ -129,7 +129,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setRatio() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		
 		Assertions.assertEquals(1.0, aj.getRatio());
 	
@@ -147,7 +147,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setRatioZero() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> aj.setRatio(0.0));
 	}
 
@@ -156,7 +156,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitEnabledSleep() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
 		Assertions.assertTrue(aj.isLimitsEnabled());
@@ -204,7 +204,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsSameSleep() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
 		Assertions.assertTrue(aj.isLimitsEnabled());
@@ -284,7 +284,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsDifferentSleep() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
 		Assertions.assertTrue(aj.isLimitsEnabled());
@@ -364,7 +364,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLowerLimitSleep() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
 		Assertions.assertTrue(aj.isLimitsEnabled());
@@ -416,7 +416,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setUpperLimitSleep() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
 		Assertions.assertTrue(aj.isLimitsEnabled());
@@ -468,7 +468,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsEnabledSameSleep() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
 		Assertions.assertTrue(aj.isLimitsEnabled());
@@ -523,7 +523,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsEnabledDifferentSleep() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
 		Assertions.assertTrue(aj.isLimitsEnabled());
@@ -603,7 +603,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void shift() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		
 		Vector2 p1 = b1.getWorldCenter();
 		Vector2 p2 = b2.getWorldCenter();
@@ -620,7 +620,7 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void copy() {
-		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<Body>(b1, b2);
 		aj.setCollisionAllowed(true);
 		aj.setLimits(2, 5);
 		aj.setLimitsEnabled(true);
@@ -693,10 +693,10 @@ public class AngleJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void copyFailed() {
-		TestBody b1 = new TestBody();
-		TestBody b2 = new TestBody();
+		var b1 = new TestBody();
+		var b2 = new TestBody();
 		
-		AngleJoint<TestBody> aj = new AngleJoint<>(b1, b2);
+		var aj = new AngleJoint<TestBody>(b1, b2);
 		
 		Assertions.assertThrows(ClassCastException.class, () -> aj.copy());
 	}

@@ -99,7 +99,7 @@ public abstract class AbstractJoint<T extends PhysicsBody> implements Joint<T>, 
 	 * @see java.lang.Object#toString()
 	 */
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("HashCode=").append(this.hashCode());
 		// body1, body2, island
 		sb.append("|").append(super.toString())

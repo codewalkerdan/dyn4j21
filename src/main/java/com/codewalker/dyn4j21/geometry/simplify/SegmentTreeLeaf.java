@@ -66,7 +66,7 @@ final class SegmentTreeLeaf extends SegmentTreeNode {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("RTreeLeaf[P1=").append(this.point1)
 		  .append("|P2=").append(this.point2)
 		  .append("|AABB=").append(this.aabb.toString())

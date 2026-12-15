@@ -41,13 +41,13 @@ public class PenetrationTest {
 	 */
 	@Test
 	public void create() {
-		Penetration pen = new Penetration();
+		var pen = new Penetration();
 		
 		Assertions.assertEquals(0.0, pen.getDepth());
 		Assertions.assertEquals(0.0, pen.getNormal().x);
 		Assertions.assertEquals(0.0, pen.getNormal().y);
 		
-		Vector2 n = new Vector2(1.0, 1.0);
+		var n = new Vector2(1.0, 1.0);
 		pen = new Penetration(n, 2.0);
 		
 		Assertions.assertEquals(2.0, pen.getDepth());
@@ -63,13 +63,13 @@ public class PenetrationTest {
 	 */
 	@Test
 	public void getSet() {
-		Penetration pen = new Penetration();
+		var pen = new Penetration();
 		
 		Assertions.assertEquals(0.0, pen.getDepth());
 		Assertions.assertEquals(0.0, pen.getNormal().x);
 		Assertions.assertEquals(0.0, pen.getNormal().y);
 		
-		Vector2 n = new Vector2(1.0, 1.0);
+		var n = new Vector2(1.0, 1.0);
 		pen.setNormal(n);
 		
 		Assertions.assertEquals(0.0, pen.getDepth());
@@ -90,8 +90,8 @@ public class PenetrationTest {
 	 */
 	@Test
 	public void clear() {
-		Vector2 n = new Vector2(1.0, 1.0);
-		Penetration pen = new Penetration(n, 2.0);
+		var n = new Vector2(1.0, 1.0);
+		var pen = new Penetration(n, 2.0);
 		
 		Assertions.assertEquals(2.0, pen.getDepth());
 		Assertions.assertEquals(1.0, pen.getNormal().x);
@@ -109,9 +109,9 @@ public class PenetrationTest {
 	 */
 	@Test
 	public void copy() {
-		Vector2 n = new Vector2(1.0, 1.0);
-		Penetration pen1 = new Penetration(n, 2.0);
-		Penetration pen2 = new Penetration();
+		var n = new Vector2(1.0, 1.0);
+		var pen1 = new Penetration(n, 2.0);
+		var pen2 = new Penetration();
 		
 		pen2.set(pen1);
 		Assertions.assertEquals(2.0, pen2.getDepth());
@@ -133,8 +133,8 @@ public class PenetrationTest {
 	 */
 	@Test
 	public void shift() {
-		Vector2 n = new Vector2(1.0, 1.0);
-		Penetration pen = new Penetration(n, 2.0);
+		var n = new Vector2(1.0, 1.0);
+		var pen = new Penetration(n, 2.0);
 		
 		Assertions.assertEquals(2.0, pen.getDepth());
 		Assertions.assertEquals(1.0, pen.getNormal().x);

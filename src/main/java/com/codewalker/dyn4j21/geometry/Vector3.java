@@ -181,7 +181,7 @@ public class Vector3 implements Copyable<Vector3> {
 	 */
 	public static Vector3 tripleProduct(Vector3 a, Vector3 b, Vector3 c) {
 		// expanded version of above formula
-		Vector3 r = new Vector3();
+		var r = new Vector3();
 		// perform a.dot(c)
 		double ac = a.x * c.x + a.y * c.y + a.z * c.z;
 		// perform b.dot(c)
@@ -309,7 +309,7 @@ public class Vector3 implements Copyable<Vector3> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("(")
 		  .append(this.x)
 		  .append(", ")

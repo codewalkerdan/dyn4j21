@@ -44,9 +44,9 @@ public class PhysicsBodySweptAABBProducerTest {
 	 */
 	@Test
 	public void sweepIntoNewAABB() {
-		PhysicsBodySweptAABBProducer<Body> aabbProducer = new PhysicsBodySweptAABBProducer<>();
+		var aabbProducer = new PhysicsBodySweptAABBProducer<Body>();
 		
-		Body b1 = new Body();
+		var b1 = new Body();
 		b1.addFixture(Geometry.createCircle(0.5));
 		b1.setMass(MassType.NORMAL);
 		b1.translate(1.0, 0.0);
@@ -83,14 +83,14 @@ public class PhysicsBodySweptAABBProducerTest {
 	 */
 	@Test
 	public void sweepIntoExistingAABB() {
-		PhysicsBodySweptAABBProducer<Body> aabbProducer = new PhysicsBodySweptAABBProducer<>();
+		var aabbProducer = new PhysicsBodySweptAABBProducer<Body>();
 		
-		Body b1 = new Body();
+		var b1 = new Body();
 		b1.addFixture(Geometry.createCircle(0.5));
 		b1.setMass(MassType.NORMAL);
 		b1.translate(1.0, 0.0);
 		
-		AABB aabb = new AABB(0,0,0,0);
+		var aabb = new AABB(0,0,0,0);
 		
 		aabbProducer.compute(b1, aabb);
 		
@@ -121,9 +121,9 @@ public class PhysicsBodySweptAABBProducerTest {
 	 */
 	@Test
 	public void noSweep() {
-		PhysicsBodySweptAABBProducer<Body> aabbProducer = new PhysicsBodySweptAABBProducer<>();
+		var aabbProducer = new PhysicsBodySweptAABBProducer<Body>();
 		
-		Body b1 = new Body();
+		var b1 = new Body();
 		b1.addFixture(Geometry.createCircle(0.5));
 		b1.setMass(MassType.NORMAL);
 		
@@ -141,9 +141,9 @@ public class PhysicsBodySweptAABBProducerTest {
 	 */
 	@Test
 	public void zero() {
-		PhysicsBodySweptAABBProducer<Body> aabbProducer = new PhysicsBodySweptAABBProducer<>();
+		var aabbProducer = new PhysicsBodySweptAABBProducer<Body>();
 		
-		Body b1 = new Body();
+		var b1 = new Body();
 		
 		AABB aabb = aabbProducer.compute(b1);
 		

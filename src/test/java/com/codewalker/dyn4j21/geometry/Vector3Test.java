@@ -40,30 +40,30 @@ public class Vector3Test {
 	 */
 	@Test
 	public void create() {
-		Vector3 v1 = new Vector3();
+		var v1 = new Vector3();
 		// should default to zero
 		Assertions.assertEquals(0.0, v1.x);
 		Assertions.assertEquals(0.0, v1.y);
 		Assertions.assertEquals(0.0, v1.z);
 		Assertions.assertNotNull(v1.toString());
 		
-		Vector3 v2 = new Vector3(1.0, 2.0, 3.0);
+		var v2 = new Vector3(1.0, 2.0, 3.0);
 		Assertions.assertEquals(1.0, v2.x);
 		Assertions.assertEquals(2.0, v2.y);
 		Assertions.assertEquals(3.0, v2.z);
 		
-		Vector3 v3 = new Vector3(v2);
+		var v3 = new Vector3(v2);
 		Assertions.assertFalse(v3 == v2);
 		Assertions.assertEquals(1.0, v3.x);
 		Assertions.assertEquals(2.0, v3.y);
 		Assertions.assertEquals(3.0, v3.z);
 		
-		Vector3 v4 = new Vector3(0.0, 1.0, 1.0, 2.0, 3.0, 1.0);
+		var v4 = new Vector3(0.0, 1.0, 1.0, 2.0, 3.0, 1.0);
 		Assertions.assertEquals(2.0, v4.x);
 		Assertions.assertEquals(2.0, v4.y);
 		Assertions.assertEquals(0.0, v4.z);
 		
-		Vector3 v5 = new Vector3(v2, v1);
+		var v5 = new Vector3(v2, v1);
 		Assertions.assertEquals(-1.0, v5.x);
 		Assertions.assertEquals(-2.0, v5.y);
 		Assertions.assertEquals(-3.0, v5.z);
@@ -74,7 +74,7 @@ public class Vector3Test {
 	 */
 	@Test
 	public void copy() {
-		Vector3 v = new Vector3(1.0, 3.0, 2.0);
+		var v = new Vector3(1.0, 3.0, 2.0);
 		Vector3 vc = v.copy();
 		
 		Assertions.assertFalse(v == vc);
@@ -88,7 +88,7 @@ public class Vector3Test {
 	 */
 	@Test
 	public void distance() {
-		Vector3 v = new Vector3();
+		var v = new Vector3();
 		
 		Assertions.assertEquals(4.000, v.distanceSquared(2.0, 0.0, 0.0), 1.0e-3);
 		Assertions.assertEquals(9.000, v.distanceSquared(2.0, -1.0, 2.0), 1.0e-3);
@@ -106,8 +106,8 @@ public class Vector3Test {
 	 */
 	@Test
 	public void tripleProduct() {
-		Vector3 v1 = new Vector3(1.0, 1.0, 0.0);
-		Vector3 v2 = new Vector3(0.0, -1.0, 1.0);
+		var v1 = new Vector3(1.0, 1.0, 0.0);
+		var v2 = new Vector3(0.0, -1.0, 1.0);
 		
 		Vector3 r = Vector3.tripleProduct(v1, v2, v2);
 		
@@ -121,7 +121,7 @@ public class Vector3Test {
 	 */
 	@Test
 	public void equals() {
-		Vector3 v = new Vector3(1.0, 2.0, -1.0);
+		var v = new Vector3(1.0, 2.0, -1.0);
 		
 		Assertions.assertTrue(v.equals(v));
 		Assertions.assertEquals(v.hashCode(), v.hashCode());
@@ -148,9 +148,9 @@ public class Vector3Test {
 	 */
 	@Test
 	public void set() {
-		Vector3 v = new Vector3();
+		var v = new Vector3();
 		
-		Vector3 v2 = new Vector3(1.0, -3.0, 2.0);
+		var v2 = new Vector3(1.0, -3.0, 2.0);
 		v.set(v2);
 		
 		Assertions.assertFalse(v == v2);
@@ -179,7 +179,7 @@ public class Vector3Test {
 	 */
 	@Test
 	public void get() {
-		Vector3 v = new Vector3(2.0, 1.0, -2.0);
+		var v = new Vector3(2.0, 1.0, -2.0);
 		
 		Vector3 x = v.getXComponent();
 		Vector3 y = v.getYComponent();
@@ -222,8 +222,8 @@ public class Vector3Test {
 	 */
 	@Test
 	public void add() {
-		Vector3 v1 = new Vector3(1.0, 2.0, 3.0);
-		Vector3 v2 = new Vector3(-2.0, 1.0, -1.0);
+		var v1 = new Vector3(1.0, 2.0, 3.0);
+		var v2 = new Vector3(-2.0, 1.0, -1.0);
 		
 		Vector3 v3 = v1.sum(v2);
 		Assertions.assertEquals(-1.0, v3.x);
@@ -251,8 +251,8 @@ public class Vector3Test {
 	 */
 	@Test
 	public void subtract() {
-		Vector3 v1 = new Vector3(1.0, 2.0, 3.0);
-		Vector3 v2 = new Vector3(-2.0, 1.0, -1.0);
+		var v1 = new Vector3(1.0, 2.0, 3.0);
+		var v2 = new Vector3(-2.0, 1.0, -1.0);
 		
 		Vector3 v3 = v1.difference(v2);
 		Assertions.assertEquals(3.0, v3.x);
@@ -280,8 +280,8 @@ public class Vector3Test {
 	 */
 	@Test
 	public void to() {
-		Vector3 p1 = new Vector3(1.0, 1.0, 1.0);
-		Vector3 p2 = new Vector3(0.0, 1.0, 0.0);
+		var p1 = new Vector3(1.0, 1.0, 1.0);
+		var p2 = new Vector3(0.0, 1.0, 0.0);
 		
 		Vector3 r = p1.to(p2);
 		
@@ -301,7 +301,7 @@ public class Vector3Test {
 	 */
 	@Test
 	public void multiply() {
-		Vector3 v1 = new Vector3(2.0, 1.0, -1.0);
+		var v1 = new Vector3(2.0, 1.0, -1.0);
 		
 		Vector3 r = v1.product(-1.5);
 		Assertions.assertEquals(-3.0, r.x);
@@ -319,8 +319,8 @@ public class Vector3Test {
 	 */
 	@Test
 	public void dot() {
-		Vector3 v1 = new Vector3(1.0, 1.0, -1.0);
-		Vector3 v2 = new Vector3(0.0, 1.0, 0.0);
+		var v1 = new Vector3(1.0, 1.0, -1.0);
+		var v2 = new Vector3(0.0, 1.0, 0.0);
 		
 		Assertions.assertEquals(1.0, v1.dot(v2));
 		
@@ -337,8 +337,8 @@ public class Vector3Test {
 	 */
 	@Test
 	public void cross() {
-		Vector3 v1 = new Vector3(1.0, 1.0, 0.0);
-		Vector3 v2 = new Vector3(0.0, 1.0, -1.0);
+		var v1 = new Vector3(1.0, 1.0, 0.0);
+		var v2 = new Vector3(0.0, 1.0, -1.0);
 		
 		Vector3 r = v1.cross(v1);
 		Assertions.assertEquals(0.0, r.x);
@@ -371,8 +371,8 @@ public class Vector3Test {
 	 */
 	@Test
 	public void isOrthogonal() {
-		Vector3 v1 = new Vector3(1.0, 1.0, 0.0);
-		Vector3 v2 = new Vector3(0.0, 1.0, 2.0);
+		var v1 = new Vector3(1.0, 1.0, 0.0);
+		var v2 = new Vector3(0.0, 1.0, 2.0);
 		
 		Assertions.assertFalse(v1.isOrthogonal(v2));
 		Assertions.assertFalse(v1.isOrthogonal(v1));
@@ -389,7 +389,7 @@ public class Vector3Test {
 	 */
 	@Test
 	public void isZero() {
-		Vector3 v = new Vector3();
+		var v = new Vector3();
 		
 		Assertions.assertTrue(v.isZero());
 		
@@ -411,7 +411,7 @@ public class Vector3Test {
 	 */
 	@Test
 	public void negate() {
-		Vector3 v = new Vector3(1.0, -6.0, 2.0);
+		var v = new Vector3(1.0, -6.0, 2.0);
 		
 		v.negate();
 		Assertions.assertEquals(-1.0, v.x);
@@ -424,7 +424,7 @@ public class Vector3Test {
 	 */
 	@Test
 	public void zero() {
-		Vector3 v = new Vector3(1.0, -2.0, 3.0);
+		var v = new Vector3(1.0, -2.0, 3.0);
 		
 		v.zero();
 		Assertions.assertEquals( 0.0, v.x);
@@ -437,8 +437,8 @@ public class Vector3Test {
 	 */
 	@Test
 	public void project() {
-		Vector3 v1 = new Vector3(1.0, 1.0, 0.0);
-		Vector3 v2 = new Vector3(0.5, 1.0, 1.0);
+		var v1 = new Vector3(1.0, 1.0, 0.0);
+		var v2 = new Vector3(0.5, 1.0, 1.0);
 		
 		Vector3 r = v1.project(v2);
 		
@@ -457,7 +457,7 @@ public class Vector3Test {
 	 */
 	@Test
 	public void normalize() {
-		Vector3 v = new Vector3(2.0, 1.0, 2.0);
+		var v = new Vector3(2.0, 1.0, 2.0);
 		v.normalize();
 		
 		Assertions.assertEquals( 2.0 / 3.0, v.x, 1.0e-3);
@@ -471,8 +471,8 @@ public class Vector3Test {
 	 */
 	@Test
 	public void interpolate() {
-		Vector3 start = new Vector3(1, 1, 1);
-		Vector3 end = new Vector3(2, 2, 2);
+		var start = new Vector3(1, 1, 1);
+		var end = new Vector3(2, 2, 2);
 		
 		// go to middle
 		start.lerp(end, 0.5);
@@ -521,7 +521,7 @@ public class Vector3Test {
 		Assertions.assertEquals(end.z, 2.0);
 		
 		/// now try the other method
-		Vector3 dest = new Vector3();
+		var dest = new Vector3();
 		
 		// go to middle
 		start.set(1, 1, 1);
@@ -590,8 +590,8 @@ public class Vector3Test {
 	 */
 	@Test
 	public void equalsEpsilon() {
-		Vector3 v1 = new Vector3(1, 1, 1);
-		Vector3 v2 = new Vector3(2, 2, 2);
+		var v1 = new Vector3(1, 1, 1);
+		var v2 = new Vector3(2, 2, 2);
 		
 		Assertions.assertFalse(v1.equals(v2, 0.0));
 		Assertions.assertFalse(v1.equals(v2, 0.1));

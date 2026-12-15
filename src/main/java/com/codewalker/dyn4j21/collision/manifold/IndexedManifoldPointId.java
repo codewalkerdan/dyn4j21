@@ -139,7 +139,7 @@ public class IndexedManifoldPointId implements ManifoldPointId {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("IndexedManifoldPointId[ReferenceEdge=").append(this.referenceEdgeIndex)
 		.append("|IncidentEdge=").append(this.incidentEdgeIndex)
 		.append("|IncidentVertex=").append(this.incidentVertexIndex)

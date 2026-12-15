@@ -71,7 +71,7 @@ public class SegmentTest {
 	 */
 	@Test
 	public void creatSuccess() {
-		Segment s = new Segment(
+		var s = new Segment(
 			new Vector2(0.0, 1.0),
 			new Vector2(1.0, 2.0)
 		);
@@ -90,7 +90,7 @@ public class SegmentTest {
 	 */
 	@Test
 	public void getLength() {
-		Segment s = new Segment(
+		var s = new Segment(
 			new Vector2(0.0, 1.0),
 			new Vector2(1.5, 3.0)
 		);
@@ -137,7 +137,7 @@ public class SegmentTest {
 	 */
 	@Test
 	public void getPointClosest() {
-		Vector2 pt = new Vector2(1.0, -1.0);
+		var pt = new Vector2(1.0, -1.0);
 		
 		// test invalid line/segment
 		Vector2 p = Segment.getPointOnLineClosestToPoint(pt, new Vector2(1.0, 1.0), new Vector2(1.0, 1.0));
@@ -193,11 +193,11 @@ public class SegmentTest {
 	 */
 	@Test
 	public void getAxes() {
-		Segment s = new Segment(
+		var s = new Segment(
 			new Vector2(0.0, 1.0),
 			new Vector2(1.5, 3.0)
 		);
-		Transform t = new Transform();
+		var t = new Transform();
 		
 		Vector2[] axes = s.getAxes(null, t);
 		
@@ -220,7 +220,7 @@ public class SegmentTest {
 		Assertions.assertEquals(0.000, seg.dot(axes[0]), 1.0e-3);
 		
 		// test for some foci
-		Vector2 f = new Vector2(2.0, -2.0);
+		var f = new Vector2(2.0, -2.0);
 		t.identity();
 		
 		axes = s.getAxes(new Vector2[] {f}, t);
@@ -239,11 +239,11 @@ public class SegmentTest {
 	 */
 	@Test
 	public void getFoci() {
-		Segment s = new Segment(
+		var s = new Segment(
 			new Vector2(0.0, 1.0),
 			new Vector2(1.5, 3.0)
 		);
-		Transform t = new Transform();
+		var t = new Transform();
 		
 		Vector2[] foci = s.getFoci(t);
 		Assertions.assertNull(foci);
@@ -254,11 +254,11 @@ public class SegmentTest {
 	 */
 	@Test
 	public void contains() {
-		Segment s = new Segment(
+		var s = new Segment(
 			new Vector2(0.0, 1.0),
 			new Vector2(1.5, 3.0)
 		);
-		Transform t = new Transform();
+		var t = new Transform();
 		
 		Assertions.assertFalse(s.contains(new Vector2(2.0, 2.0), t));
 		Assertions.assertFalse(s.contains(new Vector2(2.0, 2.0), t, false));
@@ -271,11 +271,11 @@ public class SegmentTest {
 	 */
 	@Test
 	public void containsRadius() {
-		Segment s = new Segment(
+		var s = new Segment(
 				new Vector2(1.0, 1.0),
 				new Vector2(-1.0, -1.0)
 			);
-			Transform t = new Transform();
+			var t = new Transform();
 			
 			Assertions.assertFalse(s.contains(new Vector2(2.0, 2.0), t, 0.1));
 			Assertions.assertTrue(s.contains(new Vector2(1.05, 1.05), t, 0.1));
@@ -289,12 +289,12 @@ public class SegmentTest {
 	 */
 	@Test
 	public void project() {
-		Segment s = new Segment(
+		var s = new Segment(
 			new Vector2(0.0, 1.0),
 			new Vector2(1.5, 3.0)
 		);
-		Transform t = new Transform();
-		Vector2 n = new Vector2(1.0, 0.0);
+		var t = new Transform();
+		var n = new Vector2(1.0, 0.0);
 		
 		Interval i = s.project(n, t);
 		
@@ -328,12 +328,12 @@ public class SegmentTest {
 	 */
 	@Test
 	public void getFarthest() {
-		Segment s = new Segment(
+		var s = new Segment(
 			new Vector2(0.0, 1.0),
 			new Vector2(1.5, 3.0)
 		);
-		Transform t = new Transform();
-		Vector2 n = new Vector2(1.0, 0.0);
+		var t = new Transform();
+		var n = new Vector2(1.0, 0.0);
 		
 		EdgeFeature f = s.getFarthestFeature(n, t);
 		Assertions.assertEquals(1.500, f.max.point.x, 1.0e-3);
@@ -362,7 +362,7 @@ public class SegmentTest {
 	 */
 	@Test
 	public void rotate() {
-		Segment s = new Segment(
+		var s = new Segment(
 			new Vector2(0.0, 0.0),
 			new Vector2(1.0, 1.0)
 		);
@@ -380,7 +380,7 @@ public class SegmentTest {
 	 */
 	@Test
 	public void translate() {
-		Segment s = new Segment(
+		var s = new Segment(
 			new Vector2(0.0, 0.0),
 			new Vector2(1.0, 1.0)
 		);
@@ -398,7 +398,7 @@ public class SegmentTest {
 	 */
 	@Test
 	public void createAABB() {
-		Segment s = new Segment(
+		var s = new Segment(
 			new Vector2(0.0, 0.0),
 			new Vector2(1.0, 1.0)
 		);
@@ -416,7 +416,7 @@ public class SegmentTest {
 		Assertions.assertEquals(aabb.getMaxX(), aabb2.getMaxX());
 		Assertions.assertEquals(aabb.getMaxY(), aabb2.getMaxY());
 		
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.rotate(Math.toRadians(30.0));
 		tx.translate(1.0, 2.0);
 		aabb = s.createAABB(tx);
@@ -710,8 +710,8 @@ public class SegmentTest {
 		Assertions.assertNull(p);
 		
 		// test segment intersection perpendicular
-		Segment s1 = new Segment(new Vector2(-10, 10), new Vector2(10, 10));
-		Segment s2 = new Segment(new Vector2(0, 0), new Vector2(0, 5));
+		var s1 = new Segment(new Vector2(-10, 10), new Vector2(10, 10));
+		var s2 = new Segment(new Vector2(0, 0), new Vector2(0, 5));
 		p = s2.getSegmentIntersection(s1);
 		Assertions.assertNull(p);
 	}
@@ -721,7 +721,7 @@ public class SegmentTest {
 	 */
 	@Test
 	public void createMass() {
-		Segment s = new Segment(new Vector2(-1.0, 0.0), new Vector2(1.0, 0.5));
+		var s = new Segment(new Vector2(-1.0, 0.0), new Vector2(1.0, 0.5));
 		Mass m = s.createMass(1.0);
 		// the mass of a segment should be l * d
 		Assertions.assertEquals(2.061, m.getMass(), 1.0e-3);
@@ -743,7 +743,7 @@ public class SegmentTest {
 	 */
 	@Test
 	public void getArea() {
-		Segment s = new Segment(new Vector2(-1.0, 0.0), new Vector2(1.0, 0.5));
+		var s = new Segment(new Vector2(-1.0, 0.0), new Vector2(1.0, 0.5));
 		
 		// it's always zero
 		Assertions.assertEquals(0.0, s.getArea(), 1.0e-3);
@@ -754,7 +754,7 @@ public class SegmentTest {
 	 */
 	@Test
 	public void getNormals() {
-		Segment p = new Segment(
+		var p = new Segment(
 				new Vector2(0.0, 1.0),
 				new Vector2(-1.0, 0.0));
 		
@@ -781,7 +781,7 @@ public class SegmentTest {
 	 */
 	@Test
 	public void copy() {
-		Segment seg = new Segment(
+		var seg = new Segment(
 				new Vector2(0.0, 1.0),
 				new Vector2(-1.0, 0.0));
 		seg.setUserData(new Object());

@@ -40,9 +40,9 @@ public class FeatureTest {
 	 */
 	@Test
 	public void create() {
-		PointFeature pf1 = new PointFeature(new Vector2(1.0, 1.0), 1);
-		PointFeature pf2 = new PointFeature(new Vector2(1.0, 2.0), 0);
-		EdgeFeature ef = new EdgeFeature(pf1, pf2, pf1, pf1.point.to(pf2.point), 2);
+		var pf1 = new PointFeature(new Vector2(1.0, 1.0), 1);
+		var pf2 = new PointFeature(new Vector2(1.0, 2.0), 0);
+		var ef = new EdgeFeature(pf1, pf2, pf1, pf1.point.to(pf2.point), 2);
 		
 		Assertions.assertEquals(1.0, pf1.getPoint().x);
 		Assertions.assertEquals(1.0, pf1.getPoint().y);
@@ -68,7 +68,7 @@ public class FeatureTest {
 	 */
 	@Test
 	public void createNonIndexed() {
-		PointFeature pf1 = new PointFeature(new Vector2(1.0, 1.0), Feature.NOT_INDEXED);
+		var pf1 = new PointFeature(new Vector2(1.0, 1.0), Feature.NOT_INDEXED);
 		
 		Assertions.assertEquals(1.0, pf1.getPoint().x);
 		Assertions.assertEquals(1.0, pf1.getPoint().y);
@@ -81,7 +81,7 @@ public class FeatureTest {
 	 */
 	@Test
 	public void copy() {
-		PointFeature pf = new PointFeature(new Vector2(5, -4), 1);
+		var pf = new PointFeature(new Vector2(5, -4), 1);
 		PointFeature cpf = pf.copy();
 		
 		Assertions.assertNotSame(pf, cpf);
@@ -90,9 +90,9 @@ public class FeatureTest {
 		Assertions.assertEquals(pf.point.x, cpf.point.x);
 		Assertions.assertEquals(pf.point.y, cpf.point.y);
 		
-		PointFeature pf1 = new PointFeature(new Vector2(5, -4), 1);
-		PointFeature pf2 = new PointFeature(new Vector2(5, -4), 2);
-		EdgeFeature ef = new EdgeFeature(pf1, pf2, pf1, new Vector2(-1, 0), 1);
+		var pf1 = new PointFeature(new Vector2(5, -4), 1);
+		var pf2 = new PointFeature(new Vector2(5, -4), 2);
+		var ef = new EdgeFeature(pf1, pf2, pf1, new Vector2(-1, 0), 1);
 		EdgeFeature cef = ef.copy();
 		
 		Assertions.assertNotSame(ef, cef);

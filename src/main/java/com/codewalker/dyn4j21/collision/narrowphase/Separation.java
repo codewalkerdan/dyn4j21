@@ -92,7 +92,7 @@ public class Separation implements Shiftable, Copyable<Separation> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Separation[Point1=").append(this.point1)
 		.append("|Point2=").append(this.point2)
 		.append("|Normal=").append(this.normal)

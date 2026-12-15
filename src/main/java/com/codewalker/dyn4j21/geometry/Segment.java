@@ -154,7 +154,7 @@ public class Segment extends AbstractShape implements Convex, Wound, Shape, Tran
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Segment[").append(super.toString())
 		.append("|Length=").append(this.length)
 		.append("]");
@@ -559,9 +559,9 @@ public class Segment extends AbstractShape implements Convex, Wound, Shape, Tran
 		}
 		// return the points of the segment in the
 		// opposite direction as the other shape
-		PointFeature vp1 = new PointFeature(p1, 0);
-		PointFeature vp2 = new PointFeature(p2, 1);
-		PointFeature vm = new PointFeature(max, index);
+		var vp1 = new PointFeature(p1, 0);
+		var vp2 = new PointFeature(p2, 1);
+		var vm = new PointFeature(max, index);
 		// make sure the edge is the right winding
 		if (p1.to(p2).right().dot(vector) > 0) {
 			return new EdgeFeature(vp2, vp1, vm, p2.to(p1), 0);
@@ -841,7 +841,7 @@ public class Segment extends AbstractShape implements Convex, Wound, Shape, Tran
 	 */
 	@Override
 	public AABB createAABB(Transform transform) {
-		AABB aabb = new AABB(0,0,0,0);
+		var aabb = new AABB(0,0,0,0);
 		this.computeAABB(transform, aabb);
 		return aabb;
 	}

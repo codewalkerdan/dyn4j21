@@ -192,7 +192,7 @@ public class SequentialImpulses<T extends PhysicsBody> implements ContactConstra
 				double rn2B = contact2.r2.cross(N);
 				
 				// compute the K matrix for the constraints
-				Matrix22 K = new Matrix22();
+				var K = new Matrix22();
 				K.m00 = invM1 + invM2 + invI1 * rn1A * rn1A + invI2 * rn1B * rn1B;
 				K.m01 = invM1 + invM2 + invI1 * rn1A * rn2A + invI2 * rn1B * rn2B;
 				K.m10 = K.m01;
@@ -291,7 +291,7 @@ public class SequentialImpulses<T extends PhysicsBody> implements ContactConstra
 				contact.jt *= ratio;
 				
 				// apply accumulated impulses to warm start the solver
-				Vector2 J = new Vector2(N.x * contact.jn + T.x * contact.jt, N.y * contact.jn + T.y * contact.jt);
+				var J = new Vector2(N.x * contact.jn + T.x * contact.jt, N.y * contact.jn + T.y * contact.jt);
 				SequentialImpulses.updateBodies(contactConstraint, contact, J);
 			}
 		}
@@ -338,7 +338,7 @@ public class SequentialImpulses<T extends PhysicsBody> implements ContactConstra
 				jt = contact.jt - Jt0;
 				
 				// apply to the bodies immediately
-				Vector2 J = new Vector2(T.x * jt, T.y * jt);
+				var J = new Vector2(T.x * jt, T.y * jt);
 				SequentialImpulses.updateBodies(contactConstraint, contact, J);
 			}
 			
@@ -362,7 +362,7 @@ public class SequentialImpulses<T extends PhysicsBody> implements ContactConstra
 				j = contact.jn - j0;
 				
 				// only update the bodies after processing all the contacts
-				Vector2 J = new Vector2(N.x * j, N.y * j);
+				var J = new Vector2(N.x * j, N.y * j);
 				SequentialImpulses.updateBodies(contactConstraint, contact, J);
 			} else {
 				// if its 2 then solve the contacts simultaneously using a mini-LCP
@@ -404,7 +404,7 @@ public class SequentialImpulses<T extends PhysicsBody> implements ContactConstra
 				SolvableContact contact2 = contacts.get(1);
 				
 				// create a vector containing the current accumulated impulses
-				Vector2 a = new Vector2(contact1.jn, contact2.jn);
+				var a = new Vector2(contact1.jn, contact2.jn);
 				
 				// get the relative velocity at both contacts and
 				// compute the relative velocities along the collision normal
@@ -414,7 +414,7 @@ public class SequentialImpulses<T extends PhysicsBody> implements ContactConstra
 				double rvn2 = N.dot(rv2);
 				
 				// create the b vector
-				Vector2 b = new Vector2();
+				var b = new Vector2();
 				b.x = rvn1 - contact1.vb;
 				b.y = rvn2 - contact2.vb;
 				b.subtract(contactConstraint.K.product(a));

@@ -42,8 +42,8 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createSuccess() {
-		Vector2 p = new Vector2(1.0, -1.0);
-		PinJoint<Body> pj = new PinJoint<>(b1, p);
+		var p = new Vector2(1.0, -1.0);
+		var pj = new PinJoint<Body>(b1, p);
 		
 		Assertions.assertEquals(p, pj.getAnchor());
 		Assertions.assertNotSame(p, pj.getAnchor());
@@ -88,13 +88,13 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setTarget() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		
-		Vector2 v1 = new Vector2();
+		var v1 = new Vector2();
 		pj.setTarget(v1);
 		Assertions.assertTrue(v1.equals(pj.getTarget()));
 		
-		Vector2 v2 = new Vector2(2.0, 1.032);
+		var v2 = new Vector2(2.0, 1.032);
 		pj.setTarget(v2);
 		Assertions.assertTrue(v2.equals(pj.getTarget()));
 	}
@@ -104,7 +104,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setNullTarget() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		Assertions.assertThrows(NullPointerException.class, () -> pj.setTarget(null));
 	}
 	
@@ -114,7 +114,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void isSpringEnabled() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		Assertions.assertTrue(pj.isSpringEnabled());
 		
 		pj.setSpringEnabled(false);
@@ -139,7 +139,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void isSpringDamperEnabled() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		Assertions.assertTrue(pj.isSpringEnabled());
 		Assertions.assertTrue(pj.isSpringDamperEnabled());
 		
@@ -179,7 +179,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringDampingRatio() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		
 		pj.setSpringDampingRatio(0.0);
 		Assertions.assertEquals(0.0, pj.getSpringDampingRatio());
@@ -223,7 +223,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setNegativeDampingRatio() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setSpringDampingRatio(-1.0));
 	}
 	
@@ -232,7 +232,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setDampingRatioGreaterThan1() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setSpringDampingRatio(2.0));
 	}
 	
@@ -241,7 +241,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringFrequency() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		
 		pj.setSpringFrequency(0.0);
 		Assertions.assertEquals(0.0, pj.getSpringFrequency());
@@ -292,7 +292,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringMode() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		// test mode swapping
 		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
 		pj.setSpringStiffness(0.3);
@@ -306,7 +306,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringStiffnessNegative() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setSpringStiffness(-0.3));
 	}
 
@@ -315,7 +315,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringStiffness() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		
 		pj.setSpringStiffness(0.0);
 		Assertions.assertEquals(0.0, pj.getSpringStiffness());
@@ -366,7 +366,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringFrequencyNegative() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setSpringFrequency(-0.3));
 	}
 
@@ -375,7 +375,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringMaximumForceNegative() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setMaximumSpringForce(-1.0));
 	}
 	
@@ -384,7 +384,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSpringMaximumForce() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		
 		pj.setMaximumSpringForce(0.0);
 		Assertions.assertEquals(0.0, pj.getMaximumSpringForce());
@@ -434,7 +434,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void computeSpringStiffnessFrequency() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		pj.setSpringEnabled(true);
 		pj.setSpringDamperEnabled(true);
 		pj.setSpringFrequency(8.0);
@@ -462,7 +462,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void shiftCoordinates() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		pj.setTarget(new Vector2(1.0, -1.0));
 		
 		pj.shift(new Vector2(-1.0, 2.0));
@@ -476,7 +476,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setTargetSleep() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		
 		Vector2 defaultTarget = pj.getTarget();
 		
@@ -492,7 +492,7 @@ public class PinJointTest extends BaseJointTest {
 		
 		// set the target to a different value and make
 		// sure the bodies are awakened
-		Vector2 target = new Vector2(1.0, 1.0);
+		var target = new Vector2(1.0, 1.0);
 		pj.setTarget(target);
 		Assertions.assertFalse(b1.isAtRest());
 		Assertions.assertTrue(target.equals(pj.getTarget()));
@@ -509,7 +509,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void getSetCorrectionFactor() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		Assertions.assertEquals(0.3, pj.getCorrectionFactor());
 		
 		pj.setCorrectionFactor(0.0);
@@ -527,7 +527,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setNegativeCorrectionFactor() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setCorrectionFactor(-1.0));
 	}
 	
@@ -536,7 +536,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setGreaterThan1CorrectionFactor() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setCorrectionFactor(5.0));
 	}
 
@@ -545,7 +545,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLessThanZeroCorrectionMaximumForce() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setMaximumCorrectionForce(-1.0));
 	}
 
@@ -554,7 +554,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void getSetCorrectionMaximumForce() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2());
+		var pj = new PinJoint<Body>(b1, new Vector2());
 		Assertions.assertEquals(1000.0, pj.getMaximumCorrectionForce());
 		
 		pj.setMaximumCorrectionForce(0.0);
@@ -572,7 +572,7 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void copy() {
-		PinJoint<Body> pj = new PinJoint<>(b1, new Vector2(5, 7));
+		var pj = new PinJoint<Body>(b1, new Vector2(5, 7));
 		pj.setCollisionAllowed(true);
 		pj.setOwner(new Object());
 		pj.setUserData(new Object());
@@ -668,10 +668,10 @@ public class PinJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void copyFailed() {
-		TestBody b1 = new TestBody();
-		TestBody b2 = new TestBody();
+		var b1 = new TestBody();
+		var b2 = new TestBody();
 		
-		DistanceJoint<Body> dj = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
+		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertThrows(ClassCastException.class, () -> dj.copy());
 	}

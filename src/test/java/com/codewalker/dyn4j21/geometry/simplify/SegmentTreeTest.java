@@ -41,9 +41,9 @@ public class SegmentTreeTest {
 	 */
 	@Test
 	public void createLeaf() {
-		Vector2 p1 = new Vector2(1.0, 2.0);
-		Vector2 p2 = new Vector2(3.0, 4.0);
-		SegmentTreeLeaf leaf = new SegmentTreeLeaf(p1, p2, 6, 8);
+		var p1 = new Vector2(1.0, 2.0);
+		var p2 = new Vector2(3.0, 4.0);
+		var leaf = new SegmentTreeLeaf(p1, p2, 6, 8);
 		
 		Assertions.assertSame(p1, leaf.point1);
 		Assertions.assertSame(p2, leaf.point2);
@@ -63,7 +63,7 @@ public class SegmentTreeTest {
 	 */
 	@Test
 	public void createNode() {
-		SegmentTreeNode node = new SegmentTreeNode();
+		var node = new SegmentTreeNode();
 		
 		Assertions.assertNotNull(node.aabb);
 		Assertions.assertEquals(0, node.height);

@@ -156,10 +156,10 @@ public class PolygonTest {
 			new Vector2(-1.0, 0.0),
 			new Vector2(1.0, 0.0)
 		};
-		Polygon p = new Polygon(vertices);
+		var p = new Polygon(vertices);
 		
-		Transform t = new Transform();
-		Vector2 pt = new Vector2(2.0, 4.0);
+		var t = new Transform();
+		var pt = new Vector2(2.0, 4.0);
 		
 		// shouldn't be in the polygon
 		Assertions.assertTrue(!p.contains(pt, t));
@@ -201,10 +201,10 @@ public class PolygonTest {
 				new Vector2(-1.0, 0.0),
 				new Vector2(1.0, 0.0)
 			};
-		Polygon p = new Polygon(vertices);
-		Transform t = new Transform();
-		Vector2 x = new Vector2(1.0, 0.0);
-		Vector2 y = new Vector2(0.0, 1.0);
+		var p = new Polygon(vertices);
+		var t = new Transform();
+		var x = new Vector2(1.0, 0.0);
+		var y = new Vector2(0.0, 1.0);
 		
 		t.translate(1.0, 0.5);
 		
@@ -232,9 +232,9 @@ public class PolygonTest {
 				new Vector2(-1.0, -1.0),
 				new Vector2(1.0, -1.0)
 			};
-		Polygon p = new Polygon(vertices);
-		Transform t = new Transform();
-		Vector2 y = new Vector2(0.0, -1.0);
+		var p = new Polygon(vertices);
+		var t = new Transform();
+		var y = new Vector2(0.0, -1.0);
 		
 		EdgeFeature f = p.getFarthestFeature(y, t);
 		// should always get an edge
@@ -269,15 +269,15 @@ public class PolygonTest {
 				new Vector2(-1.0, -1.0),
 				new Vector2(1.0, -1.0)
 			};
-		Polygon p = new Polygon(vertices);
-		Transform t = new Transform();
+		var p = new Polygon(vertices);
+		var t = new Transform();
 		
 		Vector2[] axes = p.getAxes(null, t);
 		Assertions.assertNotNull(axes);
 		Assertions.assertEquals(3, axes.length);
 		
 		// test passing some focal points
-		Vector2 pt = new Vector2(-3.0, 2.0);
+		var pt = new Vector2(-3.0, 2.0);
 		axes = p.getAxes(new Vector2[] {pt}, t);
 		Assertions.assertEquals(4, axes.length);
 		
@@ -304,8 +304,8 @@ public class PolygonTest {
 				new Vector2(-1.0, -1.0),
 				new Vector2(1.0, -1.0)
 			};
-		Polygon p = new Polygon(vertices);
-		Transform t = new Transform();
+		var p = new Polygon(vertices);
+		var t = new Transform();
 		// should return none
 		Vector2[] foci = p.getFoci(t);
 		Assertions.assertNull(foci);
@@ -321,7 +321,7 @@ public class PolygonTest {
 				new Vector2(-1.0, -1.0),
 				new Vector2(1.0, -1.0)
 			};
-		Polygon p = new Polygon(vertices);
+		var p = new Polygon(vertices);
 		
 		// should move the points
 		p.rotate(Math.toRadians(90), 0, 0);
@@ -346,7 +346,7 @@ public class PolygonTest {
 				new Vector2(-1.0, -1.0),
 				new Vector2(1.0, -1.0)
 			};
-		Polygon p = new Polygon(vertices);
+		var p = new Polygon(vertices);
 		
 		p.translate(1.0, -0.5);
 		
@@ -371,7 +371,7 @@ public class PolygonTest {
 				new Vector2(-1.0, -1.0),
 				new Vector2(1.0, -1.0)
 			};
-		Polygon p = new Polygon(vertices);
+		var p = new Polygon(vertices);
 		
 		AABB aabb = p.createAABB(IDENTITY);
 		Assertions.assertEquals(-1.0, aabb.getMinX(), 1.0e-3);
@@ -386,7 +386,7 @@ public class PolygonTest {
 		Assertions.assertEquals(aabb.getMaxX(), aabb2.getMaxX());
 		Assertions.assertEquals(aabb.getMaxY(), aabb2.getMaxY());
 		
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.rotate(Math.toRadians(30.0));
 		tx.translate(1.0, 2.0);
 		aabb = p.createAABB(tx);
@@ -412,7 +412,7 @@ public class PolygonTest {
 				new Vector2(0.0, 4.0), 
 				new Vector2(0.0, 2.0)
 			};
-		Polygon p = new Polygon(vertices);
+		var p = new Polygon(vertices);
 		
 		Assertions.assertFalse(p.contains(new Vector2(0.0, 0.0)));
 	}
@@ -433,7 +433,7 @@ public class PolygonTest {
 				new Vector2(5.0, 7.0), 
 				new Vector2(3.0, 7.0) 
 			};
-		Polygon p = new Polygon(vertices);
+		var p = new Polygon(vertices);
 		
 		Assertions.assertFalse(p.contains(new Vector2(0.0, 0.0)));
 	}
@@ -455,7 +455,7 @@ public class PolygonTest {
 				new Vector2(0.0, 4.0), 
 				new Vector2(0.0, 2.0)
 			};
-		Polygon p = new Polygon(vertices);
+		var p = new Polygon(vertices);
 		
 		Assertions.assertFalse(p.contains(new Vector2(0.0, 0.0)));
 	}
@@ -477,7 +477,7 @@ public class PolygonTest {
 				new Vector2(0.0, 4.0), 
 				new Vector2(0.0, 2.0)
 			};
-		Polygon p = new Polygon(vertices);
+		var p = new Polygon(vertices);
 		
 		Assertions.assertTrue(p.contains(new Vector2(4.5, 0.0)));
 	}
@@ -492,7 +492,7 @@ public class PolygonTest {
 			new Vector2(-1.0, 0.0),
 			new Vector2(1.0, 0.0)
 		};
-		Polygon p = new Polygon(vertices);
+		var p = new Polygon(vertices);
 		
 		Vector2[] normals = p.getNormals();
 		

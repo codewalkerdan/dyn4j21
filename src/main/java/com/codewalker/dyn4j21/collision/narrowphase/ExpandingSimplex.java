@@ -133,8 +133,8 @@ final class ExpandingSimplex {
 		// remove the edge we are splitting
 		ExpandingSimplexEdge edge = this.queue.poll(); // O(log n)
 		// create two new edges
-		ExpandingSimplexEdge edge1 = new ExpandingSimplexEdge(edge.point1, point, this.winding);
-		ExpandingSimplexEdge edge2 = new ExpandingSimplexEdge(point, edge.point2, this.winding);
+		var edge1 = new ExpandingSimplexEdge(edge.point1, point, this.winding);
+		var edge2 = new ExpandingSimplexEdge(point, edge.point2, this.winding);
 		this.queue.add(edge1); // O(log n)
 		this.queue.add(edge2); // O(log n)
 	}
@@ -152,7 +152,7 @@ final class ExpandingSimplex {
 	 * @see java.lang.Object#toString()
 	 */
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("[");
 		int i = 0;
 		for (ExpandingSimplexEdge edge : this.queue) {

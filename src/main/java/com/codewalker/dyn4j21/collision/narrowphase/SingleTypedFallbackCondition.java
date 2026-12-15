@@ -87,7 +87,7 @@ public class SingleTypedFallbackCondition extends TypedFallbackCondition impleme
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("SingleTypedFallbackCondition[")
 		  .append("Type=").append(this.type.getName())
 		  .append("|IsStrict=").append(this.strict)

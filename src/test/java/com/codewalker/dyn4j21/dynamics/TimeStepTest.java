@@ -40,7 +40,7 @@ public class TimeStepTest {
 	 */
 	@Test
 	public void createSuccess() {
-		TimeStep ts = new TimeStep(0.3);
+		var ts = new TimeStep(0.3);
 		
 		Assertions.assertEquals(0.3, ts.dt);
 		Assertions.assertEquals(0.3, ts.dt0);
@@ -76,7 +76,7 @@ public class TimeStepTest {
 	 */
 	@Test
 	public void update() {
-		TimeStep ts = new TimeStep(0.3);
+		var ts = new TimeStep(0.3);
 		
 		Assertions.assertEquals(0.3, ts.getDeltaTime());
 		Assertions.assertEquals(0.3, ts.getPrevousDeltaTime());
@@ -106,7 +106,7 @@ public class TimeStepTest {
 	 */
 	@Test
 	public void updateZeroDeltaTime() {
-		TimeStep ts = new TimeStep(0.3);
+		var ts = new TimeStep(0.3);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> ts.update(0.0));
 	}
 	
@@ -115,7 +115,7 @@ public class TimeStepTest {
 	 */
 	@Test
 	public void updateNegativeDeltaTime() {
-		TimeStep ts = new TimeStep(0.3);
+		var ts = new TimeStep(0.3);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> ts.update(-1.0));
 	}
 	
@@ -124,7 +124,7 @@ public class TimeStepTest {
 	 */
 	@Test
 	public void tostring() {
-		TimeStep ts = new TimeStep(0.3);
+		var ts = new TimeStep(0.3);
 		
 		Assertions.assertNotNull(ts.toString());
 		

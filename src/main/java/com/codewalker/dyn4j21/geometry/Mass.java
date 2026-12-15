@@ -163,7 +163,7 @@ public class Mass implements Copyable<Mass> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Mass[Type=").append(this.type)
 		.append("|Center=").append(this.center)
 		.append("|Mass=").append(this.mass)
@@ -249,7 +249,7 @@ public class Mass implements Copyable<Mass> {
 		}
 		
 		// initialize the new mass values
-		Vector2 c = new Vector2();
+		var c = new Vector2();
 		double m = 0.0;
 		double I = 0.0;
 		

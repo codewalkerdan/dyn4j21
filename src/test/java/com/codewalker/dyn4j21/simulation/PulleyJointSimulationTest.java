@@ -47,11 +47,11 @@ public class PulleyJointSimulationTest {
 	 */
 	@Test
 	public void simpleLinkage() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		
 		// take friction and damping out of the picture
 		
-		Body b1 = new Body();
+		var b1 = new Body();
 		BodyFixture b1f = b1.addFixture(Geometry.createCircle(0.5));
 		b1f.setFriction(0.0);
 		b1.setMass(MassType.NORMAL);
@@ -60,7 +60,7 @@ public class PulleyJointSimulationTest {
 		b1.translate(-1.0, 0.0);
 		w.addBody(b1);
 		
-		Body b2 = new Body();
+		var b2 = new Body();
 		BodyFixture b2f = b2.addFixture(Geometry.createCircle(0.5));
 		b2f.setFriction(0.0);
 		b2.setMass(MassType.NORMAL);
@@ -69,12 +69,12 @@ public class PulleyJointSimulationTest {
 		b2.translate(1.0, 0.0);
 		w.addBody(b2);
 		
-		Vector2 pa1 = new Vector2(-1.0, 1.0);
-		Vector2 pa2 = new Vector2(1.0, 1.0);
-		Vector2 a1 = new Vector2(-1.0, 0.0);
-		Vector2 a2 = new Vector2(1.0, 0.0);
+		var pa1 = new Vector2(-1.0, 1.0);
+		var pa2 = new Vector2(1.0, 1.0);
+		var a1 = new Vector2(-1.0, 0.0);
+		var a2 = new Vector2(1.0, 0.0);
 		
-		PulleyJoint<Body> aj = new PulleyJoint<>(b1, b2, pa1, pa2, a1, a2);
+		var aj = new PulleyJoint<Body>(b1, b2, pa1, pa2, a1, a2);
 		w.addJoint(aj);
 		
 		double invdt = w.getTimeStep().getInverseDeltaTime();
@@ -115,11 +115,11 @@ public class PulleyJointSimulationTest {
 	 */
 	@Test
 	public void withAndWithoutSlack() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		
 		// take friction and damping out of the picture
 
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 1.0));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -128,7 +128,7 @@ public class PulleyJointSimulationTest {
 		g.translate(0.0, -1.0);
 		w.addBody(g);
 		
-		Body b1 = new Body();
+		var b1 = new Body();
 		BodyFixture b1f = b1.addFixture(Geometry.createCircle(0.5));
 		b1f.setFriction(0.0);
 		b1.setMass(MassType.NORMAL);
@@ -137,7 +137,7 @@ public class PulleyJointSimulationTest {
 		b1.translate(-1.0, 0.0);
 		w.addBody(b1);
 		
-		Body b2 = new Body();
+		var b2 = new Body();
 		BodyFixture b2f = b2.addFixture(Geometry.createCircle(0.5));
 		b2f.setFriction(0.0);
 		b2.setMass(MassType.NORMAL);
@@ -146,12 +146,12 @@ public class PulleyJointSimulationTest {
 		b2.translate(1.0, 0.5);
 		w.addBody(b2);
 		
-		Vector2 pa1 = new Vector2(-1.0, 1.0);
-		Vector2 pa2 = new Vector2(1.0, 1.0);
-		Vector2 a1 = new Vector2(-1.0, 0.0);
-		Vector2 a2 = new Vector2(1.0, 0.5);
+		var pa1 = new Vector2(-1.0, 1.0);
+		var pa2 = new Vector2(1.0, 1.0);
+		var a1 = new Vector2(-1.0, 0.0);
+		var a2 = new Vector2(1.0, 0.5);
 		
-		PulleyJoint<Body> aj = new PulleyJoint<>(b1, b2, pa1, pa2, a1, a2);
+		var aj = new PulleyJoint<Body>(b1, b2, pa1, pa2, a1, a2);
 		w.addJoint(aj);
 		
 		w.step(1);

@@ -41,7 +41,7 @@ public class RaycastTest {
 	 */
 	@Test
 	public void create() {
-		Raycast raycast = new Raycast();
+		var raycast = new Raycast();
 		
 		Assertions.assertEquals(0.0, raycast.getDistance());
 		Assertions.assertEquals(0.0, raycast.getNormal().x);
@@ -49,8 +49,8 @@ public class RaycastTest {
 		Assertions.assertEquals(0.0, raycast.getPoint().x);
 		Assertions.assertEquals(0.0, raycast.getPoint().y);
 		
-		Vector2 p = new Vector2(2.0, 2.0);
-		Vector2 n = new Vector2(1.0, 1.0);
+		var p = new Vector2(2.0, 2.0);
+		var n = new Vector2(1.0, 1.0);
 		raycast = new Raycast(p, n, 2.0);
 		
 		Assertions.assertEquals(2.0, raycast.getDistance());
@@ -69,7 +69,7 @@ public class RaycastTest {
 	 */
 	@Test
 	public void getSet() {
-		Raycast raycast = new Raycast();
+		var raycast = new Raycast();
 		
 		Assertions.assertEquals(0.0, raycast.getDistance());
 		Assertions.assertEquals(0.0, raycast.getNormal().x);
@@ -77,7 +77,7 @@ public class RaycastTest {
 		Assertions.assertEquals(0.0, raycast.getPoint().x);
 		Assertions.assertEquals(0.0, raycast.getPoint().y);
 		
-		Vector2 n = new Vector2(1.0, 1.0);
+		var n = new Vector2(1.0, 1.0);
 		raycast.setNormal(n);
 		
 		Assertions.assertEquals(0.0, raycast.getDistance());
@@ -87,7 +87,7 @@ public class RaycastTest {
 		Assertions.assertEquals(0.0, raycast.getPoint().x);
 		Assertions.assertEquals(0.0, raycast.getPoint().y);
 		
-		Vector2 p = new Vector2(2.0, 2.0);
+		var p = new Vector2(2.0, 2.0);
 		raycast.setPoint(p);
 		
 		Assertions.assertEquals(0.0, raycast.getDistance());
@@ -114,9 +114,9 @@ public class RaycastTest {
 	 */
 	@Test
 	public void clear() {
-		Vector2 p = new Vector2(2.0, 2.0);
-		Vector2 n = new Vector2(1.0, 1.0);
-		Raycast raycast = new Raycast(p, n, 2.0);
+		var p = new Vector2(2.0, 2.0);
+		var n = new Vector2(1.0, 1.0);
+		var raycast = new Raycast(p, n, 2.0);
 		
 		Assertions.assertEquals(2.0, raycast.getDistance());
 		Assertions.assertEquals(1.0, raycast.getNormal().x);
@@ -140,10 +140,10 @@ public class RaycastTest {
 	 */
 	@Test
 	public void copy() {
-		Vector2 p = new Vector2(2.0, 2.0);
-		Vector2 n = new Vector2(1.0, 1.0);
-		Raycast raycast1 = new Raycast(p, n, 2.0);
-		Raycast raycast2 = new Raycast();
+		var p = new Vector2(2.0, 2.0);
+		var n = new Vector2(1.0, 1.0);
+		var raycast1 = new Raycast(p, n, 2.0);
+		var raycast2 = new Raycast();
 		
 		Assertions.assertEquals(2.0, raycast1.getDistance());
 		Assertions.assertEquals(1.0, raycast1.getNormal().x);
@@ -181,9 +181,9 @@ public class RaycastTest {
 	 */
 	@Test
 	public void shift() {
-		Vector2 p = new Vector2(2.0, 2.0);
-		Vector2 n = new Vector2(1.0, 1.0);
-		Raycast raycast = new Raycast(p, n, 2.0);
+		var p = new Vector2(2.0, 2.0);
+		var n = new Vector2(1.0, 1.0);
+		var raycast = new Raycast(p, n, 2.0);
 		
 		Assertions.assertEquals(2.0, raycast.getDistance());
 		Assertions.assertEquals(1.0, raycast.getNormal().x);

@@ -84,13 +84,13 @@ public class ConservativeAdvancementTest {
 		//               V
 		//               E
 		
-		Transform t1 = new Transform();
+		var t1 = new Transform();
 		t1.translate(0.0, 1.5);
 		
-		Vector2 dp1 = new Vector2(0.0, -120.0 * TIME_STEP);
+		var dp1 = new Vector2(0.0, -120.0 * TIME_STEP);
 		
 		// detect the time of impact
-		TimeOfImpact toi = new TimeOfImpact();
+		var toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, this.c2, IDENTITY, new Vector2(), 0.0, toi);
 		Assertions.assertTrue(collision);
 		
@@ -116,13 +116,13 @@ public class ConservativeAdvancementTest {
 		//               V
 		//               E
 
-		Transform t1 = new Transform();
+		var t1 = new Transform();
 		t1.translate(0.0, 1.0);
 		
-		Vector2 dp1 = new Vector2(0.0, -120.0 * TIME_STEP);
+		var dp1 = new Vector2(0.0, -120.0 * TIME_STEP);
 		
 		// detect the time of impact
-		TimeOfImpact toi = new TimeOfImpact();
+		var toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, this.c2, IDENTITY, new Vector2(), 0.0, toi);
 		Assertions.assertTrue(collision);
 		
@@ -145,17 +145,17 @@ public class ConservativeAdvancementTest {
 		// S--------------------->E
 		//     S------>E
 		
-		Transform t1 = new Transform();
+		var t1 = new Transform();
 		t1.translate(0.0, 1.5);
-		Vector2 dp1 = new Vector2(120.0 * TIME_STEP, 0.0);
+		var dp1 = new Vector2(120.0 * TIME_STEP, 0.0);
 		
 		Convex c2 = Geometry.createSquare(0.2);
-		Transform t2 = new Transform();
+		var t2 = new Transform();
 		t2.translate(0.5, 1.5);
-		Vector2 dp2 = new Vector2(30.0 * TIME_STEP, 0.0);
+		var dp2 = new Vector2(30.0 * TIME_STEP, 0.0);
 		
 		// detect the time of impact
-		TimeOfImpact toi = new TimeOfImpact();
+		var toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, c2, t2, dp2, 0.0, toi);
 		Assertions.assertTrue(collision);
 		
@@ -177,17 +177,17 @@ public class ConservativeAdvancementTest {
 		// S--------------------->E
 		//                     E<----S
 		
-		Transform t1 = new Transform();
+		var t1 = new Transform();
 		t1.translate(0.0, 1.5);
-		Vector2 dp1 = new Vector2(120.0 * TIME_STEP, 0.0);
+		var dp1 = new Vector2(120.0 * TIME_STEP, 0.0);
 		
 		Convex c2 = Geometry.createSquare(0.5);
-		Transform t2 = new Transform();
+		var t2 = new Transform();
 		t2.translate(2.0, 1.5);
-		Vector2 dp2 = new Vector2(-30.0 * TIME_STEP, 0.0);
+		var dp2 = new Vector2(-30.0 * TIME_STEP, 0.0);
 		
 		// detect the time of impact
-		TimeOfImpact toi = new TimeOfImpact();
+		var toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, c2, t2, dp2, 0.0, toi);
 		Assertions.assertTrue(collision);
 		
@@ -216,17 +216,17 @@ public class ConservativeAdvancementTest {
 		//          |
 		//          S
 		
-		Transform t1 = new Transform();
+		var t1 = new Transform();
 		t1.translate(0.0, 1.5);
-		Vector2 dp1 = new Vector2(120.0 * TIME_STEP, 0.0);
+		var dp1 = new Vector2(120.0 * TIME_STEP, 0.0);
 		
 		Convex c2 = Geometry.createSquare(0.2);
-		Transform t2 = new Transform();
+		var t2 = new Transform();
 		t2.translate(1.0, 1.25);
-		Vector2 dp2 = new Vector2(0.0, 30.0 * TIME_STEP);
+		var dp2 = new Vector2(0.0, 30.0 * TIME_STEP);
 		
 		// detect the time of impact
-		TimeOfImpact toi = new TimeOfImpact();
+		var toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, c2, t2, dp2, 0.0, toi);
 		Assertions.assertTrue(collision);
 		
@@ -252,17 +252,17 @@ public class ConservativeAdvancementTest {
 		//                  S--------------------->E
 		// S----------->E
 		
-		Transform t1 = new Transform();
+		var t1 = new Transform();
 		t1.translate(0.0, 1.0);
-		Vector2 dp1 = new Vector2(120.0 * TIME_STEP, 0.0);
+		var dp1 = new Vector2(120.0 * TIME_STEP, 0.0);
 		
 		Convex c2 = Geometry.createSquare(0.5);
-		Transform t2 = new Transform();
+		var t2 = new Transform();
 		t2.translate(0.0, 1.5);
-		Vector2 dp2 = new Vector2(30.0 * TIME_STEP, 0.0);
+		var dp2 = new Vector2(30.0 * TIME_STEP, 0.0);
 		
 		// detect the time of impact
-		TimeOfImpact toi = new TimeOfImpact();
+		var toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, c2, t2, dp2, 0.0, toi);
 		Assertions.assertFalse(collision);
 	}
@@ -277,17 +277,17 @@ public class ConservativeAdvancementTest {
 		// S--------------------->E
 		//               S----------->E
 		
-		Transform t1 = new Transform();
+		var t1 = new Transform();
 		t1.translate(0.0, 1.0);
-		Vector2 dp1 = new Vector2(120.0 * TIME_STEP, 0.0);
+		var dp1 = new Vector2(120.0 * TIME_STEP, 0.0);
 		
 		Convex c2 = Geometry.createSquare(0.5);
-		Transform t2 = new Transform();
+		var t2 = new Transform();
 		t2.translate(1.6, 1.5);
-		Vector2 dp2 = new Vector2(60.0 * TIME_STEP, 0.0);
+		var dp2 = new Vector2(60.0 * TIME_STEP, 0.0);
 		
 		// detect the time of impact
-		TimeOfImpact toi = new TimeOfImpact();
+		var toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, c2, t2, dp2, 0.0, toi);
 		Assertions.assertFalse(collision);
 	}
@@ -306,17 +306,17 @@ public class ConservativeAdvancementTest {
 		//          |
 		//          S
 		
-		Transform t1 = new Transform();
+		var t1 = new Transform();
 		t1.translate(0.0, 1.0);
-		Vector2 dp1 = new Vector2(120.0 * TIME_STEP, 0.0);
+		var dp1 = new Vector2(120.0 * TIME_STEP, 0.0);
 		
 		Convex c2 = Geometry.createSquare(0.1);
-		Transform t2 = new Transform();
+		var t2 = new Transform();
 		t2.translate(1.0, 1.3);
-		Vector2 dp2 = new Vector2(0.0, 60.0 * TIME_STEP);
+		var dp2 = new Vector2(0.0, 60.0 * TIME_STEP);
 		
 		// detect the time of impact
-		TimeOfImpact toi = new TimeOfImpact();
+		var toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, c2, t2, dp2, 0.0, toi);
 		Assertions.assertFalse(collision);
 	}
@@ -355,7 +355,7 @@ public class ConservativeAdvancementTest {
 	@Test
 	public void createSuccess() {
 		DistanceDetector dd = new Gjk();
-		ConservativeAdvancement ca = new ConservativeAdvancement(dd);
+		var ca = new ConservativeAdvancement(dd);
 		
 		Assertions.assertEquals(dd, ca.getDistanceDetector());
 		Assertions.assertEquals(ConservativeAdvancement.DEFAULT_DISTANCE_EPSILON, ca.getDistanceEpsilon());
@@ -432,19 +432,19 @@ public class ConservativeAdvancementTest {
 	@Test
 	public void fastRotationAgainstStatic() {
 		Convex c1 = Geometry.createRectangle(2.0, 0.2);
-		Transform t1 = new Transform();
+		var t1 = new Transform();
 		t1.translate(0.5, 0.0);
 		t1.rotate(Math.toRadians(-40.0), t1.getTranslationX(), t1.getTranslationY());
-		Vector2 dp1 = new Vector2();
+		var dp1 = new Vector2();
 		double da1 = Math.toRadians(80.0) * 60.0 * TIME_STEP;
 		
 		Convex c2 = Geometry.createRectangle(10.0, 0.5);
-		Transform t2 = new Transform();
+		var t2 = new Transform();
 		t2.translate(-5.0, 0.0);
-		Vector2 dp2 = new Vector2();
+		var dp2 = new Vector2();
 		
 		// detect the time of impact
-		TimeOfImpact toi = new TimeOfImpact();
+		var toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(c1, t1, dp1, da1, c2, t2, dp2, 0.0, toi);
 		Assertions.assertTrue(collision);
 		
@@ -464,21 +464,21 @@ public class ConservativeAdvancementTest {
 	@Test
 	public void fastRotationAgainstFastRotation() {
 		Convex c1 = Geometry.createRectangle(2.0, 0.2);
-		Transform t1 = new Transform();
+		var t1 = new Transform();
 		t1.translate(0.5, 0.0);
 		t1.rotate(Math.toRadians(-40.0), t1.getTranslationX(), t1.getTranslationY());
-		Vector2 dp1 = new Vector2();
+		var dp1 = new Vector2();
 		double da1 = Math.toRadians(80.0) * 60.0 * TIME_STEP;
 		
 		Convex c2 = Geometry.createRectangle(10.0, 0.5);
-		Transform t2 = new Transform();
+		var t2 = new Transform();
 		t2.translate(-5.0, 0.0);
 		t2.rotate(Math.toRadians(-20.0), t2.getTranslationX(), t2.getTranslationY());
-		Vector2 dp2 = new Vector2();
+		var dp2 = new Vector2();
 		double da2 = Math.toRadians(60.0) * 60.0 * TIME_STEP;
 		
 		// detect the time of impact
-		TimeOfImpact toi = new TimeOfImpact();
+		var toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(c1, t1, dp1, da1, c2, t2, dp2, da2, toi);
 		Assertions.assertTrue(collision);
 		
@@ -501,21 +501,21 @@ public class ConservativeAdvancementTest {
 	@Test
 	public void fastRotationAgainstFastRotationNoCollision() {
 		Convex c1 = Geometry.createRectangle(2.0, 0.2);
-		Transform t1 = new Transform();
+		var t1 = new Transform();
 		t1.translate(0.5, 0.0);
 		t1.rotate(Math.toRadians(-40.0), t1.getTranslationX(), t1.getTranslationY());
-		Vector2 dp1 = new Vector2();
+		var dp1 = new Vector2();
 		double da1 = Math.toRadians(80.0 * 60.0) * TIME_STEP;
 		
 		Convex c2 = Geometry.createRectangle(10.0, 0.5);
-		Transform t2 = new Transform();
+		var t2 = new Transform();
 		t2.translate(-5.0, 0.0);
 		t2.rotate(Math.toRadians(-80.0), t2.getTranslationX(), t2.getTranslationY());
-		Vector2 dp2 = new Vector2();
+		var dp2 = new Vector2();
 		double da2 = Math.toRadians(60.0 * 60.0) * TIME_STEP;
 		
 		// detect the time of impact
-		TimeOfImpact toi = new TimeOfImpact();
+		var toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(c1, t1, dp1, da1, c2, t2, dp2, da2, toi);
 		Assertions.assertFalse(collision);
 	}
@@ -527,18 +527,18 @@ public class ConservativeAdvancementTest {
 	@Test
 	public void equidistantSameVelocityTest() {
 		Convex c1 = Geometry.createSquare(1.0);
-		Transform t1 = new Transform();
-		Vector2 dp1 = new Vector2(1.0, 0.0);
+		var t1 = new Transform();
+		var dp1 = new Vector2(1.0, 0.0);
 		double da1 = 0.0;
 		
 		Convex c2 = Geometry.createSquare(1.0);
-		Transform t2 = new Transform();
+		var t2 = new Transform();
 		t2.translate(3.0, 0.0);
-		Vector2 dp2 = new Vector2(1.0, 0.0);
+		var dp2 = new Vector2(1.0, 0.0);
 		double da2 = 0.0;
 		
 		// detect the time of impact
-		TimeOfImpact toi = new TimeOfImpact();
+		var toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(c1, t1, dp1, da1, c2, t2, dp2, da2, toi);
 		Assertions.assertFalse(collision);
 	}
@@ -549,18 +549,18 @@ public class ConservativeAdvancementTest {
 	@Test
 	public void separationTooSmall() {
 		Convex c1 = Geometry.createSquare(1.0);
-		Transform t1 = new Transform();
-		Vector2 dp1 = new Vector2(1.0, 0.0);
+		var t1 = new Transform();
+		var dp1 = new Vector2(1.0, 0.0);
 		double da1 = 0.0;
 		
 		Convex c2 = Geometry.createSquare(1.0);
-		Transform t2 = new Transform();
+		var t2 = new Transform();
 		t2.translate(1.000001, 0.0);
-		Vector2 dp2 = new Vector2(1.0, 0.0);
+		var dp2 = new Vector2(1.0, 0.0);
 		double da2 = 0.0;
 		
 		// detect the time of impact
-		TimeOfImpact toi = new TimeOfImpact();
+		var toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(c1, t1, dp1, da1, c2, t2, dp2, da2, toi);
 		Assertions.assertFalse(collision);
 	}

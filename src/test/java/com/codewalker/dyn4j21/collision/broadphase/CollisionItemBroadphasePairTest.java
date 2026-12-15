@@ -44,12 +44,12 @@ public class CollisionItemBroadphasePairTest {
 	 */
 	@Test
 	public void create() {
-		TestCollisionBody body1 = new TestCollisionBody();
-		Fixture fixture1 = new Fixture(Geometry.createCircle(0.5));
-		TestCollisionBody body2 = new TestCollisionBody();
-		Fixture fixture2 = new Fixture(Geometry.createCircle(0.5));
+		var body1 = new TestCollisionBody();
+		var fixture1 = new Fixture(Geometry.createCircle(0.5));
+		var body2 = new TestCollisionBody();
+		var fixture2 = new Fixture(Geometry.createCircle(0.5));
 		
-		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair = new BroadphasePair<>(
+		var pair = new BroadphasePair<CollisionItem<TestCollisionBody, Fixture>>(
 				new BroadphaseItem<>(body1, fixture1), 
 				new BroadphaseItem<>(body2, fixture2));
 		
@@ -66,20 +66,20 @@ public class CollisionItemBroadphasePairTest {
 	 */
 	@Test
 	public void hashcodeEquals() {
-		TestCollisionBody body1 = new TestCollisionBody();
-		Fixture fixture1 = new Fixture(Geometry.createCircle(0.5));
-		TestCollisionBody body2 = new TestCollisionBody();
-		Fixture fixture2 = new Fixture(Geometry.createCircle(0.5));
+		var body1 = new TestCollisionBody();
+		var fixture1 = new Fixture(Geometry.createCircle(0.5));
+		var body2 = new TestCollisionBody();
+		var fixture2 = new Fixture(Geometry.createCircle(0.5));
 		
-		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair1 = new BroadphasePair<>(
+		var pair1 = new BroadphasePair<CollisionItem<TestCollisionBody, Fixture>>(
 				new BroadphaseItem<>(body1, fixture1), 
 				new BroadphaseItem<>(body2, fixture2));
 		
-		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair2 = new BroadphasePair<>(
+		var pair2 = new BroadphasePair<CollisionItem<TestCollisionBody, Fixture>>(
 				new BroadphaseItem<>(body2, fixture2), 
 				new BroadphaseItem<>(body1, fixture1));
 		
-		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair3 = new BroadphasePair<>(
+		var pair3 = new BroadphasePair<CollisionItem<TestCollisionBody, Fixture>>(
 				new BroadphaseItem<>(body1, fixture1), 
 				new BroadphaseItem<>(body1, fixture1));
 		
@@ -95,12 +95,12 @@ public class CollisionItemBroadphasePairTest {
 	 */
 	@Test
 	public void copy() {
-		TestCollisionBody body1 = new TestCollisionBody();
-		Fixture fixture1 = new Fixture(Geometry.createCircle(0.5));
-		TestCollisionBody body2 = new TestCollisionBody();
-		Fixture fixture2 = new Fixture(Geometry.createCircle(0.5));
+		var body1 = new TestCollisionBody();
+		var fixture1 = new Fixture(Geometry.createCircle(0.5));
+		var body2 = new TestCollisionBody();
+		var fixture2 = new Fixture(Geometry.createCircle(0.5));
 		
-		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair = new BroadphasePair<>(
+		var pair = new BroadphasePair<CollisionItem<TestCollisionBody, Fixture>>(
 				new BroadphaseItem<>(body1, fixture1), 
 				new BroadphaseItem<>(body2, fixture2));
 		
@@ -125,12 +125,12 @@ public class CollisionItemBroadphasePairTest {
 	 */
 	@Test
 	public void tostring() {
-		TestCollisionBody body1 = new TestCollisionBody();
-		Fixture fixture1 = new Fixture(Geometry.createCircle(0.5));
-		TestCollisionBody body2 = new TestCollisionBody();
-		Fixture fixture2 = new Fixture(Geometry.createCircle(0.5));
+		var body1 = new TestCollisionBody();
+		var fixture1 = new Fixture(Geometry.createCircle(0.5));
+		var body2 = new TestCollisionBody();
+		var fixture2 = new Fixture(Geometry.createCircle(0.5));
 		
-		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair = new BroadphasePair<>(
+		var pair = new BroadphasePair<CollisionItem<TestCollisionBody, Fixture>>(
 				new BroadphaseItem<>(body1, fixture1), 
 				new BroadphaseItem<>(body2, fixture2));
 		

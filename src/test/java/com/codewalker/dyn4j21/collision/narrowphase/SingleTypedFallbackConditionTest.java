@@ -44,7 +44,7 @@ public class SingleTypedFallbackConditionTest {
 	 */
 	@Test
 	public void create() {
-		SingleTypedFallbackCondition cond = new SingleTypedFallbackCondition(Ellipse.class);
+		var cond = new SingleTypedFallbackCondition(Ellipse.class);
 		Assertions.assertEquals(Ellipse.class, cond.getType());
 		Assertions.assertEquals(true, cond.isStrict());
 		Assertions.assertEquals(0, cond.getSortIndex());
@@ -76,9 +76,9 @@ public class SingleTypedFallbackConditionTest {
 	public void isMatch() {
 		// NOTE: that order doesn't matter
 		
-		SingleTypedFallbackCondition cond1 = new SingleTypedFallbackCondition(Polygon.class);
-		SingleTypedFallbackCondition cond2 = new SingleTypedFallbackCondition(Polygon.class, false);
-		SingleTypedFallbackCondition cond3 = new SingleTypedFallbackCondition(Polygon.class, true);
+		var cond1 = new SingleTypedFallbackCondition(Polygon.class);
+		var cond2 = new SingleTypedFallbackCondition(Polygon.class, false);
+		var cond3 = new SingleTypedFallbackCondition(Polygon.class, true);
 		
 		Assertions.assertTrue(cond1.isMatch(Polygon.class, Polygon.class));
 		Assertions.assertFalse(cond1.isMatch(Rectangle.class, Rectangle.class));

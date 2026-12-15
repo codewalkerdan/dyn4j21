@@ -40,7 +40,7 @@ public class ContainmentTest {
 	 */
 	@Test
 	public void create() {
-		Containment con = new Containment();
+		var con = new Containment();
 		
 		Assertions.assertFalse(con.aContainedInB);
 		Assertions.assertFalse(con.bContainedInA);
@@ -62,7 +62,7 @@ public class ContainmentTest {
 	 */
 	@Test
 	public void getSet() {
-		Containment con = new Containment();
+		var con = new Containment();
 		
 		Assertions.assertFalse(con.isAContainedInB());
 		Assertions.assertFalse(con.isBContainedInA());
@@ -95,7 +95,7 @@ public class ContainmentTest {
 	 */
 	@Test
 	public void clear() {
-		Containment con = new Containment(true, true);
+		var con = new Containment(true, true);
 		
 		Assertions.assertTrue(con.isAContainedInB());
 		Assertions.assertTrue(con.isBContainedInA());
@@ -111,7 +111,7 @@ public class ContainmentTest {
 	 */
 	@Test
 	public void copy() {
-		Containment con = new Containment(true, true);
+		var con = new Containment(true, true);
 		
 		Assertions.assertTrue(con.isAContainedInB());
 		Assertions.assertTrue(con.isBContainedInA());
@@ -127,12 +127,12 @@ public class ContainmentTest {
 	 */
 	@Test
 	public void set() {
-		Containment con = new Containment(true, true);
+		var con = new Containment(true, true);
 		
 		Assertions.assertTrue(con.isAContainedInB());
 		Assertions.assertTrue(con.isBContainedInA());
 		
-		Containment con3 = new Containment();
+		var con3 = new Containment();
 		con3.set(con);
 		
 		Assertions.assertTrue(con3.isAContainedInB());

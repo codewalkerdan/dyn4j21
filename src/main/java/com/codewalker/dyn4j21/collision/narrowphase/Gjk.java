@@ -198,7 +198,7 @@ public class Gjk implements NarrowphaseDetector, DistanceDetector, RaycastDetect
 		List<Vector2> simplex = new ArrayList<>(3);
 		
 		// create a Minkowski sum
-		MinkowskiSum ms = new MinkowskiSum(convex1, transform1, convex2, transform2);
+		var ms = new MinkowskiSum(convex1, transform1, convex2, transform2);
 		
 		// choose some search direction
 		Vector2 d = this.getInitialDirection(convex1, transform1, convex2, transform2);
@@ -227,7 +227,7 @@ public class Gjk implements NarrowphaseDetector, DistanceDetector, RaycastDetect
 		List<Vector2> simplex = new ArrayList<>(3);
 		
 		// create a Minkowski sum
-		MinkowskiSum ms = new MinkowskiSum(convex1, transform1, convex2, transform2);
+		var ms = new MinkowskiSum(convex1, transform1, convex2, transform2);
 		
 		// choose some search direction
 		Vector2 d = this.getInitialDirection(convex1, transform1, convex2, transform2);
@@ -338,7 +338,7 @@ public class Gjk implements NarrowphaseDetector, DistanceDetector, RaycastDetect
 			// inline Vector2.tripleProduct(ab, ac, ac) so we can use the
 			// immidiate calculations for Vector2.tripleProduct(ac, ab, ab) too
 			
-			Vector2 acPerp = new Vector2();
+			var acPerp = new Vector2();
 			double dot = ab.x * ac.y - ac.x * ab.y;
 			acPerp.x = -ac.y * dot;
 			acPerp.y = ac.x * dot;
@@ -360,7 +360,7 @@ public class Gjk implements NarrowphaseDetector, DistanceDetector, RaycastDetect
 				// inlined Vector2.tripleProduct(ac, ab, ab) because
 				// it can use dot from the tripleProduct(ab, ab, ac) above
 				// see Vector2.tripleProduct implementation
-				Vector2 abPerp = new Vector2();
+				var abPerp = new Vector2();
 				abPerp.x = ab.y * dot;
 				abPerp.y = -ab.x * dot;
 				
@@ -411,7 +411,7 @@ public class Gjk implements NarrowphaseDetector, DistanceDetector, RaycastDetect
 			return CircleDetector.distance(circle1, transform1, circle2, transform2, separation);
 		}
 		// create a Minkowski sum
-		MinkowskiSum ms = new MinkowskiSum(convex1, transform1, convex2, transform2);
+		var ms = new MinkowskiSum(convex1, transform1, convex2, transform2);
 		// define some Minkowski points
 		MinkowskiSumPoint a = null;
 		MinkowskiSumPoint b = null;
@@ -522,8 +522,8 @@ public class Gjk implements NarrowphaseDetector, DistanceDetector, RaycastDetect
 	 * @see <a href="http://www.dyn4j.org/2010/04/gjk-distance-closest-points/" target="_blank">GJK - Distance &amp; Closest Points</a>
 	 */
 	protected void findClosestPoints(MinkowskiSumPoint a, MinkowskiSumPoint b, Separation separation) {
-		Vector2 p1 = new Vector2();
-		Vector2 p2 = new Vector2();
+		var p1 = new Vector2();
+		var p2 = new Vector2();
 		
 		// find lambda1 and lambda2
 		Vector2 l = a.point.to(b.point);
@@ -638,7 +638,7 @@ public class Gjk implements NarrowphaseDetector, DistanceDetector, RaycastDetect
 		// r is the ray direction
 		Vector2 r = ray.getDirectionVector();
 		// n is the normal at the hit point
-		Vector2 n = new Vector2();
+		var n = new Vector2();
 		
 		// is the start point contained in the convex?
 		if (convex.contains(start, transform)) {

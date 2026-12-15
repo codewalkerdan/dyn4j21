@@ -72,9 +72,9 @@ public class TriangleTriangleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void detectSat() {
-		Penetration p = new Penetration();
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var p = new Penetration();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		Vector2 n = null;
 		
@@ -142,9 +142,9 @@ public class TriangleTriangleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void detectGjk() {
-		Penetration p = new Penetration();
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var p = new Penetration();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		Vector2 n = null;
 		
@@ -212,10 +212,10 @@ public class TriangleTriangleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void gjkDistance() {
-		Separation s = new Separation();
+		var s = new Separation();
 		
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		Vector2 n, p1, p2;
 		
@@ -299,11 +299,11 @@ public class TriangleTriangleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void getClipManifold() {
-		Manifold m = new Manifold();
-		Penetration p = new Penetration();
+		var m = new Manifold();
+		var p = new Penetration();
 		
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		ManifoldPoint mp1, mp2;
 		Vector2 p1, p2;
@@ -411,9 +411,9 @@ public class TriangleTriangleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void distanceNotFound() {
-		Separation s = new Separation();
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var s = new Separation();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		Vector2 p1, p2;
 		
@@ -438,25 +438,25 @@ public class TriangleTriangleTest extends AbstractNarrowphaseShapeTest {
 	@Test
 	public void falsePenetration1() {
 		// this config would generate a penetration object with zero depth
-		Triangle t1 = new Triangle(
+		var t1 = new Triangle(
 				new Vector2(-0.5877852522924732, -0.8090169943749473),
 				new Vector2(-0.30901699437494756, -0.9510565162951535),
 				new Vector2(3.592757177872429E-17, -2.470020559787295E-17));
-		Triangle t2 = new Triangle(
+		var t2 = new Triangle(
 				new Vector2(-0.9510565162951536, -0.3090169943749473),
 				new Vector2(-0.8090169943749475, -0.587785252292473),
 				new Vector2(3.592757177872429E-17, -2.470020559787295E-17));
-		Penetration p = new Penetration();
-		Transform tx = new Transform();
+		var p = new Penetration();
+		var tx = new Transform();
 		tx.translate(-2.5, -2.5752222222222203);
 		boolean collided = this.gjk.detect(t1, tx, t2, tx, p);
 		Assertions.assertFalse(collided);
 		
-		Triangle t3 = new Triangle(
+		var t3 = new Triangle(
 				new Vector2(-0.30901699437494756, -0.9510565162951535),
 				new Vector2(-1.8369701987210297E-16, -1.0),
 				new Vector2(3.592757177872429E-17, -2.470020559787295E-17));
-		Triangle t4 = new Triangle(
+		var t4 = new Triangle(
 				new Vector2(-1.8369701987210297E-16, -1.0),
 				new Vector2(0.30901699437494723, -0.9510565162951536),
 				new Vector2(3.592757177872429E-17, -2.470020559787295E-17));

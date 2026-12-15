@@ -49,7 +49,7 @@ public class ExpandingSimplexTest {
 		simplex.add(new Vector2(2.0, -1.0));
 		simplex.add(new Vector2(0.0, 2.0));
 		
-		ExpandingSimplex es = new ExpandingSimplex(simplex);
+		var es = new ExpandingSimplex(simplex);
 		
 		Assertions.assertEquals(1, es.getWinding());
 		Assertions.assertEquals(3, es.size());
@@ -77,7 +77,7 @@ public class ExpandingSimplexTest {
 		simplex.add(new Vector2(2.0, -1.0));
 		simplex.add(new Vector2(0.0, 2.0));
 		
-		ExpandingSimplex es = new ExpandingSimplex(simplex);
+		var es = new ExpandingSimplex(simplex);
 		
 		Assertions.assertEquals(1, es.getWinding());
 		Assertions.assertEquals(3, es.size());
@@ -139,7 +139,7 @@ public class ExpandingSimplexTest {
 		simplex.add(new Vector2(2.0, -1.0));
 		simplex.add(new Vector2(0.0, 2.0));
 		
-		ExpandingSimplex es = new ExpandingSimplex(simplex);
+		var es = new ExpandingSimplex(simplex);
 		
 		Assertions.assertEquals(1, es.getWinding());
 		Assertions.assertEquals(3, es.size());

@@ -41,7 +41,7 @@ public class EpaTest {
 	 */
 	@Test
 	public void createGetSet() {
-		Epa epa = new Epa();
+		var epa = new Epa();
 		
 		Assertions.assertEquals(Epa.DEFAULT_DISTANCE_EPSILON, epa.getDistanceEpsilon());
 		Assertions.assertEquals(Epa.DEFAULT_MAX_ITERATIONS, epa.getMaxIterations());
@@ -58,7 +58,7 @@ public class EpaTest {
 	 */
 	@Test
 	public void setSmallMaxIterations() {
-		Epa epa = new Epa();
+		var epa = new Epa();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> epa.setMaxIterations(3));
 	}
 	
@@ -67,7 +67,7 @@ public class EpaTest {
 	 */
 	@Test
 	public void setZeroMaxIterations() {
-		Epa epa = new Epa();
+		var epa = new Epa();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> epa.setMaxIterations(0));
 	}
 	
@@ -76,7 +76,7 @@ public class EpaTest {
 	 */
 	@Test
 	public void setNegativeMaxIterations() {
-		Epa epa = new Epa();
+		var epa = new Epa();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> epa.setMaxIterations(-3));
 	}
 	
@@ -85,7 +85,7 @@ public class EpaTest {
 	 */
 	@Test
 	public void setZeroDistanceEpsilon() {
-		Epa epa = new Epa();
+		var epa = new Epa();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> epa.setDistanceEpsilon(0.0));
 	}
 	
@@ -94,7 +94,7 @@ public class EpaTest {
 	 */
 	@Test
 	public void setNegativeDistanceEpsilon() {
-		Epa epa = new Epa();
+		var epa = new Epa();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> epa.setDistanceEpsilon(-0.11));
 	}
 }

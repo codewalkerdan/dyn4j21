@@ -41,14 +41,14 @@ public class ManifoldPointTest {
 	 */
 	@Test
 	public void create() {
-		ManifoldPoint mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
+		var mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		
 		Assertions.assertNotNull(mp.point);
 		Assertions.assertEquals(0.0, mp.depth);
 		Assertions.assertEquals(ManifoldPointId.DISTANCE, mp.id);
 		
-		Vector2 pt = new Vector2(1.0, 2.0);
-		ManifoldPoint mp2 = new ManifoldPoint(ManifoldPointId.DISTANCE, pt, 1.0);
+		var pt = new Vector2(1.0, 2.0);
+		var mp2 = new ManifoldPoint(ManifoldPointId.DISTANCE, pt, 1.0);
 		
 		Assertions.assertEquals(ManifoldPointId.DISTANCE, mp2.id);
 		Assertions.assertNotNull(mp2.point);
@@ -58,7 +58,7 @@ public class ManifoldPointTest {
 		Assertions.assertEquals(1.0, mp2.depth);
 		
 		// create with null id
-		ManifoldPoint mp3 = new ManifoldPoint((ManifoldPointId)null);
+		var mp3 = new ManifoldPoint((ManifoldPointId)null);
 		
 		Assertions.assertNotNull(mp3.point);
 		Assertions.assertEquals(0.0, mp3.depth);
@@ -70,8 +70,8 @@ public class ManifoldPointTest {
 	 */
 	@Test
 	public void copy() {
-		Vector2 pt = new Vector2(1.0, 2.0);
-		ManifoldPoint mp = new ManifoldPoint(ManifoldPointId.DISTANCE, pt, 1.0);
+		var pt = new Vector2(1.0, 2.0);
+		var mp = new ManifoldPoint(ManifoldPointId.DISTANCE, pt, 1.0);
 		
 		ManifoldPoint mp2 = mp.copy();
 		
@@ -83,7 +83,7 @@ public class ManifoldPointTest {
 		Assertions.assertEquals(pt.y, mp2.point.y);
 		Assertions.assertEquals(1.0, mp2.depth);
 		
-		ManifoldPoint mp3 = new ManifoldPoint(ManifoldPointId.DISTANCE);
+		var mp3 = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		mp3.set(mp);
 		
 		Assertions.assertEquals(ManifoldPointId.DISTANCE, mp3.id);
@@ -94,8 +94,8 @@ public class ManifoldPointTest {
 		Assertions.assertEquals(pt.y, mp3.point.y);
 		Assertions.assertEquals(1.0, mp3.depth);
 		
-		IndexedManifoldPointId mpid = new IndexedManifoldPointId(1, 2, 3, true);
-		ManifoldPoint mp4 = new ManifoldPoint(mpid, new Vector2(3, 4), 2);
+		var mpid = new IndexedManifoldPointId(1, 2, 3, true);
+		var mp4 = new ManifoldPoint(mpid, new Vector2(3, 4), 2);
 		
 		ManifoldPoint mp5 = mp4.copy();
 		
@@ -113,7 +113,7 @@ public class ManifoldPointTest {
 	 */
 	@Test
 	public void getSetPoint() {
-		ManifoldPoint mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
+		var mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		
 		Assertions.assertNotNull(mp.getPoint());
 		Assertions.assertEquals(0.0, mp.getDepth());
@@ -121,7 +121,7 @@ public class ManifoldPointTest {
 		Assertions.assertEquals(0.0, mp.getPoint().y);
 		Assertions.assertEquals(ManifoldPointId.DISTANCE, mp.getId());
 		
-		Vector2 pt = new Vector2(-2.0, 1.0);
+		var pt = new Vector2(-2.0, 1.0);
 		mp.setPoint(pt);
 		
 		Assertions.assertNotNull(mp.getPoint());
@@ -137,7 +137,7 @@ public class ManifoldPointTest {
 	 */
 	@Test
 	public void getSetDepth() {
-		ManifoldPoint mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
+		var mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		
 		Assertions.assertNotNull(mp.getPoint());
 		Assertions.assertEquals(0.0, mp.getDepth());
@@ -159,7 +159,7 @@ public class ManifoldPointTest {
 	 */
 	@Test
 	public void tostring() {
-		ManifoldPoint mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
+		var mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		
 		Assertions.assertNotNull(mp.toString());
 	}
@@ -169,7 +169,7 @@ public class ManifoldPointTest {
 	 */
 	@Test
 	public void shift() {
-		ManifoldPoint mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
+		var mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		mp.setDepth(4.0);
 		mp.getPoint().x = 1.0;
 		mp.getPoint().y = -1.0;

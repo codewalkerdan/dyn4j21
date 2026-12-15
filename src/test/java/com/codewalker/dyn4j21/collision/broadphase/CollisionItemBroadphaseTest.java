@@ -131,8 +131,8 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void addContainsBody() {
-		TestCollisionBody ct = new TestCollisionBody(Geometry.createCircle(1.0));
-		BasicCollisionItem<TestCollisionBody, Fixture> item1 = new BasicCollisionItem<>(ct, ct.getFixture(0));
+		var ct = new TestCollisionBody(Geometry.createCircle(1.0));
+		var item1 = new BasicCollisionItem<TestCollisionBody, Fixture>(ct, ct.getFixture(0));
 		
 		// make sure its not there first
 		Assertions.assertEquals(0, this.broadphase.size());
@@ -149,7 +149,7 @@ public class CollisionItemBroadphaseTest {
 		Assertions.assertTrue(this.broadphase.contains(item1));
 		
 		ct.addFixture(Geometry.createCircle(0.5));
-		BasicCollisionItem<TestCollisionBody, Fixture> item2 = new BasicCollisionItem<>(ct, ct.getFixture(1));
+		var item2 = new BasicCollisionItem<TestCollisionBody, Fixture>(ct, ct.getFixture(1));
 		
 		// add the item again (should do an update)
 		this.broadphase.add(ct);
@@ -171,8 +171,8 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void addContainsCollisionItem() {
-		TestCollisionBody ct = new TestCollisionBody(Geometry.createCircle(1.0));
-		BasicCollisionItem<TestCollisionBody, Fixture> item1 = new BasicCollisionItem<>(ct, ct.getFixture(0));
+		var ct = new TestCollisionBody(Geometry.createCircle(1.0));
+		var item1 = new BasicCollisionItem<TestCollisionBody, Fixture>(ct, ct.getFixture(0));
 		
 		// make sure its not there first
 		Assertions.assertEquals(0, this.broadphase.size());
@@ -189,7 +189,7 @@ public class CollisionItemBroadphaseTest {
 		Assertions.assertTrue(this.broadphase.contains(item1));
 		
 		ct.addFixture(Geometry.createCircle(0.5));
-		BasicCollisionItem<TestCollisionBody, Fixture> item2 = new BasicCollisionItem<>(ct, ct.getFixture(1));
+		var item2 = new BasicCollisionItem<TestCollisionBody, Fixture>(ct, ct.getFixture(1));
 		
 		// add the item again (should do an update)
 		this.broadphase.add(item2);
@@ -211,7 +211,7 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void addContainsFixture() {
-		TestCollisionBody ct = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct.addFixture(Geometry.createCircle(0.5));
 		
 		// make sure its not there first
@@ -234,8 +234,8 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void clear() {
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		
 		// add the item to the broadphases
 		this.broadphase.add(ct1);
@@ -259,11 +259,11 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void updateTargeted() {
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct1.addFixture(Geometry.createCircle(0.5));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		
-		BasicCollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<>(ct1, ct1.getFixture(0));
+		var item = new BasicCollisionItem<TestCollisionBody, Fixture>(ct1, ct1.getFixture(0));
 		
 		// add the item to the broadphases
 		this.broadphase.add(ct1);
@@ -414,11 +414,11 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void update() {
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct1.addFixture(Geometry.createCircle(0.5));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		
-		BasicCollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<>(ct1, ct1.getFixture(0));
+		var item = new BasicCollisionItem<TestCollisionBody, Fixture>(ct1, ct1.getFixture(0));
 		
 		// add the item to the broadphases
 		this.broadphase.add(ct1);
@@ -549,9 +549,9 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void removeContainsBody() {
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct1.addFixture(Geometry.createCircle(3.0));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(2.0));
+		var ct2 = new TestCollisionBody(Geometry.createCircle(2.0));
 		
 		// add the item to the broadphases
 		this.broadphase.add(ct1);
@@ -604,7 +604,7 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void removeContainsFixture() {
-		TestCollisionBody ct = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct.addFixture(Geometry.createCircle(0.5));
 		ct.addFixture(Geometry.createCircle(0.25));
 		
@@ -654,7 +654,7 @@ public class CollisionItemBroadphaseTest {
 		AABBProducer<CollisionItem<TestCollisionBody, Fixture>> aabbProducer = this.broadphase.getAABBProducer();
 		AABBExpansionMethod<CollisionItem<TestCollisionBody, Fixture>> aabbExpansionMethod = this.broadphase.getAABBExpansionMethod();
 		
-		TestCollisionBody ct = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct = new TestCollisionBody(Geometry.createCircle(1.0));
 		CollisionItem<TestCollisionBody, Fixture> ci1 = new BasicCollisionItem<>(ct, ct.getFixture(0));
 		
 		// add the item to the broadphases
@@ -702,7 +702,7 @@ public class CollisionItemBroadphaseTest {
 		Assertions.assertEquals(0.0, bpAABB.getMinY());
 		
 		// getAABB of a multifixture body at the body level (not added)
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct2.addFixture(Geometry.createCircle(0.5));
 		
 		bpAABB = this.broadphase.getAABB(ct2);
@@ -757,7 +757,7 @@ public class CollisionItemBroadphaseTest {
 	public void updateSmall() {
 		AABBExpansionMethod<?> method = this.broadphase.getAABBExpansionMethod();
 		if (!(method instanceof NullAABBExpansionMethod)) {
-			TestCollisionBody ct = new TestCollisionBody(Geometry.createCircle(1.0));
+			var ct = new TestCollisionBody(Geometry.createCircle(1.0));
 			Fixture f = ct.getFixture(0);
 			
 			// add the item to the broadphases
@@ -794,7 +794,7 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void updateLarge() {
-		TestCollisionBody ct = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct = new TestCollisionBody(Geometry.createCircle(1.0));
 		Fixture f = ct.getFixture(0);
 		
 		// add the item to the broadphases
@@ -863,9 +863,9 @@ public class CollisionItemBroadphaseTest {
 		// optimizing an empty broadphase should work
 		this.broadphase.optimize();
 		
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct1.addFixture(Geometry.createCircle(3.0));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(2.0));
+		var ct2 = new TestCollisionBody(Geometry.createCircle(2.0));
 		
 		// add the item to the broadphases
 		this.broadphase.add(ct1);
@@ -880,11 +880,11 @@ public class CollisionItemBroadphaseTest {
 	@Test
 	public void setUpdated() {
 		if (this.broadphase.isUpdateTrackingSupported() && this.broadphase.isUpdateTrackingEnabled()) {
-			TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+			var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 			ct1.addFixture(Geometry.createCircle(0.5));
-			TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
+			var ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 			
-			BasicCollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<>(ct1, ct1.getFixture(0));
+			var item = new BasicCollisionItem<TestCollisionBody, Fixture>(ct1, ct1.getFixture(0));
 			
 			// add the item to the broadphases
 			this.broadphase.add(ct1);
@@ -958,11 +958,11 @@ public class CollisionItemBroadphaseTest {
 		} else {
 			// if it doesn't support update tracking then these methods should be no-ops
 			
-			TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+			var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 			ct1.addFixture(Geometry.createCircle(0.5));
-			TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
+			var ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 			
-			BasicCollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<>(ct1, ct1.getFixture(0));
+			var item = new BasicCollisionItem<TestCollisionBody, Fixture>(ct1, ct1.getFixture(0));
 			
 			// add the item to the broadphases
 			this.broadphase.add(ct1);
@@ -990,9 +990,9 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void size() {
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct1.addFixture(Geometry.createCircle(0.5));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		
 		Assertions.assertEquals(0, this.broadphase.size());
 		
@@ -1018,8 +1018,8 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void detectConvexAndTransform() {
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
 		ct1.translate(-2.0, 0.0);
 		ct2.translate(-1.0, 1.0);
 		
@@ -1039,10 +1039,10 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void detectIteratorFailure() {
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
-		TestCollisionBody ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
-		TestCollisionBody ct4 = new TestCollisionBody(Geometry.createVerticalSegment(2.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
+		var ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
+		var ct4 = new TestCollisionBody(Geometry.createVerticalSegment(2.0));
 		
 		ct1.translate(-2.0, 0.0);
 		ct2.translate(-1.0, 1.0);
@@ -1082,10 +1082,10 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void raycastIteratorFailure() {
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
-		TestCollisionBody ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
-		TestCollisionBody ct4 = new TestCollisionBody(Geometry.createVerticalSegment(2.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
+		var ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
+		var ct4 = new TestCollisionBody(Geometry.createVerticalSegment(2.0));
 		
 		ct1.translate(-2.0, 0.0);
 		ct2.translate(-1.0, 1.0);
@@ -1098,7 +1098,7 @@ public class CollisionItemBroadphaseTest {
 		this.broadphase.add(ct3); 
 		this.broadphase.add(ct4);
 		
-		Ray ray = new Ray(new Vector2(-2.0, -2.0), (new Vector2(1.0, 1.0).getNormalized()));
+		var ray = new Ray(new Vector2(-2.0, -2.0), (new Vector2(1.0, 1.0).getNormalized()));
 		Iterator<CollisionItem<TestCollisionBody, Fixture>> it = this.broadphase.raycastIterator(ray, 3.0);
 		Assertions.assertTrue(it.hasNext());
 		try {
@@ -1125,10 +1125,10 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void detectAABBIteratorFailure() {
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
-		TestCollisionBody ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
-		TestCollisionBody ct4 = new TestCollisionBody(Geometry.createVerticalSegment(2.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
+		var ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
+		var ct4 = new TestCollisionBody(Geometry.createVerticalSegment(2.0));
 		
 		ct1.translate(-2.0, 0.0);
 		ct2.translate(-1.0, 1.0);
@@ -1143,7 +1143,7 @@ public class CollisionItemBroadphaseTest {
 		
 		// this aabb should include:
 		// ct3 and ct4
-		AABB aabb = new AABB(0.0, -2.0, 1.0, 1.0);
+		var aabb = new AABB(0.0, -2.0, 1.0, 1.0);
 		
 		Iterator<CollisionItem<TestCollisionBody, Fixture>> it = this.broadphase.detectIterator(aabb);
 		
@@ -1179,13 +1179,13 @@ public class CollisionItemBroadphaseTest {
 		Assertions.assertFalse(itPairs.hasNext());
 		
 		// aabb
-		AABB aabb = new AABB(0.0, -2.0, 1.0, 1.0);
+		var aabb = new AABB(0.0, -2.0, 1.0, 1.0);
 		Iterator<CollisionItem<TestCollisionBody, Fixture>> itAABB = this.broadphase.detectIterator(aabb);
 		Assertions.assertNotNull(itAABB);
 		Assertions.assertFalse(itAABB.hasNext());
 		
 		// raycast
-		Ray ray = new Ray(new Vector2(-2.0, -2.0), (new Vector2(1.0, 1.0).getNormalized()));
+		var ray = new Ray(new Vector2(-2.0, -2.0), (new Vector2(1.0, 1.0).getNormalized()));
 		Iterator<CollisionItem<TestCollisionBody, Fixture>> itRaycast = this.broadphase.raycastIterator(ray, 3.0);
 		Assertions.assertNotNull(itRaycast);
 		Assertions.assertFalse(itRaycast.hasNext());
@@ -1197,10 +1197,10 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void detect() {
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
-		TestCollisionBody ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
-		TestCollisionBody ct4 = new TestCollisionBody(Geometry.createVerticalSegment(2.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
+		var ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
+		var ct4 = new TestCollisionBody(Geometry.createVerticalSegment(2.0));
 		
 		ct1.translate(-2.0, 0.0);
 		ct2.translate(-1.0, 1.0);
@@ -1234,10 +1234,10 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void detectAABB() {
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
-		TestCollisionBody ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
-		TestCollisionBody ct4 = new TestCollisionBody(Geometry.createVerticalSegment(2.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
+		var ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
+		var ct4 = new TestCollisionBody(Geometry.createVerticalSegment(2.0));
 		
 		ct1.translate(-2.0, 0.0);
 		ct2.translate(-1.0, 1.0);
@@ -1249,7 +1249,7 @@ public class CollisionItemBroadphaseTest {
 		
 		// this aabb should include:
 		// ct3 and ct4
-		AABB aabb = new AABB(0.0, -2.0, 1.0, 1.0);
+		var aabb = new AABB(0.0, -2.0, 1.0, 1.0);
 		List<CollisionItem<TestCollisionBody, Fixture>> list;
 		
 		list = this.broadphase.detect(aabb);
@@ -1273,10 +1273,10 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void detectRay() {
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
-		TestCollisionBody ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
-		TestCollisionBody ct4 = new TestCollisionBody(Geometry.createVerticalSegment(2.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
+		var ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
+		var ct4 = new TestCollisionBody(Geometry.createVerticalSegment(2.0));
 		
 		ct1.translate(-2.0, 0.0);
 		ct2.translate(-1.0, 1.0);
@@ -1292,7 +1292,7 @@ public class CollisionItemBroadphaseTest {
 		List<CollisionItem<TestCollisionBody, Fixture>> list;
 		
 		// ray that points in the positive x direction and starts at the origin
-		Ray r = new Ray(new Vector2(1.0, 0.0));
+		var r = new Ray(new Vector2(1.0, 0.0));
 		// infinite length
 		double l = 0.0;
 		
@@ -1332,12 +1332,12 @@ public class CollisionItemBroadphaseTest {
 	 */
 	@Test
 	public void shiftCoordinates() {
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
-		TestCollisionBody ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
-		TestCollisionBody ct4 = new TestCollisionBody(Geometry.createVerticalSegment(2.0));
-		TestCollisionBody ct5 = new TestCollisionBody(Geometry.createCircle(1.0));
-		TestCollisionBody ct6 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
+		var ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
+		var ct4 = new TestCollisionBody(Geometry.createVerticalSegment(2.0));
+		var ct5 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct6 = new TestCollisionBody(Geometry.createCircle(1.0));
 		
 		ct1.translate(-2.0, 0.0);
 		ct2.translate(-1.0, 1.0);
@@ -1347,7 +1347,7 @@ public class CollisionItemBroadphaseTest {
 		ct6.translate(3.0, 1.0);
 		
 		// shift before anything is added (does nothing)
-		Vector2 shift = new Vector2(1.0, -2.0);
+		var shift = new Vector2(1.0, -2.0);
 		this.broadphase.shift(shift);
 		
 		// add the items to the broadphases
@@ -1392,7 +1392,7 @@ public class CollisionItemBroadphaseTest {
 		List<TestCollisionBody> collidables = new ArrayList<>();
 		
 		// Constant seed so we always get the same sequence of randoms
-		Random random = new Random(SEED);
+		var random = new Random(SEED);
 		
 		// Pick some iterations and query count
 		final int iterations = 100;
@@ -1401,7 +1401,7 @@ public class CollisionItemBroadphaseTest {
 		for (int i = 0; i < iterations; i++) {
 			// Create a random rectangle
 			Rectangle randomRectangle = Geometry.createRectangle(random.nextDouble() + 0.1, random.nextDouble() + 0.1);
-			TestCollisionBody collidable = new TestCollisionBody(randomRectangle);
+			var collidable = new TestCollisionBody(randomRectangle);
 			
 			// And apply a random translation
 			collidable.translate(random.nextDouble() * 10 - 5, random.nextDouble() * 10 - 5);
@@ -1441,7 +1441,7 @@ public class CollisionItemBroadphaseTest {
 				double aabbX = -5 + random.nextDouble() * (10 - aabbWidth);
 				double aabbY = -5 + random.nextDouble() * (10 - aabbHeight);
 				
-				AABB aabb = new AABB(aabbX, aabbY, aabbX + aabbWidth, aabbY + aabbHeight);
+				var aabb = new AABB(aabbX, aabbY, aabbX + aabbWidth, aabbY + aabbHeight);
 				List<CollisionItem<TestCollisionBody, Fixture>> referenceAABBDetect = reference.detect(aabb);
 				List<CollisionItem<TestCollisionBody, Fixture>> otherAABBDetect = this.broadphase.detect(aabb);
 				
@@ -1461,8 +1461,8 @@ public class CollisionItemBroadphaseTest {
 				double rayLength = (random.nextBoolean())? (random.nextDouble() * 10) : 0.0;
 				
 				// Generate a random starting point in the interval [-5, -5)
-				Vector2 start = new Vector2(random.nextDouble() * 10 - 5, random.nextDouble() * 10 - 5);
-				Ray randomRay = new Ray(start, random.nextDouble() * Geometry.TWO_PI);
+				var start = new Vector2(random.nextDouble() * 10 - 5, random.nextDouble() * 10 - 5);
+				var randomRay = new Ray(start, random.nextDouble() * Geometry.TWO_PI);
 				
 				List<CollisionItem<TestCollisionBody, Fixture>> referenceRaycast = reference.raycast(randomRay, rayLength);
 				List<CollisionItem<TestCollisionBody, Fixture>> otherRaycast = this.broadphase.raycast(randomRay, rayLength);

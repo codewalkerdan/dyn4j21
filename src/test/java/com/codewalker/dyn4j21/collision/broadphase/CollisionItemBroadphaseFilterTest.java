@@ -45,10 +45,10 @@ public class CollisionItemBroadphaseFilterTest {
 	 */
 	@Test
 	public void isAllowed() {
-		CollisionItemBroadphaseFilter<TestCollisionBody, Fixture> filter = new CollisionItemBroadphaseFilter<>();
+		var filter = new CollisionItemBroadphaseFilter<TestCollisionBody, Fixture>();
 		
-		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
-		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
+		var ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct2.addFixture(Geometry.createCircle(0.5));
 		
 		CollisionItem<TestCollisionBody, Fixture> item1 = new BasicCollisionItem<>(ct1, ct1.getFixture(0));

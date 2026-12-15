@@ -461,7 +461,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	 */
 	@Override
 	public AABB createAABB() {
-		AABB aabb = new AABB(0,0,0,0);
+		var aabb = new AABB(0,0,0,0);
 		this.computeAABB(this.transform, aabb);
 		return aabb;
 	}
@@ -470,7 +470,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	 * @see com.codewalker.dyn4j21.collision.CollisionBody#createAABB(com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	public AABB createAABB(Transform transform) {
-		AABB aabb = new AABB(0,0,0,0);
+		var aabb = new AABB(0,0,0,0);
 		this.computeAABB(transform, aabb);
 		return aabb;
 	}
@@ -494,7 +494,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 			// create the aabb for the first fixture
 			this.fixtures.get(0).getShape().computeAABB(transform, result);
 			// loop over the remaining fixtures, unioning the aabbs
-			AABB temp = new AABB(0,0,0,0);
+			var temp = new AABB(0,0,0,0);
 			for (int i = 1; i < size; i++) {
 				// create the aabb for the current fixture
 				this.fixtures.get(i).getShape().computeAABB(transform, temp);

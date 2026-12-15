@@ -47,13 +47,13 @@ public class FrictionJointSimulationTest {
 	 */
 	@Test
 	public void simulationWithLargeForceTorqueMaximums() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -61,7 +61,7 @@ public class FrictionJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -74,7 +74,7 @@ public class FrictionJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		FrictionJoint<Body> fj = new FrictionJoint<>(g, b, b.getWorldCenter());
+		var fj = new FrictionJoint<Body>(g, b, b.getWorldCenter());
 		fj.setMaximumForce(1000.0);
 		fj.setMaximumTorque(1000.0);
 		w.addJoint(fj);
@@ -104,13 +104,13 @@ public class FrictionJointSimulationTest {
 	 */
 	@Test
 	public void simulationWithLowForceTorqueMaximums() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -118,7 +118,7 @@ public class FrictionJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -131,7 +131,7 @@ public class FrictionJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		FrictionJoint<Body> fj = new FrictionJoint<>(g, b, b.getWorldCenter());
+		var fj = new FrictionJoint<Body>(g, b, b.getWorldCenter());
 		fj.setMaximumForce(10.0);
 		fj.setMaximumTorque(0.25);
 		w.addJoint(fj);

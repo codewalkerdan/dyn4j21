@@ -97,8 +97,8 @@ public class Bayazit extends AbstractDecomposer implements Decomposer {
 		int size = polygon.size();
 		
 		// initialize
-		Vector2 upperIntersection = new Vector2();
-		Vector2 lowerIntersection = new Vector2();
+		var upperIntersection = new Vector2();
+		var lowerIntersection = new Vector2();
 		double upperDistance = Double.MAX_VALUE;
 		double lowerDistance = Double.MAX_VALUE;
 		double closestDistance = Double.MAX_VALUE;
@@ -132,7 +132,7 @@ public class Bayazit extends AbstractDecomposer implements Decomposer {
 					Vector2 q1 = polygon.get(j + 1 == size ? 0 : j + 1);
 					
 					// create a storage location for the intersection point
-					Vector2 s = new Vector2();
+					var s = new Vector2();
 					
 					// extend the previous edge
 					// does the line p0->p go between the vertices q and q0

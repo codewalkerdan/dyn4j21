@@ -416,7 +416,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("PrismaticJoint[").append(super.toString())
 		  .append("|Anchor=").append(this.getAnchor1())
 		  .append("|Axis=").append(this.getAxis())
@@ -554,7 +554,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 			//                | -perp  -axis |
 			// we only compute the impulse for body1 since body2's impulse is
 			// just the negative of body1's impulse
-			Vector2 P = new Vector2();
+			var P = new Vector2();
 			// perp.product(impulse.x) + axis.product(motorImpulse + impulse.z)
 			P.x = this.perp.x * this.impulse.x + axialImpulse * this.axis.x;
 			P.y = this.perp.y * this.impulse.x + axialImpulse * this.axis.y;
@@ -702,7 +702,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 		}
 		
 		// solve the prismatic constraint
-		Vector2 Cdt = new Vector2();
+		var Cdt = new Vector2();
 		Cdt.x = this.perp.dot(v2.difference(v1)) + this.s2 * w2 - this.s1 * w1;
 		Cdt.y = w2 - w1;
 		
@@ -763,7 +763,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 		double s1 = r1.sum(d).cross(perp);
 		double s2 = r2.cross(perp);
 		
-		Vector2 C = new Vector2();
+		var C = new Vector2();
 		C.x = perp.dot(d);
 		C.y = this.getRelativeRotation();
 		
@@ -798,7 +798,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 		Vector3 impulse;
 		// check if the limit is active
 		if (limitActive) {
-			Matrix33 K = new Matrix33();
+			var K = new Matrix33();
 			
 			// then solve the linear and angular constraints along with the limit constraint
 			K.m00 = invM1 + invM2 + s1 * s1 * invI1 + s2 * s2 * invI2;
@@ -818,10 +818,10 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 			K.m21 = K.m12;
 			K.m22 = invM1 + invM2 + a1 * a1 * invI1 + a2 * a2 * invI2;
 			
-			Vector3 Clim = new Vector3(C.x, C.y, C2);
+			var Clim = new Vector3(C.x, C.y, C2);
 			impulse = K.solve33(Clim.negate());
 		} else {
-			Matrix22 K = new Matrix22();
+			var K = new Matrix22();
 			
 			// then solve just the linear and angular constraints
 			K.m00 = invM1 + invM2 + s1 * s1 * invI1 + s2 * s2 * invI2;
@@ -845,7 +845,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 		//                | -perp  -axis |
 		// we only compute the impulse for body1 since body2's impulse is
 		// just the negative of body1's impulse
-		Vector2 P = new Vector2();
+		var P = new Vector2();
 		// perp.product(impulse.x) + axis.product(impulse.y)
 		P.x = perp.x * impulse.x + impulse.z * axis.x;
 		P.y = perp.y * impulse.x + impulse.z * axis.y;
@@ -926,7 +926,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	 */
 	@Override
 	public Vector2 getReactionForce(double invdt) {
-		Vector2 force = new Vector2();
+		var force = new Vector2();
 		// compute the impulse
 		force.x = this.impulse.x * this.perp.x + (this.springImpulse + this.motorImpulse + this.lowerLimitImpulse - this.upperLimitImpulse) * this.axis.x;
 		force.y = this.impulse.x * this.perp.y + (this.springImpulse + this.motorImpulse + this.lowerLimitImpulse - this.upperLimitImpulse) * this.axis.y;

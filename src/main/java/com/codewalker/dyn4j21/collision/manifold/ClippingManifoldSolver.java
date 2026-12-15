@@ -68,7 +68,7 @@ public class ClippingManifoldSolver implements ManifoldSolver {
 		Feature feature1 = convex1.getFarthestFeature(n, transform1);
 		// check for vertex
 		if (feature1 instanceof PointFeature vertex) {
-			ManifoldPoint mp = new ManifoldPoint(ManifoldPointId.DISTANCE, vertex.getPoint(), penetration.getDepth());
+			var mp = new ManifoldPoint(ManifoldPointId.DISTANCE, vertex.getPoint(), penetration.getDepth());
 			manifold.points.add(mp);
 			manifold.normal.x = -n.x;
 			manifold.normal.y = -n.y;
@@ -80,7 +80,7 @@ public class ClippingManifoldSolver implements ManifoldSolver {
 		Feature feature2 = convex2.getFarthestFeature(ne, transform2);
 		// check for vertex
 		if (feature2 instanceof PointFeature vertex) {
-			ManifoldPoint mp = new ManifoldPoint(ManifoldPointId.DISTANCE, vertex.getPoint(), penetration.getDepth());
+			var mp = new ManifoldPoint(ManifoldPointId.DISTANCE, vertex.getPoint(), penetration.getDepth());
 			manifold.points.add(mp);
 			manifold.normal.x = ne.x;
 			manifold.normal.y = ne.y;
@@ -149,9 +149,9 @@ public class ClippingManifoldSolver implements ManifoldSolver {
 			// make sure the point is behind the front normal
 			if (depth >= 0.0) {
 				// create an id for the manifold point
-				IndexedManifoldPointId id = new IndexedManifoldPointId(reference.getIndex(), incident.getIndex(), vertex.getIndex(), flipped);
+				var id = new IndexedManifoldPointId(reference.getIndex(), incident.getIndex(), vertex.getIndex(), flipped);
 				// create the manifold point
-				ManifoldPoint mp = new ManifoldPoint(id, point, depth);
+				var mp = new ManifoldPoint(id, point, depth);
 				// add it to the list
 				manifold.points.add(mp);
 			}

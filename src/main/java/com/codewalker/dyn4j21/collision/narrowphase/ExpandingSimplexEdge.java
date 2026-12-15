@@ -96,7 +96,7 @@ final class ExpandingSimplexEdge implements Comparable<ExpandingSimplexEdge> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("ExpandingSimplexEdge[Point1=").append(this.point1)
 		  .append("|Point2=").append(this.point2)
 		  .append("|Normal=").append(this.normal)

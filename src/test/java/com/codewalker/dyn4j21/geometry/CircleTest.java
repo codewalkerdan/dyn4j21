@@ -59,7 +59,7 @@ public class CircleTest {
 	 */
 	@Test
 	public void createSuccess() {
-		Circle c = new Circle(1.0);
+		var c = new Circle(1.0);
 		Assertions.assertNotNull(c.toString());
 	}
 	
@@ -68,9 +68,9 @@ public class CircleTest {
 	 */
 	@Test
 	public void contains() {
-		Circle c = new Circle(2.0);
-		Transform t = new Transform();
-		Vector2 p = new Vector2(2.0, 4.0);
+		var c = new Circle(2.0);
+		var t = new Transform();
+		var p = new Vector2(2.0, 4.0);
 		
 		// shouldn't be in the circle
 		Assertions.assertTrue(!c.contains(p, t));
@@ -95,10 +95,10 @@ public class CircleTest {
 	 */
 	@Test
 	public void project() {
-		Circle c = new Circle(1.5);
-		Transform t = new Transform();
-		Vector2 x = new Vector2(1.0, 0.0);
-		Vector2 y = new Vector2(0.0, 1.0);
+		var c = new Circle(1.5);
+		var t = new Transform();
+		var x = new Vector2(1.0, 0.0);
+		var y = new Vector2(0.0, 1.0);
 		
 		t.translate(1.0, 0.5);
 		
@@ -121,9 +121,9 @@ public class CircleTest {
 	 */
 	@Test
 	public void getFarthest() {
-		Circle c = new Circle(1.5);
-		Transform t = new Transform();
-		Vector2 y = new Vector2(0.0, -1.0);
+		var c = new Circle(1.5);
+		var t = new Transform();
+		var y = new Vector2(0.0, -1.0);
 		
 		PointFeature f = c.getFarthestFeature(y, t);
 		Assertions.assertEquals( 0.000, f.point.x, 1.0e-3);
@@ -150,8 +150,8 @@ public class CircleTest {
 	 */
 	@Test
 	public void getAxes() {
-		Circle c = new Circle(1.5);
-		Transform t = new Transform();
+		var c = new Circle(1.5);
+		var t = new Transform();
 		// a cicle has infinite axes so it should be null
 		Vector2[] axes = c.getAxes(null, t);
 		Assertions.assertNull(axes);
@@ -162,8 +162,8 @@ public class CircleTest {
 	 */
 	@Test
 	public void getFoci() {
-		Circle c = new Circle(1.5);
-		Transform t = new Transform();
+		var c = new Circle(1.5);
+		var t = new Transform();
 		// should only return one
 		Vector2[] foci = c.getFoci(t);
 		Assertions.assertEquals(1, foci.length);
@@ -175,7 +175,7 @@ public class CircleTest {
 	@Test
 	public void rotate() {
 		// center is at 0,0
-		Circle c = new Circle(1.0);
+		var c = new Circle(1.0);
 		
 		// rotate about center
 		c.translate(1.0, 1.0);
@@ -201,7 +201,7 @@ public class CircleTest {
 	@Test
 	public void translate() {
 		// center is at 0,0
-		Circle c = new Circle(1.0);
+		var c = new Circle(1.0);
 		
 		c.translate(1.0, -0.5);
 		
@@ -215,7 +215,7 @@ public class CircleTest {
 	 */
 	@Test
 	public void createAABB() {
-		Circle c = new Circle(1.2);
+		var c = new Circle(1.2);
 		
 		// using an identity transform
 		AABB aabb = c.createAABB(IDENTITY);
@@ -232,7 +232,7 @@ public class CircleTest {
 		Assertions.assertEquals(aabb.getMaxY(), aabb2.getMaxY());
 		
 		// test using a rotation and translation matrix
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.rotate(Math.toRadians(30.0));
 		tx.translate(1.0, 2.0);
 		
@@ -248,7 +248,7 @@ public class CircleTest {
 	 */
 	@Test
 	public void getRadius() {
-		Circle c = new Circle(3.0);
+		var c = new Circle(3.0);
 		Assertions.assertEquals(3.0, c.getRadius());
 		Assertions.assertEquals(4.0, c.getRadius(new Vector2(-1.0, 0.0)));
 		Assertions.assertEquals(8.0, c.getRadius(new Vector2(-3.0, 4.0)), 1e-3);
@@ -259,7 +259,7 @@ public class CircleTest {
 	 */
 	@Test
 	public void createMass() {
-		Circle c = new Circle(3.0);
+		var c = new Circle(3.0);
 		Mass mass = c.createMass(2.0);
 		
 		Assertions.assertEquals(56.548, mass.getMass(), 1e-3);
@@ -285,7 +285,7 @@ public class CircleTest {
 	 */
 	@Test
 	public void getArea() {
-		Circle c = new Circle(3.0);
+		var c = new Circle(3.0);
 		Assertions.assertEquals(28.274, c.getArea(), 1e-3);
 	}
 
@@ -294,7 +294,7 @@ public class CircleTest {
 	 */
 	@Test
 	public void copy() {
-		Circle circ = new Circle(3.0);
+		var circ = new Circle(3.0);
 		circ.setUserData(new Object());
 		Circle copy = circ.copy();
 		

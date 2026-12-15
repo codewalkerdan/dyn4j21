@@ -43,11 +43,11 @@ public class SolvableContactTest {
 	@Test
 	public void create() {
 		ManifoldPointId id = ManifoldPointId.DISTANCE;
-		Vector2 p = new Vector2(1, 3);
+		var p = new Vector2(1, 3);
 		double d = 5.0;
-		Vector2 p1 = new Vector2(3, 4);
-		Vector2 p2 = new Vector2(5, 6);
-		SolvableContact c = new SolvableContact(id, p, d, p1, p2);
+		var p1 = new Vector2(3, 4);
+		var p2 = new Vector2(5, 6);
+		var c = new SolvableContact(id, p, d, p1, p2);
 		
 		Assertions.assertEquals(id, c.getId());
 		Assertions.assertEquals(p.x, c.getPoint().x);
@@ -77,11 +77,11 @@ public class SolvableContactTest {
 	@Test
 	public void isSolved() {
 		ManifoldPointId id = ManifoldPointId.DISTANCE;
-		Vector2 p = new Vector2(1, 3);
+		var p = new Vector2(1, 3);
 		double d = 5.0;
-		Vector2 p1 = new Vector2(3, 4);
-		Vector2 p2 = new Vector2(5, 6);
-		SolvableContact c = new SolvableContact(id, p, d, p1, p2);
+		var p1 = new Vector2(3, 4);
+		var p2 = new Vector2(5, 6);
+		var c = new SolvableContact(id, p, d, p1, p2);
 		
 		Assertions.assertEquals(false, c.ignored);
 		Assertions.assertEquals(false, c.isSolved());

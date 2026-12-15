@@ -93,7 +93,7 @@ public class AbstractJointTest {
 	 */
 	@Test
 	public void createListWithNullElement() {
-		ArrayList<Body> list = new ArrayList<>();
+		var list = new ArrayList<Body>();
 		list.add(new Body());
 		list.add(null);
 		Assertions.assertThrows(NullPointerException.class, () -> new TestAbstractJoint(list));
@@ -104,7 +104,7 @@ public class AbstractJointTest {
 	 */
 	@Test
 	public void createEmptyList() {
-		ArrayList<Body> list = new ArrayList<>();
+		var list = new ArrayList<Body>();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new TestAbstractJoint(list));
 	}
 	
@@ -261,7 +261,7 @@ public class AbstractJointTest {
 		aj.setUserData(null);
 		Assertions.assertEquals(null, aj.getUserData());
 		
-		Object o = new Object();
+		var o = new Object();
 		aj.setUserData(o);
 		Assertions.assertEquals(o, aj.getUserData());
 		
@@ -277,7 +277,7 @@ public class AbstractJointTest {
 		aj.setOwner(null);
 		Assertions.assertEquals(null, aj.getOwner());
 		
-		Object o = new Object();
+		var o = new Object();
 		aj.setOwner(o);
 		Assertions.assertEquals(o, aj.getOwner());
 		

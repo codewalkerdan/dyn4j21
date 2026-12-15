@@ -86,7 +86,7 @@ final class DoubleEdgeList {
 		int size = points.length;
 		
 		// we will always have exactly one face at the beginning
-		DoubleEdgeListFace face = new DoubleEdgeListFace();
+		var face = new DoubleEdgeListFace();
 		this.faces.add(face);
 		
 		DoubleEdgeListHalfEdge prevLeftEdge = null;
@@ -97,9 +97,9 @@ final class DoubleEdgeList {
 		for (int i = 0; i < size; i++) {
 			Vector2 point = points[i];
 			
-			DoubleEdgeListVertex vertex = new DoubleEdgeListVertex(point);
-			DoubleEdgeListHalfEdge left = new DoubleEdgeListHalfEdge();
-			DoubleEdgeListHalfEdge right = new DoubleEdgeListHalfEdge();
+			var vertex = new DoubleEdgeListVertex(point);
+			var left = new DoubleEdgeListHalfEdge();
+			var right = new DoubleEdgeListHalfEdge();
 			
 			// create and populate the left
 			// and right half edges
@@ -181,11 +181,11 @@ final class DoubleEdgeList {
 	final void addHalfEdges(DoubleEdgeListVertex v1, DoubleEdgeListVertex v2) {
 		// adding an edge splits the current face into two faces
 		// so we need to create a new face
-		DoubleEdgeListFace face = new DoubleEdgeListFace();
+		var face = new DoubleEdgeListFace();
 		
 		// create the new half edges for the new edge
-		DoubleEdgeListHalfEdge left = new DoubleEdgeListHalfEdge();
-		DoubleEdgeListHalfEdge right = new DoubleEdgeListHalfEdge();
+		var left = new DoubleEdgeListHalfEdge();
+		var right = new DoubleEdgeListHalfEdge();
 		
 		// find the reference face for these two vertices
 		// the reference face is the face on which both the given
@@ -592,7 +592,7 @@ final class DoubleEdgeList {
 			DoubleEdgeListHalfEdge left = face.edge;
 			
 			// create the first vertex
-			MonotoneVertex<DoubleEdgeListVertex> root = new MonotoneVertex<>(left.origin);
+			var root = new MonotoneVertex<DoubleEdgeListVertex>(left.origin);
 			
 			// move to the next origin
 			left = left.next;

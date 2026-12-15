@@ -47,13 +47,13 @@ public class DistanceJointSimulationTest {
 	 */
 	@Test
 	public void fixedDistance() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -61,7 +61,7 @@ public class DistanceJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -70,7 +70,7 @@ public class DistanceJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		DistanceJoint<Body> dj = new DistanceJoint<>(g, b, g.getWorldCenter(), b.getWorldCenter());
+		var dj = new DistanceJoint<Body>(g, b, g.getWorldCenter(), b.getWorldCenter());
 		
 		dj.setRestDistance(10.0);
 		w.addJoint(dj);
@@ -106,13 +106,13 @@ public class DistanceJointSimulationTest {
 	 */
 	@Test
 	public void limits() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -120,7 +120,7 @@ public class DistanceJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -129,7 +129,7 @@ public class DistanceJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		DistanceJoint<Body> dj = new DistanceJoint<>(g, b, g.getWorldCenter(), b.getWorldCenter());
+		var dj = new DistanceJoint<Body>(g, b, g.getWorldCenter(), b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setRestDistance(10.0);
@@ -189,13 +189,13 @@ public class DistanceJointSimulationTest {
 	 */
 	@Test
 	public void upperLimitWithSpring() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -203,7 +203,7 @@ public class DistanceJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -212,7 +212,7 @@ public class DistanceJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		DistanceJoint<Body> dj = new DistanceJoint<>(g, b, g.getWorldCenter(), b.getWorldCenter());
+		var dj = new DistanceJoint<Body>(g, b, g.getWorldCenter(), b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setRestDistance(10.0);
@@ -241,13 +241,13 @@ public class DistanceJointSimulationTest {
 	 */
 	@Test
 	public void lowerLimitWithSpring() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -255,7 +255,7 @@ public class DistanceJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -264,7 +264,7 @@ public class DistanceJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		DistanceJoint<Body> dj = new DistanceJoint<>(g, b, g.getWorldCenter(), b.getWorldCenter());
+		var dj = new DistanceJoint<Body>(g, b, g.getWorldCenter(), b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setRestDistance(1.0);
@@ -293,13 +293,13 @@ public class DistanceJointSimulationTest {
 	 */
 	@Test
 	public void limitsWithSpring() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -307,7 +307,7 @@ public class DistanceJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -316,7 +316,7 @@ public class DistanceJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		DistanceJoint<Body> dj = new DistanceJoint<>(g, b, g.getWorldCenter(), b.getWorldCenter());
+		var dj = new DistanceJoint<Body>(g, b, g.getWorldCenter(), b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setRestDistance(3.0);
@@ -345,13 +345,13 @@ public class DistanceJointSimulationTest {
 	 */
 	@Test
 	public void springOnly() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -359,7 +359,7 @@ public class DistanceJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -368,7 +368,7 @@ public class DistanceJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		DistanceJoint<Body> dj = new DistanceJoint<>(g, b, g.getWorldCenter(), b.getWorldCenter());
+		var dj = new DistanceJoint<Body>(g, b, g.getWorldCenter(), b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setRestDistance(3.0);
@@ -404,13 +404,13 @@ public class DistanceJointSimulationTest {
 	 */
 	@Test
 	public void springWithMaxForce() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -418,7 +418,7 @@ public class DistanceJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -427,7 +427,7 @@ public class DistanceJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		DistanceJoint<Body> dj = new DistanceJoint<>(g, b, g.getWorldCenter(), b.getWorldCenter());
+		var dj = new DistanceJoint<Body>(g, b, g.getWorldCenter(), b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setRestDistance(3.0);

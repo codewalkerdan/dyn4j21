@@ -65,9 +65,9 @@ public class CapsuleCapsuleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void detectSat() {
-		Penetration p = new Penetration();
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var p = new Penetration();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		Vector2 n = null;
 		
 		// test containment
@@ -134,9 +134,9 @@ public class CapsuleCapsuleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void detectGjk() {
-		Penetration p = new Penetration();
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var p = new Penetration();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		Vector2 n = null;
 		
 		// test containment
@@ -203,10 +203,10 @@ public class CapsuleCapsuleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void gjkDistance() {
-		Separation s = new Separation();
+		var s = new Separation();
 		
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		Vector2 n = null;
 		Vector2 p1 = null;
@@ -292,11 +292,11 @@ public class CapsuleCapsuleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void getClipManifold() {
-		Manifold m = new Manifold();
-		Penetration p = new Penetration();
+		var m = new Manifold();
+		var p = new Penetration();
 		
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		ManifoldPoint mp = null;
 		Vector2 p1 = null;

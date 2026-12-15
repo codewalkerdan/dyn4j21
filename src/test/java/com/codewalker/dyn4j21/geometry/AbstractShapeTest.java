@@ -70,7 +70,7 @@ public class AbstractShapeTest {
 	 */
 	@Test
 	public void create() {
-		Vector2 c = new Vector2(1.0, 2.0);
+		var c = new Vector2(1.0, 2.0);
 		double r = 2.0;
 		Shape s = new TestShape(c, r);
 		

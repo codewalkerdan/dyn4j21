@@ -52,14 +52,14 @@ public class RobustGeometryTest {
 	@Test
 	public void randomizedTest() {
 		// Constant seed so we always get the same sequence of randoms
-		Random random = new Random(SEED);
+		var random = new Random(SEED);
 		
 		final int iterations = 100;
 		final int blockSize = 10;
 		
 		for (int i = 0; i < iterations; i++) {
 			// generate three colinear points pa, pb, pc
-			Vector2 pa = new Vector2(random.nextDouble(), random.nextDouble());
+			var pa = new Vector2(random.nextDouble(), random.nextDouble());
 			Vector2 pb = pa.product(random.nextDouble());
 			Vector2 pc = pa.product(random.nextDouble());
 			
@@ -94,15 +94,15 @@ public class RobustGeometryTest {
 	@Test
 	public void randomizedTest2() {
 		// Constant seed so we always get the same sequence of randoms
-		Random random = new Random(SEED);
+		var random = new Random(SEED);
 		
 		final int iterations = 1000;
 		
 		for (int i = 0; i < iterations; i++) {
 			// generate three uniform random points pa, pb, pc
-			Vector2 pa = new Vector2(random.nextDouble(), random.nextDouble());
-			Vector2 pb = new Vector2(random.nextDouble(), random.nextDouble());
-			Vector2 pc = new Vector2(random.nextDouble(), random.nextDouble());
+			var pa = new Vector2(random.nextDouble(), random.nextDouble());
+			var pb = new Vector2(random.nextDouble(), random.nextDouble());
+			var pc = new Vector2(random.nextDouble(), random.nextDouble());
 			
 			double exact = getLocationExact(pc, pa, pb);
 			double robust = RobustGeometry.getLocation(pc, pa, pb);
@@ -124,12 +124,12 @@ public class RobustGeometryTest {
 	 * @see Segment#getLocation(Vector2, Vector2, Vector2)
 	 */
 	private double getLocationExact(Vector2 point, Vector2 linePoint1, Vector2 linePoint2) {
-		BigDecimal pax = new BigDecimal(point.x);
-		BigDecimal pay = new BigDecimal(point.y);
-		BigDecimal pbx = new BigDecimal(linePoint1.x);
-		BigDecimal pby = new BigDecimal(linePoint1.y);
-		BigDecimal pcx = new BigDecimal(linePoint2.x);
-		BigDecimal pcy = new BigDecimal(linePoint2.y);
+		var pax = new BigDecimal(point.x);
+		var pay = new BigDecimal(point.y);
+		var pbx = new BigDecimal(linePoint1.x);
+		var pby = new BigDecimal(linePoint1.y);
+		var pcx = new BigDecimal(linePoint2.x);
+		var pcy = new BigDecimal(linePoint2.y);
 		
 		BigDecimal d1 = pcx.subtract(pbx).multiply(pay.subtract(pby));
 		BigDecimal d2 = pax.subtract(pbx).multiply(pcy.subtract(pby));

@@ -40,7 +40,7 @@ public class TransformTest {
 	 */
 	@Test
 	public void identity() {
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(5, 2);
 		
 		t.identity();
@@ -54,7 +54,7 @@ public class TransformTest {
 	 */
 	@Test
 	public void translate() {
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(2, -1);
 		
 		t.translate(4, 4);
@@ -68,7 +68,7 @@ public class TransformTest {
 	 */
 	@Test
 	public void rotate() {
-		Transform t = new Transform();
+		var t = new Transform();
 
 		t.rotate(Math.toRadians(30));
 		Assertions.assertEquals(Math.toRadians(30), t.getRotationAngle(), 1.0e-3);
@@ -107,7 +107,7 @@ public class TransformTest {
 	 */
 	@Test
 	public void copy() {
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(2.0, -1.0);
 		t.rotate(Math.toRadians(20), -2.0, 6.0);
 		
@@ -126,11 +126,11 @@ public class TransformTest {
 	 */
 	@Test
 	public void getTransformed() {
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(2.0, 1.0);
 		t.rotate(Math.toRadians(25), 1.0, -1.0);
 		
-		Vector2 v = new Vector2(1.0, 0.0);
+		var v = new Vector2(1.0, 0.0);
 		
 		// test transformation
 		Vector2 vt = t.getTransformed(v);
@@ -182,11 +182,11 @@ public class TransformTest {
 	 */
 	@Test
 	public void transform() {
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(2.0, 1.0);
 		t.rotate(Math.toRadians(25), 1.0, -1.0);
 		
-		Vector2 v = new Vector2(1.0, 0.0);
+		var v = new Vector2(1.0, 0.0);
 
 		Vector2 v2 = v.copy();
 		t.transformX(v2);
@@ -224,10 +224,10 @@ public class TransformTest {
 	 */
 	@Test
 	public void setTransform() {
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.rotate(Math.toRadians(30));
 		tx.translate(2.0, 0.5);
-		Transform tx2 = new Transform();
+		var tx2 = new Transform();
 		tx2.set(tx);
 		
 		// shouldnt be the same object reference
@@ -247,7 +247,7 @@ public class TransformTest {
 	 */
 	@Test
 	public void setTranslation() {
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.translate(1.0, 2.0);
 		tx.rotate(Math.toRadians(45));
 		tx.setTranslation(0.0, 0.0);
@@ -277,7 +277,7 @@ public class TransformTest {
 	 */
 	@Test
 	public void setRotation() {
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.rotate(Math.toRadians(45.0));
 		tx.translate(1.0, 0.0);
 		
@@ -297,13 +297,13 @@ public class TransformTest {
 	 */
 	@Test
 	public void lerp() {
-		Vector2 p = new Vector2();
+		var p = new Vector2();
 		
-		Transform start = new Transform();
+		var start = new Transform();
 		start.translate(1.0, 0.0);
 		start.rotate(Math.toRadians(45));
 		
-		Transform end = new Transform();
+		var end = new Transform();
 		end.set(start);
 		end.translate(3.0, 2.0);
 		end.rotate(Math.toRadians(20));
@@ -313,7 +313,7 @@ public class TransformTest {
 		
 		final double alpha = 0.5;
 		
-		Transform mid = new Transform();
+		var mid = new Transform();
 		start.lerp(end, alpha, mid);
 		start.lerp(end, alpha);
 		
@@ -363,7 +363,7 @@ public class TransformTest {
 	 */
 	@Test
 	public void values() {
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(2.0, -1.0);
 		
 		double[] values = t.getValues();
@@ -381,7 +381,7 @@ public class TransformTest {
 	 */
 	@Test
 	public void getTranslationRotationTransform() {
-		Transform t = new Transform();
+		var t = new Transform();
 		t.rotate(Math.toRadians(30));
 		t.translate(2.0, -1.0);
 		

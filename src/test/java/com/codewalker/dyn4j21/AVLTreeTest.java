@@ -51,7 +51,7 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void insertSequential() {
-		AVLTree<Integer> tree = new AVLTree<>();
+		var tree = new AVLTree<Integer>();
 
 		for (int i = 0; i < VALUES.length; i++) {
 			tree.insert(VALUES[i]);
@@ -68,7 +68,7 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void insertInOrder() {
-		AVLTree<Integer> tree = new AVLTree<>();
+		var tree = new AVLTree<Integer>();
 		
 		Collections.sort(this.list);
 
@@ -87,7 +87,7 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void insertReverseOrder() {
-		AVLTree<Integer> tree = new AVLTree<>();
+		var tree = new AVLTree<Integer>();
 		
 		Collections.reverse(this.list);
 
@@ -106,7 +106,7 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void insertReverseOrderSorted() {
-		AVLTree<Integer> tree = new AVLTree<>();
+		var tree = new AVLTree<Integer>();
 		
 		Collections.sort(this.list);
 		Collections.reverse(this.list);
@@ -126,7 +126,7 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void insertShuffled() {
-		AVLTree<Integer> tree = new AVLTree<>();
+		var tree = new AVLTree<Integer>();
 		
 		Collections.shuffle(this.list, new Random(17));
 
@@ -291,7 +291,7 @@ public class AVLTreeTest {
 	@Test
 	public void random() {
 		for (int n = 0; n < 1000; n++) {
-			AVLTree<Integer> tree = new AVLTree<>();
+			var tree = new AVLTree<Integer>();
 			
 			for (int i = 0; i < VALUES.length; i++) {
 				tree.insert(VALUES[i]);
@@ -302,7 +302,7 @@ public class AVLTreeTest {
 				Assertions.assertTrue(tree.contains(VALUES[i]));
 			}
 
-			Random r = new Random();
+			var r = new Random();
 			
 			while (tree.size > 0) {
 				int index = r.nextInt(VALUES.length);
@@ -416,7 +416,7 @@ public class AVLTreeTest {
 	public void isEmpty() {
 		Assertions.assertFalse(tree.isEmpty());
 		
-		AVLTree<Integer> test = new AVLTree<>();
+		var test = new AVLTree<Integer>();
 		Assertions.assertTrue(test.isEmpty());
 	}
 	
@@ -615,7 +615,7 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void goncaloMarquesIssue() {
-		AVLTree<Integer> tree = new AVLTree<>();
+		var tree = new AVLTree<Integer>();
 		tree.insert(3);
 		tree.insert(1);
 		tree.insert(2);
@@ -631,7 +631,7 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void insertSimple() {
-		AVLTree<Integer> tree = new AVLTree<>();
+		var tree = new AVLTree<Integer>();
 		tree.insert(5);
 		tree.insert(1);
 		tree.insert(2);

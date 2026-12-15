@@ -210,7 +210,7 @@ public class Vector2 implements Copyable<Vector2> {
 	 */
 	public static Vector2 tripleProduct(Vector2 a, Vector2 b, Vector2 c) {
 		// expanded version of above formula
-		Vector2 r = new Vector2();
+		var r = new Vector2();
 		
 		/*
 		 * In the following we can substitute ac and bc in r.x and r.y
@@ -331,7 +331,7 @@ public class Vector2 implements Copyable<Vector2> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("(")
 		  .append(this.x)
 		  .append(", ")

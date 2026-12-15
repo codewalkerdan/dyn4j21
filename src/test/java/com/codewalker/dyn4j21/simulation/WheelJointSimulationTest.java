@@ -47,11 +47,11 @@ public class WheelJointSimulationTest {
 	 */
 	@Test
 	public void noLimitsNoMotor() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -59,7 +59,7 @@ public class WheelJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -68,7 +68,7 @@ public class WheelJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		WheelJoint<Body> dj = new WheelJoint<>(g, b, b.getWorldCenter(), new Vector2(1.0, 0.0));
+		var dj = new WheelJoint<Body>(g, b, b.getWorldCenter(), new Vector2(1.0, 0.0));
 		w.addJoint(dj);
 
 		w.step(4);
@@ -118,11 +118,11 @@ public class WheelJointSimulationTest {
 	 */
 	@Test
 	public void limitsOnly() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -130,7 +130,7 @@ public class WheelJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -140,7 +140,7 @@ public class WheelJointSimulationTest {
 		w.addBody(b);
 		
 		Vector2 p = b.getWorldCenter();
-		WheelJoint<Body> dj = new WheelJoint<>(g, b, p, new Vector2(0.0, 1.0));
+		var dj = new WheelJoint<Body>(g, b, p, new Vector2(0.0, 1.0));
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setLimitsEnabled(-1.0, 5.0);
@@ -196,11 +196,11 @@ public class WheelJointSimulationTest {
 	 */
 	@Test
 	public void springDamperWithLimits() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -208,7 +208,7 @@ public class WheelJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -218,7 +218,7 @@ public class WheelJointSimulationTest {
 		w.addBody(b);
 		
 		Vector2 p = b.getWorldCenter();
-		WheelJoint<Body> dj = new WheelJoint<>(g, b, p, new Vector2(0.0, 1.0));
+		var dj = new WheelJoint<Body>(g, b, p, new Vector2(0.0, 1.0));
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setLimitsEnabled(-1.0, 5.0);
@@ -274,13 +274,13 @@ public class WheelJointSimulationTest {
 	 */
 	@Test
 	public void motorOnly() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -288,7 +288,7 @@ public class WheelJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -298,7 +298,7 @@ public class WheelJointSimulationTest {
 		w.addBody(b);
 		
 		Vector2 p = b.getWorldCenter();
-		WheelJoint<Body> dj = new WheelJoint<>(g, b, p, new Vector2(-1.0, 0.0));
+		var dj = new WheelJoint<Body>(g, b, p, new Vector2(-1.0, 0.0));
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setMaximumMotorTorqueEnabled(true);

@@ -83,7 +83,7 @@ public class CapsuleTest {
 	 */
 	@Test
 	public void createSuccessHorizontal() {
-		Capsule cap = new Capsule(2.0, 1.0);
+		var cap = new Capsule(2.0, 1.0);
 		Vector2 x = cap.localXAxis;
 		Assertions.assertEquals(1.000, x.x, 1.0e-3);
 		Assertions.assertEquals(0.000, x.y, 1.0e-3);
@@ -99,7 +99,7 @@ public class CapsuleTest {
 	 */
 	@Test
 	public void createSuccessVertical() {
-		Capsule cap = new Capsule(1.0, 2.0);
+		var cap = new Capsule(1.0, 2.0);
 		Vector2 x = cap.localXAxis;
 		Assertions.assertEquals(0.000, x.x, 1.0e-3);
 		Assertions.assertEquals(1.000, x.y, 1.0e-3);
@@ -115,9 +115,9 @@ public class CapsuleTest {
 	 */
 	@Test
 	public void contains() {
-		Capsule e = new Capsule(2.0, 1.0);
-		Transform t = new Transform();
-		Vector2 p = new Vector2(0.8, -0.45);
+		var e = new Capsule(2.0, 1.0);
+		var t = new Transform();
+		var p = new Vector2(0.8, -0.45);
 		
 		// shouldn't be inside
 		Assertions.assertTrue(!e.contains(p, t));
@@ -145,10 +145,10 @@ public class CapsuleTest {
 	 */
 	@Test
 	public void project() {
-		Capsule e = new Capsule(2.0, 1.0);
-		Transform t = new Transform();
-		Vector2 x = new Vector2(1.0, 0.0);
-		Vector2 y = new Vector2(0.0, -1.0);
+		var e = new Capsule(2.0, 1.0);
+		var t = new Transform();
+		var x = new Vector2(1.0, 0.0);
+		var y = new Vector2(0.0, -1.0);
 		
 		// try some translation
 		t.translate(1.0, 0.5);
@@ -184,10 +184,10 @@ public class CapsuleTest {
 	 */
 	@Test
 	public void getFarthest() {
-		Capsule e = new Capsule(2.0, 1.0);
-		Transform t = new Transform();
-		Vector2 x = new Vector2(1.0, 0.0);
-		Vector2 y = new Vector2(0.0, -1.0);
+		var e = new Capsule(2.0, 1.0);
+		var t = new Transform();
+		var x = new Vector2(1.0, 0.0);
+		var y = new Vector2(0.0, -1.0);
 		
 		// try some translation
 		t.translate(1.0, 0.5);
@@ -223,7 +223,7 @@ public class CapsuleTest {
 	 */
 	@Test
 	public void getAxes() {
-		Capsule e = new Capsule(1.0, 0.5);
+		var e = new Capsule(1.0, 0.5);
 		// should be two axes + number of foci
 		Vector2[] foci = new Vector2[] {
 			new Vector2(2.0, -0.5),
@@ -245,7 +245,7 @@ public class CapsuleTest {
 	 */
 	@Test
 	public void getFoci() {
-		Capsule e = new Capsule(1.0, 0.5);
+		var e = new Capsule(1.0, 0.5);
 		Vector2[] foci = e.getFoci(IDENTITY);
 		// should be two foci
 		Assertions.assertEquals(2, foci.length);
@@ -261,7 +261,7 @@ public class CapsuleTest {
 	 */
 	@Test
 	public void rotate() {
-		Capsule e = new Capsule(1.0, 0.5);
+		var e = new Capsule(1.0, 0.5);
 		
 		// rotate about center
 		e.translate(1.0, 1.0);
@@ -286,7 +286,7 @@ public class CapsuleTest {
 	 */
 	@Test
 	public void translate() {
-		Capsule e = new Capsule(1.0, 0.5);
+		var e = new Capsule(1.0, 0.5);
 		
 		e.translate(1.0, -0.5);
 		
@@ -299,7 +299,7 @@ public class CapsuleTest {
 	 */
 	@Test
 	public void createAABB() {
-		Capsule e = new Capsule(1.0, 0.5);
+		var e = new Capsule(1.0, 0.5);
 		
 		// using an identity transform
 		AABB aabb = e.createAABB(IDENTITY);
@@ -316,7 +316,7 @@ public class CapsuleTest {
 		Assertions.assertEquals(aabb.getMaxY(), aabb2.getMaxY());
 		
 		// test using a rotation and translation matrix
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.rotate(Math.toRadians(30.0));
 		tx.translate(1.0, 2.0);
 		
@@ -332,7 +332,7 @@ public class CapsuleTest {
 	 */
 	@Test
 	public void createMass() {
-		Capsule e = new Capsule(1.0, 0.5);
+		var e = new Capsule(1.0, 0.5);
 		Mass mass = e.createMass(1.0);
 		
 		Assertions.assertEquals(0.446, mass.getMass(), 1e-3);
@@ -369,7 +369,7 @@ public class CapsuleTest {
 	 */
 	@Test
 	public void getArea() {
-		Capsule e = new Capsule(1.0, 0.5);
+		var e = new Capsule(1.0, 0.5);
 		Assertions.assertEquals(0.446, e.getArea(), 1e-3);
 
 		e = new Capsule(0.5, 1.0);
@@ -382,7 +382,7 @@ public class CapsuleTest {
 	@Test
 	public void getRadius() {
 		// the radius for a capsule is half the largest dimension
-		Capsule e = new Capsule(1.0, 0.5);
+		var e = new Capsule(1.0, 0.5);
 		Assertions.assertEquals(0.5, e.getRadius());
 		Assertions.assertEquals(1.5, e.getRadius(new Vector2(-1.0, 0.0)));
 		Assertions.assertEquals(5.403, e.getRadius(new Vector2(-3.0, 4.0)), 1e-3);
@@ -399,7 +399,7 @@ public class CapsuleTest {
 	@Test
 	public void getRotation() {
 		// the rotation intially is zero
-		Capsule e = new Capsule(1.0, 0.5);
+		var e = new Capsule(1.0, 0.5);
 		Assertions.assertEquals(0.0, e.getRotationAngle());
 		Assertions.assertEquals(1.0, e.getRotation().getCost());
 		Assertions.assertEquals(0.0, e.getRotation().getSint());
@@ -426,7 +426,7 @@ public class CapsuleTest {
 	 */
 	@Test
 	public void copy() {
-		Capsule cap = new Capsule(1.0, 0.5);
+		var cap = new Capsule(1.0, 0.5);
 		cap.setUserData(new Object());
 		Capsule copy = cap.copy();
 		

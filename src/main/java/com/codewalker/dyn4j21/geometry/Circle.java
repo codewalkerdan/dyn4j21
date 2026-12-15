@@ -103,7 +103,7 @@ public class Circle extends AbstractShape implements Convex, Shape, Transformabl
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Circle[").append(super.toString())
 		.append("]");
 		return sb.toString();

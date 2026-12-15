@@ -80,7 +80,7 @@ final class BroadphasePair<T> implements CollisionPair<T> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("BroadphasePair[First=").append(this.first)
 		.append("|Second=").append(this.second)
 		.append("]");

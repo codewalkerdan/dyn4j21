@@ -70,7 +70,7 @@ class SegmentTreeNode {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("RTreeNode[AABB=").append(this.aabb.toString())
 		  .append("|Height=").append(this.height)
 		  .append("]");

@@ -74,7 +74,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 		// check for null
 		if (comparable == null) return false;
 		// create a node for this object
-		BinarySearchTreeNode<E> node = new BinarySearchTreeNode<>(comparable);
+		var node = new BinarySearchTreeNode<E>(comparable);
 		// otherwise we need to find where to insert this node
 		return this.insert(node);
 	}
@@ -262,7 +262,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	 * @see java.lang.Object#toString()
 	 */
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		Iterator<E> iterator = this.inOrderIterator();
 		sb.append("BinarySearchTree[");
 		while (iterator.hasNext()) {
@@ -970,7 +970,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 
 		// create the spacer
 		final int size = 6;
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		for (int i = 0; i < size; i++) 
 			sb.append(' ');
 		String spacer = sb.toString();

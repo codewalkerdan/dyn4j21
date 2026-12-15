@@ -44,10 +44,10 @@ public class SegmentDetectorTest {
 	 */
 	@Test
 	public void raycastHorizontalSegmentNoIntersection() {
-		Ray ray = new Ray(new Vector2(-0.85, 0.48), Math.PI * 0.25);
-		Segment c = new Segment(new Vector2(-0.59, 0.68), new Vector2(-0.40, 0.68));
-		Transform t = new Transform();
-		Raycast raycast = new Raycast();
+		var ray = new Ray(new Vector2(-0.85, 0.48), Math.PI * 0.25);
+		var c = new Segment(new Vector2(-0.59, 0.68), new Vector2(-0.40, 0.68));
+		var t = new Transform();
+		var raycast = new Raycast();
 		
 		// successful test
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
@@ -66,10 +66,10 @@ public class SegmentDetectorTest {
 	 */
 	@Test
 	public void raycastHorizontalSegmentWithIntersection() {
-		Ray ray = new Ray(new Vector2(-0.85, 0.48), Math.PI * 0.25);
-		Segment c = new Segment(new Vector2(-0.68, 0.68), new Vector2(-0.53, 0.68));
-		Transform t = new Transform();
-		Raycast raycast = new Raycast();
+		var ray = new Ray(new Vector2(-0.85, 0.48), Math.PI * 0.25);
+		var c = new Segment(new Vector2(-0.68, 0.68), new Vector2(-0.53, 0.68));
+		var t = new Transform();
+		var raycast = new Raycast();
 		
 		// successful test
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
@@ -92,10 +92,10 @@ public class SegmentDetectorTest {
 	 */
 	@Test
 	public void raycastVerticalSegmentNoIntersection() {
-		Ray ray = new Ray(new Vector2(-0.85, 0.48), Math.PI * 0.25);
-		Segment c = new Segment(new Vector2(-0.58, 0.68), new Vector2(-0.58, 0.41));
-		Transform t = new Transform();
-		Raycast raycast = new Raycast();
+		var ray = new Ray(new Vector2(-0.85, 0.48), Math.PI * 0.25);
+		var c = new Segment(new Vector2(-0.58, 0.68), new Vector2(-0.58, 0.41));
+		var t = new Transform();
+		var raycast = new Raycast();
 		
 		// successful test
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
@@ -114,10 +114,10 @@ public class SegmentDetectorTest {
 	 */
 	@Test
 	public void raycastVerticalSegmentWithIntersection() {
-		Ray ray = new Ray(new Vector2(-0.85, 0.48), Math.PI * 0.25);
-		Segment c = new Segment(new Vector2(-0.58, 1.2), new Vector2(-0.58, 0.41));
-		Transform t = new Transform();
-		Raycast raycast = new Raycast();
+		var ray = new Ray(new Vector2(-0.85, 0.48), Math.PI * 0.25);
+		var c = new Segment(new Vector2(-0.58, 1.2), new Vector2(-0.58, 0.41));
+		var t = new Transform();
+		var raycast = new Raycast();
 		
 		// successful test
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
@@ -140,10 +140,10 @@ public class SegmentDetectorTest {
 	 */
 	@Test
 	public void raycastParallelSegmentBehindRay() {
-		Ray ray = new Ray(new Vector2(3.0, 0.0), new Vector2(1.0, 0.0));
-		Segment c = new Segment(new Vector2(0.0, 0.0), new Vector2(2.0, 0.0));
-		Transform t = new Transform();
-		Raycast raycast = new Raycast();
+		var ray = new Ray(new Vector2(3.0, 0.0), new Vector2(1.0, 0.0));
+		var c = new Segment(new Vector2(0.0, 0.0), new Vector2(2.0, 0.0));
+		var t = new Transform();
+		var raycast = new Raycast();
 		
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
 		Assertions.assertFalse(collision);
@@ -167,10 +167,10 @@ public class SegmentDetectorTest {
 	 */
 	@Test
 	public void raycastParallelSegmentInFrontOfRay() {
-		Ray ray = new Ray(new Vector2(-1.0, 0.0), new Vector2(1.0, 0.0));
-		Segment c = new Segment(new Vector2(0.0, 0.0), new Vector2(2.0, 0.0));
-		Transform t = new Transform();
-		Raycast raycast = new Raycast();
+		var ray = new Ray(new Vector2(-1.0, 0.0), new Vector2(1.0, 0.0));
+		var c = new Segment(new Vector2(0.0, 0.0), new Vector2(2.0, 0.0));
+		var t = new Transform();
+		var raycast = new Raycast();
 		
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
 		Assertions.assertTrue(collision);
@@ -218,10 +218,10 @@ public class SegmentDetectorTest {
 	 */
 	@Test
 	public void raycastWithRayStartingInsideParallelSegment() {
-		Ray ray = new Ray(new Vector2(1.0, 0.0), new Vector2(1.0, 0.0));
-		Segment c = new Segment(new Vector2(0.0, 0.0), new Vector2(2.0, 0.0));
-		Transform t = new Transform();
-		Raycast raycast = new Raycast();
+		var ray = new Ray(new Vector2(1.0, 0.0), new Vector2(1.0, 0.0));
+		var c = new Segment(new Vector2(0.0, 0.0), new Vector2(2.0, 0.0));
+		var t = new Transform();
+		var raycast = new Raycast();
 		
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
 		Assertions.assertFalse(collision);
@@ -264,13 +264,13 @@ public class SegmentDetectorTest {
 	 */
 	@Test
 	public void raycastDegenerateSegment() {
-		Ray ray = new Ray(new Vector2(1.0, 0.0), new Vector2(1.0, 0.0));
-		Segment c = new Segment(new Vector2(1.0, 0.0), new Vector2(0.0, 0.0));
+		var ray = new Ray(new Vector2(1.0, 0.0), new Vector2(1.0, 0.0));
+		var c = new Segment(new Vector2(1.0, 0.0), new Vector2(0.0, 0.0));
 		// NOTE: shouldn't be possible to create a degenerate line segement
 		c.getPoint1().set(0.0, 0.0);
 		
-		Transform t = new Transform();
-		Raycast raycast = new Raycast();
+		var t = new Transform();
+		var raycast = new Raycast();
 		
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
 		Assertions.assertFalse(collision);

@@ -180,7 +180,7 @@ public class FrictionJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("FrictionJoint[").append(super.toString())
 		  .append("|Anchor=").append(this.getAnchor1())
 		  .append("|MaximumForce=").append(this.maximumForce)

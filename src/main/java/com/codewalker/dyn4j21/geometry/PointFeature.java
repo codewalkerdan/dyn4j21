@@ -85,7 +85,7 @@ public final class PointFeature extends Feature {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("PointFeature[Point=").append(this.point)
 		.append("|Index=").append(this.index)
 		.append("]");

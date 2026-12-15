@@ -68,9 +68,9 @@ public class PolygonSegmentTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void detectSat() {
-		Penetration p = new Penetration();
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var p = new Penetration();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		Vector2 n = null;
 		
@@ -138,9 +138,9 @@ public class PolygonSegmentTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void detectGjk() {
-		Penetration p = new Penetration();
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var p = new Penetration();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		Vector2 n = null;
 		
@@ -208,10 +208,10 @@ public class PolygonSegmentTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void gjkDistance() {
-		Separation s = new Separation();
+		var s = new Separation();
 		
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		Vector2 n, p1, p2;
 		
@@ -295,11 +295,11 @@ public class PolygonSegmentTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void getClipManifold() {
-		Manifold m = new Manifold();
-		Penetration p = new Penetration();
+		var m = new Manifold();
+		var p = new Penetration();
 		
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		ManifoldPoint mp = null;
 		Vector2 p1 = null;
@@ -394,11 +394,11 @@ public class PolygonSegmentTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void noManifoldPoints() {
-		Manifold m = new Manifold();
-		Penetration p = new Penetration();
+		var m = new Manifold();
+		var p = new Penetration();
 		
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		ManifoldPoint mp1, mp2;
 		Vector2 p1, p2;
@@ -469,10 +469,10 @@ public class PolygonSegmentTest extends AbstractNarrowphaseShapeTest {
 	@Test
 	public void testBadPoints1() {
 		Polygon p = Geometry.createUnitCirclePolygon(5, 1.0);
-		Segment s = new Segment(new Vector2(-0.5, 0.0), new Vector2(0.5, 0.0));
+		var s = new Segment(new Vector2(-0.5, 0.0), new Vector2(0.5, 0.0));
 		
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var t1 = new Transform();
+		var t2 = new Transform();
 
 		// polygon
 		// [1.0 0.0 | 1.3671875]
@@ -485,10 +485,10 @@ public class PolygonSegmentTest extends AbstractNarrowphaseShapeTest {
 		t1.translate(1.3671875, 0.8828125);
 		t2.translate(0.171875, 1.0);
 		
-		Penetration penetration = new Penetration();
+		var penetration = new Penetration();
 		Assertions.assertTrue(this.gjk.detect(s, t2, p, t1, penetration));
 		
-		Manifold manifold = new Manifold();
+		var manifold = new Manifold();
 		Assertions.assertTrue(this.cmfs.getManifold(penetration, s, t2, p, t1, manifold));
 		
 		ManifoldPoint mp1 = manifold.getPoints().get(0);

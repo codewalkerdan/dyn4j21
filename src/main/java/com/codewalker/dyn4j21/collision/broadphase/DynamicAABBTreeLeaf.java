@@ -50,7 +50,7 @@ final class DynamicAABBTreeLeaf<T> extends DynamicAABBTreeNode {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("DynamicAABBTreeLeaf[Item=").append(this.item)
 		  .append("|AABB=").append(this.aabb.toString())
 		  .append("|Height=").append(this.height)

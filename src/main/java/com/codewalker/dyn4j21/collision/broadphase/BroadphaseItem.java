@@ -85,7 +85,7 @@ final class BroadphaseItem<T extends CollisionBody<E>, E extends Fixture> extend
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("BroadphaseItem[Body=").append(this.body.hashCode())
 		.append("|Fixture=").append(this.fixture.hashCode())
 		.append("]");

@@ -71,7 +71,7 @@ public class MinkowskiSum {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("MinkowskiSum[Convex1=").append(this.convex1.hashCode())
 		.append("|Transform1=").append(this.transform1)
 		.append("|Convex2=").append(this.convex2.hashCode())

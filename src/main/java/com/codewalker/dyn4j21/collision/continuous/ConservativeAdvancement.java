@@ -97,11 +97,11 @@ public class ConservativeAdvancement implements TimeOfImpactDetector {
 		int iterations = 0;
 		
 		// create some reusable transforms for interpolation
-		Transform lerpTx1 = new Transform();
-		Transform lerpTx2 = new Transform();
+		var lerpTx1 = new Transform();
+		var lerpTx2 = new Transform();
 		
 		// check for separation at the beginning of the interval
-		Separation separation = new Separation();
+		var separation = new Separation();
 		boolean separated = this.distanceDetector.distance(convex1, transform1, convex2, transform2, separation);
 		// if they are not separated then there is nothing to do
 		if (!separated) {

@@ -47,11 +47,11 @@ public class WeldJointSimulationTest {
 	 */
 	@Test
 	public void standard() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -59,7 +59,7 @@ public class WeldJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createRectangle(1.0, 0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -68,7 +68,7 @@ public class WeldJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		WeldJoint<Body> wj = new WeldJoint<>(g, b, b.getWorldCenter());
+		var wj = new WeldJoint<Body>(g, b, b.getWorldCenter());
 		w.addJoint(wj);
 
 		double invdt = w.getTimeStep().getInverseDeltaTime();
@@ -123,12 +123,12 @@ public class WeldJointSimulationTest {
 	 */
 	@Test
 	public void softConstraint() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -136,7 +136,7 @@ public class WeldJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createRectangle(1.0, 0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -146,7 +146,7 @@ public class WeldJointSimulationTest {
 		w.addBody(b);
 		
 		Vector2 p = b.getWorldCenter().sum(-0.5, 0.0);
-		WeldJoint<Body> wj = new WeldJoint<>(g, b, p);
+		var wj = new WeldJoint<Body>(g, b, p);
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		wj.setSpringEnabled(true);
@@ -197,12 +197,12 @@ public class WeldJointSimulationTest {
 	 */
 	@Test
 	public void softConstraintWithLimitsLower() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -210,7 +210,7 @@ public class WeldJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createRectangle(1.0, 0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -220,7 +220,7 @@ public class WeldJointSimulationTest {
 		w.addBody(b);
 		
 		Vector2 p = b.getWorldCenter().sum(-0.5, 0.0);
-		WeldJoint<Body> wj = new WeldJoint<>(g, b, p);
+		var wj = new WeldJoint<Body>(g, b, p);
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		wj.setSpringEnabled(true);
@@ -256,12 +256,12 @@ public class WeldJointSimulationTest {
 	 */
 	@Test
 	public void softConstraintWithLimitsUpper() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createRectangle(10.0, 0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -269,7 +269,7 @@ public class WeldJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createRectangle(1.0, 0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -279,7 +279,7 @@ public class WeldJointSimulationTest {
 		w.addBody(b);
 		
 		Vector2 p = b.getWorldCenter().sum(0.5, 0.0);
-		WeldJoint<Body> wj = new WeldJoint<>(g, b, p);
+		var wj = new WeldJoint<Body>(g, b, p);
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		wj.setSpringEnabled(true);

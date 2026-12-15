@@ -86,7 +86,7 @@ public class ManifoldPoint implements Shiftable, Copyable<ManifoldPoint> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("ManifoldPoint[Id=").append(this.id)
 		.append("|Point=").append(this.point)
 		.append("|Depth=").append(this.depth)

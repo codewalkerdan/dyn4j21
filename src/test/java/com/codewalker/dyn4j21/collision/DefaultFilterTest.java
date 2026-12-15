@@ -44,8 +44,8 @@ public class DefaultFilterTest {
 	 */
 	@Test
 	public void filter() {
-		Fixture f1 = new Fixture(Geometry.createCircle(1.0));
-		Fixture f2 = new Fixture(Geometry.createRectangle(1.0, 1.0));
+		var f1 = new Fixture(Geometry.createCircle(1.0));
+		var f2 = new Fixture(Geometry.createRectangle(1.0, 1.0));
 		f2.setFilter(new CategoryFilter());
 		Assertions.assertTrue(f1.filter.isAllowed(f2.filter));
 		f2.setFilter(new TypeFilter() {});

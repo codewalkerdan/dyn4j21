@@ -307,7 +307,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#toString()
 	 */
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("DistanceJoint[").append(super.toString())
 		  .append("|Anchor1=").append(this.getAnchor1())
 		  .append("|Anchor2=").append(this.getAnchor2())

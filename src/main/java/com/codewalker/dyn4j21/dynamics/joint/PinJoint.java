@@ -251,7 +251,7 @@ public class PinJoint<T extends PhysicsBody> extends AbstractSingleBodyJoint<T> 
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("PinJoint[").append(super.toString())
 		  .append("|Target=").append(this.target)
 		  .append("|Anchor=").append(this.localAnchor)

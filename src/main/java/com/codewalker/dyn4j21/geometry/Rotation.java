@@ -317,7 +317,7 @@ public class Rotation implements Copyable<Rotation> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Rotation(")
 		  .append(this.cost)
 		  .append(", ")

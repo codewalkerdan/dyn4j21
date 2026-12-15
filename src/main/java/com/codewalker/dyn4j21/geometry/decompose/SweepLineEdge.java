@@ -69,7 +69,7 @@ final class SweepLineEdge implements Comparable<SweepLineEdge> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append(this.v0)
 		  .append(" to ")
 		  .append(this.v1);

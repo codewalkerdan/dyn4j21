@@ -47,26 +47,26 @@ public class ForceCollisionTimeOfImpactSolverTest {
 	 */
 	@Test
 	public void simpleScenario1() {
-		ForceCollisionTimeOfImpactSolver<Body> solver = new ForceCollisionTimeOfImpactSolver<>();
+		var solver = new ForceCollisionTimeOfImpactSolver<Body>();
 		
-		Settings settings = new Settings();
+		var settings = new Settings();
 		
-		Body body1 = new Body();
+		var body1 = new Body();
 		body1.addFixture(Geometry.createCircle(1.0));
 		body1.setMass(MassType.NORMAL);
 		
-		Body body2 = new Body();
+		var body2 = new Body();
 		body2.addFixture(Geometry.createCircle(1.0));
 		body2.translate(2.5, 0.0);
 		body2.setMass(MassType.INFINITE);
 		
-		Separation separation = new Separation();
+		var separation = new Separation();
 		separation.setDistance(0.5);
 		separation.setNormal(new Vector2(1.0, 0.0));
 		separation.setPoint1(new Vector2(1.0, 0.0));
 		separation.setPoint2(new Vector2(1.5, 0.0));
 		
-		TimeOfImpact toi = new TimeOfImpact();
+		var toi = new TimeOfImpact();
 		toi.setSeparation(separation);
 		toi.setTime(0.5);
 		
@@ -83,26 +83,26 @@ public class ForceCollisionTimeOfImpactSolverTest {
 	 */
 	@Test
 	public void simpleScenario2() {
-		ForceCollisionTimeOfImpactSolver<Body> solver = new ForceCollisionTimeOfImpactSolver<>();
+		var solver = new ForceCollisionTimeOfImpactSolver<Body>();
 		
-		Settings settings = new Settings();
+		var settings = new Settings();
 		
-		Body body1 = new Body();
+		var body1 = new Body();
 		body1.addFixture(Geometry.createCircle(1.0));
 		body1.setMass(MassType.NORMAL);
 		
-		Body body2 = new Body();
+		var body2 = new Body();
 		body2.addFixture(Geometry.createCircle(1.0));
 		body2.translate(2.0001, 0.0);
 		body2.setMass(MassType.NORMAL);
 		
-		Separation separation = new Separation();
+		var separation = new Separation();
 		separation.setDistance(0.0001);
 		separation.setNormal(new Vector2(1.0, 0.0));
 		separation.setPoint1(new Vector2(1.0, 0.0));
 		separation.setPoint2(new Vector2(1.0001, 0.0));
 		
-		TimeOfImpact toi = new TimeOfImpact();
+		var toi = new TimeOfImpact();
 		toi.setSeparation(separation);
 		toi.setTime(1.0);
 		

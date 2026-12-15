@@ -69,7 +69,7 @@ public class LinkTest {
 	 */
 	@Test
 	public void creatSuccess() {
-		Link l = new Link(
+		var l = new Link(
 			null,
 			new Vector2(0.0, 1.0),
 			new Vector2(1.0, 2.0),
@@ -141,7 +141,7 @@ public class LinkTest {
 	 */
 	@Test
 	public void copy() {
-		Link link = new Link(
+		var link = new Link(
 				new Vector2(0, 0), 
 				new Vector2(1, 1), 
 				new Vector2(2, 1), 

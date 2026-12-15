@@ -171,7 +171,7 @@ public class HalfEllipse extends AbstractShape implements Convex, Shape, Transfo
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("HalfEllipse[").append(super.toString())
 		.append("|Width=").append(this.getWidth())
 		.append("|Height=").append(this.getHeight())
@@ -308,8 +308,8 @@ public class HalfEllipse extends AbstractShape implements Convex, Shape, Transfo
 			Vector2 p2 = transform.getTransformed(this.vertexRight);
 			
 			// The vector p1->p2 is always CCW winding
-			PointFeature vp1 = new PointFeature(p1, 0);
-			PointFeature vp2 = new PointFeature(p2, 1);
+			var vp1 = new PointFeature(p1, 0);
+			var vp2 = new PointFeature(p2, 1);
 			
 			// Choose the vertex that maximizes v.dot(vector)
 			// localAxis is vector in local space and we can choose the correct vertex by

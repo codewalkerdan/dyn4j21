@@ -44,7 +44,7 @@ public class ManifoldTest {
 	 */
 	@Test
 	public void create() {
-		Manifold m = new Manifold();
+		var m = new Manifold();
 		
 		Assertions.assertNotNull(m.normal);
 		Assertions.assertNotNull(m.points);
@@ -61,7 +61,7 @@ public class ManifoldTest {
 		Assertions.assertEquals(0, m.points.size());
 		
 		// test internal constructor (copy by reference)
-		Manifold m2 = new Manifold(m.normal, m.points);
+		var m2 = new Manifold(m.normal, m.points);
 		Assertions.assertEquals(m.normal, m2.normal);
 		Assertions.assertEquals(m.points, m2.points);
 	}
@@ -71,7 +71,7 @@ public class ManifoldTest {
 	 */
 	@Test
 	public void clear() {
-		Manifold m = new Manifold();
+		var m = new Manifold();
 		m.getNormal().x = 1;
 		m.getNormal().y = 1;
 		m.getPoints().add(new ManifoldPoint(ManifoldPointId.DISTANCE, new Vector2(1, 1),  1));
@@ -92,7 +92,7 @@ public class ManifoldTest {
 	 */
 	@Test
 	public void copy() {
-		Manifold m = new Manifold();
+		var m = new Manifold();
 		m.getNormal().x = 1.0;
 		m.getNormal().y = 1.0;
 		m.getPoints().add(new ManifoldPoint(ManifoldPointId.DISTANCE, new Vector2(1.0, 1.0),  1.0));
@@ -115,7 +115,7 @@ public class ManifoldTest {
 		Assertions.assertNotSame(m.points.get(0), m2.points.get(0));
 		Assertions.assertNotSame(m.points.get(0).point, m2.points.get(0).point);
 		
-		Manifold m3 = new Manifold();
+		var m3 = new Manifold();
 		m3.set(m);
 		
 		Assertions.assertNotNull(m3.normal);
@@ -140,13 +140,13 @@ public class ManifoldTest {
 	 */
 	@Test
 	public void getSetNormal() {
-		Manifold m = new Manifold();
+		var m = new Manifold();
 		
 		Assertions.assertNotNull(m.getNormal());
 		Assertions.assertEquals(0.0, m.getNormal().x);
 		Assertions.assertEquals(0.0, m.getNormal().y);
 		
-		Vector2 v = new Vector2(1.0, 2.0);
+		var v = new Vector2(1.0, 2.0);
 		m.setNormal(v);
 		
 		Assertions.assertNotNull(m.getNormal());
@@ -160,7 +160,7 @@ public class ManifoldTest {
 	 */
 	@Test
 	public void getSetPoints() {
-		Manifold m = new Manifold();
+		var m = new Manifold();
 		
 		Assertions.assertNotNull(m.getPoints());
 		Assertions.assertEquals(0, m.points.size());
@@ -186,7 +186,7 @@ public class ManifoldTest {
 	 */
 	@Test
 	public void tostring() {
-		Manifold m = new Manifold();
+		var m = new Manifold();
 		
 		Assertions.assertNotNull(m.toString());
 		
@@ -204,7 +204,7 @@ public class ManifoldTest {
 	 */
 	@Test
 	public void shift() {
-		Manifold m = new Manifold();
+		var m = new Manifold();
 		m.getNormal().x = 1.0;
 		m.getNormal().y = 1.0;
 		m.getPoints().add(new ManifoldPoint(ManifoldPointId.DISTANCE, new Vector2(1.0, 1.0),  1.0));

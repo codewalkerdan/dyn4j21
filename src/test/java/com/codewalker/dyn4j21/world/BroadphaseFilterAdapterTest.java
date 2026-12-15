@@ -43,10 +43,10 @@ public class BroadphaseFilterAdapterTest {
 	 */
 	@Test
 	public void alwaysAllowed() {
-		BroadphaseCollisionDataFilterAdapter<Body, BodyFixture> filter = new BroadphaseCollisionDataFilterAdapter<>();
+		var filter = new BroadphaseCollisionDataFilterAdapter<Body, BodyFixture>();
 		
-		Body b1 = new Body();
-		Body b2 = new Body();
+		var b1 = new Body();
+		var b2 = new Body();
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
 		BodyFixture b2f1 = b2.addFixture(Geometry.createCircle(0.5));
 		

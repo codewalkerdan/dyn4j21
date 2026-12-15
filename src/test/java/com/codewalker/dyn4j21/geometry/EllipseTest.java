@@ -75,7 +75,7 @@ public class EllipseTest {
 	 */
 	@Test
 	public void createSuccess() {
-		Ellipse e = new Ellipse(1.0, 2.0);
+		var e = new Ellipse(1.0, 2.0);
 		Assertions.assertEquals(1.0, e.getHalfHeight());
 		Assertions.assertEquals(0.5, e.getHalfWidth());
 		Assertions.assertEquals(1.0, e.getWidth());
@@ -88,9 +88,9 @@ public class EllipseTest {
 	 */
 	@Test
 	public void contains() {
-		Ellipse e = new Ellipse(2.0, 1.0);
-		Transform t = new Transform();
-		Vector2 p = new Vector2(0.75, 0.35);
+		var e = new Ellipse(2.0, 1.0);
+		var t = new Transform();
+		var p = new Vector2(0.75, 0.35);
 		
 		// shouldn't be in the circle
 		Assertions.assertTrue(!e.contains(p, t));
@@ -129,10 +129,10 @@ public class EllipseTest {
 	 */
 	@Test
 	public void project() {
-		Ellipse e = new Ellipse(2.0, 1.0);
-		Transform t = new Transform();
-		Vector2 x = new Vector2(1.0, 0.0);
-		Vector2 y = new Vector2(0.0, -1.0);
+		var e = new Ellipse(2.0, 1.0);
+		var t = new Transform();
+		var x = new Vector2(1.0, 0.0);
+		var y = new Vector2(0.0, -1.0);
 		
 		// try some translation
 		t.translate(1.0, 0.5);
@@ -168,10 +168,10 @@ public class EllipseTest {
 	 */
 	@Test
 	public void getFarthest() {
-		Ellipse e = new Ellipse(2.0, 1.0);
-		Transform t = new Transform();
-		Vector2 x = new Vector2(1.0, 0.0);
-		Vector2 y = new Vector2(0.0, -1.0);
+		var e = new Ellipse(2.0, 1.0);
+		var t = new Transform();
+		var x = new Vector2(1.0, 0.0);
+		var y = new Vector2(0.0, -1.0);
 		
 		// try some translation
 		t.translate(1.0, 0.5);
@@ -248,7 +248,7 @@ public class EllipseTest {
 	 */
 	@Test
 	public void getAxes() {
-		Ellipse e = new Ellipse(1.0, 0.5);
+		var e = new Ellipse(1.0, 0.5);
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> e.getAxes(new Vector2[] { new Vector2() }, IDENTITY));
 	}
 	
@@ -257,7 +257,7 @@ public class EllipseTest {
 	 */
 	@Test
 	public void getFoci() {
-		Ellipse e = new Ellipse(1.0, 0.5);
+		var e = new Ellipse(1.0, 0.5);
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> e.getFoci(IDENTITY));
 	}
 	
@@ -266,7 +266,7 @@ public class EllipseTest {
 	 */
 	@Test
 	public void rotate() {
-		Ellipse e = new Ellipse(1.0, 0.5);
+		var e = new Ellipse(1.0, 0.5);
 		
 		// rotate about center
 		e.translate(1.0, 1.0);
@@ -291,7 +291,7 @@ public class EllipseTest {
 	 */
 	@Test
 	public void translate() {
-		Ellipse e = new Ellipse(1.0, 0.5);
+		var e = new Ellipse(1.0, 0.5);
 		
 		e.translate(1.0, -0.5);
 		
@@ -304,7 +304,7 @@ public class EllipseTest {
 	 */
 	@Test
 	public void createAABB() {
-		Ellipse e = new Ellipse(1.0, 0.5);
+		var e = new Ellipse(1.0, 0.5);
 		
 		// using an identity transform
 		AABB aabb = e.createAABB(IDENTITY);
@@ -321,7 +321,7 @@ public class EllipseTest {
 		Assertions.assertEquals(aabb.getMaxY(), aabb2.getMaxY());
 		
 		// test using a rotation and translation matrix
-		Transform tx = new Transform();
+		var tx = new Transform();
 		tx.rotate(Math.toRadians(30.0));
 		tx.translate(1.0, 2.0);
 		
@@ -337,7 +337,7 @@ public class EllipseTest {
 	 */
 	@Test
 	public void getRadius() {
-		Ellipse e = new Ellipse(1.0, 0.5);
+		var e = new Ellipse(1.0, 0.5);
 		
 		// using an identity transform
 		double r = e.getRadius();
@@ -356,7 +356,7 @@ public class EllipseTest {
 	 */
 	@Test
 	public void createMass() {
-		Ellipse e = new Ellipse(1.0, 0.5);
+		var e = new Ellipse(1.0, 0.5);
 		Mass mass = e.createMass(1.0);
 		
 		Assertions.assertEquals(0.392, mass.getMass(), 1e-3);
@@ -393,7 +393,7 @@ public class EllipseTest {
 	 */
 	@Test
 	public void getArea() {
-		Ellipse e = new Ellipse(1.0, 0.5);
+		var e = new Ellipse(1.0, 0.5);
 		Assertions.assertEquals(0.392, e.getArea(), 1e-3);
 		
 		e = new Ellipse(0.5, 1.0);
@@ -406,7 +406,7 @@ public class EllipseTest {
 	@Test
 	public void getRotation() {
 		// the rotation intially is zero
-		Ellipse e = new Ellipse(1.0, 0.5);
+		var e = new Ellipse(1.0, 0.5);
 		Assertions.assertEquals(0.0, e.getRotationAngle());
 		Assertions.assertEquals(1.0, e.getRotation().getCost());
 		Assertions.assertEquals(0.0, e.getRotation().getSint());
@@ -432,7 +432,7 @@ public class EllipseTest {
 	 */
 	@Test
 	public void copy() {
-		Ellipse ellipse = new Ellipse(1.0, 0.5);
+		var ellipse = new Ellipse(1.0, 0.5);
 		ellipse.setUserData(new Object());
 		Ellipse copy = ellipse.copy();
 		

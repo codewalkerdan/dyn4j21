@@ -369,7 +369,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("WeldJoint[").append(super.toString())
 		  .append("|Anchor=").append(this.getAnchor1())
 		  .append("|ReferenceAngle=").append(this.referenceAngle)
@@ -466,7 +466,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 			double axialImpulse = this.impulse.z + this.springImpulse + this.lowerLimitImpulse - this.upperLimitImpulse;
 			
 			// warm start
-			Vector2 impulse = new Vector2(this.impulse.x, this.impulse.y);
+			var impulse = new Vector2(this.impulse.x, this.impulse.y);
 			this.body1.getLinearVelocity().subtract(impulse.product(invM1));
 			this.body1.setAngularVelocity(this.body1.getAngularVelocity() - invI1 * (this.r1.cross(impulse) + axialImpulse));
 			this.body2.getLinearVelocity().add(impulse.product(invM2));
@@ -567,7 +567,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 			Vector2 v1 = this.body1.getLinearVelocity().sum(this.r1.cross(this.body1.getAngularVelocity()));
 			Vector2 v2 = this.body2.getLinearVelocity().sum(this.r2.cross(this.body2.getAngularVelocity()));
 			Vector2 relv = v2.subtract(v1);
-			Vector3 C = new Vector3(relv.x, relv.y, this.body2.getAngularVelocity() - this.body1.getAngularVelocity());
+			var C = new Vector3(relv.x, relv.y, this.body2.getAngularVelocity() - this.body1.getAngularVelocity());
 			
 			Vector3 stepImpulse = null;
 			if (this.K.m22 > 0.0) {
@@ -579,7 +579,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 			this.impulse.add(stepImpulse);
 			
 			// apply the impulse
-			Vector2 imp = new Vector2(stepImpulse.x, stepImpulse.y);
+			var imp = new Vector2(stepImpulse.x, stepImpulse.y);
 			this.body1.getLinearVelocity().subtract(imp.product(invM1));
 			this.body1.setAngularVelocity(this.body1.getAngularVelocity() - invI1 * (this.r1.cross(imp) + stepImpulse.z));
 			this.body2.getLinearVelocity().add(imp.product(invM2));
@@ -614,12 +614,12 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 		Vector2 p2 = this.body2.getWorldCenter().add(r2);
 		Vector2 relativePosition = p2.difference(p1);
 		double  relativeRotation = this.getRelativeRotation();
-		Vector3 C = new Vector3(relativePosition.x, relativePosition.y, relativeRotation);
+		var C = new Vector3(relativePosition.x, relativePosition.y, relativeRotation);
 		
 		double linearError = relativePosition.getMagnitude();
 		double angularError = Math.abs(relativeRotation);
 		
-		Matrix33 K = new Matrix33();
+		var K = new Matrix33();
 		
 		// compute the K inverse matrix
 		K.m00 = invM1 + invM2 + r1.y * r1.y * invI1 + r2.y * r2.y * invI2;
@@ -676,7 +676,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 			}
 	
 			// translate and rotate the objects
-			Vector2 imp = new Vector2(impulse.x, impulse.y);
+			var imp = new Vector2(impulse.x, impulse.y);
 			this.body1.translate(imp.product(-invM1));
 			this.body1.rotateAboutCenter(-invI1 * (r1.cross(imp) + impulse.z));
 			this.body2.translate(imp.product(invM2));
@@ -804,7 +804,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	 */
 	@Override
 	public Vector2 getReactionForce(double invdt) {
-		Vector2 impulse = new Vector2(this.impulse.x, this.impulse.y);
+		var impulse = new Vector2(this.impulse.x, this.impulse.y);
 		return impulse.multiply(invdt);
 	}
 	

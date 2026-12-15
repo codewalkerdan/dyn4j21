@@ -47,13 +47,13 @@ public class AngleJointSimulationTest {
 	 */
 	@Test
 	public void simpleLinkage() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createCircle(0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.NORMAL);
@@ -61,7 +61,7 @@ public class AngleJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -72,7 +72,7 @@ public class AngleJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		AngleJoint<Body> aj = new AngleJoint<>(g, b);
+		var aj = new AngleJoint<Body>(g, b);
 		w.addJoint(aj);
 		
 		w.step(1);
@@ -110,13 +110,13 @@ public class AngleJointSimulationTest {
 	 */
 	@Test
 	public void withLimitsHitUpper() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createCircle(0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -124,7 +124,7 @@ public class AngleJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -135,7 +135,7 @@ public class AngleJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		AngleJoint<Body> aj = new AngleJoint<>(g, b);
+		var aj = new AngleJoint<Body>(g, b);
 		aj.setLimitsEnabled(Math.toRadians(-30.0), Math.toRadians(30.0));
 		w.addJoint(aj);
 		
@@ -158,13 +158,13 @@ public class AngleJointSimulationTest {
 	 */
 	@Test
 	public void withLimitsHitLower() {
-		World<Body> w = new World<>();
+		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
 		// take friction and damping out of the picture
 		
-		Body g = new Body();
+		var g = new Body();
 		BodyFixture gf = g.addFixture(Geometry.createCircle(0.5));
 		gf.setFriction(0.0);
 		g.setMass(MassType.INFINITE);
@@ -172,7 +172,7 @@ public class AngleJointSimulationTest {
 		g.setAngularDamping(0.0);
 		w.addBody(g);
 		
-		Body b = new Body();
+		var b = new Body();
 		BodyFixture bf = b.addFixture(Geometry.createCircle(0.5));
 		bf.setFriction(0.0);
 		b.setMass(MassType.NORMAL);
@@ -183,7 +183,7 @@ public class AngleJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		AngleJoint<Body> aj = new AngleJoint<>(g, b);
+		var aj = new AngleJoint<Body>(g, b);
 		aj.setLimitsEnabled(Math.toRadians(-30.0), Math.toRadians(30.0));
 		w.addJoint(aj);
 		

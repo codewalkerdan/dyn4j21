@@ -41,7 +41,7 @@ public class SeparationTest {
 	 */
 	@Test
 	public void create() {
-		Separation sep = new Separation();
+		var sep = new Separation();
 		
 		Assertions.assertEquals(0.0, sep.getDistance());
 		Assertions.assertEquals(0.0, sep.getNormal().x);
@@ -51,9 +51,9 @@ public class SeparationTest {
 		Assertions.assertEquals(0.0, sep.getPoint2().x);
 		Assertions.assertEquals(0.0, sep.getPoint2().y);
 		
-		Vector2 n = new Vector2(1.0, 1.0);
-		Vector2 p1 = new Vector2(2.0, 2.0);
-		Vector2 p2 = new Vector2(3.0, 3.0);
+		var n = new Vector2(1.0, 1.0);
+		var p1 = new Vector2(2.0, 2.0);
+		var p2 = new Vector2(3.0, 3.0);
 		sep = new Separation(n, 5.0, p1, p2);
 		
 		Assertions.assertEquals(5.0, sep.getDistance());
@@ -75,7 +75,7 @@ public class SeparationTest {
 	 */
 	@Test
 	public void getSet() {
-		Separation sep = new Separation();
+		var sep = new Separation();
 		
 		Assertions.assertEquals(0.0, sep.getDistance());
 		Assertions.assertEquals(0.0, sep.getNormal().x);
@@ -85,7 +85,7 @@ public class SeparationTest {
 		Assertions.assertEquals(0.0, sep.getPoint2().x);
 		Assertions.assertEquals(0.0, sep.getPoint2().y);
 		
-		Vector2 n = new Vector2(1.0, 1.0);
+		var n = new Vector2(1.0, 1.0);
 		sep.setNormal(n);
 		
 		Assertions.assertEquals(0.0, sep.getDistance());
@@ -97,7 +97,7 @@ public class SeparationTest {
 		Assertions.assertEquals(0.0, sep.getPoint2().x);
 		Assertions.assertEquals(0.0, sep.getPoint2().y);
 		
-		Vector2 p1 = new Vector2(2.0, 2.0);
+		var p1 = new Vector2(2.0, 2.0);
 		sep.setPoint1(p1);
 		
 		Assertions.assertEquals(0.0, sep.getDistance());
@@ -110,7 +110,7 @@ public class SeparationTest {
 		Assertions.assertEquals(0.0, sep.getPoint2().x);
 		Assertions.assertEquals(0.0, sep.getPoint2().y);
 		
-		Vector2 p2 = new Vector2(3.0, 3.0);
+		var p2 = new Vector2(3.0, 3.0);
 		sep.setPoint2(p2);
 		
 		Assertions.assertEquals(0.0, sep.getDistance());
@@ -143,10 +143,10 @@ public class SeparationTest {
 	 */
 	@Test
 	public void clear() {
-		Vector2 n = new Vector2(1.0, 1.0);
-		Vector2 p1 = new Vector2(2.0, 2.0);
-		Vector2 p2 = new Vector2(3.0, 3.0);
-		Separation sep = new Separation(n, 5.0, p1, p2);
+		var n = new Vector2(1.0, 1.0);
+		var p1 = new Vector2(2.0, 2.0);
+		var p2 = new Vector2(3.0, 3.0);
+		var sep = new Separation(n, 5.0, p1, p2);
 		
 		Assertions.assertEquals(5.0, sep.getDistance());
 		Assertions.assertEquals(1.0, sep.getNormal().x);
@@ -175,11 +175,11 @@ public class SeparationTest {
 	 */
 	@Test
 	public void copy() {
-		Vector2 n = new Vector2(1.0, 1.0);
-		Vector2 p1 = new Vector2(2.0, 2.0);
-		Vector2 p2 = new Vector2(3.0, 3.0);
-		Separation sep1 = new Separation(n, 5.0, p1, p2);
-		Separation sep2 = new Separation();
+		var n = new Vector2(1.0, 1.0);
+		var p1 = new Vector2(2.0, 2.0);
+		var p2 = new Vector2(3.0, 3.0);
+		var sep1 = new Separation(n, 5.0, p1, p2);
+		var sep2 = new Separation();
 		
 		Assertions.assertEquals(5.0, sep1.getDistance());
 		Assertions.assertEquals(1.0, sep1.getNormal().x);
@@ -228,10 +228,10 @@ public class SeparationTest {
 	 */
 	@Test
 	public void shift() {
-		Vector2 n = new Vector2(1.0, 1.0);
-		Vector2 p1 = new Vector2(2.0, 2.0);
-		Vector2 p2 = new Vector2(3.0, 3.0);
-		Separation sep = new Separation(n, 5.0, p1, p2);
+		var n = new Vector2(1.0, 1.0);
+		var p1 = new Vector2(2.0, 2.0);
+		var p2 = new Vector2(3.0, 3.0);
+		var sep = new Separation(n, 5.0, p1, p2);
 		
 		Assertions.assertEquals(5.0, sep.getDistance());
 		Assertions.assertEquals(1.0, sep.getNormal().x);

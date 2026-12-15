@@ -45,7 +45,7 @@ public class DetectFilterTest {
 	 */
 	@Test
 	public void create() {
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
+		var filter = new DetectFilter<Body, BodyFixture>(
 				false,
 				false,
 				null);
@@ -88,10 +88,10 @@ public class DetectFilterTest {
 	 */
 	@Test
 	public void sensor() {
-		Body body = new Body(); 
+		var body = new Body(); 
 		BodyFixture fixture = body.addFixture(Geometry.createCircle(0.5));
 
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
+		var filter = new DetectFilter<Body, BodyFixture>(
 				true,
 				false,
 				null);
@@ -121,10 +121,10 @@ public class DetectFilterTest {
 	 */
 	@Test
 	public void disabled() {
-		Body body = new Body(); 
+		var body = new Body(); 
 		BodyFixture fixture = body.addFixture(Geometry.createCircle(0.5));
 
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
+		var filter = new DetectFilter<Body, BodyFixture>(
 				false,
 				true,
 				null);
@@ -154,18 +154,18 @@ public class DetectFilterTest {
 	 */
 	@Test
 	public void filter() {
-		Body body = new Body(); 
+		var body = new Body(); 
 		BodyFixture fixture = body.addFixture(Geometry.createCircle(0.5));
 		
 		long m1 = 1;
 		long m2 = 2;
 		long m3 = 4;
 		
-		CategoryFilter cf = new CategoryFilter(m1, m1 | m2 | m3);
-		CategoryFilter cfa = new CategoryFilter(m3, m3);
-		CategoryFilter cfb = new CategoryFilter(m3, m1 | m2);
+		var cf = new CategoryFilter(m1, m1 | m2 | m3);
+		var cfa = new CategoryFilter(m3, m3);
+		var cfb = new CategoryFilter(m3, m1 | m2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
+		var filter = new DetectFilter<Body, BodyFixture>(
 				false,
 				false,
 				null);

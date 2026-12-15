@@ -168,7 +168,7 @@ public class Slice extends AbstractShape implements Convex, Shape, Transformable
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Slice[").append(super.toString())
 		.append("|Radius=").append(this.sliceRadius)
 		.append("|Theta=").append(this.getTheta())
@@ -278,7 +278,7 @@ public class Slice extends AbstractShape implements Convex, Shape, Transformable
 				}
 			}
 			
-			Vector2 point = new Vector2(this.vertices[maxIndex]);
+			var point = new Vector2(this.vertices[maxIndex]);
 			
 			// transform the point into world space
 			transform.transform(point);

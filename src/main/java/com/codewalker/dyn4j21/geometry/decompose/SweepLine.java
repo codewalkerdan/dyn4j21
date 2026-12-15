@@ -110,7 +110,7 @@ public class SweepLine extends AbstractDecomposer implements Decomposer, Triangu
 		
 		// create a new sweep state
 		// this is the container for the algorithms acceleration structures
-		SweepLineState sweepstate = new SweepLineState();
+		var sweepstate = new SweepLineState();
 		
 		// create the priority queue (sorted queue by largest y value) and
 		// the cyclical lists

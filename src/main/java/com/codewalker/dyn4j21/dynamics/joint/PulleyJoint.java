@@ -228,7 +228,7 @@ public class PulleyJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<
 	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#toString()
 	 */
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("PulleyJoint[").append(super.toString())
 		  .append("|PulleyAnchor1=").append(this.pulleyAnchor1)
 		  .append("|PulleyAnchor2=").append(this.pulleyAnchor2)

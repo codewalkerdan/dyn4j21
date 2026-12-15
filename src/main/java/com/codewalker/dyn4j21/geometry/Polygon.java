@@ -191,7 +191,7 @@ public class Polygon extends AbstractShape implements Convex, Wound, Shape, Tran
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Polygon[").append(super.toString())
 		  .append("|Vertices={");
 		for (int i = 0; i < this.vertices.length; i++) {  
@@ -435,7 +435,7 @@ public class Polygon extends AbstractShape implements Convex, Wound, Shape, Tran
 		int index = getFarthestVertexIndex(localn);
 		int count = this.vertices.length;
 
-		Vector2 maximum = new Vector2(this.vertices[index]);
+		var maximum = new Vector2(this.vertices[index]);
 		
 		// once we have the point of maximum
 		// see which edge is most perpendicular
@@ -443,20 +443,20 @@ public class Polygon extends AbstractShape implements Convex, Wound, Shape, Tran
 		Vector2 rightN = this.normals[index];
 		// create the maximum point for the feature (transform the maximum into world space)
 		transform.transform(maximum);
-		PointFeature vm = new PointFeature(maximum, index);
+		var vm = new PointFeature(maximum, index);
 		// is the left or right edge more perpendicular?
 		if (leftN.dot(localn) < rightN.dot(localn)) {
 			int l = (index == count - 1) ? 0 : index + 1;
 			
 			Vector2 left = transform.getTransformed(this.vertices[l]);
-			PointFeature vl = new PointFeature(left, l);
+			var vl = new PointFeature(left, l);
 			// make sure the edge is the right winding
 			return new EdgeFeature(vm, vl, vm, maximum.to(left), index + 1);
 		} else {
 			int r = (index == 0) ? count - 1 : index - 1;
 			
 			Vector2 right = transform.getTransformed(this.vertices[r]);
-			PointFeature vr = new PointFeature(right, r);
+			var vr = new PointFeature(right, r);
 			// make sure the edge is the right winding
 			return new EdgeFeature(vr, vm, vm, right.to(maximum), index);
 		}
@@ -568,12 +568,12 @@ public class Polygon extends AbstractShape implements Convex, Wound, Shape, Tran
 	public Mass createMass(double density) {
 		// can't use normal centroid calculation since it will be weighted towards sides
 		// that have larger distribution of points.
-		Vector2 center = new Vector2();
+		var center = new Vector2();
 		double area = 0.0;
 		double I = 0.0;
 		int n = this.vertices.length;
 		// get the average center
-		Vector2 ac = new Vector2();
+		var ac = new Vector2();
 		for (int i = 0; i < n; i++) {
 			ac.add(this.vertices[i]);
 		}
@@ -629,7 +629,7 @@ public class Polygon extends AbstractShape implements Convex, Wound, Shape, Tran
 		int n = this.vertices.length;
 		
 		// get the average center
-		Vector2 ac = new Vector2();
+		var ac = new Vector2();
 		for (int i = 0; i < n; i++) {
 			ac.add(this.vertices[i]);
 		}

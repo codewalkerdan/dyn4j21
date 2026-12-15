@@ -44,7 +44,7 @@ public class PairwiseTypedFallbackConditionTest {
 	 */
 	@Test
 	public void create() {
-		PairwiseTypedFallbackCondition cond = new PairwiseTypedFallbackCondition(Ellipse.class, Circle.class);
+		var cond = new PairwiseTypedFallbackCondition(Ellipse.class, Circle.class);
 		Assertions.assertEquals(Ellipse.class, cond.getType1());
 		Assertions.assertEquals(Circle.class, cond.getType2());
 		Assertions.assertEquals(true, cond.isStrict1());
@@ -100,10 +100,10 @@ public class PairwiseTypedFallbackConditionTest {
 	public void isMatch() {
 		// NOTE: that order doesn't matter
 		
-		PairwiseTypedFallbackCondition cond1 = new PairwiseTypedFallbackCondition(Polygon.class, Polygon.class);
-		PairwiseTypedFallbackCondition cond2 = new PairwiseTypedFallbackCondition(Polygon.class, false, Polygon.class, false);
-		PairwiseTypedFallbackCondition cond3 = new PairwiseTypedFallbackCondition(Polygon.class, false, Polygon.class, true);
-		PairwiseTypedFallbackCondition cond4 = new PairwiseTypedFallbackCondition(Polygon.class, true, Polygon.class, false);
+		var cond1 = new PairwiseTypedFallbackCondition(Polygon.class, Polygon.class);
+		var cond2 = new PairwiseTypedFallbackCondition(Polygon.class, false, Polygon.class, false);
+		var cond3 = new PairwiseTypedFallbackCondition(Polygon.class, false, Polygon.class, true);
+		var cond4 = new PairwiseTypedFallbackCondition(Polygon.class, true, Polygon.class, false);
 		
 		Assertions.assertTrue(cond1.isMatch(Polygon.class, Polygon.class));
 		Assertions.assertFalse(cond1.isMatch(Rectangle.class, Rectangle.class));

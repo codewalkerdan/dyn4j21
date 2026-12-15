@@ -116,7 +116,7 @@ public class EarClipping extends AbstractDecomposer implements Decomposer, Trian
 		}
 		
 		// create a DCEL to store the decomposition
-		DoubleEdgeList dcel = new DoubleEdgeList(points);
+		var dcel = new DoubleEdgeList(points);
 		
 		// create a doubly link list for the vertices
 		EarClippingVertex root = null;

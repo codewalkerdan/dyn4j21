@@ -188,7 +188,7 @@ public class Settings implements Copyable<Settings> {
 	 */
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
+		var sb = new StringBuilder();
 		sb.append("Settings[StepFrequency=").append(this.stepFrequency)
 		.append("|MaximumTranslation=").append(this.maximumTranslation)
 		.append("|MaximumRotation=").append(this.maximumRotation)
@@ -248,7 +248,7 @@ public class Settings implements Copyable<Settings> {
 	 * @since 4.0.0
 	 */
 	public Settings copy() {
-		Settings settings = new Settings();
+		var settings = new Settings();
 		settings.copy(this);
 		return settings;
 	}

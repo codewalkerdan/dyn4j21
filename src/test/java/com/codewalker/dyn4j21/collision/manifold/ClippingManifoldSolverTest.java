@@ -47,20 +47,20 @@ public class ClippingManifoldSolverTest {
 	@Test
 	public void scenario1() {
 		NarrowphaseDetector detector = new Gjk();
-		ClippingManifoldSolver solver = new ClippingManifoldSolver();
+		var solver = new ClippingManifoldSolver();
 		
 		Convex c1 = Geometry.createRectangle(1.0, 0.5);
 		Convex c2 = Geometry.createCircle(0.5);
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		tx2.translate(0.5, 0.5);
 		
-		Penetration penetration = new Penetration();
+		var penetration = new Penetration();
 		detector.detect(c1, tx1, c2, tx2, penetration);
 		
-		Manifold manifold = new Manifold();
+		var manifold = new Manifold();
 		boolean isManifoldCollision = solver.getManifold(penetration, c1, tx1, c2, tx2, manifold);
 		
 		Assertions.assertTrue(isManifoldCollision);
@@ -93,20 +93,20 @@ public class ClippingManifoldSolverTest {
 	@Test
 	public void scenario2() {
 		NarrowphaseDetector detector = new Gjk();
-		ClippingManifoldSolver solver = new ClippingManifoldSolver();
+		var solver = new ClippingManifoldSolver();
 		
 		Convex c1 = Geometry.createRectangle(1.0, 0.5);
 		Convex c2 = Geometry.createSquare(0.5);
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		tx2.translate(-0.5, -0.35);
 		
-		Penetration penetration = new Penetration();
+		var penetration = new Penetration();
 		detector.detect(c1, tx1, c2, tx2, penetration);
 		
-		Manifold manifold = new Manifold();
+		var manifold = new Manifold();
 		boolean isManifoldCollision = solver.getManifold(penetration, c1, tx1, c2, tx2, manifold);
 		
 		Assertions.assertTrue(isManifoldCollision);
@@ -145,21 +145,21 @@ public class ClippingManifoldSolverTest {
 	@Test
 	public void scenario3() {
 		NarrowphaseDetector detector = new Gjk();
-		ClippingManifoldSolver solver = new ClippingManifoldSolver();
+		var solver = new ClippingManifoldSolver();
 		
 		Convex c1 = Geometry.createRectangle(1.0, 0.5);
 		Convex c2 = Geometry.createSquare(0.5);
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		tx2.rotate(Math.toRadians(10.0));
 		tx2.translate(-0.5, -0.5);
 		
-		Penetration penetration = new Penetration();
+		var penetration = new Penetration();
 		detector.detect(c1, tx1, c2, tx2, penetration);
 		
-		Manifold manifold = new Manifold();
+		var manifold = new Manifold();
 		boolean isManifoldCollision = solver.getManifold(penetration, c1, tx1, c2, tx2, manifold);
 		
 		Assertions.assertTrue(isManifoldCollision);
@@ -198,21 +198,21 @@ public class ClippingManifoldSolverTest {
 	@Test
 	public void scenario4() {
 		NarrowphaseDetector detector = new Gjk();
-		ClippingManifoldSolver solver = new ClippingManifoldSolver();
+		var solver = new ClippingManifoldSolver();
 		
 		Convex c1 = Geometry.createRectangle(1.0, 0.5);
 		Convex c2 = Geometry.createSquare(0.5);
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		tx2.rotate(Math.toRadians(60.0));
 		tx2.translate(-0.5, -0.5);
 		
-		Penetration penetration = new Penetration();
+		var penetration = new Penetration();
 		detector.detect(c1, tx1, c2, tx2, penetration);
 		
-		Manifold manifold = new Manifold();
+		var manifold = new Manifold();
 		boolean isManifoldCollision = solver.getManifold(penetration, c1, tx1, c2, tx2, manifold);
 		
 		Assertions.assertTrue(isManifoldCollision);
@@ -245,20 +245,20 @@ public class ClippingManifoldSolverTest {
 	@Test
 	public void scenario5() {
 		NarrowphaseDetector detector = new Gjk();
-		ClippingManifoldSolver solver = new ClippingManifoldSolver();
+		var solver = new ClippingManifoldSolver();
 		
 		Convex c1 = Geometry.createRectangle(1.0, 0.5);
 		Convex c2 = Geometry.createSquare(0.5);
 		
-		Transform tx1 = new Transform();
-		Transform tx2 = new Transform();
+		var tx1 = new Transform();
+		var tx2 = new Transform();
 		
 		tx2.translate(0.0, -0.35);
 		
-		Penetration penetration = new Penetration();
+		var penetration = new Penetration();
 		detector.detect(c1, tx1, c2, tx2, penetration);
 		
-		Manifold manifold = new Manifold();
+		var manifold = new Manifold();
 		boolean isManifoldCollision = solver.getManifold(penetration, c1, tx1, c2, tx2, manifold);
 		
 		Assertions.assertTrue(isManifoldCollision);

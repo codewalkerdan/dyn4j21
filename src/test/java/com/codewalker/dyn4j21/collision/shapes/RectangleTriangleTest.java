@@ -70,9 +70,9 @@ public class RectangleTriangleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void detectSat() {
-		Penetration p = new Penetration();
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var p = new Penetration();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		Vector2 n = null;
 		
@@ -140,9 +140,9 @@ public class RectangleTriangleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void detectGjk() {
-		Penetration p = new Penetration();
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var p = new Penetration();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		Vector2 n = null;
 		
@@ -210,10 +210,10 @@ public class RectangleTriangleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void gjkDistance() {
-		Separation s = new Separation();
+		var s = new Separation();
 		
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		Vector2 n, p1, p2;
 		
@@ -297,11 +297,11 @@ public class RectangleTriangleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void getClipManifold() {
-		Manifold m = new Manifold();
-		Penetration p = new Penetration();
+		var m = new Manifold();
+		var p = new Penetration();
 		
-		Transform t1 = new Transform();
-		Transform t2 = new Transform();
+		var t1 = new Transform();
+		var t2 = new Transform();
 		
 		ManifoldPoint mp1, mp2;
 		Vector2 p1, p2;
@@ -413,20 +413,20 @@ public class RectangleTriangleTest extends AbstractNarrowphaseShapeTest {
 	 */
 	@Test
 	public void distanceFail1() {
-		Rectangle r = new Rectangle(10.0, 0.2);
-		Triangle t = new Triangle(
+		var r = new Rectangle(10.0, 0.2);
+		var t = new Triangle(
 				new Vector2(0.0, 0.5),
 				new Vector2(-1.0, 0.0),
 				new Vector2(1.0, 0.0));
 		
-		Transform txr = new Transform();
+		var txr = new Transform();
 		txr.rotate(0.10866660409637111939);
 		txr.translate(-0.010447620194083662, 1.107709398935564);
 		
-		Transform txt = new Transform();
+		var txt = new Transform();
 		txt.translate(0.0, 0.5);
 		
-		Separation s = new Separation();
+		var s = new Separation();
 		this.gjk.distance(r, txr, t, txt, s);
 		
 		Vector2 n = s.getNormal();

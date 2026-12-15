@@ -42,9 +42,9 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createSuccess() {
-		Vector2 p = new Vector2(1.0, 2.0);
+		var p = new Vector2(1.0, 2.0);
 		
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, p);
+		var rj = new RevoluteJoint<Body>(b1, b2, p);
 		
 		Assertions.assertEquals(p, rj.getAnchor1());
 		Assertions.assertEquals(p, rj.getAnchor2());
@@ -111,7 +111,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setMaximumMotorTorque() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		rj.setMaximumMotorTorque(0.0);
 		Assertions.assertEquals(0.0, rj.getMaximumMotorTorque());
@@ -128,7 +128,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setMaximumMotorTorqueNegative() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> rj.setMaximumMotorTorque(-2.0));
 	}
 
@@ -137,7 +137,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setMaximumMotorTorqueSleep() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		Assertions.assertFalse(rj.isMotorEnabled());
 		Assertions.assertEquals(1000.0, rj.getMaximumMotorTorque());
@@ -179,7 +179,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setMaximumMotorTorqueEnabledSleep() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		Assertions.assertFalse(rj.isMotorEnabled());
 		Assertions.assertEquals(1000.0, rj.getMaximumMotorTorque());
@@ -223,7 +223,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setMotorEnabled() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		Assertions.assertFalse(rj.isMotorEnabled());
 		
@@ -239,7 +239,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setMotorEnabledSleep() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		Assertions.assertFalse(rj.isMotorEnabled());
 		Assertions.assertFalse(b1.isAtRest());
@@ -280,7 +280,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setMotorSpeed() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		Assertions.assertEquals(0.0, rj.getMotorSpeed());
 		
@@ -299,7 +299,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setMotorSpeedSleep() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		Assertions.assertFalse(rj.isMotorEnabled());
 		Assertions.assertEquals(0.0, rj.getMotorSpeed());
@@ -341,7 +341,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setUpperLimitSuccess() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		rj.setUpperLimit(Math.toRadians(10));
 		
 		Assertions.assertEquals(Math.toRadians(10), rj.getUpperLimit(), 1e-6);
@@ -352,7 +352,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLowerLimit() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		rj.setLowerLimit(Math.toRadians(-10));
 		
 		Assertions.assertEquals(Math.toRadians(-10), rj.getLowerLimit(), 1e-6);
@@ -363,7 +363,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setUpperAndLowerLimits() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		rj.setLimits(Math.toRadians(-30), Math.toRadians(20));
 		
 		Assertions.assertEquals(Math.toRadians(-30), rj.getLowerLimit(), 1e-6);
@@ -375,7 +375,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setUpperAndLowerLimitsToSameValue() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		rj.setLimits(Math.toRadians(30));
 		
 		Assertions.assertEquals(Math.toRadians(30), rj.getLowerLimit(), 1e-6);
@@ -387,7 +387,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsReferenceAngle() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		Assertions.assertEquals(0.0, rj.getLimitsReferenceAngle());
 	
@@ -401,7 +401,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsReferenceAngleSleep() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(rj.isLimitsEnabled());
@@ -434,7 +434,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitEnabledSleep() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(rj.isLimitsEnabled());
@@ -482,7 +482,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsSameSleep() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(rj.isLimitsEnabled());
@@ -563,7 +563,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsDifferentSleep() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(rj.isLimitsEnabled());
@@ -644,7 +644,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLowerLimitSleep() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(rj.isLimitsEnabled());
@@ -697,7 +697,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setUpperLimitSleep() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(rj.isLimitsEnabled());
@@ -750,7 +750,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsEnabledSameSleep() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(rj.isLimitsEnabled());
@@ -806,7 +806,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsEnabledDifferentSleep() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is enabled
 		Assertions.assertFalse(rj.isLimitsEnabled());
@@ -887,7 +887,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLimitsEnabledSleep() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
 		Assertions.assertFalse(rj.isLimitsEnabled());
@@ -937,7 +937,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void shift() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2(-3.0, 0.5));
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2(-3.0, 0.5));
 		
 		Assertions.assertEquals(-3.0, rj.getAnchor1().x);
 		Assertions.assertEquals(0.5, rj.getAnchor1().y);
@@ -958,7 +958,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void copy() {
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2(-3.0, 0.5));
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2(-3.0, 0.5));
 		rj.setCollisionAllowed(true);
 		rj.setLimits(2, 5);
 		rj.setLimitsEnabled(true);
@@ -1072,10 +1072,10 @@ public class RevoluteJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void copyFailed() {
-		TestBody b1 = new TestBody();
-		TestBody b2 = new TestBody();
+		var b1 = new TestBody();
+		var b2 = new TestBody();
 		
-		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2(-3.0, 0.5));
+		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2(-3.0, 0.5));
 		
 		Assertions.assertThrows(ClassCastException.class, () -> rj.copy());
 	}

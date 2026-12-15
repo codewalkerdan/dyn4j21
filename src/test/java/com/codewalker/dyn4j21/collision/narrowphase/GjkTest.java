@@ -57,7 +57,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void createGetSet() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		
 		Assertions.assertEquals(Epa.class, gjk.getMinkowskiPenetrationSolver().getClass());
 		Assertions.assertEquals(Gjk.DEFAULT_DETECT_EPSILON, gjk.getDetectEpsilon());
@@ -67,7 +67,7 @@ public class GjkTest {
 		Assertions.assertEquals(Gjk.DEFAULT_MAX_ITERATIONS, gjk.getMaxDistanceIterations());
 		Assertions.assertEquals(Gjk.DEFAULT_MAX_ITERATIONS, gjk.getMaxRaycastIterations());
 		
-		Epa epa = new Epa();
+		var epa = new Epa();
 		gjk.setMinkowskiPenetrationSolver(epa);
 		gjk.setDetectEpsilon(0.1);
 		gjk.setDistanceEpsilon(0.2);
@@ -103,7 +103,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void nullMinkowskiPenetrationSolver() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		Assertions.assertThrows(NullPointerException.class, () -> gjk.setMinkowskiPenetrationSolver(null));
 	}
 	
@@ -112,7 +112,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void setZeroDetectEpsilon() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		gjk.setDetectEpsilon(0.0);
 	}
 	
@@ -121,7 +121,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void setNegativeDetectEpsilon() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setDetectEpsilon(-0.1));
 	}
 	
@@ -130,7 +130,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void setZeroDistanceEpsilon() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setDistanceEpsilon(0.0));
 	}
 	
@@ -139,7 +139,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void setNegativeDistanceEpsilon() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setDistanceEpsilon(-0.1));
 	}
 	
@@ -148,7 +148,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void setZeroRaycastEpsilon() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setRaycastEpsilon(0.0));
 	}
 	
@@ -157,7 +157,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void setNegativeRaycastEpsilon() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setRaycastEpsilon(-0.1));
 	}
 	
@@ -166,7 +166,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void setTooLowDetectMaxIterations() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDetectIterations(4));
 	}
 	
@@ -175,7 +175,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void setZeroDetectMaxIterations() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDetectIterations(0));
 	}
 	
@@ -184,7 +184,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void setNegativeDetectMaxIterations() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDetectIterations(-5));
 	}
 	
@@ -193,7 +193,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void setTooLowDistanceMaxIterations() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDistanceIterations(4));
 	}
 	
@@ -202,7 +202,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void setZeroDistanceMaxIterations() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDistanceIterations(0));
 	}
 	
@@ -211,7 +211,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void setNegativeDistanceMaxIterations() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDistanceIterations(-5));
 	}
 	
@@ -220,7 +220,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void setTooLowRaycastMaxIterations() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxRaycastIterations(4));
 	}
 	
@@ -229,7 +229,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void setZeroRaycastMaxIterations() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxRaycastIterations(0));
 	}
 	
@@ -238,7 +238,7 @@ public class GjkTest {
 	 */
 	@Test
 	public void setNegativeRaycastMaxIterations() {
-		Gjk gjk = new Gjk();
+		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxRaycastIterations(-5));
 	}
 	
@@ -247,12 +247,12 @@ public class GjkTest {
 	 */
 	@Test
 	public void raycastRectangle() {
-		Ray ray = new Ray(new Vector2(), new Vector2(1.0, 0.0));
-		Gjk gjk = new Gjk();
+		var ray = new Ray(new Vector2(), new Vector2(1.0, 0.0));
+		var gjk = new Gjk();
 		Rectangle r = Geometry.createRectangle(1.0, 1.0);
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(2.0, 0.0);
-		Raycast raycast = new Raycast();
+		var raycast = new Raycast();
 		
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, r, t, raycast);
@@ -291,14 +291,14 @@ public class GjkTest {
 	 */
 	@Test
 	public void raycastPolygon() {
-		Vector2 d = new Vector2(1.0, 1.0);
+		var d = new Vector2(1.0, 1.0);
 		d.normalize();
-		Ray ray = new Ray(d);
-		Gjk gjk = new Gjk();
+		var ray = new Ray(d);
+		var gjk = new Gjk();
 		Convex c = Geometry.createUnitCirclePolygon(5, 1.0);
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(2.0, 1.0);
-		Raycast raycast = new Raycast();
+		var raycast = new Raycast();
 		
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
@@ -337,14 +337,14 @@ public class GjkTest {
 	 */
 	@Test
 	public void raycastTriangle() {
-		Vector2 d = new Vector2(2.0, 1.0);
+		var d = new Vector2(2.0, 1.0);
 		d.normalize();
-		Ray ray = new Ray(d);
-		Gjk gjk = new Gjk();
+		var ray = new Ray(d);
+		var gjk = new Gjk();
 		Convex c = Geometry.createEquilateralTriangle(1.0);
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(2.0, 1.0);
-		Raycast raycast = new Raycast();
+		var raycast = new Raycast();
 		
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
@@ -383,13 +383,13 @@ public class GjkTest {
 	 */
 	@Test
 	public void raycastCircle() {
-		Vector2 d = new Vector2(2.0, 1.0);
-		Ray ray = new Ray(d);
-		Gjk gjk = new Gjk();
+		var d = new Vector2(2.0, 1.0);
+		var ray = new Ray(d);
+		var gjk = new Gjk();
 		Convex c = Geometry.createCircle(0.5);
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(2.0, 0.5);
-		Raycast raycast = new Raycast();
+		var raycast = new Raycast();
 		
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
@@ -449,14 +449,14 @@ public class GjkTest {
 	 */
 	@Test
 	public void raycastEllipse() {
-		Vector2 d = new Vector2(2.0, 1.0);
+		var d = new Vector2(2.0, 1.0);
 		d.normalize();
-		Ray ray = new Ray(d);
-		Gjk gjk = new Gjk();
+		var ray = new Ray(d);
+		var gjk = new Gjk();
 		Convex c = new Ellipse(1.0, 0.5);
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(2.1, 1.0);
-		Raycast raycast = new Raycast();
+		var raycast = new Raycast();
 		
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
@@ -496,12 +496,12 @@ public class GjkTest {
 	 */
 	@Test
 	public void raycastHalfEllipse() {
-		Ray ray = new Ray(new Vector2(Math.toRadians(130)));
-		Gjk gjk = new Gjk();
+		var ray = new Ray(new Vector2(Math.toRadians(130)));
+		var gjk = new Gjk();
 		Convex c = new HalfEllipse(0.8, 0.25);
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(-1.0, 0.8);
-		Raycast raycast = new Raycast();
+		var raycast = new Raycast();
 		
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
@@ -541,12 +541,12 @@ public class GjkTest {
 	 */
 	@Test
 	public void raycastSlice() {
-		Ray ray = new Ray(new Vector2(Math.toRadians(-30)));
-		Gjk gjk = new Gjk();
+		var ray = new Ray(new Vector2(Math.toRadians(-30)));
+		var gjk = new Gjk();
 		Convex c = new Slice(0.5, Math.toRadians(60));
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(1.0, -0.8);
-		Raycast raycast = new Raycast();
+		var raycast = new Raycast();
 		
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
@@ -586,12 +586,12 @@ public class GjkTest {
 	 */
 	@Test
 	public void raycastCapsule() {
-		Ray ray = new Ray(new Vector2(Math.toRadians(-130)));
-		Gjk gjk = new Gjk();
+		var ray = new Ray(new Vector2(Math.toRadians(-130)));
+		var gjk = new Gjk();
 		Convex c = new Capsule(1.0, 0.5);
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(-1.0, -0.8);
-		Raycast raycast = new Raycast();
+		var raycast = new Raycast();
 		
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
@@ -630,14 +630,14 @@ public class GjkTest {
 	 */
 	@Test
 	public void raycastSegment() {
-		Vector2 d = new Vector2(2.0, 1.0);
+		var d = new Vector2(2.0, 1.0);
 		d.normalize();
-		Ray ray = new Ray(d);
-		Gjk gjk = new Gjk();
+		var ray = new Ray(d);
+		var gjk = new Gjk();
 		Convex c = Geometry.createHorizontalSegment(1.0);
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(2.0, 1.0);
-		Raycast raycast = new Raycast();
+		var raycast = new Raycast();
 		
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
@@ -676,13 +676,13 @@ public class GjkTest {
 	 */
 	@Test
 	public void raycastParallelSegment() {
-		Vector2 d = new Vector2(1.0, 0.0); d.normalize();
-		Ray ray = new Ray(d);
-		Gjk gjk = new Gjk();
+		var d = new Vector2(1.0, 0.0); d.normalize();
+		var ray = new Ray(d);
+		var gjk = new Gjk();
 		Convex c = Geometry.createHorizontalSegment(1.0);
-		Transform t = new Transform();
+		var t = new Transform();
 		t.translate(2.0, 0.0);
-		Raycast raycast = new Raycast();
+		var raycast = new Raycast();
 		
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
