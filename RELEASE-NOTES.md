@@ -1,4 +1,7 @@
-## v7.0.0 (dyn4j21) - unreleased
+## v7.0.0 (dyn4j21) - December 15th, 2026
+
+[Tag](https://github.com/codewalkerdan/dyn4j21/tree/7.0.0) |
+[JitPack](https://jitpack.io/#codewalkerdan/dyn4j21/7.0.0)
 
 First release of **dyn4j21**, a fork of dyn4j 6.0.0 modernized for Java 21. The physics and
 collision algorithms are unchanged apart from the fixes listed below, and simulations produce the
@@ -8,7 +11,8 @@ positions, angles and velocities. See [NOTICE.md](NOTICE.md) for the origin of t
 ### Requirements and packaging
 
 * Java 21 or newer (previously Java 6). Compiled with `--release 21`; tested on JDK 21 and 25.
-* Maven coordinates `com.codewalker:dyn4j21` (previously `org.dyn4j:dyn4j`).
+* Maven coordinates `com.codewalker:dyn4j21` (previously `org.dyn4j:dyn4j`); published through JitPack as
+  `com.github.codewalkerdan:dyn4j21`.
 * Packages `com.codewalker.dyn4j21.*` (previously `org.dyn4j.*`) and Java module
   `com.codewalker.dyn4j21` (previously `org.dyn4j`).
 * Plain jar; the OSGi bundle metadata was removed.

@@ -1,0 +1,6 @@
+# JitPack (https://jitpack.io) builds this library from git tags on demand.
+# JitPack defaults to Java 8; dyn4j21 needs Java 21.
+jdk:
+  - openjdk21
+install:
+  - ./mvnw -B install -DskipTests

@@ -27,24 +27,41 @@ differences (see [Coming from dyn4j](#coming-from-dyn4j)).
 
 ## Installation
 
-dyn4j21 is not yet published to a public Maven repository. Build and install it
-into your local Maven repository:
+dyn4j21 is published through [JitPack](https://jitpack.io/#codewalkerdan/dyn4j21),
+which builds it from this repository's release tags. Add the JitPack repository
+and the dependency.
 
-```bash
-git clone https://github.com/codewalkerdan/dyn4j21.git
-cd dyn4j21
-./mvnw clean install
-```
-
-Then add the dependency:
+Maven:
 
 ```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
 <dependency>
-    <groupId>com.codewalker</groupId>
+    <groupId>com.github.codewalkerdan</groupId>
     <artifactId>dyn4j21</artifactId>
     <version>7.0.0</version>
 </dependency>
 ```
+
+Gradle:
+
+```groovy
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+    implementation 'com.github.codewalkerdan:dyn4j21:7.0.0'
+}
+```
+
+To build it yourself instead, run `./mvnw clean install`; that installs it in
+your local Maven repository as `com.codewalker:dyn4j21:7.0.0`.
 
 dyn4j21 is a Java module. In a modular application add:
 
@@ -152,7 +169,7 @@ The samples above are compiled and run as part of the test suite
 
 dyn4j21 7.0.0 is based on dyn4j 6.0.0. To migrate:
 
-* change the dependency to `com.codewalker:dyn4j21` and the imports from
+* change the dependency to `com.github.codewalkerdan:dyn4j21` (see [Installation](#installation)) and the imports from
   `org.dyn4j.*` to `com.codewalker.dyn4j21.*` (and `requires org.dyn4j` to
   `requires com.codewalker.dyn4j21`)
 * replace the APIs that were deprecated in dyn4j 6.0.0 and are now removed, for
