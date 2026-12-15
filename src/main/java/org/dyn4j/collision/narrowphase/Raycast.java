@@ -163,6 +163,7 @@ public class Raycast implements Shiftable, Copyable<Raycast> {
 	 * @since 4.0.0
 	 * @deprecated Deprecated in 6.0.0.  Use {@link #set(Raycast)} instead.
 	 */
+	@Deprecated
 	public void copy(Raycast raycast) {
 		this.set(raycast);
 	}

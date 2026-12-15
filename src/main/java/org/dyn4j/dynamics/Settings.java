@@ -300,7 +300,6 @@ public class Settings implements Copyable<Settings> {
 	
 	/**
 	 * Returns the step frequency of the dynamics engine in seconds.
-	 * <p>
 	 * @return double the step frequency
 	 * @see #setStepFrequency(double)
 	 */

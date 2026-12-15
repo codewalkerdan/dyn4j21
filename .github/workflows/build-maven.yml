@@ -1,19 +1,31 @@
 name: Maven CI
 
-on: [push]
+on:
+  push:
+  pull_request:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 21 is the minimum supported version; 25 is the latest LTS
+        java: [21, 25]
 
+    name: Build (JDK ${{ matrix.java }})
     steps:
-    - uses: actions/checkout@v1
-    - name: Set up JDK
-      uses: actions/setup-java@v2
-      with:
-        distribution: 'zulu'
-        java-version: 11
-        
-    - name: Build with Maven
-      run: mvn -B clean package --file pom.xml
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+
+      - name: Build, test and package
+        run: ./mvnw -B clean verify
+
+      - name: Compile benchmarks
+        run: ./mvnw -B -f benchmarks/pom.xml clean package

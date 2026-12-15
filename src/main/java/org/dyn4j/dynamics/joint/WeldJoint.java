@@ -123,7 +123,6 @@ import org.dyn4j.geometry.Vector3;
  * This is due to the solver running at a fixed rate and allowing rotation 
  * beyond the limit and correcting it on the next solve. To avoid this 
  * situation, make sure the limits are at least 15 degrees apart.
- * <p>
  * @author William Bittle
  * @version 6.0.0
  * @since 1.0.0

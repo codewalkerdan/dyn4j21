@@ -493,7 +493,7 @@ public final class Geometry {
 	 * @return {@link Polygon}
 	 * @throws NullPointerException if vertices is null or an element of vertices is null
 	 * @throws IllegalArgumentException if vertices contains less than 3 non-null vertices
-	 * @see #createPolygonAtOrigin(Vector2...) to create a new {@link Polygon} that is centered on the origin
+	 * @see #createPolygonAtOrigin(Vector2...) to create a new Polygon that is centered on the origin
 	 */
 	public static final Polygon createPolygon(Vector2... vertices) {
 		// check the vertices array
@@ -610,7 +610,7 @@ public final class Geometry {
 	 * @param p3 the third point
 	 * @return {@link Triangle}
 	 * @throws NullPointerException if p1, p2, or p3 is null
-	 * @see #createTriangleAtOrigin(Vector2, Vector2, Vector2) to create a new {@link Triangle} that is centered on the origin
+	 * @see #createTriangleAtOrigin(Vector2, Vector2, Vector2) to create a new Triangle that is centered on the origin
 	 */
 	public static final Triangle createTriangle(Vector2 p1, Vector2 p2, Vector2 p3) {
 		if (p1 == null)
@@ -738,7 +738,7 @@ public final class Geometry {
 	 * @param p2 the second point
 	 * @return {@link Segment}
 	 * @throws NullPointerException if p1 or p2 is null
-	 * @see #createSegmentAtOrigin(Vector2, Vector2) to create a {@link Segment} centered on the origin
+	 * @see #createSegmentAtOrigin(Vector2, Vector2) to create a Segment centered on the origin
 	 */
 	public static final Segment createSegment(Vector2 p1, Vector2 p2) {
 		if (p1 == null)

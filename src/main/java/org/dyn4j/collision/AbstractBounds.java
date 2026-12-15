@@ -52,7 +52,7 @@ public abstract class AbstractBounds implements Bounds, Translatable {
 	 */
 	public AbstractBounds(double x, double y) {
 		this();
-		this.translate(x, y);
+		this.transform.translate(x, y);
 	}
 	
 	/**
@@ -61,7 +61,7 @@ public abstract class AbstractBounds implements Bounds, Translatable {
 	 */
 	public AbstractBounds(Vector2 translation) {
 		this();
-		this.translate(translation);
+		this.transform.translate(translation);
 	}
 	
 	/**

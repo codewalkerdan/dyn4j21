@@ -58,7 +58,7 @@ public final class RobustGeometry {
 			everyOther = !everyOther;
 		}
 		
-		splitterMut += 1.0;
+		splitterMut += 1;
 		
 		SPLITTER = splitterMut;
 		

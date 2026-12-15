@@ -184,6 +184,8 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	 * @param initialBodyCapacity the initial body capacity
 	 * @param initialJointCapacity the initial joint capacity
 	 */
+	// the broadphase filter only stores the world reference; it is not used until stepping
+	@SuppressWarnings("this-escape")
 	public AbstractPhysicsWorld(int initialBodyCapacity, int initialJointCapacity) {
 		super(initialBodyCapacity);
 		

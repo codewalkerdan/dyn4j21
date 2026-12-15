@@ -27,12 +27,12 @@ package org.dyn4j;
 /**
  * The version of the engine.
  * @author William Bittle
- * @version 6.0.0
+ * @version 7.0.0
  * @since 1.0.0
  */
 public final class Version {
 	/** The major version number; high impact changes; major API changes, major enhancements, etc. */
-	private static final int MAJOR = 6;
+	private static final int MAJOR = 7;
 	
 	/** The minor version number; medium impact changes; minor API changes, minor enhancements, major bug fixes, etc. */
 	private static final int MINOR = 0;
@@ -97,6 +97,6 @@ public final class Version {
 	 * @param args command line arguments (none accepted)
 	 */
 	public static final void main(String[] args) {
-		System.out.println("dyn4j v" + Version.getVersion());
+		System.out.println("dyn4j21 v" + Version.getVersion());
 	}
 }

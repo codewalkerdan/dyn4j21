@@ -23,7 +23,9 @@
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-module org.dyn4j
+// the "dyn4j21" component ends in digits, which javac's module lint discourages; the name is intentional
+@SuppressWarnings("module")
+module com.codewalker.dyn4j21
 {
   exports org.dyn4j.collision.broadphase;
   exports org.dyn4j.collision.continuous;

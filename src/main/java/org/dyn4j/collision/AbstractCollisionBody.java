@@ -119,7 +119,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 		for (int i = 0; i < size; i++) {
 			T of = body.getFixture(i);
 			T nf = Unsafe.copy(of);
-			this.fixtures.add((T)nf);
+			this.fixtures.add(nf);
 		}
 	}
 	
