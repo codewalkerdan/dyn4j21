@@ -236,6 +236,7 @@ public class Rotation implements Copyable<Rotation> {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
+	@Override
 	public Rotation copy() {
 		return new Rotation(this);
 	}

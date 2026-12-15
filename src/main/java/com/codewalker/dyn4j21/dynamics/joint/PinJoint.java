@@ -744,6 +744,7 @@ public class PinJoint<T extends PhysicsBody> extends AbstractSingleBodyJoint<T> 
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#isSpringEnabled()
 	 */
+	@Override
 	public boolean isSpringEnabled() {
 		return this.springEnabled;
 	}
@@ -766,6 +767,7 @@ public class PinJoint<T extends PhysicsBody> extends AbstractSingleBodyJoint<T> 
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#isSpringDamperEnabled()
 	 */
+	@Override
 	public boolean isSpringDamperEnabled() {
 		return this.springDamperEnabled;
 	}

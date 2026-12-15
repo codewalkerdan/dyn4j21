@@ -56,6 +56,7 @@ public interface PhysicsBody extends CollisionBody<BodyFixture>, Transformable, 
 	 * @return {@link PhysicsBody}
 	 * @since 6.0.0
 	 */
+	@Override
 	public PhysicsBody copy();
 	
 	/**

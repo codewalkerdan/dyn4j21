@@ -54,6 +54,7 @@ final class AABBBroadphaseProxy<T> implements Comparable<AABBBroadphaseProxy<T>>
 	/* (non-Javadoc)
 	 * @see java.lang.Comparable#compareTo(java.lang.Object)
 	 */
+	@Override
 	public int compareTo(AABBBroadphaseProxy<T> o) {
 		// check if the objects are the same instance
 		if (this == o) return 0;

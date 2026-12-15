@@ -125,6 +125,7 @@ public class DetectResult<T extends CollisionBody<E>, E extends Fixture> impleme
 	 * Returns a shallow copy of this object.
 	 * @return {@link DetectResult}
 	 */
+	@Override
 	public DetectResult<T, E> copy() {
 		return new DetectResult<>(this);
 	}

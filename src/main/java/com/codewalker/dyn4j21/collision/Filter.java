@@ -52,6 +52,7 @@ public interface Filter extends Copyable<Filter> {
 		/* (non-Javadoc)
 		 * @see java.lang.Object#toString()
 		 */
+		@Override
 		public String toString() {
 			return "DefaultFilter[]";
 		}

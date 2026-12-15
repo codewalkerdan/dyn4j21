@@ -98,6 +98,7 @@ public abstract class AbstractJoint<T extends PhysicsBody> implements Joint<T>, 
 	/* (non-Javadoc)
 	 * @see java.lang.Object#toString()
 	 */
+	@Override
 	public String toString() {
 		var sb = new StringBuilder();
 		sb.append("HashCode=").append(this.hashCode());
@@ -331,6 +332,7 @@ public abstract class AbstractJoint<T extends PhysicsBody> implements Joint<T>, 
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#isCollisionAllowed()
 	 */
+	@Override
 	public boolean isCollisionAllowed() {
 		return this.collisionAllowed;
 	}
@@ -338,6 +340,7 @@ public abstract class AbstractJoint<T extends PhysicsBody> implements Joint<T>, 
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#setCollisionAllowed(boolean)
 	 */
+	@Override
 	public void setCollisionAllowed(boolean flag) {
 		this.collisionAllowed = flag;
 	}
@@ -345,6 +348,7 @@ public abstract class AbstractJoint<T extends PhysicsBody> implements Joint<T>, 
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.DataContainer#getUserData()
 	 */
+	@Override
 	public Object getUserData() {
 		return this.userData;
 	}
@@ -352,6 +356,7 @@ public abstract class AbstractJoint<T extends PhysicsBody> implements Joint<T>, 
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.DataContainer#setUserData(java.lang.Object)
 	 */
+	@Override
 	public void setUserData(Object userData) {
 		this.userData = userData;
 	}
@@ -359,6 +364,7 @@ public abstract class AbstractJoint<T extends PhysicsBody> implements Joint<T>, 
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.Ownable#getOwner()
 	 */
+	@Override
 	public Object getOwner() {
 		return this.owner;
 	}
@@ -366,6 +372,7 @@ public abstract class AbstractJoint<T extends PhysicsBody> implements Joint<T>, 
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.Ownable#setOwner(java.lang.Object)
 	 */
+	@Override
 	public void setOwner(Object owner) {
 		this.owner = owner;
 	}

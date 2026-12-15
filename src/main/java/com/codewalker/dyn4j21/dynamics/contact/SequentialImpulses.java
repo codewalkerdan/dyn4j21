@@ -113,6 +113,7 @@ public class SequentialImpulses<T extends PhysicsBody> implements ContactConstra
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.contact.ContactConstraintSolver#initialize(java.util.List, com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
+	@Override
 	public void initialize(List<ContactConstraint<T>> contactConstraints, TimeStep step, Settings settings) {
 		// loop through the contact constraints
 		int size = contactConstraints.size();
@@ -300,6 +301,7 @@ public class SequentialImpulses<T extends PhysicsBody> implements ContactConstra
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.contact.ContactConstraintSolver#solveVelocityContraints(java.util.List, com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
+	@Override
 	public void solveVelocityContraints(List<ContactConstraint<T>> contactConstraints, TimeStep step, Settings settings) {
 		// loop through the contact constraints
 		int size = contactConstraints.size();
@@ -536,6 +538,7 @@ public class SequentialImpulses<T extends PhysicsBody> implements ContactConstra
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.contact.ContactConstraintSolver#solvePositionContraints(java.util.List, com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
+	@Override
 	public boolean solvePositionContraints(List<ContactConstraint<T>> contactConstraints, TimeStep step, Settings settings) {
 		int size = contactConstraints.size();
 		

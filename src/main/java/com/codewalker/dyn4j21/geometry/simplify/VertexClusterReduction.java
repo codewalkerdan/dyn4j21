@@ -75,6 +75,7 @@ public class VertexClusterReduction extends AbstractSimplifier implements Simpli
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.geometry.simplify.Simplifier#simplify(java.util.List)
 	 */
+	@Override
 	public List<Vector2> simplify(List<Vector2> vertices) {
 		// check for null vertices list
 		if (vertices == null) return vertices;

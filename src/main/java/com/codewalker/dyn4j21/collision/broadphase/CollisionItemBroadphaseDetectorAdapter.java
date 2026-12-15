@@ -101,6 +101,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#detect(com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
+	@Override
 	public boolean detect(T body1, T body2) {
 		// attempt to use this broadphase's cache
 		AABB aAABB = this.getAABB(body1);

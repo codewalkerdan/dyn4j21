@@ -135,6 +135,7 @@ public class Matrix33 implements Copyable<Matrix33> {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
+	@Override
 	public Matrix33 copy() {
 		return new Matrix33(this);
 	}

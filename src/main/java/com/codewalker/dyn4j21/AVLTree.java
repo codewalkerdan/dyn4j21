@@ -70,6 +70,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#insert(java.lang.Comparable)
 	 */
+	@Override
 	public boolean insert(E comparable) {
 		// check for null
 		if (comparable == null) return false;
@@ -82,6 +83,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#remove(java.lang.Comparable)
 	 */
+	@Override
 	public boolean remove(E comparable) {
 		// check for null
 		if (comparable == null) return false;
@@ -95,6 +97,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#removeMinimum()
 	 */
+	@Override
 	public E removeMinimum() {
 		// check for an empty tree
 		if (this.root == null) return null;
@@ -105,6 +108,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#removeMaximum()
 	 */
+	@Override
 	public E removeMaximum() {
 		// check for an empty tree
 		if (this.root == null) return null;
@@ -115,6 +119,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#getMinimum()
 	 */
+	@Override
 	public E getMinimum() {
 		// check for an empty tree
 		if (this.root == null) return null;
@@ -125,6 +130,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#getMaximum()
 	 */
+	@Override
 	public E getMaximum() {
 		// check for an empty tree
 		if (this.root == null) return null;
@@ -135,6 +141,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#contains(java.lang.Comparable)
 	 */
+	@Override
 	public boolean contains(E comparable) {
 		// check for null comparable
 		if (comparable == null) return false;
@@ -148,6 +155,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#search(com.codewalker.dyn4j21.BinarySearchTreeSearchCriteria)
 	 */
+	@Override
 	public <T extends BinarySearchTreeSearchCriteria<E>> T search(T criteria) {
 		// check for a null root node
 		if (this.root == null) return criteria;
@@ -171,6 +179,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#getRoot()
 	 */
+	@Override
 	public E getRoot() {
 		// check for an empty tree
 		if (this.root == null) return null;
@@ -181,6 +190,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#clear()
 	 */
+	@Override
 	public void clear() {
 		// just set the root to null
 		this.root = null;
@@ -190,6 +200,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#isEmpty()
 	 */
+	@Override
 	public boolean isEmpty() {
 		return this.root == null;
 	}
@@ -197,6 +208,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#getHeight()
 	 */
+	@Override
 	public int getHeight() {
 		return this.getHeight(this.root);
 	}
@@ -204,6 +216,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#size()
 	 */
+	@Override
 	public int size() {
 		return this.size;
 	}
@@ -211,6 +224,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#isSelfBalancing()
 	 */
+	@Override
 	public boolean isSelfBalancing() {
 		return true;
 	}
@@ -226,6 +240,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#tailIterator(java.lang.Comparable)
 	 */
+	@Override
 	public Iterator<E> tailIterator(E from) {
 		return new BinarySearchTreeIterator<>(this.root, from, null);
 	}
@@ -233,6 +248,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#headIterator(java.lang.Comparable)
 	 */
+	@Override
 	public Iterator<E> headIterator(E to) {
 		return new BinarySearchTreeIterator<>(this.root, null, to);
 	}
@@ -240,6 +256,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#subsetIterator(java.lang.Comparable, java.lang.Comparable)
 	 */
+	@Override
 	public Iterator<E> subsetIterator(E from, E to) {
 		return new BinarySearchTreeIterator<>(this.root, from, to);
 	}
@@ -247,6 +264,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#inOrderIterator()
 	 */
+	@Override
 	public Iterator<E> inOrderIterator() {
 		return new BinarySearchTreeIterator<>(this.root, true);
 	}
@@ -254,6 +272,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#reverseOrderIterator()
 	 */
+	@Override
 	public Iterator<E> reverseOrderIterator() {
 		return new BinarySearchTreeIterator<>(this.root, false);
 	}
@@ -261,6 +280,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see java.lang.Object#toString()
 	 */
+	@Override
 	public String toString() {
 		var sb = new StringBuilder();
 		Iterator<E> iterator = this.inOrderIterator();
@@ -278,6 +298,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#isBalanced()
 	 */
+	@Override
 	public boolean isBalanced() {
 		return this.isBalanced(this.root);
 	}
@@ -296,6 +317,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	 * has a defect.
 	 * @return boolean
 	 */
+	@Override
 	public boolean isValid() {
 		return this.isValid(this.root) && this.isUnderHeightLimit();
 	}
@@ -330,6 +352,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#print()
 	 */
+	@Override
 	public void print() {
 		this.print(this.root);
 	}

@@ -281,6 +281,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.world.CollisionWorld#containsBody(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
+	@Override
 	public boolean containsBody(T body) {
 		return this.bodies.contains(body);
 	}
@@ -288,6 +289,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.world.CollisionWorld#removeBody(int)
 	 */
+	@Override
 	public boolean removeBody(int index) {
 		T body = this.bodies.get(index);
 		return this.removeBody(body);
@@ -296,6 +298,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.world.CollisionWorld#removeBody(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
+	@Override
 	public boolean removeBody(T body) {
 		// remove the body from the list
 		boolean removed = this.bodies.remove(body);

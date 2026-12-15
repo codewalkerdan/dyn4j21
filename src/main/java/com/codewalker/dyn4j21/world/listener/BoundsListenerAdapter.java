@@ -42,5 +42,6 @@ public class BoundsListenerAdapter<T extends CollisionBody<E>, E extends Fixture
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.world.listener.BoundsListener#outside(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
+	@Override
 	public void outside(T body) {}
 }

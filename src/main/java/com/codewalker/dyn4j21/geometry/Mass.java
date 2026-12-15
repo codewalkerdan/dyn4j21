@@ -154,6 +154,7 @@ public class Mass implements Copyable<Mass> {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
+	@Override
 	public Mass copy() {
 		return new Mass(this);
 	}

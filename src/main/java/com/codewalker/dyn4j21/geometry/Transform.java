@@ -161,6 +161,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.geometry.Transformable#rotate(com.codewalker.dyn4j21.geometry.Rotation, double, double)
 	 */
+	@Override
 	public void rotate(Rotation rotation, double x, double y) {
 		this.rotate(rotation.cost, rotation.sint, x, y);
 	}
@@ -202,6 +203,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
+	@Override
 	public Transform copy() {
 		return new Transform(this);
 	}

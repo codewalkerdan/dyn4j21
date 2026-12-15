@@ -205,6 +205,7 @@ public class AABB implements Translatable, Copyable<AABB> {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
+	@Override
 	public AABB copy() {
 		return new AABB(this);
 	}

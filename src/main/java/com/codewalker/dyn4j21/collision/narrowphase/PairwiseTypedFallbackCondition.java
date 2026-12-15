@@ -151,6 +151,7 @@ public class PairwiseTypedFallbackCondition extends TypedFallbackCondition imple
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.extras.TypedFallbackCondition#isMatch(java.lang.Class, java.lang.Class)
 	 */
+	@Override
 	public boolean isMatch(Class<? extends Convex> type1, Class<? extends Convex> type2) {
 		if (this.strict1) {
 			if (this.strict2) {

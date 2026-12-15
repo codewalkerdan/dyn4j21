@@ -227,6 +227,7 @@ public class PulleyJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#toString()
 	 */
+	@Override
 	public String toString() {
 		var sb = new StringBuilder();
 		sb.append("PulleyJoint[").append(super.toString())

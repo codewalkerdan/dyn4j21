@@ -112,6 +112,7 @@ public class ConvexDetectResult<T extends CollisionBody<E>, E extends Fixture> e
 	 * but the {@link Penetration} is.
 	 * @return {@link ConvexDetectResult}
 	 */
+	@Override
 	public ConvexDetectResult<T, E> copy() {
 		return new ConvexDetectResult<>(this);
 	}

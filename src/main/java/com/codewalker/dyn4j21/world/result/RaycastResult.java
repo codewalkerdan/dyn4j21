@@ -120,6 +120,7 @@ public class RaycastResult<T extends CollisionBody<E>, E extends Fixture> extend
 	 * but the {@link Raycast} is.
 	 * @return {@link RaycastResult}
 	 */
+	@Override
 	public RaycastResult<T, E> copy() {
 		return new RaycastResult<>(this);
 	}

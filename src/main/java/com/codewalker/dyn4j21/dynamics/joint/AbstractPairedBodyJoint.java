@@ -62,7 +62,6 @@ public abstract class AbstractPairedBodyJoint<T extends PhysicsBody> extends Abs
 	 * @throws IllegalArgumentException if body1 and body2 are the same object reference
 	 */
 	public AbstractPairedBodyJoint(T body1, T body2) {
-//		super(Arrays.asList(body1, body2));
 		super(createBodyList(body1, body2));
 		
 		// verify the bodies are not the same instance
@@ -152,10 +151,11 @@ public abstract class AbstractPairedBodyJoint<T extends PhysicsBody> extends Abs
 	public abstract AbstractPairedBodyJoint<T> copy(T body1, T body2);
 	
 	/**
-	 * Creates a list to store the two bodies in a type-safe way (for java 6).
+	 * Creates a mutable list holding the given bodies.
 	 * <p>
-	 * This replaces List.of(...) which is only available in java 9 and doesn't
-	 * have the compiler warnings of Arrays.asList(...) in java 6.
+	 * List.of(...) is deliberately not used: it rejects null elements with a
+	 * bare NullPointerException, whereas this list lets the null check in
+	 * AbstractJoint report a descriptive {@link com.codewalker.dyn4j21.exception.NullElementException}.
 	 * @param <T> the type parameter
 	 * @param body1 the first body
 	 * @param body2 the second body
@@ -215,6 +215,7 @@ public abstract class AbstractPairedBodyJoint<T extends PhysicsBody> extends Abs
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#isEnabled()
 	 */
+	@Override
 	public final boolean isEnabled() {
 		return this.body1.isEnabled() && this.body2.isEnabled();
 	}
@@ -263,6 +264,7 @@ public abstract class AbstractPairedBodyJoint<T extends PhysicsBody> extends Abs
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.BinaryJoint#getOtherBody(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
+	@Override
 	public final T getOtherBody(CollisionBody<?> body) {
 		if (this.body1 == body) {
 			return this.body2;
@@ -275,6 +277,7 @@ public abstract class AbstractPairedBodyJoint<T extends PhysicsBody> extends Abs
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.BinaryJoint#getBody1()
 	 */
+	@Override
 	public final T getBody1() {
 		return this.body1;
 	}
@@ -282,6 +285,7 @@ public abstract class AbstractPairedBodyJoint<T extends PhysicsBody> extends Abs
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.BinaryJoint#getBody2()
 	 */
+	@Override
 	public final T getBody2() {
 		return this.body2;
 	}

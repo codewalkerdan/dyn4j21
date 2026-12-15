@@ -90,6 +90,7 @@ final class BroadphasePair<T> implements CollisionPair<T> {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.CollisionPair#getFirst()
 	 */
+	@Override
 	public T getFirst() {
 		return this.first;
 	}
@@ -97,6 +98,7 @@ final class BroadphasePair<T> implements CollisionPair<T> {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.CollisionPair#getSecond()
 	 */
+	@Override
 	public T getSecond() {
 		return this.second;
 	}

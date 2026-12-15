@@ -102,6 +102,7 @@ public class Matrix22 implements Copyable<Matrix22> {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
+	@Override
 	public Matrix22 copy() {
 		return new Matrix22(this);
 	}

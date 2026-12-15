@@ -178,6 +178,7 @@ public class Fixture implements DataContainer, Copyable<Fixture> {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.DataContainer#getUserData()
 	 */
+	@Override
 	public Object getUserData() {
 		return this.userData;
 	}
@@ -185,6 +186,7 @@ public class Fixture implements DataContainer, Copyable<Fixture> {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.DataContainer#setUserData(java.lang.Object)
 	 */
+	@Override
 	public void setUserData(Object userData) {
 		this.userData = userData;
 	}

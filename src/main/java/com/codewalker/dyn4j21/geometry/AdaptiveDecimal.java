@@ -112,6 +112,7 @@ class AdaptiveDecimal implements Copyable<AdaptiveDecimal> {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
+	@Override
 	public AdaptiveDecimal copy() {
 		return new AdaptiveDecimal(this);
 	}

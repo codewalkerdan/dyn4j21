@@ -247,6 +247,7 @@ public class Settings implements Copyable<Settings> {
 	 * @return {@link Settings}
 	 * @since 4.0.0
 	 */
+	@Override
 	public Settings copy() {
 		var settings = new Settings();
 		settings.copy(this);

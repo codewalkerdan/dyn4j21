@@ -306,6 +306,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#toString()
 	 */
+	@Override
 	public String toString() {
 		var sb = new StringBuilder();
 		sb.append("DistanceJoint[").append(super.toString())
@@ -865,6 +866,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#isSpringEnabled()
 	 */
+	@Override
 	public boolean isSpringEnabled() {
 		return this.springEnabled;
 	}
@@ -886,6 +888,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#isSpringDamperEnabled()
 	 */
+	@Override
 	public boolean isSpringDamperEnabled() {
 		return this.springDamperEnabled;
 	}
@@ -930,6 +933,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 * (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#getUpperLimit()
 	 */
+	@Override
 	public double getUpperLimit() {
 		return this.upperLimit;
 	}
@@ -939,6 +943,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 * @param upperLimit the upper limit in meters; must be zero or greater
 	 * @throws IllegalArgumentException if upperLimit is less than zero or upperLimit is less than the current lower limit
 	 */
+	@Override
 	public void setUpperLimit(double upperLimit) {
 		// make sure the distance is greater than zero
 		if (upperLimit < 0.0) 
@@ -965,6 +970,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setUpperLimitEnabled(boolean)
 	 */
+	@Override
 	public void setUpperLimitEnabled(boolean flag) {
 		if (this.upperLimitEnabled != flag) {
 			// wake up both bodies
@@ -980,6 +986,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#isUpperLimitEnabled()
 	 */
+	@Override
 	public boolean isUpperLimitEnabled() {
 		return this.upperLimitEnabled;
 	}
@@ -987,6 +994,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#getLowerLimit()
 	 */
+	@Override
 	public double getLowerLimit() {
 		return this.lowerLimit;
 	}
@@ -996,6 +1004,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 * @param lowerLimit the lower limit in meters; must be zero or greater
 	 * @throws IllegalArgumentException if lowerLimit is less than zero or lowerLimit is greater than the current upper limit
 	 */
+	@Override
 	public void setLowerLimit(double lowerLimit) {
 		// make sure the distance is greater than zero
 		if (lowerLimit < 0.0)
@@ -1022,6 +1031,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setLowerLimitEnabled(boolean)
 	 */
+	@Override
 	public void setLowerLimitEnabled(boolean flag) {
 		if (this.lowerLimitEnabled != flag) {
 			// wake up both bodies
@@ -1037,6 +1047,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#isLowerLimitEnabled()
 	 */
+	@Override
 	public boolean isLowerLimitEnabled() {
 		return this.lowerLimitEnabled;
 	}
@@ -1047,6 +1058,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 * @param upperLimit the upper limit in meters; must be zero or greater
 	 * @throws IllegalArgumentException if lowerLimit is less than zero, the upperLimit is less than zero, or lowerLimit is greater than the upperLimit
 	 */
+	@Override
 	public void setLimits(double lowerLimit, double upperLimit) {
 		// make sure the minimum distance is greater than zero
 		if (lowerLimit < 0.0) 
@@ -1082,6 +1094,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 * @param upperLimit the upper limit in meters; must be zero or greater
 	 * @throws IllegalArgumentException if lowerLimit is less than zero, the upperLimit is less than zero, or lowerLimit is greater than the upperLimit
 	 */
+	@Override
 	public void setLimitsEnabled(double lowerLimit, double upperLimit) {
 		// enable the limits
 		this.setLimitsEnabled(true);
@@ -1092,6 +1105,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setLimitsEnabled(boolean)
 	 */
+	@Override
 	public void setLimitsEnabled(boolean flag) {
 		if (this.upperLimitEnabled != flag || this.lowerLimitEnabled != flag) {
 			this.upperLimitEnabled = flag;
@@ -1110,6 +1124,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 * @param limit the lower and upper limit in meters; must be zero or greater
 	 * @throws IllegalArgumentException if limit is less than zero
 	 */
+	@Override
 	public void setLimits(double limit) {
 		// make sure the distance is greater than zero
 		if (limit < 0.0) 
@@ -1136,6 +1151,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 * @param limit the lower and upper limit in meters; must be zero or greater
 	 * @throws IllegalArgumentException if limit is less than zero
 	 */
+	@Override
 	public void setLimitsEnabled(double limit) {
 		// enable the limits
 		this.setLimitsEnabled(true);

@@ -1004,6 +1004,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearMotorJoint#isMotorEnabled()
 	 */
+	@Override
 	public boolean isMotorEnabled() {
 		return this.motorEnabled;
 	}
@@ -1011,6 +1012,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearMotorJoint#setMotorEnabled(boolean)
 	 */
+	@Override
 	public void setMotorEnabled(boolean motorEnabled) {
 		// only wake the bodies if the enable flag changed
 		if (this.motorEnabled != motorEnabled) {
@@ -1025,6 +1027,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearMotorJoint#getMotorSpeed()
 	 */
+	@Override
 	public double getMotorSpeed() {
 		return this.motorSpeed;
 	}
@@ -1032,6 +1035,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearMotorJoint#setMotorSpeed(double)
 	 */
+	@Override
 	public void setMotorSpeed(double motorSpeed) {
 		// don't do anything if the motor speed isn't changing
 		if (this.motorSpeed != motorSpeed) {
@@ -1102,6 +1106,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearMotorJoint#getMotorForce(double)
 	 */
+	@Override
 	public double getMotorForce(double invdt) {
 		return this.motorImpulse * invdt;
 	}
@@ -1256,6 +1261,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#isSpringEnabled()
 	 */
+	@Override
 	public boolean isSpringEnabled() {
 		return this.springEnabled;
 	}
@@ -1277,6 +1283,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#isSpringDamperEnabled()
 	 */
+	@Override
 	public boolean isSpringDamperEnabled() {
 		return this.springDamperEnabled;
 	}
@@ -1346,6 +1353,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#getUpperLimit()
 	 */
+	@Override
 	public double getUpperLimit() {
 		return this.upperLimit;
 	}
@@ -1353,6 +1361,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setUpperLimit(double)
 	 */
+	@Override
 	public void setUpperLimit(double upperLimit) {
 		// make sure the minimum is less than or equal to the maximum
 		if (upperLimit < this.lowerLimit) 
@@ -1375,6 +1384,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setUpperLimitEnabled(boolean)
 	 */
+	@Override
 	public void setUpperLimitEnabled(boolean flag) {
 		if (this.upperLimitEnabled != flag) {
 			// wake up both bodies
@@ -1390,6 +1400,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#isUpperLimitEnabled()
 	 */
+	@Override
 	public boolean isUpperLimitEnabled() {
 		return this.upperLimitEnabled;
 	}
@@ -1397,6 +1408,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#getLowerLimit()
 	 */
+	@Override
 	public double getLowerLimit() {
 		return this.lowerLimit;
 	}
@@ -1404,6 +1416,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setLowerLimit(double)
 	 */
+	@Override
 	public void setLowerLimit(double lowerLimit) {
 		// make sure the minimum is less than or equal to the maximum
 		if (lowerLimit > this.upperLimit) 
@@ -1426,6 +1439,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setLowerLimitEnabled(boolean)
 	 */
+	@Override
 	public void setLowerLimitEnabled(boolean flag) {
 		if (this.lowerLimitEnabled != flag) {
 			// wake up both bodies
@@ -1441,6 +1455,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#isLowerLimitEnabled()
 	 */
+	@Override
 	public boolean isLowerLimitEnabled() {
 		return this.lowerLimitEnabled;
 	}
@@ -1448,6 +1463,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setLimits(double, double)
 	 */
+	@Override
 	public void setLimits(double lowerLimit, double upperLimit) {
 		// make sure the min < max
 		if (lowerLimit > upperLimit) 
@@ -1472,6 +1488,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setLimitsEnabled(double, double)
 	 */
+	@Override
 	public void setLimitsEnabled(double lowerLimit, double upperLimit) {
 		// enable the limits
 		this.setLimitsEnabled(true);
@@ -1482,6 +1499,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setLimitsEnabled(boolean)
 	 */
+	@Override
 	public void setLimitsEnabled(boolean flag) {
 		if (this.upperLimitEnabled != flag || this.lowerLimitEnabled != flag) {
 			this.upperLimitEnabled = flag;
@@ -1498,6 +1516,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setLimits(double)
 	 */
+	@Override
 	public void setLimits(double limit) {
 		if (this.lowerLimit != limit || this.upperLimit != limit) {
 			// make sure one of the limits is enabled and has changed before waking the bodies
@@ -1518,6 +1537,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setLimitsEnabled(double)
 	 */
+	@Override
 	public void setLimitsEnabled(double limit) {
 		// enable the limits
 		this.setLimitsEnabled(true);

@@ -115,6 +115,7 @@ final class SolvableContact implements Contact, SolvedContact {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.contact.Contact#getId()
 	 */
+	@Override
 	public ManifoldPointId getId() {
 		return this.id;
 	}
@@ -122,6 +123,7 @@ final class SolvableContact implements Contact, SolvedContact {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.contact.Contact#getPoint()
 	 */
+	@Override
 	public Vector2 getPoint() {
 		return this.p;
 	}
@@ -129,6 +131,7 @@ final class SolvableContact implements Contact, SolvedContact {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.contact.Contact#getDepth()
 	 */
+	@Override
 	public double getDepth() {
 		return this.depth;
 	}
@@ -136,6 +139,7 @@ final class SolvableContact implements Contact, SolvedContact {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.contact.SolvedContact#getNormalImpulse()
 	 */
+	@Override
 	public double getNormalImpulse() {
 		return this.jn;
 	}
@@ -143,6 +147,7 @@ final class SolvableContact implements Contact, SolvedContact {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.contact.SolvedContact#getTangentialImpulse()
 	 */
+	@Override
 	public double getTangentialImpulse() {
 		return this.jt;
 	}

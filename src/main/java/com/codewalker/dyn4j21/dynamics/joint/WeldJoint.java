@@ -975,6 +975,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#isSpringEnabled()
 	 */
+	@Override
 	public boolean isSpringEnabled() {
 		return this.springEnabled;
 	}
@@ -996,6 +997,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#isSpringDamperEnabled()
 	 */
+	@Override
 	public boolean isSpringDamperEnabled() {
 		return this.springDamperEnabled;
 	}

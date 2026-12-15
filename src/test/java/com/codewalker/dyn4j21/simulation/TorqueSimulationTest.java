@@ -52,6 +52,8 @@ class TorqueSimulationTest {
 		
 		Torque t = new Torque(1.0) {
 			private double time = 0;
+
+			@Override
 			public boolean isComplete(double elapsedTime) {
 				time += elapsedTime;
 				if (time >= 2.0 / 60.0) {

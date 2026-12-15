@@ -168,6 +168,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 		return false;
 	}
 	
+	@Override
 	public void update() {
 		for (DynamicAABBTreeLeaf<T> node : this.leaves.values()) {
 			this.update(node.item);
@@ -770,6 +771,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#optimize()
 	 */
+	@Override
 	public void optimize() {
 		if (this.root == null) return;
 

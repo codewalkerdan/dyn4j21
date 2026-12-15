@@ -95,6 +95,7 @@ final class BroadphaseItem<T extends CollisionBody<E>, E extends Fixture> extend
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.CollisionItem#getBody()
 	 */
+	@Override
 	public T getBody() {
 		return this.body;
 	}
@@ -102,6 +103,7 @@ final class BroadphaseItem<T extends CollisionBody<E>, E extends Fixture> extend
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.CollisionItem#getFixture()
 	 */
+	@Override
 	public E getFixture() {
 		return this.fixture;
 	}

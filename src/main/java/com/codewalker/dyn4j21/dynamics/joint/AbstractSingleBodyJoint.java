@@ -98,10 +98,11 @@ public abstract class AbstractSingleBodyJoint<T extends PhysicsBody> extends Abs
 	public abstract AbstractSingleBodyJoint<T> copy(T body);
 	
 	/**
-	 * Creates a list to store the two bodies in a type-safe way (for java 6).
+	 * Creates a mutable list holding the given bodies.
 	 * <p>
-	 * This replaces List.of(...) which is only available in java 9 and doesn't
-	 * have the compiler warnings of Arrays.asList(...) in java 6.
+	 * List.of(...) is deliberately not used: it rejects null elements with a
+	 * bare NullPointerException, whereas this list lets the null check in
+	 * AbstractJoint report a descriptive {@link com.codewalker.dyn4j21.exception.NullElementException}.
 	 * @param <T> the type parameter
 	 * @param body the body
 	 * @return List&lt;T&gt;

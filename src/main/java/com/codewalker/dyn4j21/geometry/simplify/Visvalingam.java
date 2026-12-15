@@ -80,6 +80,7 @@ public final class Visvalingam extends VertexClusterReduction implements Simplif
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.geometry.simplify.VertexClusterReduction#simplify(java.util.List)
 	 */
+	@Override
 	public List<Vector2> simplify(List<Vector2> vertices) {
 		if (vertices == null) {
 			return vertices;

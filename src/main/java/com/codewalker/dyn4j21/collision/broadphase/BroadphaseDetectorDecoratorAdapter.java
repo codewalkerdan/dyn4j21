@@ -56,6 +56,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetectorDecorator#getDecoratedBroadphaseDetector()
 	 */
+	@Override
 	public BroadphaseDetector<T> getDecoratedBroadphaseDetector() {
 		return this.detector;
 	}

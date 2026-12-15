@@ -48,6 +48,7 @@ public class ForceCollisionTimeOfImpactSolver<T extends PhysicsBody> implements 
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.contact.TimeOfImpactSolver#solve(com.codewalker.dyn4j21.dynamics.PhysicsBody, com.codewalker.dyn4j21.dynamics.PhysicsBody, com.codewalker.dyn4j21.collision.continuous.TimeOfImpact, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
+	@Override
 	public void solve(T body1, T body2, TimeOfImpact timeOfImpact, Settings settings) {
 		double linearTolerance = settings.getLinearTolerance();
 		double maxLinearCorrection = settings.getMaximumLinearCorrection();
