@@ -93,12 +93,12 @@ public final class Sap<T> extends AbstractBroadphaseDetector<T> implements Broad
 	public Sap(BroadphaseFilter<T> broadphaseFilter, AABBProducer<T> aabbProducer, AABBExpansionMethod<T> aabbExpansionMethod, int initialCapacity) {
 		super(broadphaseFilter, aabbProducer, aabbExpansionMethod);
 		
-		this.tree = new AVLTree<AABBBroadphaseProxy<T>>();
+		this.tree = new AVLTree<>();
 		// 0.75 = 3/4, we can garuantee that the hashmap will not need to be rehashed
 		// if we take capacity / load factor
 		// the default load factor is 0.75 according to the javadocs, but lets assign it to be sure
-		this.nodes = new HashMap<T, AABBBroadphaseProxy<T>>(initialCapacity * 4 / 3 + 1, 0.75f);
-		this.updated = new LinkedHashMap<T, AABBBroadphaseProxy<T>>(initialCapacity * 4 / 3 + 1, 0.75f);
+		this.nodes = new HashMap<>(initialCapacity * 4 / 3 + 1, 0.75f);
+		this.updated = new LinkedHashMap<>(initialCapacity * 4 / 3 + 1, 0.75f);
 		this.updatedAABB = new AABB(0,0,0,0);
 	}
 	
@@ -127,7 +127,7 @@ public final class Sap<T> extends AbstractBroadphaseDetector<T> implements Broad
 		// expand the aabb
 		this.aabbExpansionMethod.expand(object, this.updatedAABB);
 		// create a new node for the body
-		AABBBroadphaseProxy<T> proxy = new AABBBroadphaseProxy<T>(object);
+		AABBBroadphaseProxy<T> proxy = new AABBBroadphaseProxy<>(object);
 		proxy.aabb.set(this.updatedAABB);
 		// add the proxy to the map
 		this.nodes.put(object, proxy);
@@ -422,7 +422,7 @@ public final class Sap<T> extends AbstractBroadphaseDetector<T> implements Broad
 		 */
 		public DetectPairsIterator(Iterator<AABBBroadphaseProxy<T>> iterator) {
 			this.outerIterator = iterator;
-			this.tested = new HashMap<T, Boolean>();
+			this.tested = new HashMap<>();
 			this.currentProxy = null;
 			this.innerIterator = null;
 			
@@ -430,8 +430,8 @@ public final class Sap<T> extends AbstractBroadphaseDetector<T> implements Broad
 				this.currentProxy = this.outerIterator.next();
 			}
 			
-			this.currentPair = new BroadphasePair<T>();
-			this.nextPair = new BroadphasePair<T>();
+			this.currentPair = new BroadphasePair<>();
+			this.nextPair = new BroadphasePair<>();
 			this.hasNext = this.findNext();
 		}
 		

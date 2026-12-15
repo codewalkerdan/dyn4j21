@@ -81,7 +81,7 @@ public final class BasicCollisionItem<T extends CollisionBody<E>, E extends Fixt
 	 */
 	@Override
 	public BasicCollisionItem<T, E> copy() {
-		return new BasicCollisionItem<T, E>(this);
+		return new BasicCollisionItem<>(this);
 	}
 
 	/* (non-Javadoc)

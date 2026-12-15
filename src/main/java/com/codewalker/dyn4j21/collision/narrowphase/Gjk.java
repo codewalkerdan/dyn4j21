@@ -195,7 +195,7 @@ public class Gjk implements NarrowphaseDetector, DistanceDetector, RaycastDetect
 		}
 		
 		// define the simplex
-		List<Vector2> simplex = new ArrayList<Vector2>(3);
+		List<Vector2> simplex = new ArrayList<>(3);
 		
 		// create a Minkowski sum
 		MinkowskiSum ms = new MinkowskiSum(convex1, transform1, convex2, transform2);
@@ -224,7 +224,7 @@ public class Gjk implements NarrowphaseDetector, DistanceDetector, RaycastDetect
 		}
 		
 		// define the simplex
-		List<Vector2> simplex = new ArrayList<Vector2>(3);
+		List<Vector2> simplex = new ArrayList<>(3);
 		
 		// create a Minkowski sum
 		MinkowskiSum ms = new MinkowskiSum(convex1, transform1, convex2, transform2);

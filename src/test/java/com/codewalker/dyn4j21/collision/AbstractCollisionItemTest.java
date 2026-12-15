@@ -63,9 +63,9 @@ public class AbstractCollisionItemTest {
 		this.cb1.addFixture(this.f1b);
 		this.cb2 = new TestCollisionBody(this.f2);
 		
-		this.item1a = new BasicCollisionItem<TestCollisionBody, Fixture>(this.cb1, this.f1a);
-		this.item1b = new BasicCollisionItem<TestCollisionBody, Fixture>(this.cb1, this.f1b);
-		this.item2 = new BasicCollisionItem<TestCollisionBody, Fixture>(this.cb2, this.f2);
+		this.item1a = new BasicCollisionItem<>(this.cb1, this.f1a);
+		this.item1b = new BasicCollisionItem<>(this.cb1, this.f1b);
+		this.item2 = new BasicCollisionItem<>(this.cb2, this.f2);
 	}
 	
 	/**
@@ -125,7 +125,7 @@ public class AbstractCollisionItemTest {
 	 */
 	@Test
 	public void mapTest() {
-		HashMap<CollisionItem<TestCollisionBody, Fixture>, Object> map = new HashMap<CollisionItem<TestCollisionBody, Fixture>, Object>();
+		HashMap<CollisionItem<TestCollisionBody, Fixture>, Object> map = new HashMap<>();
 		
 		Object o1 = new Object();
 		Object o2 = new Object();

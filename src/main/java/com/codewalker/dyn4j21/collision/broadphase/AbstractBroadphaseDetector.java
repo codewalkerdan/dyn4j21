@@ -133,7 +133,7 @@ public abstract class AbstractBroadphaseDetector<T> implements BroadphaseDetecto
 	@Override
 	public List<CollisionPair<T>> detect(boolean forceFullDetection) {
 		int eSize = Collisions.getEstimatedCollisionPairs(this.size());
-		List<CollisionPair<T>> items = new ArrayList<CollisionPair<T>>(eSize);
+		List<CollisionPair<T>> items = new ArrayList<>(eSize);
 		Iterator<CollisionPair<T>> it = this.detectIterator(forceFullDetection);
 		while (it.hasNext()) {
 			CollisionPair<T> item = it.next();
@@ -156,7 +156,7 @@ public abstract class AbstractBroadphaseDetector<T> implements BroadphaseDetecto
 	@Override
 	public List<T> detect(AABB aabb) {
 		int eSize = Collisions.getEstimatedCollisionsPerObject();
-		List<T> items = new ArrayList<T>(eSize);
+		List<T> items = new ArrayList<>(eSize);
 		Iterator<T> it = this.detectIterator(aabb);
 		while (it.hasNext()) {
 			T item = it.next();
@@ -171,7 +171,7 @@ public abstract class AbstractBroadphaseDetector<T> implements BroadphaseDetecto
 	@Override
 	public List<T> raycast(Ray ray, double length) {
 		int eSize = Collisions.getEstimatedRaycastCollisions(this.size());
-		List<T> items = new ArrayList<T>(eSize);
+		List<T> items = new ArrayList<>(eSize);
 		Iterator<T> it = this.raycastIterator(ray, length);
 		while (it.hasNext()) {
 			T item = it.next();

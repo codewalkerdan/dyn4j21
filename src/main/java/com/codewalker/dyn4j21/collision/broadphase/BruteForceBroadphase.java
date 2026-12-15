@@ -64,8 +64,8 @@ public final class BruteForceBroadphase<T> extends AbstractBroadphaseDetector<T>
 	 * @throws NullPointerException if broadphaseFilter or aabbProducer are null
 	 */
 	public BruteForceBroadphase(BroadphaseFilter<T> broadphaseFilter, AABBProducer<T> aabbProducer) {
-		super(broadphaseFilter, aabbProducer, new NullAABBExpansionMethod<T>());
-		this.map = new LinkedHashMap<T, AABBBroadphaseProxy<T>>();
+		super(broadphaseFilter, aabbProducer, new NullAABBExpansionMethod<>());
+		this.map = new LinkedHashMap<>();
 	}
 	
 	/* (non-Javadoc)
@@ -81,7 +81,7 @@ public final class BruteForceBroadphase<T> extends AbstractBroadphaseDetector<T>
 			node.aabb.set(aabb);
 		} else {
 			// else add the new node
-			node = new AABBBroadphaseProxy<T>(object);
+			node = new AABBBroadphaseProxy<>(object);
 			node.aabb.set(aabb);
 			this.map.put(object, node);
 		}
@@ -278,7 +278,7 @@ public final class BruteForceBroadphase<T> extends AbstractBroadphaseDetector<T>
 		 * Default constructor.
 		 */
 		public DetectPairsIterator() {
-			this.tested = new HashMap<T, Boolean>();
+			this.tested = new HashMap<>();
 			this.outerIterator = BruteForceBroadphase.this.map.values().iterator();
 			
 			// get the first item to test
@@ -287,8 +287,8 @@ public final class BruteForceBroadphase<T> extends AbstractBroadphaseDetector<T>
 				this.currentProxy = this.outerIterator.next();
 			}
 			
-			this.currentPair = new BroadphasePair<T>();
-			this.nextPair = new BroadphasePair<T>();
+			this.currentPair = new BroadphasePair<>();
+			this.nextPair = new BroadphasePair<>();
 			this.hasNext = this.findNext();
 		}
 		

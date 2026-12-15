@@ -61,9 +61,9 @@ import org.junit.jupiter.api.Assertions;
 public class CollisionItemBroadphaseTest {
 	private static final double EXPANSION = 0.2;
 	
-	private static final BroadphaseFilter<CollisionItem<TestCollisionBody, Fixture>> BROADPHASE_FILTER = new CollisionItemBroadphaseFilter<TestCollisionBody, Fixture>();
-	private static final AABBProducer<CollisionItem<TestCollisionBody, Fixture>> AABB_PRODUCER = new CollisionItemAABBProducer<TestCollisionBody, Fixture>();
-	private static final AABBExpansionMethod<CollisionItem<TestCollisionBody, Fixture>> AABB_EXPANSION_METHOD = new StaticValueAABBExpansionMethod<CollisionItem<TestCollisionBody, Fixture>>(EXPANSION);
+	private static final BroadphaseFilter<CollisionItem<TestCollisionBody, Fixture>> BROADPHASE_FILTER = new CollisionItemBroadphaseFilter<>();
+	private static final AABBProducer<CollisionItem<TestCollisionBody, Fixture>> AABB_PRODUCER = new CollisionItemAABBProducer<>();
+	private static final AABBExpansionMethod<CollisionItem<TestCollisionBody, Fixture>> AABB_EXPANSION_METHOD = new StaticValueAABBExpansionMethod<>(EXPANSION);
 	
 	/**
 	 * We will be testing all broadphases one by one
@@ -72,32 +72,32 @@ public class CollisionItemBroadphaseTest {
     public static Collection<Object[]> data() {
     	// SAP without update tracking
     	CollisionItemBroadphaseDetector<TestCollisionBody, Fixture> sap1 = 
-    			new CollisionItemBroadphaseDetectorAdapter<TestCollisionBody, Fixture>(
-    					new Sap<CollisionItem<TestCollisionBody, Fixture>>(BROADPHASE_FILTER, AABB_PRODUCER, AABB_EXPANSION_METHOD)); 
+    			new CollisionItemBroadphaseDetectorAdapter<>(
+    					new Sap<>(BROADPHASE_FILTER, AABB_PRODUCER, AABB_EXPANSION_METHOD)); 
     	sap1.setUpdateTrackingEnabled(false);
     	
     	// SAP with update tracking
     	CollisionItemBroadphaseDetector<TestCollisionBody, Fixture> sap2 = 
-    			new CollisionItemBroadphaseDetectorAdapter<TestCollisionBody, Fixture>(
-    					new Sap<CollisionItem<TestCollisionBody, Fixture>>(BROADPHASE_FILTER, AABB_PRODUCER, AABB_EXPANSION_METHOD)); 
+    			new CollisionItemBroadphaseDetectorAdapter<>(
+    					new Sap<>(BROADPHASE_FILTER, AABB_PRODUCER, AABB_EXPANSION_METHOD)); 
     	sap2.setUpdateTrackingEnabled(true);
 
     	// DynamicAABBTree without update tracking
     	CollisionItemBroadphaseDetector<TestCollisionBody, Fixture> tree1 = 
-    			new CollisionItemBroadphaseDetectorAdapter<TestCollisionBody, Fixture>(
-    					new DynamicAABBTree<CollisionItem<TestCollisionBody, Fixture>>(BROADPHASE_FILTER, AABB_PRODUCER, AABB_EXPANSION_METHOD)); 
+    			new CollisionItemBroadphaseDetectorAdapter<>(
+    					new DynamicAABBTree<>(BROADPHASE_FILTER, AABB_PRODUCER, AABB_EXPANSION_METHOD)); 
     	tree1.setUpdateTrackingEnabled(false);
     	
     	// DynamicAABBTree with update tracking
     	CollisionItemBroadphaseDetector<TestCollisionBody, Fixture> tree2 = 
-    			new CollisionItemBroadphaseDetectorAdapter<TestCollisionBody, Fixture>(
-    					new DynamicAABBTree<CollisionItem<TestCollisionBody, Fixture>>(BROADPHASE_FILTER, AABB_PRODUCER, AABB_EXPANSION_METHOD)); 
+    			new CollisionItemBroadphaseDetectorAdapter<>(
+    					new DynamicAABBTree<>(BROADPHASE_FILTER, AABB_PRODUCER, AABB_EXPANSION_METHOD)); 
     	tree2.setUpdateTrackingEnabled(true);
     	
     	// BruteForce
     	CollisionItemBroadphaseDetector<TestCollisionBody, Fixture> bf1 = 
-    			new CollisionItemBroadphaseDetectorAdapter<TestCollisionBody, Fixture>(
-    					new BruteForceBroadphase<CollisionItem<TestCollisionBody, Fixture>>(BROADPHASE_FILTER, AABB_PRODUCER));
+    			new CollisionItemBroadphaseDetectorAdapter<>(
+    					new BruteForceBroadphase<>(BROADPHASE_FILTER, AABB_PRODUCER));
     	
     	return Arrays.asList(
 			new Object[] { sap1 },
@@ -132,7 +132,7 @@ public class CollisionItemBroadphaseTest {
 	@Test
 	public void addContainsBody() {
 		TestCollisionBody ct = new TestCollisionBody(Geometry.createCircle(1.0));
-		BasicCollisionItem<TestCollisionBody, Fixture> item1 = new BasicCollisionItem<TestCollisionBody, Fixture>(ct, ct.getFixture(0));
+		BasicCollisionItem<TestCollisionBody, Fixture> item1 = new BasicCollisionItem<>(ct, ct.getFixture(0));
 		
 		// make sure its not there first
 		Assertions.assertEquals(0, this.broadphase.size());
@@ -149,7 +149,7 @@ public class CollisionItemBroadphaseTest {
 		Assertions.assertTrue(this.broadphase.contains(item1));
 		
 		ct.addFixture(Geometry.createCircle(0.5));
-		BasicCollisionItem<TestCollisionBody, Fixture> item2 = new BasicCollisionItem<TestCollisionBody, Fixture>(ct, ct.getFixture(1));
+		BasicCollisionItem<TestCollisionBody, Fixture> item2 = new BasicCollisionItem<>(ct, ct.getFixture(1));
 		
 		// add the item again (should do an update)
 		this.broadphase.add(ct);
@@ -172,7 +172,7 @@ public class CollisionItemBroadphaseTest {
 	@Test
 	public void addContainsCollisionItem() {
 		TestCollisionBody ct = new TestCollisionBody(Geometry.createCircle(1.0));
-		BasicCollisionItem<TestCollisionBody, Fixture> item1 = new BasicCollisionItem<TestCollisionBody, Fixture>(ct, ct.getFixture(0));
+		BasicCollisionItem<TestCollisionBody, Fixture> item1 = new BasicCollisionItem<>(ct, ct.getFixture(0));
 		
 		// make sure its not there first
 		Assertions.assertEquals(0, this.broadphase.size());
@@ -189,7 +189,7 @@ public class CollisionItemBroadphaseTest {
 		Assertions.assertTrue(this.broadphase.contains(item1));
 		
 		ct.addFixture(Geometry.createCircle(0.5));
-		BasicCollisionItem<TestCollisionBody, Fixture> item2 = new BasicCollisionItem<TestCollisionBody, Fixture>(ct, ct.getFixture(1));
+		BasicCollisionItem<TestCollisionBody, Fixture> item2 = new BasicCollisionItem<>(ct, ct.getFixture(1));
 		
 		// add the item again (should do an update)
 		this.broadphase.add(item2);
@@ -263,7 +263,7 @@ public class CollisionItemBroadphaseTest {
 		ct1.addFixture(Geometry.createCircle(0.5));
 		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		
-		BasicCollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<TestCollisionBody, Fixture>(ct1, ct1.getFixture(0));
+		BasicCollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<>(ct1, ct1.getFixture(0));
 		
 		// add the item to the broadphases
 		this.broadphase.add(ct1);
@@ -418,7 +418,7 @@ public class CollisionItemBroadphaseTest {
 		ct1.addFixture(Geometry.createCircle(0.5));
 		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		
-		BasicCollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<TestCollisionBody, Fixture>(ct1, ct1.getFixture(0));
+		BasicCollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<>(ct1, ct1.getFixture(0));
 		
 		// add the item to the broadphases
 		this.broadphase.add(ct1);
@@ -591,12 +591,12 @@ public class CollisionItemBroadphaseTest {
 		
 		// remove non-existing
 		
-		Assertions.assertFalse(this.broadphase.remove(new BasicCollisionItem<TestCollisionBody, Fixture>(ct1, new Fixture(Geometry.createCircle(0.5)))));
+		Assertions.assertFalse(this.broadphase.remove(new BasicCollisionItem<>(ct1, new Fixture(Geometry.createCircle(0.5)))));
 		
 		// remove empty
 		this.broadphase.clear();
 		Assertions.assertFalse(this.broadphase.remove(ct1));
-		Assertions.assertFalse(this.broadphase.remove(new BasicCollisionItem<TestCollisionBody, Fixture>(ct1, new Fixture(Geometry.createCircle(0.5)))));
+		Assertions.assertFalse(this.broadphase.remove(new BasicCollisionItem<>(ct1, new Fixture(Geometry.createCircle(0.5)))));
 	}
 	
 	/**
@@ -608,7 +608,7 @@ public class CollisionItemBroadphaseTest {
 		ct.addFixture(Geometry.createCircle(0.5));
 		ct.addFixture(Geometry.createCircle(0.25));
 		
-		CollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<TestCollisionBody, Fixture>(ct, ct.getFixture(2));
+		CollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<>(ct, ct.getFixture(2));
 		
 		// add the item to the broadphases
 		this.broadphase.add(ct);
@@ -655,7 +655,7 @@ public class CollisionItemBroadphaseTest {
 		AABBExpansionMethod<CollisionItem<TestCollisionBody, Fixture>> aabbExpansionMethod = this.broadphase.getAABBExpansionMethod();
 		
 		TestCollisionBody ct = new TestCollisionBody(Geometry.createCircle(1.0));
-		CollisionItem<TestCollisionBody, Fixture> ci1 = new BasicCollisionItem<TestCollisionBody, Fixture>(ct, ct.getFixture(0));
+		CollisionItem<TestCollisionBody, Fixture> ci1 = new BasicCollisionItem<>(ct, ct.getFixture(0));
 		
 		// add the item to the broadphases
 		this.broadphase.add(ct);
@@ -783,7 +783,7 @@ public class CollisionItemBroadphaseTest {
 			// check for update
 			if (this.broadphase.isUpdateTrackingEnabled()) {
 				Assertions.assertFalse(this.broadphase.isUpdated(ct));
-				Assertions.assertFalse(this.broadphase.isUpdated(new BasicCollisionItem<TestCollisionBody, Fixture>(ct, f)));
+				Assertions.assertFalse(this.broadphase.isUpdated(new BasicCollisionItem<>(ct, f)));
 				Assertions.assertFalse(this.broadphase.isUpdated(ct, f));
 			}
 		}
@@ -819,7 +819,7 @@ public class CollisionItemBroadphaseTest {
 		// this will always return true for some detectors, but for those that
 		// it doesn't, it should return true because of the update above
 		Assertions.assertTrue(this.broadphase.isUpdated(ct));
-		Assertions.assertTrue(this.broadphase.isUpdated(new BasicCollisionItem<TestCollisionBody, Fixture>(ct, f)));
+		Assertions.assertTrue(this.broadphase.isUpdated(new BasicCollisionItem<>(ct, f)));
 		Assertions.assertTrue(this.broadphase.isUpdated(ct, f));
 	}
 
@@ -884,7 +884,7 @@ public class CollisionItemBroadphaseTest {
 			ct1.addFixture(Geometry.createCircle(0.5));
 			TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 			
-			BasicCollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<TestCollisionBody, Fixture>(ct1, ct1.getFixture(0));
+			BasicCollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<>(ct1, ct1.getFixture(0));
 			
 			// add the item to the broadphases
 			this.broadphase.add(ct1);
@@ -962,7 +962,7 @@ public class CollisionItemBroadphaseTest {
 			ct1.addFixture(Geometry.createCircle(0.5));
 			TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 			
-			BasicCollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<TestCollisionBody, Fixture>(ct1, ct1.getFixture(0));
+			BasicCollisionItem<TestCollisionBody, Fixture> item = new BasicCollisionItem<>(ct1, ct1.getFixture(0));
 			
 			// add the item to the broadphases
 			this.broadphase.add(ct1);
@@ -1384,12 +1384,12 @@ public class CollisionItemBroadphaseTest {
 	@Test
 	public void randomizedTest() {
 		// The reference broad-phase is bruteforce
-		CollisionItemBroadphaseDetector<TestCollisionBody, Fixture> reference = new CollisionItemBroadphaseDetectorAdapter<TestCollisionBody, Fixture>(
-				new BruteForceBroadphase<CollisionItem<TestCollisionBody, Fixture>>(
-						new CollisionItemBroadphaseFilter<TestCollisionBody, Fixture>(),
-						new CollisionItemAABBProducer<TestCollisionBody, Fixture>()));
+		CollisionItemBroadphaseDetector<TestCollisionBody, Fixture> reference = new CollisionItemBroadphaseDetectorAdapter<>(
+				new BruteForceBroadphase<>(
+						new CollisionItemBroadphaseFilter<>(),
+						new CollisionItemAABBProducer<>()));
 		
-		List<TestCollisionBody> collidables = new ArrayList<TestCollisionBody>();
+		List<TestCollisionBody> collidables = new ArrayList<>();
 		
 		// Constant seed so we always get the same sequence of randoms
 		Random random = new Random(SEED);

@@ -121,6 +121,6 @@ public class RaycastResult<T extends CollisionBody<E>, E extends Fixture> extend
 	 * @return {@link RaycastResult}
 	 */
 	public RaycastResult<T, E> copy() {
-		return new RaycastResult<T, E>(this);
+		return new RaycastResult<>(this);
 	}
 }

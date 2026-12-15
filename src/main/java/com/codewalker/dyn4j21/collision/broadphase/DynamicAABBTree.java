@@ -90,8 +90,8 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 		// 0.75 = 3/4, we can garuantee that the hashmap will not need to be rehashed
 		// if we take capacity / load factor
 		// the default load factor is 0.75 according to the javadocs, but lets assign it to be sure
-		this.leaves = new LinkedHashMap<T, DynamicAABBTreeLeaf<T>>(initialCapacity * 4 / 3 + 1, 0.75f);
-		this.updated = new LinkedHashMap<T, DynamicAABBTreeLeaf<T>>(initialCapacity * 4 / 3 + 1, 0.75f);
+		this.leaves = new LinkedHashMap<>(initialCapacity * 4 / 3 + 1, 0.75f);
+		this.updated = new LinkedHashMap<>(initialCapacity * 4 / 3 + 1, 0.75f);
 		this.updatedAABB = new AABB(0,0,0,0);
 	}
 	
@@ -141,7 +141,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 		// expand the aabb
 		this.aabbExpansionMethod.expand(obj, this.updatedAABB);
 		// create a new node for the body
-		DynamicAABBTreeLeaf<T> node = new DynamicAABBTreeLeaf<T>(obj);
+		DynamicAABBTreeLeaf<T> node = new DynamicAABBTreeLeaf<>(obj);
 		node.aabb.set(this.updatedAABB);
 		// add the proxy to the map
 		this.leaves.put(obj, node);
@@ -778,10 +778,10 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 		this.root = null;
 
 		// get all the leaves
-		List<DynamicAABBTreeLeaf<T>> leaves = new ArrayList<DynamicAABBTreeLeaf<T>>(this.leaves.values());
+		List<DynamicAABBTreeLeaf<T>> leaves = new ArrayList<>(this.leaves.values());
 		
 		// sort them by their perimeter
-		Collections.sort(leaves, new Comparator<DynamicAABBTreeLeaf<T>>() {
+		Collections.sort(leaves, new Comparator<>() {
 	    	@Override
 	    	public int compare(DynamicAABBTreeLeaf<T> o1, DynamicAABBTreeLeaf<T> o2) {
 	    		double p1 = o1.aabb.getPerimeter();
@@ -905,9 +905,9 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 		 */
 		public DetectPairsIterator(Iterator<DynamicAABBTreeLeaf<T>> bodyIterator) {
 			this.iterator = bodyIterator;
-			this.tested = new HashMap<T, Boolean>();
-			this.currentPair = new BroadphasePair<T>();
-			this.nextPair = new BroadphasePair<T>();
+			this.tested = new HashMap<>();
+			this.currentPair = new BroadphasePair<>();
+			this.nextPair = new BroadphasePair<>();
 			this.hasNext = this.findNext();
 		}
 		

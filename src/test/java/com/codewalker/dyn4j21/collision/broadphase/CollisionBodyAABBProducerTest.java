@@ -43,7 +43,7 @@ public class CollisionBodyAABBProducerTest {
 	 */
 	@Test
 	public void computeNull() {
-		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<TestCollisionBody>();
+		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<>();
 		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null));
 	}
 	
@@ -52,7 +52,7 @@ public class CollisionBodyAABBProducerTest {
 	 */
 	@Test
 	public void computeNullBody() {
-		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<TestCollisionBody>();
+		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<>();
 		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null, new AABB(0,0,0,0)));
 	}
 	
@@ -61,7 +61,7 @@ public class CollisionBodyAABBProducerTest {
 	 */
 	@Test
 	public void computeNullResult() {
-		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<TestCollisionBody>();
+		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<>();
 		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(new TestCollisionBody(), null));
 	}
 	
@@ -70,7 +70,7 @@ public class CollisionBodyAABBProducerTest {
 	 */
 	@Test
 	public void computeNullBoth() {
-		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<TestCollisionBody>();
+		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<>();
 		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null, null));
 	}
 	
@@ -79,7 +79,7 @@ public class CollisionBodyAABBProducerTest {
 	 */
 	@Test
 	public void computeSuccess() {
-		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<TestCollisionBody>();
+		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<>();
 		
 		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));

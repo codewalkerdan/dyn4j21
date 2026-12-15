@@ -86,7 +86,7 @@ public class GiftWrap extends AbstractHullGenerator implements HullGenerator {
 		
 		// use a linked hash set to maintain insertion order
 		// but also to have the set property of no duplicates
-		Set<Vector2> hull = new LinkedHashSet<Vector2>();
+		Set<Vector2> hull = new LinkedHashSet<>();
 		do {
 			hull.add(current);
 			// check all the points to see if anything is more left than the next point

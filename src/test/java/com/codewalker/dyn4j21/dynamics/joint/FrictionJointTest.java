@@ -44,7 +44,7 @@ public class FrictionJointTest extends BaseJointTest {
 	public void createWithTwoDifferentBodies() {
 		Vector2 p = new Vector2(1.0, 2.0);
 		
-		FrictionJoint<Body> fj = new FrictionJoint<Body>(b1, b2, p);
+		FrictionJoint<Body> fj = new FrictionJoint<>(b1, b2, p);
 		
 		Assertions.assertEquals(p, fj.getAnchor1());
 		Assertions.assertEquals(p, fj.getAnchor2());
@@ -71,7 +71,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createWithNullBody1() {
-		Assertions.assertThrows(NullPointerException.class, () -> new FrictionJoint<Body>(null, b2, new Vector2()));
+		Assertions.assertThrows(NullPointerException.class, () -> new FrictionJoint<>(null, b2, new Vector2()));
 	}
 
 	/**
@@ -79,7 +79,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createWithNullBody2() {
-		Assertions.assertThrows(NullPointerException.class, () -> new FrictionJoint<Body>(b1, null, new Vector2()));
+		Assertions.assertThrows(NullPointerException.class, () -> new FrictionJoint<>(b1, null, new Vector2()));
 	}
 	
 	/**
@@ -87,7 +87,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createWithNullAnchor() {
-		Assertions.assertThrows(NullPointerException.class, () -> new FrictionJoint<Body>(b1, b2, null));
+		Assertions.assertThrows(NullPointerException.class, () -> new FrictionJoint<>(b1, b2, null));
 	}
 	
 	/**
@@ -95,7 +95,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createWithSameBody() {
-		Assertions.assertThrows(IllegalArgumentException.class, () -> new FrictionJoint<Body>(b1, b1, new Vector2()));
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new FrictionJoint<>(b1, b1, new Vector2()));
 	}
 	
 	/**
@@ -103,7 +103,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setMaximumTorque() {
-		FrictionJoint<Body> fj = new FrictionJoint<Body>(b1, b2, new Vector2());
+		FrictionJoint<Body> fj = new FrictionJoint<>(b1, b2, new Vector2());
 		
 		fj.setMaximumTorque(0.0);
 		Assertions.assertEquals(0.0, fj.getMaximumTorque());
@@ -120,7 +120,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setNegativeMaximumTorque() {
-		FrictionJoint<Body> fj = new FrictionJoint<Body>(b1, b2, new Vector2());
+		FrictionJoint<Body> fj = new FrictionJoint<>(b1, b2, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> fj.setMaximumTorque(-2.0));
 	}
 	
@@ -129,7 +129,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setMaximumForce() {
-		FrictionJoint<Body> fj = new FrictionJoint<Body>(b1, b2, new Vector2());
+		FrictionJoint<Body> fj = new FrictionJoint<>(b1, b2, new Vector2());
 		
 		fj.setMaximumForce(0.0);
 		Assertions.assertEquals(0.0, fj.getMaximumForce());
@@ -146,7 +146,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setNegativeMaximumForce() {
-		FrictionJoint<Body> fj = new FrictionJoint<Body>(b1, b2, new Vector2());
+		FrictionJoint<Body> fj = new FrictionJoint<>(b1, b2, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> fj.setMaximumForce(-2.0));
 	}
 
@@ -155,7 +155,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void shift() {
-		FrictionJoint<Body> fj = new FrictionJoint<Body>(b1, b2, new Vector2(1.0, 2.0));
+		FrictionJoint<Body> fj = new FrictionJoint<>(b1, b2, new Vector2(1.0, 2.0));
 		
 		Assertions.assertEquals(1.0, fj.getAnchor1().x);
 		Assertions.assertEquals(2.0, fj.getAnchor1().y);
@@ -176,7 +176,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void copy() {
-		FrictionJoint<Body> fj = new FrictionJoint<Body>(b1, b2, new Vector2(1, 1));
+		FrictionJoint<Body> fj = new FrictionJoint<>(b1, b2, new Vector2(1, 1));
 		fj.setCollisionAllowed(true);
 		fj.setOwner(new Object());
 		fj.setUserData(new Object());
@@ -264,7 +264,7 @@ public class FrictionJointTest extends BaseJointTest {
 		TestBody b1 = new TestBody();
 		TestBody b2 = new TestBody();
 		
-		FrictionJoint<Body> fj = new FrictionJoint<Body>(b1, b2, new Vector2(1, 1));
+		FrictionJoint<Body> fj = new FrictionJoint<>(b1, b2, new Vector2(1, 1));
 		
 		Assertions.assertThrows(ClassCastException.class, () -> fj.copy());
 	}

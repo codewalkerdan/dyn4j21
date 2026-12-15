@@ -83,7 +83,7 @@ public class GrahamScan extends AbstractHullGenerator implements HullGenerator {
 		Arrays.sort(points, pc);
 		
 		// build the hull
-		List<Vector2> stack = new ArrayList<Vector2>();
+		List<Vector2> stack = new ArrayList<>();
 		
 		// push
 		stack.add(points[0]);

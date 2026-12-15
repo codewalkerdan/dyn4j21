@@ -76,7 +76,7 @@ public abstract class AbstractSimplifier implements Simplifier {
 	 * @return List&lt;{@link Vector2}&gt;
 	 */
 	protected final List<Vector2> buildResult(SimplePolygonVertex start) { 
-		List<Vector2> result = new ArrayList<Vector2>();
+		List<Vector2> result = new ArrayList<>();
 		// use the linked list of vertices
 		// to build the simplified polygon
 		result.add(start.point);

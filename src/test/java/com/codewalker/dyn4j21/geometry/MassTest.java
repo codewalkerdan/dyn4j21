@@ -170,7 +170,7 @@ public class MassTest {
 		Mass m1 = new Mass(new Vector2( 1.0,  1.0), 3.00, 1.00);
 		Mass m2 = new Mass(new Vector2(-1.0,  0.0), 0.50, 0.02);
 		Mass m3 = new Mass(new Vector2( 1.0, -2.0), 2.00, 3.00);
-		List<Mass> masses = new ArrayList<Mass>();
+		List<Mass> masses = new ArrayList<>();
 		masses.add(m1);
 		masses.add(m2);
 		masses.add(m3);
@@ -192,7 +192,7 @@ public class MassTest {
 		Mass m1 = new Mass();
 		Mass m2 = new Mass();
 		Mass m3 = new Mass();
-		List<Mass> masses = new ArrayList<Mass>();
+		List<Mass> masses = new ArrayList<>();
 		masses.add(m1);
 		masses.add(m2);
 		masses.add(m3);
@@ -213,7 +213,7 @@ public class MassTest {
 	@Test
 	public void createListOneElement() {
 		Mass m1 = new Mass(new Vector2(), 1.0, 2.0);
-		List<Mass> masses = new ArrayList<Mass>();
+		List<Mass> masses = new ArrayList<>();
 		masses.add(m1);
 		Mass m = Mass.create(masses);
 		
@@ -241,7 +241,7 @@ public class MassTest {
 	 */
 	@Test
 	public void createListEmpty() {
-		Assertions.assertThrows(IllegalArgumentException.class, () -> Mass.create(new ArrayList<Mass>()));
+		Assertions.assertThrows(IllegalArgumentException.class, () -> Mass.create(new ArrayList<>()));
 	}
 	
 	/**
@@ -250,7 +250,7 @@ public class MassTest {
 	 */
 	@Test
 	public void createListOneNullElement() {
-		List<Mass> masses = new ArrayList<Mass>();
+		List<Mass> masses = new ArrayList<>();
 		masses.add(null);
 		Assertions.assertThrows(NullPointerException.class, () -> Mass.create(masses));
 	}
@@ -263,7 +263,7 @@ public class MassTest {
 	public void createListNullElement() {
 		Mass m1 = new Mass(new Vector2(), 1.0, 2.0);
 		Mass m2 = new Mass(new Vector2(), 2.0, 7.0);
-		List<Mass> masses = new ArrayList<Mass>();
+		List<Mass> masses = new ArrayList<>();
 		masses.add(m1);
 		masses.add(null);
 		masses.add(m2);

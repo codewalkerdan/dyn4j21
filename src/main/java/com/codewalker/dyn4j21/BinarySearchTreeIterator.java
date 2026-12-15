@@ -99,7 +99,7 @@ final class BinarySearchTreeIterator<E extends Comparable<E>> implements Iterato
 		// set the direction
 		this.inOrder = inOrder;
 		// create the node stack and initialize it
-		this.stack = new ArrayDeque<BinarySearchTreeNode<E>>();
+		this.stack = new ArrayDeque<>();
 		this.root = root;
 		this.from = from;
 		this.to = to;

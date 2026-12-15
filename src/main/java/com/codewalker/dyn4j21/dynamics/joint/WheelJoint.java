@@ -387,7 +387,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	 */
 	@Override
 	public WheelJoint<T> copy() {
-		return new WheelJoint<T>(this);
+		return new WheelJoint<>(this);
 	}
 	
 	/**
@@ -397,7 +397,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	 */
 	@Override
 	public WheelJoint<T> copy(T frame, T wheel) {
-		return new WheelJoint<T>(this, frame, wheel);
+		return new WheelJoint<>(this, frame, wheel);
 	}
 	
 	/* (non-Javadoc)

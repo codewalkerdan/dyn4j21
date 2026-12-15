@@ -47,7 +47,7 @@ public class MotorJointSimulationTest {
 	 */
 	@Test
 	public void simple() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -70,7 +70,7 @@ public class MotorJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		MotorJoint<Body> mj = new MotorJoint<Body>(g, b);
+		MotorJoint<Body> mj = new MotorJoint<>(g, b);
 		mj.setLinearTarget(new Vector2(0.0, 3.0));
 		mj.setAngularTarget(Math.toRadians(30));
 		mj.setMaximumForce(0.0);

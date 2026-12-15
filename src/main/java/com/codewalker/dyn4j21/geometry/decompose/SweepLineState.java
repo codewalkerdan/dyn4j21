@@ -54,8 +54,8 @@ final class SweepLineState {
 	 * Default constructor.
 	 */
 	public SweepLineState() {
-		this.referenceY = new Reference<Double>(0.0);
-		this.tree = new AVLTree<SweepLineEdge>();
+		this.referenceY = new Reference<>(0.0);
+		this.tree = new AVLTree<>();
 	}
 	
 	/**
@@ -72,7 +72,7 @@ final class SweepLineState {
 		int size = points.length;
 		
 		// create a priority queue for the vertices
-		PriorityQueue<SweepLineVertex> queue = new PriorityQueue<SweepLineVertex>(size);
+		PriorityQueue<SweepLineVertex> queue = new PriorityQueue<>(size);
 		
 		SweepLineVertex rootVertex = null;
 		SweepLineVertex prevVertex = null;

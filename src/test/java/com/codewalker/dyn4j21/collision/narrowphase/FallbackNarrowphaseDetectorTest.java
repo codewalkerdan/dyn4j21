@@ -76,7 +76,7 @@ public class FallbackNarrowphaseDetectorTest {
 	public void createSuccess() {
 		NarrowphaseDetector np1 = new Sat();
 		NarrowphaseDetector np2 = new Gjk();
-		List<FallbackCondition> conditions = new ArrayList<FallbackCondition>();
+		List<FallbackCondition> conditions = new ArrayList<>();
 		FallbackNarrowphaseDetector nd = new FallbackNarrowphaseDetector(np1, np2, conditions);
 		
 		Assertions.assertEquals(np1, nd.getPrimaryNarrowphaseDetector());

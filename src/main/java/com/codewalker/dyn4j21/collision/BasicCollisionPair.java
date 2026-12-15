@@ -80,7 +80,7 @@ public final class BasicCollisionPair<T> extends AbstractCollisionPair<T> implem
 	 */
 	@Override
 	public BasicCollisionPair<T> copy() {
-		return new BasicCollisionPair<T>(this);
+		return new BasicCollisionPair<>(this);
 	}
 
 	/* (non-Javadoc)

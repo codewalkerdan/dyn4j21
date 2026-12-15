@@ -45,7 +45,7 @@ public class DetectFilterTest {
 	 */
 	@Test
 	public void create() {
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<Body, BodyFixture>(
+		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
 				false,
 				false,
 				null);
@@ -54,7 +54,7 @@ public class DetectFilterTest {
 		Assertions.assertFalse(filter.IsIgnoreDisabledEnabled());
 		Assertions.assertNull(filter.getFilter());
 
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				false,
 				null);
@@ -63,7 +63,7 @@ public class DetectFilterTest {
 		Assertions.assertFalse(filter.IsIgnoreDisabledEnabled());
 		Assertions.assertNull(filter.getFilter());
 		
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				false,
 				true,
 				null);
@@ -72,7 +72,7 @@ public class DetectFilterTest {
 		Assertions.assertTrue(filter.IsIgnoreDisabledEnabled());
 		Assertions.assertNull(filter.getFilter());
 		
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				false,
 				false,
 				Filter.DEFAULT_FILTER);
@@ -91,7 +91,7 @@ public class DetectFilterTest {
 		Body body = new Body(); 
 		BodyFixture fixture = body.addFixture(Geometry.createCircle(0.5));
 
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<Body, BodyFixture>(
+		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
 				true,
 				false,
 				null);
@@ -108,7 +108,7 @@ public class DetectFilterTest {
 		Assertions.assertTrue(filter.isAllowed(body, fixture));
 		
 		// when the filter is set to ignore the sensor check
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				false,
 				false,
 				null);
@@ -124,7 +124,7 @@ public class DetectFilterTest {
 		Body body = new Body(); 
 		BodyFixture fixture = body.addFixture(Geometry.createCircle(0.5));
 
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<Body, BodyFixture>(
+		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
 				false,
 				true,
 				null);
@@ -141,7 +141,7 @@ public class DetectFilterTest {
 		Assertions.assertTrue(filter.isAllowed(body, fixture));
 		
 		// when the disabled filter is turned off
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				false,
 				false,
 				null);
@@ -165,7 +165,7 @@ public class DetectFilterTest {
 		CategoryFilter cfa = new CategoryFilter(m3, m3);
 		CategoryFilter cfb = new CategoryFilter(m3, m1 | m2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<Body, BodyFixture>(
+		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
 				false,
 				false,
 				null);
@@ -174,7 +174,7 @@ public class DetectFilterTest {
 		Assertions.assertTrue(filter.isAllowed(body, fixture));
 		
 		// test filter type mis-match (CFA-DEFAULT)
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				false,
 				false,
 				cfa);
@@ -182,7 +182,7 @@ public class DetectFilterTest {
 		
 		// test filter match (CFB-CF)
 		fixture.setFilter(cf);
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				false,
 				false,
 				cfb);
@@ -190,7 +190,7 @@ public class DetectFilterTest {
 		
 		// test filter no match (CFA-CF)
 		fixture.setFilter(cf);
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				false,
 				false,
 				cfa);

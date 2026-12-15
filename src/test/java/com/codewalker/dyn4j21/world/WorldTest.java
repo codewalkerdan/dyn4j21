@@ -51,10 +51,10 @@ public class WorldTest {
 		BodyFixture f1 = b1.addFixture(Geometry.createCircle(0.5));
 		BodyFixture f2 = b2.addFixture(Geometry.createCircle(0.5));
 		
-		World<Body> w = new World<Body>();
-		WorldCollisionData<Body> data = w.createCollisionData(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
+		World<Body> w = new World<>();
+		WorldCollisionData<Body> data = w.createCollisionData(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
 		
 		Assertions.assertEquals(b1, data.getBody1());
 		Assertions.assertEquals(b2, data.getBody2());

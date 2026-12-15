@@ -245,7 +245,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	 */
 	@Override
 	public AngleJoint<T> copy() {
-		return new AngleJoint<T>(this);
+		return new AngleJoint<>(this);
 	}
 	
 	/**
@@ -255,7 +255,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	 */
 	@Override
 	public AngleJoint<T> copy(T body1, T body2) {
-		return new AngleJoint<T>(this, body1, body2);
+		return new AngleJoint<>(this, body1, body2);
 	}
 	
 	/* (non-Javadoc)

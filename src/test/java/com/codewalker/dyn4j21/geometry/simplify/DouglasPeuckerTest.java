@@ -91,7 +91,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void emptyList() {
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		Simplifier simplifier = new DouglasPeucker(0, 0);
 		vertices = simplifier.simplify(vertices);
 		Assertions.assertEquals(0, vertices.size());

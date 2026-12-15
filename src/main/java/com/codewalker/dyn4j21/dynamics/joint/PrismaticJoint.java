@@ -398,7 +398,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	 */
 	@Override
 	public PrismaticJoint<T> copy() {
-		return new PrismaticJoint<T>(this);
+		return new PrismaticJoint<>(this);
 	}
 	
 	/**
@@ -408,7 +408,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	 */
 	@Override
 	public PrismaticJoint<T> copy(T body1, T body2) {
-		return new PrismaticJoint<T>(this, body1, body2);
+		return new PrismaticJoint<>(this, body1, body2);
 	}
 	
 	/* (non-Javadoc)

@@ -87,9 +87,9 @@ public class AbstractBroadphaseDetectorTest {
 		public void update(TestCollisionBody body) {}
 	}
 	
-	private final BroadphaseFilter<TestCollisionBody> broadphaseFilter = new CollisionBodyBroadphaseFilter<TestCollisionBody>();
-	private final AABBProducer<TestCollisionBody> aabbProducer = new CollisionBodyAABBProducer<TestCollisionBody>();
-	private final AABBExpansionMethod<TestCollisionBody> aabbExpansionMethod = new NullAABBExpansionMethod<TestCollisionBody>();
+	private final BroadphaseFilter<TestCollisionBody> broadphaseFilter = new CollisionBodyBroadphaseFilter<>();
+	private final AABBProducer<TestCollisionBody> aabbProducer = new CollisionBodyAABBProducer<>();
+	private final AABBExpansionMethod<TestCollisionBody> aabbExpansionMethod = new NullAABBExpansionMethod<>();
 	
 	/**
 	 * Tests the constructor with a null filter.

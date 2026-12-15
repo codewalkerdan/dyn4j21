@@ -44,7 +44,7 @@ public class ExpandingSimplexTest {
 	 */
 	@Test
 	public void createSuccess() {
-		List<Vector2> simplex = new ArrayList<Vector2>();
+		List<Vector2> simplex = new ArrayList<>();
 		simplex.add(new Vector2(-1.0, -1.0));
 		simplex.add(new Vector2(2.0, -1.0));
 		simplex.add(new Vector2(0.0, 2.0));
@@ -72,7 +72,7 @@ public class ExpandingSimplexTest {
 	 */
 	@Test
 	public void getWinding() {
-		List<Vector2> simplex = new ArrayList<Vector2>();
+		List<Vector2> simplex = new ArrayList<>();
 		simplex.add(new Vector2(-1.0, -1.0));
 		simplex.add(new Vector2(2.0, -1.0));
 		simplex.add(new Vector2(0.0, 2.0));
@@ -82,7 +82,7 @@ public class ExpandingSimplexTest {
 		Assertions.assertEquals(1, es.getWinding());
 		Assertions.assertEquals(3, es.size());
 		
-		simplex = new ArrayList<Vector2>();
+		simplex = new ArrayList<>();
 		simplex.add(new Vector2(0.0, 2.0));
 		simplex.add(new Vector2(2.0, -1.0));
 		simplex.add(new Vector2(-1.0, -1.0));
@@ -92,7 +92,7 @@ public class ExpandingSimplexTest {
 		Assertions.assertEquals(-1, es.getWinding());
 		Assertions.assertEquals(3, es.size());
 		
-		simplex = new ArrayList<Vector2>();
+		simplex = new ArrayList<>();
 		simplex.add(new Vector2(0.0, 2.0));
 		simplex.add(new Vector2(2.0, -1.0));
 		
@@ -100,7 +100,7 @@ public class ExpandingSimplexTest {
 		
 		Assertions.assertEquals(-1, es.getWinding());
 		
-		simplex = new ArrayList<Vector2>();
+		simplex = new ArrayList<>();
 		simplex.add(new Vector2(2.0, -1.0));
 		simplex.add(new Vector2(0.0, 2.0));
 		
@@ -110,7 +110,7 @@ public class ExpandingSimplexTest {
 		Assertions.assertEquals(2, es.size());
 		
 		// one point
-		simplex = new ArrayList<Vector2>();
+		simplex = new ArrayList<>();
 		simplex.add(new Vector2(2.0, -1.0));
 		
 		es = new ExpandingSimplex(simplex);
@@ -119,7 +119,7 @@ public class ExpandingSimplexTest {
 		Assertions.assertEquals(1, es.size());
 		
 		// same point
-		simplex = new ArrayList<Vector2>();
+		simplex = new ArrayList<>();
 		simplex.add(new Vector2(2.0, -1.0));
 		simplex.add(new Vector2(2.0, -1.0));
 		
@@ -134,7 +134,7 @@ public class ExpandingSimplexTest {
 	 */
 	@Test
 	public void expandAndGetClosest() {
-		List<Vector2> simplex = new ArrayList<Vector2>();
+		List<Vector2> simplex = new ArrayList<>();
 		simplex.add(new Vector2(-1.0, -1.0));
 		simplex.add(new Vector2(2.0, -1.0));
 		simplex.add(new Vector2(0.0, 2.0));

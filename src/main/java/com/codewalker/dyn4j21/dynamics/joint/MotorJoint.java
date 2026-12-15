@@ -193,7 +193,7 @@ public class MotorJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	 */
 	@Override
 	public MotorJoint<T> copy() {
-		return new MotorJoint<T>(this);
+		return new MotorJoint<>(this);
 	}
 	
 	/**
@@ -203,7 +203,7 @@ public class MotorJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	 */
 	@Override
 	public MotorJoint<T> copy(T body1, T body2) {
-		return new MotorJoint<T>(this, body1, body2);
+		return new MotorJoint<>(this, body1, body2);
 	}
 	
 	/* (non-Javadoc)

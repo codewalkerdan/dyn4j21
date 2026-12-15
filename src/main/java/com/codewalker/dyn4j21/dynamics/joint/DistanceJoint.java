@@ -290,7 +290,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 */
 	@Override
 	public DistanceJoint<T> copy() {
-		return new DistanceJoint<T>(this);
+		return new DistanceJoint<>(this);
 	}
 	
 	/**
@@ -300,7 +300,7 @@ public class DistanceJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 */
 	@Override
 	public DistanceJoint<T> copy(T body1, T body2) {
-		return new DistanceJoint<T>(this, body1, body2);
+		return new DistanceJoint<>(this, body1, body2);
 	}
 	
 	/* (non-Javadoc)

@@ -47,7 +47,7 @@ public class WheelJointSimulationTest {
 	 */
 	@Test
 	public void noLimitsNoMotor() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		
 		// take friction and damping out of the picture
 		
@@ -68,7 +68,7 @@ public class WheelJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		WheelJoint<Body> dj = new WheelJoint<Body>(g, b, b.getWorldCenter(), new Vector2(1.0, 0.0));
+		WheelJoint<Body> dj = new WheelJoint<>(g, b, b.getWorldCenter(), new Vector2(1.0, 0.0));
 		w.addJoint(dj);
 
 		w.step(4);
@@ -118,7 +118,7 @@ public class WheelJointSimulationTest {
 	 */
 	@Test
 	public void limitsOnly() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		
 		// take friction and damping out of the picture
 		
@@ -140,7 +140,7 @@ public class WheelJointSimulationTest {
 		w.addBody(b);
 		
 		Vector2 p = b.getWorldCenter();
-		WheelJoint<Body> dj = new WheelJoint<Body>(g, b, p, new Vector2(0.0, 1.0));
+		WheelJoint<Body> dj = new WheelJoint<>(g, b, p, new Vector2(0.0, 1.0));
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setLimitsEnabled(-1.0, 5.0);
@@ -196,7 +196,7 @@ public class WheelJointSimulationTest {
 	 */
 	@Test
 	public void springDamperWithLimits() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		
 		// take friction and damping out of the picture
 		
@@ -218,7 +218,7 @@ public class WheelJointSimulationTest {
 		w.addBody(b);
 		
 		Vector2 p = b.getWorldCenter();
-		WheelJoint<Body> dj = new WheelJoint<Body>(g, b, p, new Vector2(0.0, 1.0));
+		WheelJoint<Body> dj = new WheelJoint<>(g, b, p, new Vector2(0.0, 1.0));
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setLimitsEnabled(-1.0, 5.0);
@@ -274,7 +274,7 @@ public class WheelJointSimulationTest {
 	 */
 	@Test
 	public void motorOnly() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -298,7 +298,7 @@ public class WheelJointSimulationTest {
 		w.addBody(b);
 		
 		Vector2 p = b.getWorldCenter();
-		WheelJoint<Body> dj = new WheelJoint<Body>(g, b, p, new Vector2(-1.0, 0.0));
+		WheelJoint<Body> dj = new WheelJoint<>(g, b, p, new Vector2(-1.0, 0.0));
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setMaximumMotorTorqueEnabled(true);

@@ -306,7 +306,7 @@ public class RevoluteJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 */
 	@Override
 	public RevoluteJoint<T> copy() {
-		return new RevoluteJoint<T>(this);
+		return new RevoluteJoint<>(this);
 	}
 	
 	/**
@@ -316,7 +316,7 @@ public class RevoluteJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 */
 	@Override
 	public RevoluteJoint<T> copy(T body1, T body2) {
-		return new RevoluteJoint<T>(this, body1, body2);
+		return new RevoluteJoint<>(this, body1, body2);
 	}
 	
 	/* (non-Javadoc)

@@ -117,7 +117,7 @@ public class MonotoneChain extends AbstractHullGenerator implements HullGenerato
 		}
 		
 		// build the lower convex hull
-		List<Vector2> lower = new ArrayList<Vector2>();
+		List<Vector2> lower = new ArrayList<>();
 		Vector2 lp1 = points[maxmin];
 		Vector2 lp2 = points[minmin];
 		// push
@@ -156,7 +156,7 @@ public class MonotoneChain extends AbstractHullGenerator implements HullGenerato
 		}
 		
 		// build the upper convex hull
-		List<Vector2> upper = new ArrayList<Vector2>();
+		List<Vector2> upper = new ArrayList<>();
 		Vector2 up1 = points[minmax];
 		Vector2 up2 = points[maxmax];
 		// push

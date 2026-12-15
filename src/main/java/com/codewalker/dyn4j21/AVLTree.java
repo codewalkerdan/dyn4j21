@@ -74,7 +74,7 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 		// check for null
 		if (comparable == null) return false;
 		// create a node for this object
-		BinarySearchTreeNode<E> node = new BinarySearchTreeNode<E>(comparable);
+		BinarySearchTreeNode<E> node = new BinarySearchTreeNode<>(comparable);
 		// otherwise we need to find where to insert this node
 		return this.insert(node);
 	}
@@ -227,35 +227,35 @@ public class AVLTree<E extends Comparable<E>> implements BinarySearchTree<E>, It
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#tailIterator(java.lang.Comparable)
 	 */
 	public Iterator<E> tailIterator(E from) {
-		return new BinarySearchTreeIterator<E>(this.root, from, null);
+		return new BinarySearchTreeIterator<>(this.root, from, null);
 	}
 	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#headIterator(java.lang.Comparable)
 	 */
 	public Iterator<E> headIterator(E to) {
-		return new BinarySearchTreeIterator<E>(this.root, null, to);
+		return new BinarySearchTreeIterator<>(this.root, null, to);
 	}
 
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#subsetIterator(java.lang.Comparable, java.lang.Comparable)
 	 */
 	public Iterator<E> subsetIterator(E from, E to) {
-		return new BinarySearchTreeIterator<E>(this.root, from, to);
+		return new BinarySearchTreeIterator<>(this.root, from, to);
 	}
 	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#inOrderIterator()
 	 */
 	public Iterator<E> inOrderIterator() {
-		return new BinarySearchTreeIterator<E>(this.root, true);
+		return new BinarySearchTreeIterator<>(this.root, true);
 	}
 	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.BinarySearchTree2#reverseOrderIterator()
 	 */
 	public Iterator<E> reverseOrderIterator() {
-		return new BinarySearchTreeIterator<E>(this.root, false);
+		return new BinarySearchTreeIterator<>(this.root, false);
 	}
 	
 	/* (non-Javadoc)

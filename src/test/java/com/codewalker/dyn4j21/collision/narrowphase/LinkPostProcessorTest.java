@@ -89,7 +89,7 @@ public class LinkPostProcessorTest {
 		//   o---0---o
 		//  /
 		// o
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2(-2.0, -1.0));
 		vertices.add(new Vector2(-1.0, 0.0));
 		vertices.add(new Vector2(1.0, 0.0));
@@ -139,7 +139,7 @@ public class LinkPostProcessorTest {
 		//   o---0---o
 		//            \
 		//             o
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2(-2.0, 1.0));
 		vertices.add(new Vector2(-1.0, 0.0));
 		vertices.add(new Vector2(1.0, 0.0));
@@ -193,7 +193,7 @@ public class LinkPostProcessorTest {
 		//   o
 		//   |
 		//   o---0---o---o
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2(5.0, 0.0));
 		vertices.add(new Vector2(4.0, 0.0));
 		vertices.add(new Vector2(0.0, 0.0));
@@ -240,7 +240,7 @@ public class LinkPostProcessorTest {
 		// 0++++++++0
 		// ++++++++++
 		
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2( 1.0, -0.5));
 		vertices.add(new Vector2( 0.5, 0.0));
 		vertices.add(new Vector2(-0.5, 0.0));
@@ -351,7 +351,7 @@ public class LinkPostProcessorTest {
 		// ++0----0++
 		// ++++++++++
 		
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2( 1.0, 0.5));
 		vertices.add(new Vector2( 0.5, 0.0));
 		vertices.add(new Vector2(-0.5, 0.0));
@@ -494,7 +494,7 @@ public class LinkPostProcessorTest {
 		// ++++++++\
 		// +++++++++0
 		
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2( 1.0, -0.5));
 		vertices.add(new Vector2( 0.5, 0.0));
 		vertices.add(new Vector2(-0.5, 0.0));
@@ -608,7 +608,7 @@ public class LinkPostProcessorTest {
 		//  /++++++++
 		// 0+++++++++
 		
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2( 1.0, 0.5));
 		vertices.add(new Vector2( 0.5, 0.0));
 		vertices.add(new Vector2(-0.5, 0.0));
@@ -720,7 +720,7 @@ public class LinkPostProcessorTest {
 		// ++0----0++
 		// ++++++++++
 		
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2( 1.0, 0.5));
 		vertices.add(new Vector2( 0.5, 0.0));
 		vertices.add(new Vector2(-0.5, 0.0));
@@ -803,7 +803,7 @@ public class LinkPostProcessorTest {
 		// ++0----0++
 		// ++++++++++
 		
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2( 1.0, 0.5));
 		vertices.add(new Vector2( 0.5, 0.0));
 		vertices.add(new Vector2(-0.5, 0.0));
@@ -886,7 +886,7 @@ public class LinkPostProcessorTest {
 		// 0++++++++0
 		// ++++++++++
 		
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2( 1.0, -0.5));
 		vertices.add(new Vector2( 0.5, 0.0));
 		vertices.add(new Vector2(-0.5, 0.0));
@@ -997,7 +997,7 @@ public class LinkPostProcessorTest {
 		// 0++++++++0
 		// ++++++++++
 		
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2( 1.0, -0.5));
 		vertices.add(new Vector2( 0.5, 0.0));
 		vertices.add(new Vector2(-0.5, 0.0));
@@ -1108,7 +1108,7 @@ public class LinkPostProcessorTest {
 		// 0++++++++0
 		// ++++++++++
 		
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2( 0.5, 0.0));
 		vertices.add(new Vector2(-0.5, 0.0));
 		List<Link> links = Geometry.createLinks(vertices, false);

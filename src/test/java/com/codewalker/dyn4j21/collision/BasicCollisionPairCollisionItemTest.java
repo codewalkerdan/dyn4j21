@@ -46,9 +46,9 @@ public class BasicCollisionPairCollisionItemTest {
 		TestCollisionBody body2 = new TestCollisionBody();
 		Fixture fixture2 = new Fixture(Geometry.createCircle(0.5));
 		
-		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> pair = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BasicCollisionItem<TestCollisionBody, Fixture>(body1, fixture1), 
-				new BasicCollisionItem<TestCollisionBody, Fixture>(body2, fixture2));
+		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> pair = new BasicCollisionPair<>(
+				new BasicCollisionItem<>(body1, fixture1), 
+				new BasicCollisionItem<>(body2, fixture2));
 		
 		Assertions.assertEquals(body1, pair.getFirst().getBody());
 		Assertions.assertEquals(fixture1, pair.getFirst().getFixture());
@@ -68,15 +68,15 @@ public class BasicCollisionPairCollisionItemTest {
 		TestCollisionBody body2 = new TestCollisionBody();
 		Fixture fixture2 = new Fixture(Geometry.createCircle(0.5));
 		
-		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> pair1 = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BasicCollisionItem<TestCollisionBody, Fixture>(body1, fixture1), 
-				new BasicCollisionItem<TestCollisionBody, Fixture>(body2, fixture2));
-		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> pair2 = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BasicCollisionItem<TestCollisionBody, Fixture>(body2, fixture2), 
-				new BasicCollisionItem<TestCollisionBody, Fixture>(body1, fixture1));
-		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> pair3 = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BasicCollisionItem<TestCollisionBody, Fixture>(body1, fixture1), 
-				new BasicCollisionItem<TestCollisionBody, Fixture>(body1, fixture1));
+		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> pair1 = new BasicCollisionPair<>(
+				new BasicCollisionItem<>(body1, fixture1), 
+				new BasicCollisionItem<>(body2, fixture2));
+		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> pair2 = new BasicCollisionPair<>(
+				new BasicCollisionItem<>(body2, fixture2), 
+				new BasicCollisionItem<>(body1, fixture1));
+		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> pair3 = new BasicCollisionPair<>(
+				new BasicCollisionItem<>(body1, fixture1), 
+				new BasicCollisionItem<>(body1, fixture1));
 		
 		Assertions.assertEquals(pair1.hashCode(), pair2.hashCode());
 		Assertions.assertTrue(pair1.equals(pair1));
@@ -95,9 +95,9 @@ public class BasicCollisionPairCollisionItemTest {
 		TestCollisionBody body2 = new TestCollisionBody();
 		Fixture fixture2 = new Fixture(Geometry.createCircle(0.5));
 		
-		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> pair = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BasicCollisionItem<TestCollisionBody, Fixture>(body1, fixture1), 
-				new BasicCollisionItem<TestCollisionBody, Fixture>(body2, fixture2));
+		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> pair = new BasicCollisionPair<>(
+				new BasicCollisionItem<>(body1, fixture1), 
+				new BasicCollisionItem<>(body2, fixture2));
 		
 		BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>> copy = pair.copy();
 		

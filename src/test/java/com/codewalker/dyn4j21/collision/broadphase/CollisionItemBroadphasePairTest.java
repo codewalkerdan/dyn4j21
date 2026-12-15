@@ -49,9 +49,9 @@ public class CollisionItemBroadphasePairTest {
 		TestCollisionBody body2 = new TestCollisionBody();
 		Fixture fixture2 = new Fixture(Geometry.createCircle(0.5));
 		
-		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair = new BroadphasePair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BroadphaseItem<TestCollisionBody, Fixture>(body1, fixture1), 
-				new BroadphaseItem<TestCollisionBody, Fixture>(body2, fixture2));
+		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair = new BroadphasePair<>(
+				new BroadphaseItem<>(body1, fixture1), 
+				new BroadphaseItem<>(body2, fixture2));
 		
 		Assertions.assertEquals(body1, pair.getFirst().getBody());
 		Assertions.assertEquals(fixture1, pair.getFirst().getFixture());
@@ -71,17 +71,17 @@ public class CollisionItemBroadphasePairTest {
 		TestCollisionBody body2 = new TestCollisionBody();
 		Fixture fixture2 = new Fixture(Geometry.createCircle(0.5));
 		
-		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair1 = new BroadphasePair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BroadphaseItem<TestCollisionBody, Fixture>(body1, fixture1), 
-				new BroadphaseItem<TestCollisionBody, Fixture>(body2, fixture2));
+		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair1 = new BroadphasePair<>(
+				new BroadphaseItem<>(body1, fixture1), 
+				new BroadphaseItem<>(body2, fixture2));
 		
-		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair2 = new BroadphasePair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BroadphaseItem<TestCollisionBody, Fixture>(body2, fixture2), 
-				new BroadphaseItem<TestCollisionBody, Fixture>(body1, fixture1));
+		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair2 = new BroadphasePair<>(
+				new BroadphaseItem<>(body2, fixture2), 
+				new BroadphaseItem<>(body1, fixture1));
 		
-		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair3 = new BroadphasePair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BroadphaseItem<TestCollisionBody, Fixture>(body1, fixture1), 
-				new BroadphaseItem<TestCollisionBody, Fixture>(body1, fixture1));
+		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair3 = new BroadphasePair<>(
+				new BroadphaseItem<>(body1, fixture1), 
+				new BroadphaseItem<>(body1, fixture1));
 		
 		Assertions.assertEquals(pair1.hashCode(), pair2.hashCode());
 		Assertions.assertTrue(pair1.equals(pair1));
@@ -100,9 +100,9 @@ public class CollisionItemBroadphasePairTest {
 		TestCollisionBody body2 = new TestCollisionBody();
 		Fixture fixture2 = new Fixture(Geometry.createCircle(0.5));
 		
-		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair = new BroadphasePair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BroadphaseItem<TestCollisionBody, Fixture>(body1, fixture1), 
-				new BroadphaseItem<TestCollisionBody, Fixture>(body2, fixture2));
+		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair = new BroadphasePair<>(
+				new BroadphaseItem<>(body1, fixture1), 
+				new BroadphaseItem<>(body2, fixture2));
 		
 		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> copy = pair.copy();
 		
@@ -130,9 +130,9 @@ public class CollisionItemBroadphasePairTest {
 		TestCollisionBody body2 = new TestCollisionBody();
 		Fixture fixture2 = new Fixture(Geometry.createCircle(0.5));
 		
-		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair = new BroadphasePair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BroadphaseItem<TestCollisionBody, Fixture>(body1, fixture1), 
-				new BroadphaseItem<TestCollisionBody, Fixture>(body2, fixture2));
+		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> pair = new BroadphasePair<>(
+				new BroadphaseItem<>(body1, fixture1), 
+				new BroadphaseItem<>(body2, fixture2));
 		
 		Assertions.assertNotNull(pair.toString());
 	}

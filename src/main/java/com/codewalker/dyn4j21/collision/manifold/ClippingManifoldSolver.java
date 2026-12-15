@@ -174,7 +174,7 @@ public class ClippingManifoldSolver implements ManifoldSolver {
 	 * @return List&lt;{@link Vector2}&gt; the clipped segment
 	 */
 	protected List<PointFeature> clip(PointFeature v1, PointFeature v2, Vector2 n, double offset) {
-		List<PointFeature> points = new ArrayList<PointFeature>(2);
+		List<PointFeature> points = new ArrayList<>(2);
 		Vector2 p1 = v1.getPoint();
 		Vector2 p2 = v2.getPoint();
 		

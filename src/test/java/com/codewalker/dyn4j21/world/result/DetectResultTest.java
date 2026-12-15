@@ -46,10 +46,10 @@ public class DetectResultTest {
 	 */
 	@Test
 	public void createSuccess() {
-		DetectResult<Body, BodyFixture> dr = new DetectResult<Body, BodyFixture>();
-		ConvexCastResult<Body, BodyFixture> ccr = new ConvexCastResult<Body, BodyFixture>();
-		ConvexDetectResult<Body, BodyFixture> cdr = new ConvexDetectResult<Body, BodyFixture>();
-		RaycastResult<Body, BodyFixture> rr = new RaycastResult<Body, BodyFixture>();
+		DetectResult<Body, BodyFixture> dr = new DetectResult<>();
+		ConvexCastResult<Body, BodyFixture> ccr = new ConvexCastResult<>();
+		ConvexDetectResult<Body, BodyFixture> cdr = new ConvexDetectResult<>();
+		RaycastResult<Body, BodyFixture> rr = new RaycastResult<>();
 		
 		// the body-fixture will be null
 		// but the other detail is final and non-null
@@ -78,10 +78,10 @@ public class DetectResultTest {
 		Body body = new Body();
 		BodyFixture bf = new BodyFixture(Geometry.createCircle(0.5));
 		
-		DetectResult<Body, BodyFixture> dr = new DetectResult<Body, BodyFixture>();
-		ConvexCastResult<Body, BodyFixture> ccr = new ConvexCastResult<Body, BodyFixture>();
-		ConvexDetectResult<Body, BodyFixture> cdr = new ConvexDetectResult<Body, BodyFixture>();
-		RaycastResult<Body, BodyFixture> rr = new RaycastResult<Body, BodyFixture>();
+		DetectResult<Body, BodyFixture> dr = new DetectResult<>();
+		ConvexCastResult<Body, BodyFixture> ccr = new ConvexCastResult<>();
+		ConvexDetectResult<Body, BodyFixture> cdr = new ConvexDetectResult<>();
+		RaycastResult<Body, BodyFixture> rr = new RaycastResult<>();
 		
 		// NOTE: the goal of this test is not to test the xxx.copy(xxx) methods of
 		// the constituent objects, so we're just setting a value to test that
@@ -129,10 +129,10 @@ public class DetectResultTest {
 		Body body = new Body();
 		BodyFixture bf = new BodyFixture(Geometry.createCircle(0.5));
 		
-		DetectResult<Body, BodyFixture> dr = new DetectResult<Body, BodyFixture>();
-		ConvexCastResult<Body, BodyFixture> ccr = new ConvexCastResult<Body, BodyFixture>();
-		ConvexDetectResult<Body, BodyFixture> cdr = new ConvexDetectResult<Body, BodyFixture>();
-		RaycastResult<Body, BodyFixture> rr = new RaycastResult<Body, BodyFixture>();
+		DetectResult<Body, BodyFixture> dr = new DetectResult<>();
+		ConvexCastResult<Body, BodyFixture> ccr = new ConvexCastResult<>();
+		ConvexDetectResult<Body, BodyFixture> cdr = new ConvexDetectResult<>();
+		RaycastResult<Body, BodyFixture> rr = new RaycastResult<>();
 		
 		// NOTE: the goal of this test is not to test the xxx.copy(xxx) methods of
 		// the constituent objects, so we're just setting a value to test that
@@ -193,10 +193,10 @@ public class DetectResultTest {
 		
 		// test copy(other)
 		
-		dr2 = new DetectResult<Body, BodyFixture>();
-		ccr2 = new ConvexCastResult<Body, BodyFixture>();
-		cdr2 = new ConvexDetectResult<Body, BodyFixture>();
-		rr2 = new RaycastResult<Body, BodyFixture>();
+		dr2 = new DetectResult<>();
+		ccr2 = new ConvexCastResult<>();
+		cdr2 = new ConvexDetectResult<>();
+		rr2 = new RaycastResult<>();
 		
 		dr2.set(dr);
 		ccr2.set(ccr);
@@ -230,8 +230,8 @@ public class DetectResultTest {
 		Body body = new Body();
 		BodyFixture bf = new BodyFixture(Geometry.createCircle(0.5));
 		
-		ConvexCastResult<Body, BodyFixture> ccr = new ConvexCastResult<Body, BodyFixture>();
-		RaycastResult<Body, BodyFixture> rr = new RaycastResult<Body, BodyFixture>();
+		ConvexCastResult<Body, BodyFixture> ccr = new ConvexCastResult<>();
+		RaycastResult<Body, BodyFixture> rr = new RaycastResult<>();
 		
 		TimeOfImpact toi = new TimeOfImpact(); toi.setTime(0.5);
 		Raycast ray = new Raycast(); ray.setDistance(4.0);

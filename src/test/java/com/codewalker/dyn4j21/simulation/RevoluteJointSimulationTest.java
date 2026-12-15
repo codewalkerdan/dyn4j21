@@ -47,7 +47,7 @@ public class RevoluteJointSimulationTest {
 	 */
 	@Test
 	public void noLimitsNoMotor() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		
 		// take friction and damping out of the picture
 		
@@ -68,7 +68,7 @@ public class RevoluteJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		RevoluteJoint<Body> rj = new RevoluteJoint<Body>(g, b, b.getWorldCenter());
+		RevoluteJoint<Body> rj = new RevoluteJoint<>(g, b, b.getWorldCenter());
 		w.addJoint(rj);
 
 		double invdt = w.getTimeStep().getInverseDeltaTime();
@@ -119,7 +119,7 @@ public class RevoluteJointSimulationTest {
 	 */
 	@Test
 	public void limits() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		w.getSettings().setAngularTolerance(0.0);
@@ -143,7 +143,7 @@ public class RevoluteJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		RevoluteJoint<Body> rj = new RevoluteJoint<Body>(g, b, b.getWorldCenter());
+		RevoluteJoint<Body> rj = new RevoluteJoint<>(g, b, b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		rj.setLimitsEnabled(-Math.toRadians(30), Math.toRadians(30));
@@ -193,7 +193,7 @@ public class RevoluteJointSimulationTest {
 	 */
 	@Test
 	public void motorWithAndWithoutLimits() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		w.getSettings().setAngularTolerance(0.0);
@@ -217,7 +217,7 @@ public class RevoluteJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		RevoluteJoint<Body> rj = new RevoluteJoint<Body>(g, b, b.getWorldCenter());
+		RevoluteJoint<Body> rj = new RevoluteJoint<>(g, b, b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		rj.setMaximumMotorTorque(1000);

@@ -72,13 +72,13 @@ public class Bayazit extends AbstractDecomposer implements Decomposer {
 		}
 		
 		// create a list for the points to go in
-		List<Vector2> polygon = new ArrayList<Vector2>();
+		List<Vector2> polygon = new ArrayList<>();
 		
 		// copy the points to the list
 		Collections.addAll(polygon, points);
 		
 		// create a list for the polygons to live 
-		List<Convex> polygons = new ArrayList<Convex>();
+		List<Convex> polygons = new ArrayList<>();
 		
 		// decompose the polygon
 		this.decomposePolygon(polygon, polygons);
@@ -106,8 +106,8 @@ public class Bayazit extends AbstractDecomposer implements Decomposer {
 		int lowerIndex = 0;
 		int closestIndex = 0;
 		
-		List<Vector2> lower = new ArrayList<Vector2>();
-		List<Vector2> upper = new ArrayList<Vector2>();
+		List<Vector2> lower = new ArrayList<>();
+		List<Vector2> upper = new ArrayList<>();
 		
 		// loop over all the vertices
 		for (int i = 0; i < size; i++) {

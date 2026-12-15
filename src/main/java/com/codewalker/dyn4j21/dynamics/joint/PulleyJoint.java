@@ -211,7 +211,7 @@ public class PulleyJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<
 	 */
 	@Override
 	public PulleyJoint<T> copy() {
-		return new PulleyJoint<T>(this);
+		return new PulleyJoint<>(this);
 	}
 	
 	/**
@@ -221,7 +221,7 @@ public class PulleyJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<
 	 */
 	@Override
 	public PulleyJoint<T> copy(T body1, T body2) {
-		return new PulleyJoint<T>(this, body1, body2);
+		return new PulleyJoint<>(this, body1, body2);
 	}
 	
 	/* (non-Javadoc)

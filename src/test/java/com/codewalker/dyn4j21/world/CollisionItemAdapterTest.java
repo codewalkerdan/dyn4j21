@@ -47,7 +47,7 @@ public class CollisionItemAdapterTest {
 	 */
 	@BeforeEach
 	public void setup() {
-		this.item = new CollisionItemAdapter<Body, BodyFixture>();
+		this.item = new CollisionItemAdapter<>();
 	}
 	
 	/**
@@ -77,8 +77,8 @@ public class CollisionItemAdapterTest {
 	 */
 	@Test
 	public void equalsAndHashcode() {
-		CollisionItemAdapter<Body, BodyFixture> item1 = new CollisionItemAdapter<Body, BodyFixture>();
-		CollisionItemAdapter<Body, BodyFixture> item2 = new CollisionItemAdapter<Body, BodyFixture>();
+		CollisionItemAdapter<Body, BodyFixture> item1 = new CollisionItemAdapter<>();
+		CollisionItemAdapter<Body, BodyFixture> item2 = new CollisionItemAdapter<>();
 		
 		Body b1 = new Body();
 		Body b2 = new Body();

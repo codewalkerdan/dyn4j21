@@ -45,7 +45,7 @@ public class CollisionBodyBroadphaseFilterTest {
 	 */
 	@Test
 	public void enabled() {
-		CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture> filter = new CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture>();
+		CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture> filter = new CollisionBodyBroadphaseCollisionDataFilter<>();
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
@@ -70,7 +70,7 @@ public class CollisionBodyBroadphaseFilterTest {
 	 */
 	@Test
 	public void filters() {
-		CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture> filter = new CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture>();
+		CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture> filter = new CollisionBodyBroadphaseCollisionDataFilter<>();
 		
 		Body b1 = new Body();
 		Body b2 = new Body();

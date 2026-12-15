@@ -153,7 +153,7 @@ public final class Visvalingam extends VertexClusterReduction implements Simplif
 		} while (!queue.isEmpty());
 		
 		// return the result
-		return new ArrayList<Vector2>();
+		return new ArrayList<>();
 	}
 	
 	/**
@@ -163,7 +163,7 @@ public final class Visvalingam extends VertexClusterReduction implements Simplif
 	 */
 	private final Queue<AreaTrackedVertex> buildTriangleAreaQueue(List<Vector2> polygon) {
 		int size = polygon.size();
-		Queue<AreaTrackedVertex> queue = new PriorityQueue<AreaTrackedVertex>();
+		Queue<AreaTrackedVertex> queue = new PriorityQueue<>();
 		
 		Vector2 v0 = polygon.get(size - 1);
 		Vector2 v1 = polygon.get(0);

@@ -126,6 +126,6 @@ public class DetectResult<T extends CollisionBody<E>, E extends Fixture> impleme
 	 * @return {@link DetectResult}
 	 */
 	public DetectResult<T, E> copy() {
-		return new DetectResult<T, E>(this);
+		return new DetectResult<>(this);
 	}
 }

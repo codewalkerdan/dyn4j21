@@ -108,7 +108,7 @@ public abstract class AbstractSingleBodyJoint<T extends PhysicsBody> extends Abs
 	 * @since 6.0.0
 	 */
 	private static final <T> List<T> createBodyList(T body) {
-		List<T> list = new ArrayList<T>();
+		List<T> list = new ArrayList<>();
 		list.add(body);
 		return list;
 	}

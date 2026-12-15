@@ -351,7 +351,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	 */
 	@Override
 	public WeldJoint<T> copy() {
-		return new WeldJoint<T>(this);
+		return new WeldJoint<>(this);
 	}
 	
 	/**
@@ -361,7 +361,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	 */
 	@Override
 	public WeldJoint<T> copy(T body1, T body2) {
-		return new WeldJoint<T>(this, body1, body2);
+		return new WeldJoint<>(this, body1, body2);
 	}
 	
 	/* (non-Javadoc)

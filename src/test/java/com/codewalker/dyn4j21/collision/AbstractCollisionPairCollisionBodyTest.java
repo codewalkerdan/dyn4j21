@@ -58,12 +58,12 @@ public class AbstractCollisionPairCollisionBodyTest {
 		this.cb2 = new TestCollisionBody();
 		this.cb3 = new TestCollisionBody();
 		
-		this.pair_1_to_2 = new BasicCollisionPair<TestCollisionBody>(this.cb1, this.cb2);
-		this.pair_1_to_3 = new BasicCollisionPair<TestCollisionBody>(this.cb1, this.cb3);
-		this.pair_2_to_1 = new BasicCollisionPair<TestCollisionBody>(this.cb2, this.cb1);
-		this.pair_2_to_3 = new BasicCollisionPair<TestCollisionBody>(this.cb2, this.cb3);
-		this.pair_3_to_1 = new BasicCollisionPair<TestCollisionBody>(this.cb3, this.cb1);
-		this.pair_3_to_2 = new BasicCollisionPair<TestCollisionBody>(this.cb3, this.cb2);
+		this.pair_1_to_2 = new BasicCollisionPair<>(this.cb1, this.cb2);
+		this.pair_1_to_3 = new BasicCollisionPair<>(this.cb1, this.cb3);
+		this.pair_2_to_1 = new BasicCollisionPair<>(this.cb2, this.cb1);
+		this.pair_2_to_3 = new BasicCollisionPair<>(this.cb2, this.cb3);
+		this.pair_3_to_1 = new BasicCollisionPair<>(this.cb3, this.cb1);
+		this.pair_3_to_2 = new BasicCollisionPair<>(this.cb3, this.cb2);
 		
 	}
 	
@@ -142,7 +142,7 @@ public class AbstractCollisionPairCollisionBodyTest {
 	 */
 	@Test
 	public void mapTest() {
-		HashMap<CollisionPair<TestCollisionBody>, Object> map = new HashMap<CollisionPair<TestCollisionBody>, Object>();
+		HashMap<CollisionPair<TestCollisionBody>, Object> map = new HashMap<>();
 		
 		Object o1 = new Object();
 		Object o2 = new Object();

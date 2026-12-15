@@ -94,7 +94,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	 */
 	public AbstractCollisionBody(int fixtureCount) {
 		int size = fixtureCount <= 0 ? CollisionBody.TYPICAL_FIXTURE_COUNT : fixtureCount;
-		this.fixtures = new ArrayList<T>(size);
+		this.fixtures = new ArrayList<>(size);
 		this.fixturesUnmodifiable = Collections.unmodifiableList(this.fixtures);
 		this.radius = 0.0;
 		this.transform = new Transform();
@@ -169,7 +169,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	 */
 	public List<T> removeAllFixtures() {
 		// return a list of the current fixtures
-		List<T> fixtures = new ArrayList<T>(this.fixtures);
+		List<T> fixtures = new ArrayList<>(this.fixtures);
 		// notify of removal
 		if (this.fixtureModificationHandler != null) {
 			this.fixtureModificationHandler.onAllFixturesRemoved();
@@ -202,7 +202,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	 * @see com.codewalker.dyn4j21.collision.CollisionBody#removeFixtures(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	public List<T> removeFixtures(Vector2 point) {
-		List<T> fixtures = new ArrayList<T>();
+		List<T> fixtures = new ArrayList<>();
 		Iterator<T> it = this.fixtures.iterator();
 		while (it.hasNext()) {
 			T fixture = it.next();
@@ -252,7 +252,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getFixtures(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	public List<T> getFixtures(Vector2 point) {
-		List<T> fixtures = new ArrayList<T>();
+		List<T> fixtures = new ArrayList<>();
 		int size = this.fixtures.size();
 		for (int i = 0; i < size; i++) {
 			T fixture = this.fixtures.get(i);

@@ -47,7 +47,7 @@ public class ForceCollisionTimeOfImpactSolverTest {
 	 */
 	@Test
 	public void simpleScenario1() {
-		ForceCollisionTimeOfImpactSolver<Body> solver = new ForceCollisionTimeOfImpactSolver<Body>();
+		ForceCollisionTimeOfImpactSolver<Body> solver = new ForceCollisionTimeOfImpactSolver<>();
 		
 		Settings settings = new Settings();
 		
@@ -83,7 +83,7 @@ public class ForceCollisionTimeOfImpactSolverTest {
 	 */
 	@Test
 	public void simpleScenario2() {
-		ForceCollisionTimeOfImpactSolver<Body> solver = new ForceCollisionTimeOfImpactSolver<Body>();
+		ForceCollisionTimeOfImpactSolver<Body> solver = new ForceCollisionTimeOfImpactSolver<>();
 		
 		Settings settings = new Settings();
 		

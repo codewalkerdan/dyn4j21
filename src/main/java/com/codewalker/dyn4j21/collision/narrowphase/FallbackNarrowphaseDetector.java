@@ -96,7 +96,7 @@ public class FallbackNarrowphaseDetector implements NarrowphaseDetector {
 		if (conditions != null) {
 			this.fallbackConditions = conditions;
 		} else {
-			this.fallbackConditions = new ArrayList<FallbackCondition>();
+			this.fallbackConditions = new ArrayList<>();
 		}
 	}
 	

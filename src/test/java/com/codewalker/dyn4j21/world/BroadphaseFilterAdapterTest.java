@@ -43,7 +43,7 @@ public class BroadphaseFilterAdapterTest {
 	 */
 	@Test
 	public void alwaysAllowed() {
-		BroadphaseCollisionDataFilterAdapter<Body, BodyFixture> filter = new BroadphaseCollisionDataFilterAdapter<Body, BodyFixture>();
+		BroadphaseCollisionDataFilterAdapter<Body, BodyFixture> filter = new BroadphaseCollisionDataFilterAdapter<>();
 		
 		Body b1 = new Body();
 		Body b2 = new Body();

@@ -48,8 +48,8 @@ public class PhysicsBodyBroadphaseFilterTest {
 	 */
 	@Test
 	public void enabled() {
-		World<Body> world = new World<Body>();
-		PhysicsBodyBroadphaseCollisionDataFilter<Body> filter = new PhysicsBodyBroadphaseCollisionDataFilter<Body>(world);
+		World<Body> world = new World<>();
+		PhysicsBodyBroadphaseCollisionDataFilter<Body> filter = new PhysicsBodyBroadphaseCollisionDataFilter<>(world);
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
@@ -80,8 +80,8 @@ public class PhysicsBodyBroadphaseFilterTest {
 	 */
 	@Test
 	public void filters() {
-		World<Body> world = new World<Body>();
-		PhysicsBodyBroadphaseCollisionDataFilter<Body> filter = new PhysicsBodyBroadphaseCollisionDataFilter<Body>(world);
+		World<Body> world = new World<>();
+		PhysicsBodyBroadphaseCollisionDataFilter<Body> filter = new PhysicsBodyBroadphaseCollisionDataFilter<>(world);
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
@@ -128,8 +128,8 @@ public class PhysicsBodyBroadphaseFilterTest {
 	 */
 	@Test
 	public void dynamicSensor() {
-		World<Body> world = new World<Body>();
-		PhysicsBodyBroadphaseCollisionDataFilter<Body> filter = new PhysicsBodyBroadphaseCollisionDataFilter<Body>(world);
+		World<Body> world = new World<>();
+		PhysicsBodyBroadphaseCollisionDataFilter<Body> filter = new PhysicsBodyBroadphaseCollisionDataFilter<>(world);
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
@@ -168,8 +168,8 @@ public class PhysicsBodyBroadphaseFilterTest {
 	 */
 	@Test
 	public void jointCollisionAllowed() {
-		World<Body> world = new World<Body>();
-		PhysicsBodyBroadphaseCollisionDataFilter<Body> filter = new PhysicsBodyBroadphaseCollisionDataFilter<Body>(world);
+		World<Body> world = new World<>();
+		PhysicsBodyBroadphaseCollisionDataFilter<Body> filter = new PhysicsBodyBroadphaseCollisionDataFilter<>(world);
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
@@ -182,7 +182,7 @@ public class PhysicsBodyBroadphaseFilterTest {
 		world.addBody(b1);
 		world.addBody(b2);
 		
-		Joint<Body> joint = new DistanceJoint<Body>(b1, b2, b1.getWorldCenter(), b2.getWorldCenter());
+		Joint<Body> joint = new DistanceJoint<>(b1, b2, b1.getWorldCenter(), b2.getWorldCenter());
 		world.addJoint(joint);
 		
 		// test joint collision allowed
@@ -193,7 +193,7 @@ public class PhysicsBodyBroadphaseFilterTest {
 		joint.setCollisionAllowed(false);
 		Assertions.assertFalse(filter.isAllowed(b1, f1, b2, f2));
 		
-		Joint<Body> joint2 = new DistanceJoint<Body>(b1, b2, b1.getWorldCenter(), b2.getWorldCenter());
+		Joint<Body> joint2 = new DistanceJoint<>(b1, b2, b1.getWorldCenter(), b2.getWorldCenter());
 		world.addJoint(joint2);
 
 		// test at least one joint collision allowed

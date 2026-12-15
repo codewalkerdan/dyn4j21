@@ -41,7 +41,7 @@ public class StaticValueAABBExpansionMethodTest {
 	 */
 	@Test
 	public void expand() {
-		StaticValueAABBExpansionMethod<Object> method = new StaticValueAABBExpansionMethod<Object>(4);
+		StaticValueAABBExpansionMethod<Object> method = new StaticValueAABBExpansionMethod<>(4);
 		
 		Assertions.assertEquals(4.0, method.getExpansion());
 		

@@ -41,7 +41,7 @@ public class NullAABBExpansionMethodTest {
 	 */
 	@Test
 	public void expand() {
-		NullAABBExpansionMethod<Object> method = new NullAABBExpansionMethod<Object>();
+		NullAABBExpansionMethod<Object> method = new NullAABBExpansionMethod<>();
 		
 		AABB aabb = new AABB(0,0,0,0);
 		method.expand(null, aabb);

@@ -44,7 +44,7 @@ public class PhysicsBodySweptAABBProducerTest {
 	 */
 	@Test
 	public void sweepIntoNewAABB() {
-		PhysicsBodySweptAABBProducer<Body> aabbProducer = new PhysicsBodySweptAABBProducer<Body>();
+		PhysicsBodySweptAABBProducer<Body> aabbProducer = new PhysicsBodySweptAABBProducer<>();
 		
 		Body b1 = new Body();
 		b1.addFixture(Geometry.createCircle(0.5));
@@ -83,7 +83,7 @@ public class PhysicsBodySweptAABBProducerTest {
 	 */
 	@Test
 	public void sweepIntoExistingAABB() {
-		PhysicsBodySweptAABBProducer<Body> aabbProducer = new PhysicsBodySweptAABBProducer<Body>();
+		PhysicsBodySweptAABBProducer<Body> aabbProducer = new PhysicsBodySweptAABBProducer<>();
 		
 		Body b1 = new Body();
 		b1.addFixture(Geometry.createCircle(0.5));
@@ -121,7 +121,7 @@ public class PhysicsBodySweptAABBProducerTest {
 	 */
 	@Test
 	public void noSweep() {
-		PhysicsBodySweptAABBProducer<Body> aabbProducer = new PhysicsBodySweptAABBProducer<Body>();
+		PhysicsBodySweptAABBProducer<Body> aabbProducer = new PhysicsBodySweptAABBProducer<>();
 		
 		Body b1 = new Body();
 		b1.addFixture(Geometry.createCircle(0.5));
@@ -141,7 +141,7 @@ public class PhysicsBodySweptAABBProducerTest {
 	 */
 	@Test
 	public void zero() {
-		PhysicsBodySweptAABBProducer<Body> aabbProducer = new PhysicsBodySweptAABBProducer<Body>();
+		PhysicsBodySweptAABBProducer<Body> aabbProducer = new PhysicsBodySweptAABBProducer<>();
 		
 		Body b1 = new Body();
 		

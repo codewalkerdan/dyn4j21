@@ -66,6 +66,6 @@ public class World<T extends PhysicsBody> extends AbstractPhysicsWorld<T, WorldC
 	 */
 	@Override
 	protected WorldCollisionData<T> createCollisionData(CollisionPair<CollisionItem<T, BodyFixture>> pair) {
-		return new WorldCollisionData<T>(pair);
+		return new WorldCollisionData<>(pair);
 	}
 }

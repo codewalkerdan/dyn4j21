@@ -69,24 +69,24 @@ public class AbstractCollisionPairCollisionItemTest {
 		this.cb2 = new TestCollisionBody(this.f2);
 		this.cb3 = new TestCollisionBody(this.f3);
 		
-		this.pair_1a_to_2 = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BasicCollisionItem<TestCollisionBody, Fixture>(this.cb1, this.f1a), 
-				new BasicCollisionItem<TestCollisionBody, Fixture>(this.cb2, this.f2));
-		this.pair_2_to_1a = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BasicCollisionItem<TestCollisionBody, Fixture>(this.cb2, this.f2), 
-				new BasicCollisionItem<TestCollisionBody, Fixture>(this.cb1, this.f1a));
-		this.pair_1b_to_2 = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BasicCollisionItem<TestCollisionBody, Fixture>(this.cb1, this.f1b), 
-				new BasicCollisionItem<TestCollisionBody, Fixture>(this.cb2, this.f2));
-		this.pair_2_to_1b = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BasicCollisionItem<TestCollisionBody, Fixture>(this.cb2, this.f2), 
-				new BasicCollisionItem<TestCollisionBody, Fixture>(this.cb1, this.f1b));
-		this.pair_2_to_3 = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BasicCollisionItem<TestCollisionBody, Fixture>(this.cb2, this.f2), 
-				new BasicCollisionItem<TestCollisionBody, Fixture>(this.cb3, this.f3));
-		this.pair_3_to_2 = new BasicCollisionPair<CollisionItem<TestCollisionBody, Fixture>>(
-				new BasicCollisionItem<TestCollisionBody, Fixture>(this.cb3, this.f3), 
-				new BasicCollisionItem<TestCollisionBody, Fixture>(this.cb2, this.f2));
+		this.pair_1a_to_2 = new BasicCollisionPair<>(
+				new BasicCollisionItem<>(this.cb1, this.f1a), 
+				new BasicCollisionItem<>(this.cb2, this.f2));
+		this.pair_2_to_1a = new BasicCollisionPair<>(
+				new BasicCollisionItem<>(this.cb2, this.f2), 
+				new BasicCollisionItem<>(this.cb1, this.f1a));
+		this.pair_1b_to_2 = new BasicCollisionPair<>(
+				new BasicCollisionItem<>(this.cb1, this.f1b), 
+				new BasicCollisionItem<>(this.cb2, this.f2));
+		this.pair_2_to_1b = new BasicCollisionPair<>(
+				new BasicCollisionItem<>(this.cb2, this.f2), 
+				new BasicCollisionItem<>(this.cb1, this.f1b));
+		this.pair_2_to_3 = new BasicCollisionPair<>(
+				new BasicCollisionItem<>(this.cb2, this.f2), 
+				new BasicCollisionItem<>(this.cb3, this.f3));
+		this.pair_3_to_2 = new BasicCollisionPair<>(
+				new BasicCollisionItem<>(this.cb3, this.f3), 
+				new BasicCollisionItem<>(this.cb2, this.f2));
 	}
 	
 	/**
@@ -141,7 +141,7 @@ public class AbstractCollisionPairCollisionItemTest {
 	 */
 	@Test
 	public void mapTest() {
-		HashMap<CollisionPair<CollisionItem<TestCollisionBody, Fixture>>, Object> map = new HashMap<CollisionPair<CollisionItem<TestCollisionBody, Fixture>>, Object>();
+		HashMap<CollisionPair<CollisionItem<TestCollisionBody, Fixture>>, Object> map = new HashMap<>();
 		
 		Object o1 = new Object();
 		Object o2 = new Object();

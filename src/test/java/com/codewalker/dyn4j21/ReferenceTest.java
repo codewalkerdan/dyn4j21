@@ -41,8 +41,8 @@ public class ReferenceTest {
 	@Test
 	public void testCreate() {
 		// neither should throw an exception
-		new Reference<Integer>();
-		new Reference<Integer>(5);
+		new Reference<>();
+		new Reference<>(5);
 	}
 	
 	/**
@@ -50,8 +50,8 @@ public class ReferenceTest {
 	 */
 	@Test
 	public void testToString() {
-		Assertions.assertEquals("null", new Reference<Integer>().toString());
-		Assertions.assertEquals(Integer.valueOf(5).toString(), new Reference<Integer>(5).toString());
+		Assertions.assertEquals("null", new Reference<>().toString());
+		Assertions.assertEquals(Integer.valueOf(5).toString(), new Reference<>(5).toString());
 	}
 	
 	/**
@@ -59,23 +59,23 @@ public class ReferenceTest {
 	 */
 	@Test
 	public void testEquals() {
-		Reference<Integer> test = new Reference<Integer>(5);
-		Assertions.assertEquals(new Reference<Integer>(), new Reference<Integer>());
-		Assertions.assertEquals(new Reference<Integer>(5), new Reference<Integer>(5));
-		Assertions.assertEquals(test, new Reference<Integer>(5));
+		Reference<Integer> test = new Reference<>(5);
+		Assertions.assertEquals(new Reference<>(), new Reference<>());
+		Assertions.assertEquals(new Reference<>(5), new Reference<>(5));
+		Assertions.assertEquals(test, new Reference<>(5));
 		Assertions.assertEquals(test, test);
 		
 		Object obj = new Object();
-		Reference<Object> test2 = new Reference<Object>(obj);
-		Assertions.assertEquals(new Reference<Object>(), new Reference<Object>());
-		Assertions.assertEquals(new Reference<Object>(obj), new Reference<Object>(obj));
-		Assertions.assertEquals(test2, new Reference<Object>(obj));
+		Reference<Object> test2 = new Reference<>(obj);
+		Assertions.assertEquals(new Reference<>(), new Reference<>());
+		Assertions.assertEquals(new Reference<>(obj), new Reference<>(obj));
+		Assertions.assertEquals(test2, new Reference<>(obj));
 		Assertions.assertEquals(test2, test2);
 		
-		Assertions.assertFalse(new Reference<Integer>(1).equals(new Reference<Integer>()));
-		Assertions.assertFalse(new Reference<Integer>().equals(new Reference<Integer>(1)));
-		Assertions.assertFalse(new Reference<Integer>(1).equals(new Reference<Integer>(5)));
-		Assertions.assertFalse(test.equals(new Reference<Integer>(4)));
+		Assertions.assertFalse(new Reference<>(1).equals(new Reference<>()));
+		Assertions.assertFalse(new Reference<>().equals(new Reference<>(1)));
+		Assertions.assertFalse(new Reference<>(1).equals(new Reference<>(5)));
+		Assertions.assertFalse(test.equals(new Reference<>(4)));
 		Assertions.assertFalse(test.equals(null));
 	}
 	
@@ -84,22 +84,22 @@ public class ReferenceTest {
 	 */
 	@Test
 	public void testHashcode() {
-		Reference<Integer> test = new Reference<Integer>(5);
-		Assertions.assertEquals(new Reference<Integer>().hashCode(), new Reference<Integer>().hashCode());
-		Assertions.assertEquals(new Reference<Integer>(5).hashCode(), new Reference<Integer>(5).hashCode());
-		Assertions.assertEquals(test.hashCode(), new Reference<Integer>(5).hashCode());
+		Reference<Integer> test = new Reference<>(5);
+		Assertions.assertEquals(new Reference<>().hashCode(), new Reference<>().hashCode());
+		Assertions.assertEquals(new Reference<>(5).hashCode(), new Reference<>(5).hashCode());
+		Assertions.assertEquals(test.hashCode(), new Reference<>(5).hashCode());
 		Assertions.assertEquals(test.hashCode(), test.hashCode());
 		
 		Object obj = new Object();
-		Reference<Object> test2 = new Reference<Object>(obj);
-		Assertions.assertEquals(new Reference<Object>().hashCode(), new Reference<Object>().hashCode());
-		Assertions.assertEquals(new Reference<Object>(obj).hashCode(), new Reference<Object>(obj).hashCode());
-		Assertions.assertEquals(test2.hashCode(), new Reference<Object>(obj).hashCode());
+		Reference<Object> test2 = new Reference<>(obj);
+		Assertions.assertEquals(new Reference<>().hashCode(), new Reference<>().hashCode());
+		Assertions.assertEquals(new Reference<>(obj).hashCode(), new Reference<>(obj).hashCode());
+		Assertions.assertEquals(test2.hashCode(), new Reference<>(obj).hashCode());
 		Assertions.assertEquals(test2.hashCode(), test2.hashCode());
 		
-		Assertions.assertFalse(new Reference<Integer>(1).hashCode() == new Reference<Integer>().hashCode());
-		Assertions.assertFalse(new Reference<Integer>().hashCode() == new Reference<Integer>(1).hashCode());
-		Assertions.assertFalse(new Reference<Integer>(1).hashCode() == new Reference<Integer>(5).hashCode());
-		Assertions.assertFalse(test.hashCode() == new Reference<Integer>(4).hashCode());
+		Assertions.assertFalse(new Reference<>(1).hashCode() == new Reference<>().hashCode());
+		Assertions.assertFalse(new Reference<>().hashCode() == new Reference<>(1).hashCode());
+		Assertions.assertFalse(new Reference<>(1).hashCode() == new Reference<>(5).hashCode());
+		Assertions.assertFalse(test.hashCode() == new Reference<>(4).hashCode());
 	}
 }

@@ -114,7 +114,7 @@ public final class DouglasPeucker extends VertexClusterReduction implements Simp
 		List<Vector2> bReduced = this.douglasPeucker(verts.subList(endIndex, vertices.size()), tree);
 		
 		// 3. merge the two polylines back together
-		List<Vector2> result = new ArrayList<Vector2>();
+		List<Vector2> result = new ArrayList<>();
 		result.addAll(aReduced.subList(0, aReduced.size() - 1));
 		result.addAll(bReduced);
 		
@@ -131,7 +131,7 @@ public final class DouglasPeucker extends VertexClusterReduction implements Simp
 	 */
 	private final List<Vector2> douglasPeucker(List<SimplePolygonVertex> polyline, SegmentTree tree) {
 		int size = polyline.size();
-		List<Vector2> result = new ArrayList<Vector2>();
+		List<Vector2> result = new ArrayList<>();
 		
 		// can't do anything with 1 or 2 points - we just have to keep them
 		if (size < 3) {

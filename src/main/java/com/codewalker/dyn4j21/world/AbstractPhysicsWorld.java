@@ -205,29 +205,29 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 		// override the broadphase filter
 		// the CollisionWorld uses the DefaultBroadphaseFilter but 
 		// the PhysicsWorld needs to use the DetectBroadphaseFilter
-		this.broadphaseFilter = new PhysicsBodyBroadphaseCollisionDataFilter<T>(this);
+		this.broadphaseFilter = new PhysicsBodyBroadphaseCollisionDataFilter<>(this);
 		this.valueMixer = ValueMixer.DEFAULT_MIXER;
-		this.contactConstraintSolver = new SequentialImpulses<T>();
-		this.timeOfImpactSolver = new ForceCollisionTimeOfImpactSolver<T>();
+		this.contactConstraintSolver = new SequentialImpulses<>();
+		this.timeOfImpactSolver = new ForceCollisionTimeOfImpactSolver<>();
 		
 		// build the CCD broadphase detector
-		final BroadphaseFilter<T> broadphaseFilter = new CollisionBodyBroadphaseFilter<T>();
-		final AABBProducer<T> aabbProducer = new PhysicsBodySweptAABBProducer<T>();
-		final AABBExpansionMethod<T> expansionMethod = new StaticValueAABBExpansionMethod<T>(0.2);
-		this.ccdBroadphase = new DynamicAABBTree<T>(
+		final BroadphaseFilter<T> broadphaseFilter = new CollisionBodyBroadphaseFilter<>();
+		final AABBProducer<T> aabbProducer = new PhysicsBodySweptAABBProducer<>();
+		final AABBExpansionMethod<T> expansionMethod = new StaticValueAABBExpansionMethod<>(0.2);
+		this.ccdBroadphase = new DynamicAABBTree<>(
 				broadphaseFilter,
 				aabbProducer, 
 				expansionMethod, 
 				initialBodyCapacity);
 		this.ccdBroadphase.setUpdateTrackingEnabled(true);
 		
-		this.joints = new ArrayList<Joint<T>>(initialJointCapacity);
+		this.joints = new ArrayList<>(initialJointCapacity);
 		this.jointsUnmodifiable = Collections.unmodifiableList(this.joints);
 		
-		this.contactListeners = new ArrayList<ContactListener<T>>();
-		this.destructionListeners = new ArrayList<DestructionListener<T>>();
-		this.timeOfImpactListeners = new ArrayList<TimeOfImpactListener<T>>();
-		this.stepListeners = new ArrayList<StepListener<T>>();
+		this.contactListeners = new ArrayList<>();
+		this.destructionListeners = new ArrayList<>();
+		this.timeOfImpactListeners = new ArrayList<>();
+		this.stepListeners = new ArrayList<>();
 		
 		this.contactListenersUnmodifiable = Collections.unmodifiableList(this.contactListeners);
 		this.destructionListenersUnmodifiable = Collections.unmodifiableList(this.destructionListeners);
@@ -237,9 +237,9 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 		this.time = 0.0;
 		
 		int estimatedCollisionPairs = Collisions.getEstimatedCollisionPairs(initialBodyCapacity);
-		this.constraintGraph = new ConstraintGraph<T>(initialBodyCapacity, initialJointCapacity);
-		this.contactCollisions = new ArrayList<V>(estimatedCollisionPairs);
-		this.ccdCollisionData = new LinkedHashSet<CollisionPair<T>>();
+		this.constraintGraph = new ConstraintGraph<>(initialBodyCapacity, initialJointCapacity);
+		this.contactCollisions = new ArrayList<>(estimatedCollisionPairs);
+		this.ccdCollisionData = new LinkedHashSet<>();
 		this.updateRequired = true;
 	}
 	
@@ -1410,7 +1410,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 			this.ccdCollisionData.add(pair);
 		}
 		
-		Map<T, List<T>> pairMapping = new HashMap<T, List<T>>();
+		Map<T, List<T>> pairMapping = new HashMap<>();
 		Iterator<CollisionPair<T>> iterator = this.ccdCollisionData.iterator();
 		while (iterator.hasNext()) {
 			CollisionPair<T> pair = iterator.next();
@@ -1491,7 +1491,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 				if (list != null) {
 					list.add(body2);
 				} else {
-					list = new ArrayList<T>();
+					list = new ArrayList<>();
 					list.add(body2);
 					pairMapping.put(body1, list);
 				}
@@ -1500,7 +1500,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 				if (list != null) {
 					list.add(body1);
 				} else {
-					list = new ArrayList<T>();
+					list = new ArrayList<>();
 					list.add(body1);
 					pairMapping.put(body2, list);
 				}
@@ -1555,7 +1555,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 		T minBody = null;
 		
 		// used to save a few allocations
-		CollisionItemAdapter<T, BodyFixture> reusableItem = new CollisionItemAdapter<T, BodyFixture>();
+		CollisionItemAdapter<T, BodyFixture> reusableItem = new CollisionItemAdapter<>();
 		
 		// loop over all the other bodies to find the minimum TOI
 		for (int i = 0; i < size; i++) {

@@ -47,7 +47,7 @@ public class FrictionJointSimulationTest {
 	 */
 	@Test
 	public void simulationWithLargeForceTorqueMaximums() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -74,7 +74,7 @@ public class FrictionJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		FrictionJoint<Body> fj = new FrictionJoint<Body>(g, b, b.getWorldCenter());
+		FrictionJoint<Body> fj = new FrictionJoint<>(g, b, b.getWorldCenter());
 		fj.setMaximumForce(1000.0);
 		fj.setMaximumTorque(1000.0);
 		w.addJoint(fj);
@@ -104,7 +104,7 @@ public class FrictionJointSimulationTest {
 	 */
 	@Test
 	public void simulationWithLowForceTorqueMaximums() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -131,7 +131,7 @@ public class FrictionJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		FrictionJoint<Body> fj = new FrictionJoint<Body>(g, b, b.getWorldCenter());
+		FrictionJoint<Body> fj = new FrictionJoint<>(g, b, b.getWorldCenter());
 		fj.setMaximumForce(10.0);
 		fj.setMaximumTorque(0.25);
 		w.addJoint(fj);

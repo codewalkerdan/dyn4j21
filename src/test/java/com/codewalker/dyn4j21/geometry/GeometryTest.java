@@ -76,7 +76,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void getAverageCenterList() {
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2(-2.0, 1.0));
 		vertices.add(new Vector2(-1.0, 2.0));
 		vertices.add(new Vector2(1.2, 0.5));
@@ -154,7 +154,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void getAverageCenterEmptyList() {
-		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.getAverageCenter(new ArrayList<Vector2>()));
+		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.getAverageCenter(new ArrayList<>()));
 	}
 	
 	/**
@@ -163,7 +163,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void getAverageCenterListNullElements() {
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2(0.0, -1.0));
 		vertices.add(null);
 		vertices.add(new Vector2(2.0, -1.0));
@@ -178,7 +178,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void getAverageCenterListNullOnlyElement() {
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(null);
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.getAverageCenter(vertices));
 	}
@@ -287,7 +287,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void getAreaWeightedCenterEmptyList() {
-		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.getAreaWeightedCenter(new ArrayList<Vector2>()));
+		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.getAreaWeightedCenter(new ArrayList<>()));
 	}
 	
 	/**
@@ -296,7 +296,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void getAreaWeightedCenterListNullElements() {
-		List<Vector2> vertices = new ArrayList<Vector2>();
+		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2(0.0, -1.0));
 		vertices.add(null);
 		vertices.add(new Vector2(2.0, -1.0));
@@ -312,7 +312,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void getAreaWeightedCenterZeroAreaList() {
-		List<Vector2> points = new ArrayList<Vector2>();
+		List<Vector2> points = new ArrayList<>();
 		points.add(new Vector2(2.0, 1.0));
 		points.add(new Vector2(2.0, 1.0));
 		points.add(new Vector2(2.0, 1.0));
@@ -970,7 +970,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void getWindingList() {
-		List<Vector2> points = new ArrayList<Vector2>();
+		List<Vector2> points = new ArrayList<>();
 		points.add(new Vector2(-1.0, -1.0));
 		points.add(new Vector2(1.0, -1.0));
 		points.add(new Vector2(1.0, 1.0));
@@ -994,7 +994,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void getWindingListLessThan2Points() {
-		List<Vector2> points = new ArrayList<Vector2>();
+		List<Vector2> points = new ArrayList<>();
 		points.add(new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.getWinding(points));
 	}
@@ -1004,7 +1004,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void getWindingListNullPoint() {
-		List<Vector2> points = new ArrayList<Vector2>();
+		List<Vector2> points = new ArrayList<>();
 		points.add(new Vector2());
 		points.add(null);
 		points.add(null);
@@ -1094,7 +1094,7 @@ public class GeometryTest {
 		};
 		Geometry.reverseWinding(array);
 		
-		List<Vector2> list = new ArrayList<Vector2>();
+		List<Vector2> list = new ArrayList<>();
 		Geometry.reverseWinding(list);
 		
 		list.add(new Vector2(1.0, 1.0));
@@ -1125,7 +1125,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void cleanseListWithNullElements() {
-		List<Vector2> list = new ArrayList<Vector2>();
+		List<Vector2> list = new ArrayList<>();
 		list.add(new Vector2());
 		list.add(null);
 		list.add(new Vector2());
@@ -1151,7 +1151,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void cleanseEmpty() {
-		List<Vector2> points = new ArrayList<Vector2>();
+		List<Vector2> points = new ArrayList<>();
 		List<Vector2> result1 = Geometry.cleanse(points);
 		
 		Vector2[] result2 = Geometry.cleanse(new Vector2[] {});
@@ -1165,7 +1165,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void cleanseList() {
-		List<Vector2> points = new ArrayList<Vector2>();
+		List<Vector2> points = new ArrayList<>();
 		points.add(new Vector2(1.0, 0.0));
 		points.add(new Vector2(1.0, 0.0));
 		points.add(new Vector2(0.5, -0.5));
@@ -2104,7 +2104,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void createLinks() {
-		List<Vector2> verts = new ArrayList<Vector2>();
+		List<Vector2> verts = new ArrayList<>();
 		verts.add(new Vector2(2.0, 1.5));
 		verts.add(new Vector2(1.0, 1.0));
 		verts.add(new Vector2(1.0, 0.0));
@@ -2200,7 +2200,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void createLinksOneVertex() {
-		List<Vector2> verts = new ArrayList<Vector2>();
+		List<Vector2> verts = new ArrayList<>();
 		verts.add(new Vector2(2.0, 1.5));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createLinks(verts, false));
 	}
@@ -2210,7 +2210,7 @@ public class GeometryTest {
 	 */
 	@Test
 	public void createLinksNullVertex() {
-		List<Vector2> verts = new ArrayList<Vector2>();
+		List<Vector2> verts = new ArrayList<>();
 		verts.add(new Vector2(2.0, 1.5));
 		verts.add(new Vector2(1.0, 1.0));
 		verts.add(null);

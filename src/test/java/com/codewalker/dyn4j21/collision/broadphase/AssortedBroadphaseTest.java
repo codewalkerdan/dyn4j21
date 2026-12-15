@@ -43,12 +43,12 @@ public class AssortedBroadphaseTest {
 	 * Tests creating a broadphase adapter detector successfully.
 	 */
 	public void adapterSuccess() {
-		BroadphaseFilter<CollisionItem<TestCollisionBody, Fixture>> bf = new CollisionItemBroadphaseFilter<TestCollisionBody, Fixture>();
-		AABBProducer<CollisionItem<TestCollisionBody, Fixture>> p = new CollisionItemAABBProducer<TestCollisionBody, Fixture>();
-		AABBExpansionMethod<CollisionItem<TestCollisionBody, Fixture>> e = new NullAABBExpansionMethod<CollisionItem<TestCollisionBody, Fixture>>();
+		BroadphaseFilter<CollisionItem<TestCollisionBody, Fixture>> bf = new CollisionItemBroadphaseFilter<>();
+		AABBProducer<CollisionItem<TestCollisionBody, Fixture>> p = new CollisionItemAABBProducer<>();
+		AABBExpansionMethod<CollisionItem<TestCollisionBody, Fixture>> e = new NullAABBExpansionMethod<>();
 		
-		BroadphaseDetector<CollisionItem<TestCollisionBody, Fixture>> bp = new DynamicAABBTree<CollisionItem<TestCollisionBody, Fixture>>(bf, p, e);
-		CollisionItemBroadphaseDetector<TestCollisionBody, Fixture> cibd = new CollisionItemBroadphaseDetectorAdapter<TestCollisionBody, Fixture>(bp);
+		BroadphaseDetector<CollisionItem<TestCollisionBody, Fixture>> bp = new DynamicAABBTree<>(bf, p, e);
+		CollisionItemBroadphaseDetector<TestCollisionBody, Fixture> cibd = new CollisionItemBroadphaseDetectorAdapter<>(bp);
 		
 		Assertions.assertNotNull(cibd);
 		Assertions.assertNotNull(cibd.getBroadphaseFilter());
@@ -67,11 +67,11 @@ public class AssortedBroadphaseTest {
 	 */
 	@Test
 	public void dynamicAABBSpecial() {
-		BroadphaseFilter<CollisionItem<TestCollisionBody, Fixture>> broadphaseFilter = new CollisionItemBroadphaseFilter<TestCollisionBody, Fixture>();
-    	AABBProducer<CollisionItem<TestCollisionBody, Fixture>> aabbProducer = new CollisionItemAABBProducer<TestCollisionBody, Fixture>();
-    	AABBExpansionMethod<CollisionItem<TestCollisionBody, Fixture>> aabbExpansionMethod = new StaticValueAABBExpansionMethod<CollisionItem<TestCollisionBody, Fixture>>(0.2);
+		BroadphaseFilter<CollisionItem<TestCollisionBody, Fixture>> broadphaseFilter = new CollisionItemBroadphaseFilter<>();
+    	AABBProducer<CollisionItem<TestCollisionBody, Fixture>> aabbProducer = new CollisionItemAABBProducer<>();
+    	AABBExpansionMethod<CollisionItem<TestCollisionBody, Fixture>> aabbExpansionMethod = new StaticValueAABBExpansionMethod<>(0.2);
     	
-		DynamicAABBTree<CollisionItem<TestCollisionBody, Fixture>> broadphase = new DynamicAABBTree<CollisionItem<TestCollisionBody, Fixture>>(
+		DynamicAABBTree<CollisionItem<TestCollisionBody, Fixture>> broadphase = new DynamicAABBTree<>(
 				broadphaseFilter,
 				aabbProducer,
 				aabbExpansionMethod);
@@ -81,7 +81,7 @@ public class AssortedBroadphaseTest {
 		Assertions.assertEquals(0.0, broadphase.getPerimeterRatio());
 		
 		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
-		broadphase.add(new BroadphaseItem<TestCollisionBody, Fixture>(ct1, ct1.getFixture(0)));
+		broadphase.add(new BroadphaseItem<>(ct1, ct1.getFixture(0)));
 		
 		Assertions.assertTrue(broadphase.isValid());
 		Assertions.assertEquals(0, broadphase.getHeight());
@@ -89,8 +89,8 @@ public class AssortedBroadphaseTest {
 		
 		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct2.addFixture(Geometry.createCircle(0.5));
-		broadphase.add(new BroadphaseItem<TestCollisionBody, Fixture>(ct2, ct2.getFixture(0)));
-		broadphase.add(new BroadphaseItem<TestCollisionBody, Fixture>(ct2, ct2.getFixture(1)));
+		broadphase.add(new BroadphaseItem<>(ct2, ct2.getFixture(0)));
+		broadphase.add(new BroadphaseItem<>(ct2, ct2.getFixture(1)));
 		
 		Assertions.assertTrue(broadphase.isValid());
 		Assertions.assertTrue(broadphase.getHeight() > 0);
@@ -107,10 +107,10 @@ public class AssortedBroadphaseTest {
 		ct6.translate(3.0, 1.0);
 		
 		// add the items to the broadphases
-		broadphase.add(new BroadphaseItem<TestCollisionBody, Fixture>(ct3, ct3.getFixture(0))); 
-		broadphase.add(new BroadphaseItem<TestCollisionBody, Fixture>(ct4, ct4.getFixture(0)));
-		broadphase.add(new BroadphaseItem<TestCollisionBody, Fixture>(ct5, ct5.getFixture(0)));
-		broadphase.add(new BroadphaseItem<TestCollisionBody, Fixture>(ct6, ct6.getFixture(0)));
+		broadphase.add(new BroadphaseItem<>(ct3, ct3.getFixture(0))); 
+		broadphase.add(new BroadphaseItem<>(ct4, ct4.getFixture(0)));
+		broadphase.add(new BroadphaseItem<>(ct5, ct5.getFixture(0)));
+		broadphase.add(new BroadphaseItem<>(ct6, ct6.getFixture(0)));
 		
 		Assertions.assertTrue(broadphase.isValid());
 	}
@@ -120,10 +120,10 @@ public class AssortedBroadphaseTest {
 	 */
 	@Test
 	public void bruteForceSpecial() {
-		BroadphaseFilter<CollisionItem<TestCollisionBody, Fixture>> bf = new CollisionItemBroadphaseFilter<TestCollisionBody, Fixture>();
-    	AABBProducer<CollisionItem<TestCollisionBody, Fixture>> p = new CollisionItemAABBProducer<TestCollisionBody, Fixture>();
+		BroadphaseFilter<CollisionItem<TestCollisionBody, Fixture>> bf = new CollisionItemBroadphaseFilter<>();
+    	AABBProducer<CollisionItem<TestCollisionBody, Fixture>> p = new CollisionItemAABBProducer<>();
     	
-		BruteForceBroadphase<CollisionItem<TestCollisionBody, Fixture>> bp = new BruteForceBroadphase<CollisionItem<TestCollisionBody, Fixture>>(bf, p);
+		BruteForceBroadphase<CollisionItem<TestCollisionBody, Fixture>> bp = new BruteForceBroadphase<>(bf, p);
 		
 		Assertions.assertNotNull(bp);
 		Assertions.assertNotNull(bp.getBroadphaseFilter());
@@ -146,7 +146,7 @@ public class AssortedBroadphaseTest {
 	 */
 	@Test
 	public void helpers() {
-		DynamicAABBTreeLeaf<TestCollisionBody> leaf = new DynamicAABBTreeLeaf<TestCollisionBody>(new TestCollisionBody());
+		DynamicAABBTreeLeaf<TestCollisionBody> leaf = new DynamicAABBTreeLeaf<>(new TestCollisionBody());
 		Assertions.assertTrue(leaf.isLeaf());
 		Assertions.assertNotNull(leaf.toString());
 		

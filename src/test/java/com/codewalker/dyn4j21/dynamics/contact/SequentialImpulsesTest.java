@@ -81,9 +81,9 @@ public class SequentialImpulsesTest {
 		Body b2 = new Body();
 		BodyFixture bf1 = b1.addFixture(Geometry.createSquare(0.5));
 		BodyFixture bf2 = b2.addFixture(Geometry.createSquare(0.5));
-		CollisionPair<CollisionItem<Body, BodyFixture>> cp = new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, bf1), 
-				new BasicCollisionItem<Body, BodyFixture>(b2, bf2));
+		CollisionPair<CollisionItem<Body, BodyFixture>> cp = new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, bf1), 
+				new BasicCollisionItem<>(b2, bf2));
 		
 		final double vy = -BodyFixture.DEFAULT_RESTITUTION_VELOCITY - 0.5;
 		
@@ -95,7 +95,7 @@ public class SequentialImpulsesTest {
 		Settings settings = new Settings();
 		TimeStep step = new TimeStep(settings.getStepFrequency());
 		ContactUpdateHandler handler = new CustomContactUpdateHandler();
-		ContactConstraint<Body> cc = new ContactConstraint<Body>(cp);
+		ContactConstraint<Body> cc = new ContactConstraint<>(cp);
 		
 		NarrowphaseDetector np = new Gjk();
 		Penetration penetration = new Penetration();
@@ -105,8 +105,8 @@ public class SequentialImpulsesTest {
 		Manifold manifold = new Manifold();
 		ms.getManifold(penetration, bf1.getShape(), b1.getTransform(), bf2.getShape(), b2.getTransform(), manifold);
 		
-		SequentialImpulses<Body> si = new SequentialImpulses<Body>();
-		List<ContactConstraint<Body>> ccs = new ArrayList<ContactConstraint<Body>>();
+		SequentialImpulses<Body> si = new SequentialImpulses<>();
+		List<ContactConstraint<Body>> ccs = new ArrayList<>();
 		ccs.add(cc);
 		
 		// the velocity is towards each other and higher than the default velocity threshold
@@ -136,9 +136,9 @@ public class SequentialImpulsesTest {
 		Body b2 = new Body();
 		BodyFixture bf1 = b1.addFixture(Geometry.createSquare(0.5));
 		BodyFixture bf2 = b2.addFixture(Geometry.createSquare(0.5));
-		CollisionPair<CollisionItem<Body, BodyFixture>> cp = new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, bf1), 
-				new BasicCollisionItem<Body, BodyFixture>(b2, bf2));
+		CollisionPair<CollisionItem<Body, BodyFixture>> cp = new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, bf1), 
+				new BasicCollisionItem<>(b2, bf2));
 		
 		b1.setMass(MassType.NORMAL);
 		b2.setMass(MassType.NORMAL);
@@ -150,7 +150,7 @@ public class SequentialImpulsesTest {
 		Settings settings = new Settings();
 		TimeStep step = new TimeStep(settings.getStepFrequency());
 		ContactUpdateHandler handler = new CustomContactUpdateHandler();
-		ContactConstraint<Body> cc = new ContactConstraint<Body>(cp);
+		ContactConstraint<Body> cc = new ContactConstraint<>(cp);
 		
 		NarrowphaseDetector np = new Gjk();
 		Penetration penetration = new Penetration();
@@ -160,8 +160,8 @@ public class SequentialImpulsesTest {
 		Manifold manifold = new Manifold();
 		ms.getManifold(penetration, bf1.getShape(), b1.getTransform(), bf2.getShape(), b2.getTransform(), manifold);
 		
-		SequentialImpulses<Body> si = new SequentialImpulses<Body>();
-		List<ContactConstraint<Body>> ccs = new ArrayList<ContactConstraint<Body>>();
+		SequentialImpulses<Body> si = new SequentialImpulses<>();
+		List<ContactConstraint<Body>> ccs = new ArrayList<>();
 		ccs.add(cc);
 		
 		// contact points are so close that the solving is ill-conditioned so we ignore one of them

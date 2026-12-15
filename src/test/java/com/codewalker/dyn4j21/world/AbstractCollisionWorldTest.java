@@ -91,7 +91,7 @@ public class AbstractCollisionWorldTest {
 
 		@Override
 		protected WorldCollisionData<Body> createCollisionData(CollisionPair<CollisionItem<Body, BodyFixture>> pair) {
-			return new WorldCollisionData<Body>(pair);
+			return new WorldCollisionData<>(pair);
 		}
 
 		@Override
@@ -588,12 +588,12 @@ public class AbstractCollisionWorldTest {
 		CollisionItemBroadphaseDetector<Body, BodyFixture> original = w.getBroadphaseDetector();
 		Assertions.assertNotNull(original);
 		
-		BroadphaseFilter<CollisionItem<Body, BodyFixture>> broadphaseFilter = new CollisionItemBroadphaseFilter<Body, BodyFixture>();
-		AABBProducer<CollisionItem<Body, BodyFixture>> aabbProducer = new CollisionItemAABBProducer<Body, BodyFixture>();
-    	AABBExpansionMethod<CollisionItem<Body, BodyFixture>> aabbExpansionMethod = new StaticValueAABBExpansionMethod<CollisionItem<Body, BodyFixture>>(0.2);
+		BroadphaseFilter<CollisionItem<Body, BodyFixture>> broadphaseFilter = new CollisionItemBroadphaseFilter<>();
+		AABBProducer<CollisionItem<Body, BodyFixture>> aabbProducer = new CollisionItemAABBProducer<>();
+    	AABBExpansionMethod<CollisionItem<Body, BodyFixture>> aabbExpansionMethod = new StaticValueAABBExpansionMethod<>(0.2);
 		CollisionItemBroadphaseDetector<Body, BodyFixture> bd = 
-    			new CollisionItemBroadphaseDetectorAdapter<Body, BodyFixture>(
-    					new Sap<CollisionItem<Body, BodyFixture>>(
+    			new CollisionItemBroadphaseDetectorAdapter<>(
+    					new Sap<>(
     							broadphaseFilter, 
     							aabbProducer, 
     							aabbExpansionMethod)); 
@@ -626,7 +626,7 @@ public class AbstractCollisionWorldTest {
 		BroadphaseCollisionDataFilter<Body, BodyFixture> original = w.getBroadphaseCollisionDataFilter();
 		Assertions.assertNotNull(original);
 		
-		CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture> filter = new CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture>();
+		CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture> filter = new CollisionBodyBroadphaseCollisionDataFilter<>();
 		w.setBroadphaseCollisionDataFilter(filter);
 		
 		Assertions.assertSame(filter, w.getBroadphaseCollisionDataFilter());
@@ -1133,8 +1133,8 @@ public class AbstractCollisionWorldTest {
 	public void listeners() {
 		TestWorld w = new TestWorld();
 		
-		BoundsListener<Body, BodyFixture> bl = new BoundsListenerAdapter<Body, BodyFixture>();
-		CollisionListener<Body, BodyFixture> cl = new CollisionListenerAdapter<Body, BodyFixture>();
+		BoundsListener<Body, BodyFixture> bl = new BoundsListenerAdapter<>();
+		CollisionListener<Body, BodyFixture> cl = new CollisionListenerAdapter<>();
 		
 		w.addBoundsListener(bl);
 		w.addCollisionListener(cl);
@@ -1221,7 +1221,7 @@ public class AbstractCollisionWorldTest {
 	@Test
 	public void detectBroadphaseFilterNotAllowed() {
 		TestWorld w = new TestWorld();
-		w.setBroadphaseCollisionDataFilter(new CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture>() {
+		w.setBroadphaseCollisionDataFilter(new CollisionBodyBroadphaseCollisionDataFilter<>() {
 			@Override
 			public boolean isAllowed(Body body1, BodyFixture fixture1, Body body2, BodyFixture fixture2) {
 				boolean allowed = super.isAllowed(body1, fixture1, body2, fixture2);
@@ -1332,7 +1332,7 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b2);
 		
 		// test filtering in the broadphase listener
-		w.addCollisionListener(new CollisionListenerAdapter<Body, BodyFixture>(){
+		w.addCollisionListener(new CollisionListenerAdapter<>(){
 			@Override
 			public boolean collision(BroadphaseCollisionData<Body, BodyFixture> collision) {
 				return false;
@@ -1351,7 +1351,7 @@ public class AbstractCollisionWorldTest {
 		
 		// test filtering in the narrowphase listener
 		w.removeAllCollisionListeners();
-		w.addCollisionListener(new CollisionListenerAdapter<Body, BodyFixture>(){
+		w.addCollisionListener(new CollisionListenerAdapter<>(){
 			@Override
 			public boolean collision(NarrowphaseCollisionData<Body, BodyFixture> collision) {
 				return false;
@@ -1370,7 +1370,7 @@ public class AbstractCollisionWorldTest {
 		
 		// test filtering in the narrowphase listener
 		w.removeAllCollisionListeners();
-		w.addCollisionListener(new CollisionListenerAdapter<Body, BodyFixture>(){
+		w.addCollisionListener(new CollisionListenerAdapter<>(){
 			@Override
 			public boolean collision(ManifoldCollisionData<Body, BodyFixture> collision) {
 				return false;
@@ -1560,7 +1560,7 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<Body, BodyFixture>(
+		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
 				true,
 				true,
 				null);
@@ -1590,7 +1590,7 @@ public class AbstractCollisionWorldTest {
 		
 		// test filter
 		CategoryFilter cf2 = new CategoryFilter(m3, m3);
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				true,
 				cf2);
@@ -1627,7 +1627,7 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<Body, BodyFixture>(
+		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
 				true,
 				true,
 				null);
@@ -1661,7 +1661,7 @@ public class AbstractCollisionWorldTest {
 		
 		// test filter
 		CategoryFilter cf2 = new CategoryFilter(m3, m3);
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				true,
 				cf2);
@@ -1671,7 +1671,7 @@ public class AbstractCollisionWorldTest {
 		Assertions.assertEquals(0, results.size());
 		
 		// test filter 2
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				true,
 				cf);
@@ -1832,7 +1832,7 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<Body, BodyFixture>(
+		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
 				true,
 				true,
 				null);
@@ -1860,7 +1860,7 @@ public class AbstractCollisionWorldTest {
 		
 		// test filter
 		CategoryFilter cf2 = new CategoryFilter(m3, m3);
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				true,
 				cf2);
@@ -1868,7 +1868,7 @@ public class AbstractCollisionWorldTest {
 		results = w.detect(convex, tx, filter);
 		Assertions.assertEquals(0, results.size());
 
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				true,
 				null);
@@ -1907,7 +1907,7 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<Body, BodyFixture>(
+		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
 				true,
 				true,
 				null);
@@ -1944,7 +1944,7 @@ public class AbstractCollisionWorldTest {
 		
 		// test filter
 		CategoryFilter cf2 = new CategoryFilter(m3, m3);
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				true,
 				cf2);
@@ -1954,7 +1954,7 @@ public class AbstractCollisionWorldTest {
 		Assertions.assertEquals(0, results.size());
 		
 		// test filter 2
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				true,
 				cf);
@@ -2120,7 +2120,7 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<Body, BodyFixture>(
+		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
 				true,
 				true,
 				null);
@@ -2146,7 +2146,7 @@ public class AbstractCollisionWorldTest {
 		
 		// test filter
 		CategoryFilter cf2 = new CategoryFilter(m3, m3);
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				true,
 				cf2);
@@ -2158,7 +2158,7 @@ public class AbstractCollisionWorldTest {
 		RaycastResult<Body, BodyFixture> result = w.raycastClosest(ray, 0, filter);
 		Assertions.assertNull(result);
 
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				true,
 				null);
@@ -2231,7 +2231,7 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<Body, BodyFixture>(
+		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
 				true,
 				true,
 				null);
@@ -2262,7 +2262,7 @@ public class AbstractCollisionWorldTest {
 		
 		// test filter
 		CategoryFilter cf2 = new CategoryFilter(m3, m3);
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				true,
 				cf2);
@@ -2275,7 +2275,7 @@ public class AbstractCollisionWorldTest {
 		Assertions.assertNull(result);
 		
 		// test filter 2
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				true,
 				cf);
@@ -2470,7 +2470,7 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<Body, BodyFixture>(
+		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
 				true,
 				true,
 				null);
@@ -2500,7 +2500,7 @@ public class AbstractCollisionWorldTest {
 		
 		// test filter
 		CategoryFilter cf2 = new CategoryFilter(m3, m3);
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				true,
 				cf2);
@@ -2512,7 +2512,7 @@ public class AbstractCollisionWorldTest {
 		ConvexCastResult<Body, BodyFixture> result = w.convexCastClosest(convex, tx, dp, da, filter);
 		Assertions.assertNull(result);
 
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				true,
 				null);
@@ -2588,7 +2588,7 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		DetectFilter<Body, BodyFixture> filter = new DetectFilter<Body, BodyFixture>(
+		DetectFilter<Body, BodyFixture> filter = new DetectFilter<>(
 				true,
 				true,
 				null);
@@ -2618,7 +2618,7 @@ public class AbstractCollisionWorldTest {
 		
 		// test filter
 		CategoryFilter cf2 = new CategoryFilter(m3, m3);
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				true,
 				cf2);
@@ -2626,7 +2626,7 @@ public class AbstractCollisionWorldTest {
 		result = w.convexCastClosest(convex, tx, dp, da, b1, filter);
 		Assertions.assertNull(result);
 		
-		filter = new DetectFilter<Body, BodyFixture>(
+		filter = new DetectFilter<>(
 				true,
 				true,
 				null);

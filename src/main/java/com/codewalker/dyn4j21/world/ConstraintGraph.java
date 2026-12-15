@@ -95,11 +95,11 @@ public final class ConstraintGraph<T extends PhysicsBody> {
 		int stackSize = Math.max((int)Math.log(initialBodyCount), 8);
 		int totalSize = Math.max(initialBodyCount + initialJointCount + contactConstraintCount, 64);
 		
-		this.graph = new LinkedHashMap<T, ConstraintGraphNode<T>>(initialBodyCount);
-		this.stack = new ArrayDeque<ConstraintGraphNode<T>>(stackSize);
-		this.onIsland = new HashSet<Object>(totalSize);
-		this.staticOnIsland = new HashSet<Object>(totalSize / 2);
-		this.island = new Island<T>(initialBodyCount, initialJointCount);
+		this.graph = new LinkedHashMap<>(initialBodyCount);
+		this.stack = new ArrayDeque<>(stackSize);
+		this.onIsland = new HashSet<>(totalSize);
+		this.staticOnIsland = new HashSet<>(totalSize / 2);
+		this.island = new Island<>(initialBodyCount, initialJointCount);
 	}
 	
 	/**
@@ -110,7 +110,7 @@ public final class ConstraintGraph<T extends PhysicsBody> {
 		ConstraintGraphNode<T> node = this.graph.get(body);
 		
 		if (node == null) {
-			node = new ConstraintGraphNode<T>(body);
+			node = new ConstraintGraphNode<>(body);
 			this.graph.put(body, node);
 		}
 	}
@@ -131,11 +131,11 @@ public final class ConstraintGraph<T extends PhysicsBody> {
 		// for bodies that don't already exist in the world
 		// but it's here just in case
 		if (node1 == null) {
-			node1 = new ConstraintGraphNode<T>(body1);
+			node1 = new ConstraintGraphNode<>(body1);
 			this.graph.put(body1, node1);
 		}
 		if (node2 == null) {
-			node2 = new ConstraintGraphNode<T>(body2);
+			node2 = new ConstraintGraphNode<>(body2);
 			this.graph.put(body2, node2);
 		}
 		
@@ -153,7 +153,7 @@ public final class ConstraintGraph<T extends PhysicsBody> {
 			T body = joint.getBody(i);
 			ConstraintGraphNode<T> node = this.graph.get(body);	
 			if (node == null) {
-				node = new ConstraintGraphNode<T>(body);
+				node = new ConstraintGraphNode<>(body);
 				this.graph.put(body, node);
 			}
 			node.joints.add(joint);
@@ -400,7 +400,7 @@ public final class ConstraintGraph<T extends PhysicsBody> {
 	 * @return List&lt;{@link ContactConstraint}&gt;
 	 */
 	public List<ContactConstraint<T>> getContacts(T body) {
-		List<ContactConstraint<T>> contacts = new ArrayList<ContactConstraint<T>>();
+		List<ContactConstraint<T>> contacts = new ArrayList<>();
 		ConstraintGraphNode<T> node = this.graph.get(body);
 		if (node != null) {
 			return node.contactConstraintsUnmodifiable;
@@ -415,7 +415,7 @@ public final class ConstraintGraph<T extends PhysicsBody> {
 	 * @return List&lt;{@link PhysicsBody}&gt;
 	 */
 	public List<T> getInContactBodies(T body, boolean includeSensedContact) {
-		List<T> bodies = new ArrayList<T>();
+		List<T> bodies = new ArrayList<>();
 		ConstraintGraphNode<T> node = this.graph.get(body);
 		if (node != null) {
 			int size = node.contactConstraints.size();
@@ -524,7 +524,7 @@ public final class ConstraintGraph<T extends PhysicsBody> {
 	 * @return List&lt;{@link Joint}&gt;
 	 */
 	public List<Joint<T>> getJoints(T body) {
-		List<Joint<T>> contacts = new ArrayList<Joint<T>>();
+		List<Joint<T>> contacts = new ArrayList<>();
 		ConstraintGraphNode<T> node = this.graph.get(body);
 		if (node != null) {
 			return node.jointsUnmodifiable;
@@ -538,7 +538,7 @@ public final class ConstraintGraph<T extends PhysicsBody> {
 	 * @return List&lt;{@link PhysicsBody}&gt;
 	 */
 	public List<T> getJoinedBodies(T body) {
-		List<T> bodies = new ArrayList<T>();
+		List<T> bodies = new ArrayList<>();
 		ConstraintGraphNode<T> node = this.graph.get(body);
 		if (node != null) {
 			int size = node.joints.size();

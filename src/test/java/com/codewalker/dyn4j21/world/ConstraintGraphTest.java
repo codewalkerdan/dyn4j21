@@ -67,12 +67,12 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void create() {
-		new ConstraintGraph<Body>();
-		new ConstraintGraph<Body>(10, 5);
-		new ConstraintGraph<Body>(-1, 5);
-		new ConstraintGraph<Body>(0, 5);
-		new ConstraintGraph<Body>(5, -5);
-		new ConstraintGraph<Body>(10, 0);
+		new ConstraintGraph<>();
+		new ConstraintGraph<>(10, 5);
+		new ConstraintGraph<>(-1, 5);
+		new ConstraintGraph<>(0, 5);
+		new ConstraintGraph<>(5, -5);
+		new ConstraintGraph<>(10, 0);
 	}
 	
 	/**
@@ -80,7 +80,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void addBody() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		Body b1 = new Body();
 		
 		g.addBody(b1);
@@ -122,7 +122,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void addContactConstraint() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
@@ -135,9 +135,9 @@ public class ConstraintGraphTest {
 		g.addBody(b1);
 		g.addBody(b2);
 		
-		ContactConstraint<Body> cc = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
+		ContactConstraint<Body> cc = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
 		g.addContactConstraint(cc);
 		
 		Assertions.assertTrue(g.isInContact(b1, b2));
@@ -152,9 +152,9 @@ public class ConstraintGraphTest {
 		Assertions.assertEquals(cc, n2.contactConstraints.get(0));
 		
 		// it's reference equals, so check that
-		cc = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
+		cc = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
 		Assertions.assertFalse(g.containsContactConstraint(cc));
 	}
 	
@@ -163,7 +163,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void addContactConstraintBodiesNotAdded() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
@@ -173,9 +173,9 @@ public class ConstraintGraphTest {
 		Body b2 = new Body();
 		BodyFixture f2 = b2.addFixture(c2);
 		
-		ContactConstraint<Body> cc = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
+		ContactConstraint<Body> cc = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
 		g.addContactConstraint(cc);
 		
 		Assertions.assertTrue(g.isInContact(b1, b2));
@@ -195,7 +195,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void addJoint() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
@@ -203,7 +203,7 @@ public class ConstraintGraphTest {
 		g.addBody(b1);
 		g.addBody(b2);
 		
-		Joint<Body> j = new AngleJoint<Body>(b1, b2);
+		Joint<Body> j = new AngleJoint<>(b1, b2);
 		g.addJoint(j);
 
 		ConstraintGraphNode<Body> n1 = g.getNode(b1);
@@ -220,7 +220,7 @@ public class ConstraintGraphTest {
 		Assertions.assertTrue(g.containsJoint(j));
 		
 		// it's reference equals, so check that
-		j = new AngleJoint<Body>(b1, b2);
+		j = new AngleJoint<>(b1, b2);
 		Assertions.assertFalse(g.containsJoint(j));
 	}
 	
@@ -229,12 +229,12 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void addJointBodiesNotAdded() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
 		
-		Joint<Body> j = new AngleJoint<Body>(b1, b2);
+		Joint<Body> j = new AngleJoint<>(b1, b2);
 		g.addJoint(j);
 
 		ConstraintGraphNode<Body> n1 = g.getNode(b1);
@@ -251,7 +251,7 @@ public class ConstraintGraphTest {
 		Assertions.assertTrue(g.containsJoint(j));
 		
 		// it's reference equals, so check that
-		j = new AngleJoint<Body>(b1, b2);
+		j = new AngleJoint<>(b1, b2);
 		Assertions.assertFalse(g.containsJoint(j));
 	}
 	
@@ -260,7 +260,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void removeAllContactConstraints() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
@@ -273,14 +273,14 @@ public class ConstraintGraphTest {
 		g.addBody(b1);
 		g.addBody(b2);
 		
-		ContactConstraint<Body> cc1 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
+		ContactConstraint<Body> cc1 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
 		g.addContactConstraint(cc1);
 		
-		ContactConstraint<Body> cc2 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
+		ContactConstraint<Body> cc2 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
 		g.addContactConstraint(cc2);
 
 		ConstraintGraphNode<Body> n1 = g.getNode(b1);
@@ -317,7 +317,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void removeAllJoints() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
@@ -325,8 +325,8 @@ public class ConstraintGraphTest {
 		g.addBody(b1);
 		g.addBody(b2);
 		
-		Joint<Body> j1 = new AngleJoint<Body>(b1, b2);
-		Joint<Body> j2 = new AngleJoint<Body>(b1, b2);
+		Joint<Body> j1 = new AngleJoint<>(b1, b2);
+		Joint<Body> j2 = new AngleJoint<>(b1, b2);
 		
 		g.addJoint(j1);
 		g.addJoint(j2);
@@ -365,7 +365,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void removeBody() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
@@ -382,23 +382,23 @@ public class ConstraintGraphTest {
 		g.addBody(b2);
 		g.addBody(b3);
 		
-		Joint<Body> j1 = new AngleJoint<Body>(b1, b2);
-		Joint<Body> j2 = new AngleJoint<Body>(b1, b3);
-		Joint<Body> j3 = new AngleJoint<Body>(b2, b3);
+		Joint<Body> j1 = new AngleJoint<>(b1, b2);
+		Joint<Body> j2 = new AngleJoint<>(b1, b3);
+		Joint<Body> j3 = new AngleJoint<>(b2, b3);
 
 		g.addJoint(j1);
 		g.addJoint(j2);
 		g.addJoint(j3);
 		
-		ContactConstraint<Body> cc1 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
-		ContactConstraint<Body> cc2 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b3, f3)));
-		ContactConstraint<Body> cc3 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2),
-				new BasicCollisionItem<Body, BodyFixture>(b3, f3)));
+		ContactConstraint<Body> cc1 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
+		ContactConstraint<Body> cc2 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b3, f3)));
+		ContactConstraint<Body> cc3 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b2, f2),
+				new BasicCollisionItem<>(b3, f3)));
 		
 		g.addContactConstraint(cc1);
 		g.addContactConstraint(cc2);
@@ -477,7 +477,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void clear() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
@@ -494,23 +494,23 @@ public class ConstraintGraphTest {
 		g.addBody(b2);
 		g.addBody(b3);
 		
-		Joint<Body> j1 = new AngleJoint<Body>(b1, b2);
-		Joint<Body> j2 = new AngleJoint<Body>(b1, b3);
-		Joint<Body> j3 = new AngleJoint<Body>(b2, b3);
+		Joint<Body> j1 = new AngleJoint<>(b1, b2);
+		Joint<Body> j2 = new AngleJoint<>(b1, b3);
+		Joint<Body> j3 = new AngleJoint<>(b2, b3);
 
 		g.addJoint(j1);
 		g.addJoint(j2);
 		g.addJoint(j3);
 		
-		ContactConstraint<Body> cc1 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
-		ContactConstraint<Body> cc2 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b3, f3)));
-		ContactConstraint<Body> cc3 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2),
-				new BasicCollisionItem<Body, BodyFixture>(b3, f3)));
+		ContactConstraint<Body> cc1 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
+		ContactConstraint<Body> cc2 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b3, f3)));
+		ContactConstraint<Body> cc3 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b2, f2),
+				new BasicCollisionItem<>(b3, f3)));
 		
 		g.addContactConstraint(cc1);
 		g.addContactConstraint(cc2);
@@ -554,7 +554,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void removeJoint() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
@@ -562,8 +562,8 @@ public class ConstraintGraphTest {
 		g.addBody(b1);
 		g.addBody(b2);
 		
-		Joint<Body> j1 = new AngleJoint<Body>(b1, b2);
-		Joint<Body> j2 = new AngleJoint<Body>(b1, b2);
+		Joint<Body> j1 = new AngleJoint<>(b1, b2);
+		Joint<Body> j2 = new AngleJoint<>(b1, b2);
 		
 		g.addJoint(j1);
 		g.addJoint(j2);
@@ -594,7 +594,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void removeContactConstraint() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
@@ -607,12 +607,12 @@ public class ConstraintGraphTest {
 		g.addBody(b1);
 		g.addBody(b2);
 		
-		ContactConstraint<Body> cc1 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
-		ContactConstraint<Body> cc2 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
+		ContactConstraint<Body> cc1 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
+		ContactConstraint<Body> cc2 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
 		
 		g.addContactConstraint(cc1);
 		g.addContactConstraint(cc2);
@@ -654,7 +654,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void size() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
@@ -671,23 +671,23 @@ public class ConstraintGraphTest {
 		g.addBody(b2);
 		g.addBody(b3);
 		
-		Joint<Body> j1 = new AngleJoint<Body>(b1, b2);
-		Joint<Body> j2 = new AngleJoint<Body>(b1, b3);
-		Joint<Body> j3 = new AngleJoint<Body>(b2, b3);
+		Joint<Body> j1 = new AngleJoint<>(b1, b2);
+		Joint<Body> j2 = new AngleJoint<>(b1, b3);
+		Joint<Body> j3 = new AngleJoint<>(b2, b3);
 
 		g.addJoint(j1);
 		g.addJoint(j2);
 		g.addJoint(j3);
 		
-		ContactConstraint<Body> cc1 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
-		ContactConstraint<Body> cc2 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b3, f3)));
-		ContactConstraint<Body> cc3 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2),
-				new BasicCollisionItem<Body, BodyFixture>(b3, f3)));
+		ContactConstraint<Body> cc1 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
+		ContactConstraint<Body> cc2 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b3, f3)));
+		ContactConstraint<Body> cc3 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b2, f2),
+				new BasicCollisionItem<>(b3, f3)));
 		
 		g.addContactConstraint(cc1);
 		g.addContactConstraint(cc2);
@@ -717,7 +717,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void isJoined() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
@@ -733,7 +733,7 @@ public class ConstraintGraphTest {
 		// test no connections
 		Assertions.assertFalse(g.isJoined(b1, b2));
 				
-		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
+		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
 		
 		g.addJoint(j);
 		
@@ -752,7 +752,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void isJointCollisionAllowed() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
@@ -760,8 +760,8 @@ public class ConstraintGraphTest {
 		g.addBody(b1);
 		g.addBody(b2);
 		
-		RevoluteJoint<Body> rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
-		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
+		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
 		
 		g.addJoint(rj);
 		g.addJoint(aj);
@@ -791,7 +791,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void getJoinedBodies() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
@@ -803,7 +803,7 @@ public class ConstraintGraphTest {
 		Assertions.assertNotNull(bodies);
 		Assertions.assertTrue(bodies.isEmpty());
 		
-		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
+		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
 		
 		g.addJoint(j);
 		
@@ -818,7 +818,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void getJointsForBody() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
@@ -830,7 +830,7 @@ public class ConstraintGraphTest {
 		Assertions.assertNotNull(joints);
 		Assertions.assertTrue(joints.isEmpty());
 		
-		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
+		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
 		
 		g.addJoint(j);
 		
@@ -849,7 +849,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void getInContactBodies() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
@@ -873,9 +873,9 @@ public class ConstraintGraphTest {
 		Assertions.assertTrue(bodies.isEmpty());
 		
 		Settings settings = new Settings();
-		ContactConstraint<Body> cc = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
+		ContactConstraint<Body> cc = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
 		g.addContactConstraint(cc);
 		
 		bodies = g.getInContactBodies(b1, false);
@@ -914,7 +914,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void getContacts() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
@@ -934,9 +934,9 @@ public class ConstraintGraphTest {
 		Assertions.assertNotNull(contacts);
 		Assertions.assertTrue(contacts.isEmpty());
 		
-		ContactConstraint<Body> cc = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
+		ContactConstraint<Body> cc = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
 		g.addContactConstraint(cc);
 		
 		contacts = g.getContacts(b1);
@@ -953,7 +953,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void isInContact() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
 		Convex c2 = Geometry.createEquilateralTriangle(0.5);
@@ -971,9 +971,9 @@ public class ConstraintGraphTest {
 		
 		Assertions.assertFalse(g.isInContact(b1, b2));
 		
-		ContactConstraint<Body> cc = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
+		ContactConstraint<Body> cc = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
 		g.addContactConstraint(cc);
 		
 		Assertions.assertTrue(g.isInContact(b1, b2));
@@ -986,7 +986,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void getJoinedBodiesMulti() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
@@ -994,8 +994,8 @@ public class ConstraintGraphTest {
 		g.addBody(b1);
 		g.addBody(b2);
 		
-		Joint<Body> j1 = new AngleJoint<Body>(b1, b2);
-		Joint<Body> j2 = new AngleJoint<Body>(b1, b2);
+		Joint<Body> j1 = new AngleJoint<>(b1, b2);
+		Joint<Body> j2 = new AngleJoint<>(b1, b2);
 		
 		g.addJoint(j1);
 		g.addJoint(j2);
@@ -1011,7 +1011,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void getInContactBodiesMulti() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
@@ -1029,12 +1029,12 @@ public class ConstraintGraphTest {
 		g.addBody(b1);
 		g.addBody(b2);
 		
-		ContactConstraint<Body> cc1 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
-		ContactConstraint<Body> cc2 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f3)));
+		ContactConstraint<Body> cc1 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
+		ContactConstraint<Body> cc2 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f3)));
 		g.addContactConstraint(cc1);
 		g.addContactConstraint(cc2);
 		
@@ -1059,7 +1059,7 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void multiCollision() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Body b1 = new TestBody();
 		Body b2 = new TestBody();
@@ -1087,24 +1087,24 @@ public class ConstraintGraphTest {
 		g.addBody(b3);
 		g.addBody(b4);
 		
-		ContactConstraint<Body> cc1 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
-		ContactConstraint<Body> cc2 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b2, f3)));
-		ContactConstraint<Body> cc3 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
-				new BasicCollisionItem<Body, BodyFixture>(b3, f4)));
-		ContactConstraint<Body> cc4 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b3, f4),
-				new BasicCollisionItem<Body, BodyFixture>(b4, f5)));
-		ContactConstraint<Body> cc5 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2),
-				new BasicCollisionItem<Body, BodyFixture>(b3, f4)));
-		ContactConstraint<Body> cc6 = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(b2, f2),
-				new BasicCollisionItem<Body, BodyFixture>(b4, f5)));
+		ContactConstraint<Body> cc1 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f2)));
+		ContactConstraint<Body> cc2 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b2, f3)));
+		ContactConstraint<Body> cc3 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b1, f1),
+				new BasicCollisionItem<>(b3, f4)));
+		ContactConstraint<Body> cc4 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b3, f4),
+				new BasicCollisionItem<>(b4, f5)));
+		ContactConstraint<Body> cc5 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b2, f2),
+				new BasicCollisionItem<>(b3, f4)));
+		ContactConstraint<Body> cc6 = new ContactConstraint<>(new BasicCollisionPair<>(
+				new BasicCollisionItem<>(b2, f2),
+				new BasicCollisionItem<>(b4, f5)));
 		
 		g.addContactConstraint(cc1);
 		g.addContactConstraint(cc2);
@@ -1116,7 +1116,7 @@ public class ConstraintGraphTest {
 		Settings settings = new Settings();
 		TimeStep step = new TimeStep(settings.getStepFrequency());
 		Vector2 gravity = new Vector2();
-		ContactConstraintSolver<Body> solver = new SequentialImpulses<Body>();
+		ContactConstraintSolver<Body> solver = new SequentialImpulses<>();
 		
 		g.solve(solver, gravity, step, settings);
 	}
@@ -1128,12 +1128,12 @@ public class ConstraintGraphTest {
 	 */
 	@Test
 	public void testRemoveBodyWithUnaryJoint() {
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		Body b1 = new Body();
 		g.addBody(b1);
 		
-		Joint<Body> j1 = new PinJoint<Body>(b1, b1.getWorldCenter());
+		Joint<Body> j1 = new PinJoint<>(b1, b1.getWorldCenter());
 		g.addJoint(j1);
 		
 		Assertions.assertTrue(g.containsBody(b1));
@@ -1178,9 +1178,9 @@ public class ConstraintGraphTest {
 		Body b3 = new Body();
 		Body b4 = new Body();
 		
-		Joint<Body> j = new QuadrupleBodyJoint<Body>(b1, b2, b3, b4);
+		Joint<Body> j = new QuadrupleBodyJoint<>(b1, b2, b3, b4);
 		
-		ConstraintGraph<Body> g = new ConstraintGraph<Body>();
+		ConstraintGraph<Body> g = new ConstraintGraph<>();
 		
 		g.addBody(b1);
 		g.addBody(b2);

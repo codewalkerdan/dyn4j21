@@ -47,7 +47,7 @@ public class AngleJointSimulationTest {
 	 */
 	@Test
 	public void simpleLinkage() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -72,7 +72,7 @@ public class AngleJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		AngleJoint<Body> aj = new AngleJoint<Body>(g, b);
+		AngleJoint<Body> aj = new AngleJoint<>(g, b);
 		w.addJoint(aj);
 		
 		w.step(1);
@@ -110,7 +110,7 @@ public class AngleJointSimulationTest {
 	 */
 	@Test
 	public void withLimitsHitUpper() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -135,7 +135,7 @@ public class AngleJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		AngleJoint<Body> aj = new AngleJoint<Body>(g, b);
+		AngleJoint<Body> aj = new AngleJoint<>(g, b);
 		aj.setLimitsEnabled(Math.toRadians(-30.0), Math.toRadians(30.0));
 		w.addJoint(aj);
 		
@@ -158,7 +158,7 @@ public class AngleJointSimulationTest {
 	 */
 	@Test
 	public void withLimitsHitLower() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -183,7 +183,7 @@ public class AngleJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		AngleJoint<Body> aj = new AngleJoint<Body>(g, b);
+		AngleJoint<Body> aj = new AngleJoint<>(g, b);
 		aj.setLimitsEnabled(Math.toRadians(-30.0), Math.toRadians(30.0));
 		w.addJoint(aj);
 		

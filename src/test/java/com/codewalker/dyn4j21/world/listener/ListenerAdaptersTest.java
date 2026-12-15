@@ -61,7 +61,7 @@ public class ListenerAdaptersTest {
 	public void boundsListenerAdapter() {
 		// test that nothing happens, even with null
 		// there's nothing to assert except for successful operation
-		BoundsListenerAdapter<Body, BodyFixture> bla = new BoundsListenerAdapter<Body, BodyFixture>();
+		BoundsListenerAdapter<Body, BodyFixture> bla = new BoundsListenerAdapter<>();
 		bla.outside(null);
 		bla.outside(new Body());
 	}
@@ -72,11 +72,11 @@ public class ListenerAdaptersTest {
 	@Test
 	public void collisionListenerAdapter() {
 		// test that nothing happens, even with null
-		CollisionListenerAdapter<Body, BodyFixture> cla = new CollisionListenerAdapter<Body, BodyFixture>();
-		WorldCollisionData<Body> data = new WorldCollisionData<Body>(
-				new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-						new BasicCollisionItem<Body, BodyFixture>(null, null), 
-						new BasicCollisionItem<Body, BodyFixture>(null, null)));
+		CollisionListenerAdapter<Body, BodyFixture> cla = new CollisionListenerAdapter<>();
+		WorldCollisionData<Body> data = new WorldCollisionData<>(
+				new BasicCollisionPair<>(
+						new BasicCollisionItem<>(null, null), 
+						new BasicCollisionItem<>(null, null)));
 		
 		Assertions.assertTrue(cla.collision((BroadphaseCollisionData<Body, BodyFixture>)null));
 		Assertions.assertTrue(cla.collision((BroadphaseCollisionData<Body, BodyFixture>)data));
@@ -94,11 +94,11 @@ public class ListenerAdaptersTest {
 	@Test
 	public void contactListenerAdapter() {
 		// test that nothing happens, even with null
-		ContactListenerAdapter<Body> cla = new ContactListenerAdapter<Body>();
-		WorldCollisionData<Body> data = new WorldCollisionData<Body>(
-				new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-						new BasicCollisionItem<Body, BodyFixture>(null, null), 
-						new BasicCollisionItem<Body, BodyFixture>(null, null)));
+		ContactListenerAdapter<Body> cla = new ContactListenerAdapter<>();
+		WorldCollisionData<Body> data = new WorldCollisionData<>(
+				new BasicCollisionPair<>(
+						new BasicCollisionItem<>(null, null), 
+						new BasicCollisionItem<>(null, null)));
 		SolvedContact c = new SolvedContact() {
 			@Override
 			public Vector2 getPoint() { return null; }
@@ -146,9 +146,9 @@ public class ListenerAdaptersTest {
 	@Test
 	public void destructionListenerAdapter() {
 		// test that nothing happens, even with null
-		DestructionListenerAdapter<Body> dla = new DestructionListenerAdapter<Body>();
-		ContactConstraint<Body> cc = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(null, null));
-		Joint<Body> j = new AngleJoint<Body>(new Body(), new Body());
+		DestructionListenerAdapter<Body> dla = new DestructionListenerAdapter<>();
+		ContactConstraint<Body> cc = new ContactConstraint<>(new BasicCollisionPair<>(null, null));
+		Joint<Body> j = new AngleJoint<>(new Body(), new Body());
 		
 		// nothing to assert since they are no-ops with no effect any where
 		dla.destroyed((Body)null);
@@ -167,9 +167,9 @@ public class ListenerAdaptersTest {
 	@Test
 	public void stepListenerAdapter() {
 		// test that nothing happens, even with null
-		StepListenerAdapter<Body> sla = new StepListenerAdapter<Body>();
+		StepListenerAdapter<Body> sla = new StepListenerAdapter<>();
 		TimeStep ts = new TimeStep(0.3);
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		
 		// nothing to assert since they are no-ops with no effect any where
 		sla.begin(null, w);
@@ -199,7 +199,7 @@ public class ListenerAdaptersTest {
 	@Test
 	public void timeOfImpactListenerAdapter() {
 		// test that nothing happens, even with null
-		TimeOfImpactListenerAdapter<Body> sla = new TimeOfImpactListenerAdapter<Body>();
+		TimeOfImpactListenerAdapter<Body> sla = new TimeOfImpactListenerAdapter<>();
 		Body b = new Body();
 		BodyFixture f = new BodyFixture(Geometry.createCircle(0.5));
 		

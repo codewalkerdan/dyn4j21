@@ -43,7 +43,7 @@ public class BasicCollisionPairCollisionBodyTest {
 		TestCollisionBody body1 = new TestCollisionBody();
 		TestCollisionBody body2 = new TestCollisionBody();
 		
-		BasicCollisionPair<TestCollisionBody> pair = new BasicCollisionPair<TestCollisionBody>(body1, body2);
+		BasicCollisionPair<TestCollisionBody> pair = new BasicCollisionPair<>(body1, body2);
 		
 		Assertions.assertEquals(body1, pair.getFirst());
 		Assertions.assertEquals(body2, pair.getSecond());
@@ -59,9 +59,9 @@ public class BasicCollisionPairCollisionBodyTest {
 		TestCollisionBody body1 = new TestCollisionBody();
 		TestCollisionBody body2 = new TestCollisionBody();
 		
-		BasicCollisionPair<TestCollisionBody> pair1 = new BasicCollisionPair<TestCollisionBody>(body1, body2);
-		BasicCollisionPair<TestCollisionBody> pair2 = new BasicCollisionPair<TestCollisionBody>(body2, body1);
-		BasicCollisionPair<TestCollisionBody> pair3 = new BasicCollisionPair<TestCollisionBody>(body1, body1);
+		BasicCollisionPair<TestCollisionBody> pair1 = new BasicCollisionPair<>(body1, body2);
+		BasicCollisionPair<TestCollisionBody> pair2 = new BasicCollisionPair<>(body2, body1);
+		BasicCollisionPair<TestCollisionBody> pair3 = new BasicCollisionPair<>(body1, body1);
 		
 		Assertions.assertEquals(pair1.hashCode(), pair2.hashCode());
 		Assertions.assertTrue(pair1.equals(pair1));
@@ -78,7 +78,7 @@ public class BasicCollisionPairCollisionBodyTest {
 		TestCollisionBody body1 = new TestCollisionBody();
 		TestCollisionBody body2 = new TestCollisionBody();
 		
-		BasicCollisionPair<TestCollisionBody> pair = new BasicCollisionPair<TestCollisionBody>(body1, body2);
+		BasicCollisionPair<TestCollisionBody> pair = new BasicCollisionPair<>(body1, body2);
 		
 		BasicCollisionPair<TestCollisionBody> copy = pair.copy();
 		

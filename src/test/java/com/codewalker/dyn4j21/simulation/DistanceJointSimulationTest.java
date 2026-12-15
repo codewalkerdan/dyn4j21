@@ -47,7 +47,7 @@ public class DistanceJointSimulationTest {
 	 */
 	@Test
 	public void fixedDistance() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -70,7 +70,7 @@ public class DistanceJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		DistanceJoint<Body> dj = new DistanceJoint<Body>(g, b, g.getWorldCenter(), b.getWorldCenter());
+		DistanceJoint<Body> dj = new DistanceJoint<>(g, b, g.getWorldCenter(), b.getWorldCenter());
 		
 		dj.setRestDistance(10.0);
 		w.addJoint(dj);
@@ -106,7 +106,7 @@ public class DistanceJointSimulationTest {
 	 */
 	@Test
 	public void limits() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -129,7 +129,7 @@ public class DistanceJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		DistanceJoint<Body> dj = new DistanceJoint<Body>(g, b, g.getWorldCenter(), b.getWorldCenter());
+		DistanceJoint<Body> dj = new DistanceJoint<>(g, b, g.getWorldCenter(), b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setRestDistance(10.0);
@@ -189,7 +189,7 @@ public class DistanceJointSimulationTest {
 	 */
 	@Test
 	public void upperLimitWithSpring() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -212,7 +212,7 @@ public class DistanceJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		DistanceJoint<Body> dj = new DistanceJoint<Body>(g, b, g.getWorldCenter(), b.getWorldCenter());
+		DistanceJoint<Body> dj = new DistanceJoint<>(g, b, g.getWorldCenter(), b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setRestDistance(10.0);
@@ -241,7 +241,7 @@ public class DistanceJointSimulationTest {
 	 */
 	@Test
 	public void lowerLimitWithSpring() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -264,7 +264,7 @@ public class DistanceJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		DistanceJoint<Body> dj = new DistanceJoint<Body>(g, b, g.getWorldCenter(), b.getWorldCenter());
+		DistanceJoint<Body> dj = new DistanceJoint<>(g, b, g.getWorldCenter(), b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setRestDistance(1.0);
@@ -293,7 +293,7 @@ public class DistanceJointSimulationTest {
 	 */
 	@Test
 	public void limitsWithSpring() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -316,7 +316,7 @@ public class DistanceJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		DistanceJoint<Body> dj = new DistanceJoint<Body>(g, b, g.getWorldCenter(), b.getWorldCenter());
+		DistanceJoint<Body> dj = new DistanceJoint<>(g, b, g.getWorldCenter(), b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setRestDistance(3.0);
@@ -345,7 +345,7 @@ public class DistanceJointSimulationTest {
 	 */
 	@Test
 	public void springOnly() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -368,7 +368,7 @@ public class DistanceJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		DistanceJoint<Body> dj = new DistanceJoint<Body>(g, b, g.getWorldCenter(), b.getWorldCenter());
+		DistanceJoint<Body> dj = new DistanceJoint<>(g, b, g.getWorldCenter(), b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setRestDistance(3.0);
@@ -404,7 +404,7 @@ public class DistanceJointSimulationTest {
 	 */
 	@Test
 	public void springWithMaxForce() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -427,7 +427,7 @@ public class DistanceJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		DistanceJoint<Body> dj = new DistanceJoint<Body>(g, b, g.getWorldCenter(), b.getWorldCenter());
+		DistanceJoint<Body> dj = new DistanceJoint<>(g, b, g.getWorldCenter(), b.getWorldCenter());
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setRestDistance(3.0);

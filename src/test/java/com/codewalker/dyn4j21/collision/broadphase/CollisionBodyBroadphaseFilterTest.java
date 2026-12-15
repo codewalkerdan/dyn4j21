@@ -42,7 +42,7 @@ public class CollisionBodyBroadphaseFilterTest {
 	 */
 	@Test
 	public void isAllowed() {
-		CollisionBodyBroadphaseFilter<TestCollisionBody> filter = new CollisionBodyBroadphaseFilter<TestCollisionBody>();
+		CollisionBodyBroadphaseFilter<TestCollisionBody> filter = new CollisionBodyBroadphaseFilter<>();
 		
 		Assertions.assertFalse(filter.isAllowed(null, null));
 		Assertions.assertTrue(filter.isAllowed(null, new TestCollisionBody()));

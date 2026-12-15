@@ -84,7 +84,7 @@ public class VertexClusterReduction extends AbstractSimplifier implements Simpli
 		// check for 0 vertices
 		if (size == 0) return vertices;
 
-		List<Vector2> reduced = new ArrayList<Vector2>();
+		List<Vector2> reduced = new ArrayList<>();
 		List<SimplePolygonVertex> all = this.buildVertexList(vertices);
 		
 		// check the size again
@@ -142,7 +142,7 @@ public class VertexClusterReduction extends AbstractSimplifier implements Simpli
 	 */
 	protected final List<SimplePolygonVertex> buildVertexList(List<Vector2> polygon) {
 		int size = polygon.size();
-		List<SimplePolygonVertex> list = new ArrayList<SimplePolygonVertex>();
+		List<SimplePolygonVertex> list = new ArrayList<>();
 		
 		int n = 0;
 		SimplePolygonVertex first = null;

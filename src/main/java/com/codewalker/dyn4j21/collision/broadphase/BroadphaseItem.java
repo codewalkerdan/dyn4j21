@@ -112,6 +112,6 @@ final class BroadphaseItem<T extends CollisionBody<E>, E extends Fixture> extend
 	 */
 	@Override
 	public BroadphaseItem<T, E> copy() {
-		return new BroadphaseItem<T, E>(this);
+		return new BroadphaseItem<>(this);
 	}
 }

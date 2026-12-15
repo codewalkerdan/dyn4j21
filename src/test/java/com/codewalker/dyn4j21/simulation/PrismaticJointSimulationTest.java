@@ -47,7 +47,7 @@ public class PrismaticJointSimulationTest {
 	 */
 	@Test
 	public void noLimitsNoMotor() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		
 		// take friction and damping out of the picture
 		
@@ -68,7 +68,7 @@ public class PrismaticJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		PrismaticJoint<Body> dj = new PrismaticJoint<Body>(g, b, b.getWorldCenter(), new Vector2(1.0, 0.0));
+		PrismaticJoint<Body> dj = new PrismaticJoint<>(g, b, b.getWorldCenter(), new Vector2(1.0, 0.0));
 		w.addJoint(dj);
 
 		w.step(4);
@@ -117,7 +117,7 @@ public class PrismaticJointSimulationTest {
 	 */
 	@Test
 	public void limits() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -141,7 +141,7 @@ public class PrismaticJointSimulationTest {
 		w.addBody(b);
 		
 		Vector2 p = b.getWorldCenter();
-		PrismaticJoint<Body> dj = new PrismaticJoint<Body>(g, b, p, new Vector2(1.0, 0.0));
+		PrismaticJoint<Body> dj = new PrismaticJoint<>(g, b, p, new Vector2(1.0, 0.0));
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setLimitsEnabled(-1.0, 5.0);
@@ -183,7 +183,7 @@ public class PrismaticJointSimulationTest {
 	 */
 	@Test
 	public void motorWithAndWithoutLimits() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -207,7 +207,7 @@ public class PrismaticJointSimulationTest {
 		w.addBody(b);
 		
 		Vector2 p = b.getWorldCenter();
-		PrismaticJoint<Body> dj = new PrismaticJoint<Body>(g, b, p, new Vector2(1.0, 0.0));
+		PrismaticJoint<Body> dj = new PrismaticJoint<>(g, b, p, new Vector2(1.0, 0.0));
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setMaximumMotorForce(1000);
@@ -292,7 +292,7 @@ public class PrismaticJointSimulationTest {
 	 */
 	@Test
 	public void springOnly() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
 		
@@ -316,7 +316,7 @@ public class PrismaticJointSimulationTest {
 		w.addBody(b);
 		
 		Vector2 p = b.getWorldCenter();
-		PrismaticJoint<Body> dj = new PrismaticJoint<Body>(g, b, p, new Vector2(1.0, 0.0));
+		PrismaticJoint<Body> dj = new PrismaticJoint<>(g, b, p, new Vector2(1.0, 0.0));
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		dj.setSpringEnabled(true);

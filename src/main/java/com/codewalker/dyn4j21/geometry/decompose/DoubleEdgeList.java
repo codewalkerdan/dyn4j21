@@ -71,9 +71,9 @@ final class DoubleEdgeList {
 	 * @param points the points of the simple polygon
 	 */
 	public DoubleEdgeList(Vector2[] points) {
-		this.vertices = new ArrayList<DoubleEdgeListVertex>();
-		this.edges = new ArrayList<DoubleEdgeListHalfEdge>();
-		this.faces = new ArrayList<DoubleEdgeListFace>();
+		this.vertices = new ArrayList<>();
+		this.edges = new ArrayList<>();
+		this.faces = new ArrayList<>();
 		this.initialize(points);
 	}
 	
@@ -365,7 +365,7 @@ final class DoubleEdgeList {
 	 * @return List&lt;{@link Convex}&gt;
 	 */
 	public List<Convex> getConvexDecomposition() {
-		List<Convex> convexes = new ArrayList<Convex>();
+		List<Convex> convexes = new ArrayList<>();
 		
 		// get the number of faces
 		int fSize = this.faces.size();
@@ -410,7 +410,7 @@ final class DoubleEdgeList {
 	 * @since 3.1.9
 	 */
 	public List<Triangle> getTriangulation() {
-		List<Triangle> triangles = new ArrayList<Triangle>();
+		List<Triangle> triangles = new ArrayList<>();
 		
 		// get the number of faces
 		int fSize = this.faces.size();
@@ -467,7 +467,7 @@ final class DoubleEdgeList {
 	 */
 	final void triangulateYMonotonePolygon(MonotonePolygon<DoubleEdgeListVertex> monotonePolygon) {
 		// create a stack to support triangulation
-		List<MonotoneVertex<DoubleEdgeListVertex>> stack = new ArrayList<MonotoneVertex<DoubleEdgeListVertex>>();
+		List<MonotoneVertex<DoubleEdgeListVertex>> stack = new ArrayList<>();
 		
 		// get the sorted monotone vertices
 		List<MonotoneVertex<DoubleEdgeListVertex>> vertices = monotonePolygon.vertices;
@@ -572,7 +572,7 @@ final class DoubleEdgeList {
 		int fSize = this.faces.size();
 		
 		// create a list to store the y-monotone polygons
-		List<MonotonePolygon<DoubleEdgeListVertex>> yMonotonePolygons = new ArrayList<MonotonePolygon<DoubleEdgeListVertex>>(fSize);
+		List<MonotonePolygon<DoubleEdgeListVertex>> yMonotonePolygons = new ArrayList<>(fSize);
 		
 		// create a y-monotone polygon for each face
 		for (int i = 0; i < fSize; i++) {
@@ -592,7 +592,7 @@ final class DoubleEdgeList {
 			DoubleEdgeListHalfEdge left = face.edge;
 			
 			// create the first vertex
-			MonotoneVertex<DoubleEdgeListVertex> root = new MonotoneVertex<DoubleEdgeListVertex>(left.origin);
+			MonotoneVertex<DoubleEdgeListVertex> root = new MonotoneVertex<>(left.origin);
 			
 			// move to the next origin
 			left = left.next;
@@ -603,7 +603,7 @@ final class DoubleEdgeList {
 			MonotoneVertex<DoubleEdgeListVertex> max  = root;
 			while (left != face.edge) {
 				// create a new vertex
-				curr = new MonotoneVertex<DoubleEdgeListVertex>(left.origin);
+				curr = new MonotoneVertex<>(left.origin);
 				curr.previous = prev;
 				
 				// set the previous vertex's next pointer to the new one
@@ -637,7 +637,7 @@ final class DoubleEdgeList {
 			curr.next = root;
 			
 			// create a sorted array of Vertices
-			List<MonotoneVertex<DoubleEdgeListVertex>> sorted = new ArrayList<MonotoneVertex<DoubleEdgeListVertex>>(size);
+			List<MonotoneVertex<DoubleEdgeListVertex>> sorted = new ArrayList<>(size);
 			
 			// the first point is the vertex with maximum y
 			sorted.add(max);
@@ -676,7 +676,7 @@ final class DoubleEdgeList {
 			sorted.get(size - 1).chainType = MonotoneChainType.RIGHT;
 			
 			// add a new y-monotone polygon to the list
-			yMonotonePolygons.add(new MonotonePolygon<DoubleEdgeListVertex>(MonotonePolygonType.Y, sorted));
+			yMonotonePolygons.add(new MonotonePolygon<>(MonotonePolygonType.Y, sorted));
 		}
 		
 		return yMonotonePolygons;

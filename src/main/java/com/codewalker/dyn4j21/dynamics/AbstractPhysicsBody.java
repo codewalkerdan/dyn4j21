@@ -128,8 +128,8 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 		this.torque = 0.0;
 		// its common to apply a force or two to a body during a timestep
 		// so 5 is a good trade off
-		this.forces = new ArrayList<Force>(5);
-		this.torques = new ArrayList<Torque>(5);
+		this.forces = new ArrayList<>(5);
+		this.torques = new ArrayList<>(5);
 		// initialize the state
 		this.atRestDetectionEnabled = true;
 		this.atRest = false;
@@ -163,8 +163,8 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 		this.angularDamping = body.angularDamping;
 		this.gravityScale = body.gravityScale;
 		
-		this.forces = new ArrayList<Force>(5);
-		this.torques = new ArrayList<Torque>(5);
+		this.forces = new ArrayList<>(5);
+		this.torques = new ArrayList<>(5);
 		for (Force force : body.forces) {
 			this.forces.add(force.copy());
 		}
@@ -361,7 +361,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 			this.mass = this.fixtures.get(0).createMass();
 		} else {
 			// create a list of mass objects
-			List<Mass> masses = new ArrayList<Mass>(size);
+			List<Mass> masses = new ArrayList<>(size);
 			// create a mass object for each shape
 			for (int i = 0; i < size; i++) {
 				// only include fixtures with density greater than zero

@@ -47,7 +47,7 @@ public class WeldJointSimulationTest {
 	 */
 	@Test
 	public void standard() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		
 		// take friction and damping out of the picture
 		
@@ -68,7 +68,7 @@ public class WeldJointSimulationTest {
 		b.setAngularDamping(0.0);
 		w.addBody(b);
 		
-		WeldJoint<Body> wj = new WeldJoint<Body>(g, b, b.getWorldCenter());
+		WeldJoint<Body> wj = new WeldJoint<>(g, b, b.getWorldCenter());
 		w.addJoint(wj);
 
 		double invdt = w.getTimeStep().getInverseDeltaTime();
@@ -123,7 +123,7 @@ public class WeldJointSimulationTest {
 	 */
 	@Test
 	public void softConstraint() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		
 		// take friction and damping out of the picture
@@ -146,7 +146,7 @@ public class WeldJointSimulationTest {
 		w.addBody(b);
 		
 		Vector2 p = b.getWorldCenter().sum(-0.5, 0.0);
-		WeldJoint<Body> wj = new WeldJoint<Body>(g, b, p);
+		WeldJoint<Body> wj = new WeldJoint<>(g, b, p);
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		wj.setSpringEnabled(true);
@@ -197,7 +197,7 @@ public class WeldJointSimulationTest {
 	 */
 	@Test
 	public void softConstraintWithLimitsLower() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		
 		// take friction and damping out of the picture
@@ -220,7 +220,7 @@ public class WeldJointSimulationTest {
 		w.addBody(b);
 		
 		Vector2 p = b.getWorldCenter().sum(-0.5, 0.0);
-		WeldJoint<Body> wj = new WeldJoint<Body>(g, b, p);
+		WeldJoint<Body> wj = new WeldJoint<>(g, b, p);
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		wj.setSpringEnabled(true);
@@ -256,7 +256,7 @@ public class WeldJointSimulationTest {
 	 */
 	@Test
 	public void softConstraintWithLimitsUpper() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		// take gravity out the picture
 		
 		// take friction and damping out of the picture
@@ -279,7 +279,7 @@ public class WeldJointSimulationTest {
 		w.addBody(b);
 		
 		Vector2 p = b.getWorldCenter().sum(0.5, 0.0);
-		WeldJoint<Body> wj = new WeldJoint<Body>(g, b, p);
+		WeldJoint<Body> wj = new WeldJoint<>(g, b, p);
 		
 		// NOTE: that I've set the rest distance to more than the limits
 		wj.setSpringEnabled(true);

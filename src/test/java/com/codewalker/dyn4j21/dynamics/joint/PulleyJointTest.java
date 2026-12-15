@@ -47,7 +47,7 @@ public class PulleyJointTest extends BaseJointTest {
 		Vector2 a1 = new Vector2(-1.0, 0.0);
 		Vector2 a2 = new Vector2(1.0, 0.0);
 		
-		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, pa1, pa2, a1, a2);
+		PulleyJoint<Body> pj = new PulleyJoint<>(b1, b2, pa1, pa2, a1, a2);
 		
 		Assertions.assertEquals(pa1, pj.getPulleyAnchor1());
 		Assertions.assertEquals(pa2, pj.getPulleyAnchor2());
@@ -83,7 +83,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createWithNullBody1() {
-		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<Body>(null, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2()));
+		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<>(null, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2()));
 	}
 
 	/**
@@ -91,7 +91,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createWithNullBody2() {
-		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<Body>(b1, null, new Vector2(), new Vector2(), new Vector2(), new Vector2()));
+		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<>(b1, null, new Vector2(), new Vector2(), new Vector2(), new Vector2()));
 	}
 	
 	/**
@@ -99,7 +99,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createWithNullAnchor1() {
-		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<Body>(b1, b2, null, new Vector2(), new Vector2(), new Vector2()));
+		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<>(b1, b2, null, new Vector2(), new Vector2(), new Vector2()));
 	}
 	
 	/**
@@ -107,7 +107,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createWithNullAnchor2() {
-		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<Body>(b1, b2, new Vector2(), null, new Vector2(), new Vector2()));
+		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<>(b1, b2, new Vector2(), null, new Vector2(), new Vector2()));
 	}
 	
 	/**
@@ -115,7 +115,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createWithNullAnchor3() {
-		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), null, new Vector2()));
+		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<>(b1, b2, new Vector2(), new Vector2(), null, new Vector2()));
 	}
 	
 	/**
@@ -123,7 +123,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createWithNullAnchor4() {
-		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), null));
+		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<>(b1, b2, new Vector2(), new Vector2(), new Vector2(), null));
 	}
 	
 	/**
@@ -131,7 +131,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createWithSameBody() {
-		Assertions.assertThrows(IllegalArgumentException.class, () -> new PulleyJoint<Body>(b1, b1, new Vector2(), new Vector2(), new Vector2(), new Vector2()));
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new PulleyJoint<>(b1, b1, new Vector2(), new Vector2(), new Vector2(), new Vector2()));
 	}
 	
 	/**
@@ -139,7 +139,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setRatio() {
-		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
+		PulleyJoint<Body> pj = new PulleyJoint<>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		pj.setRatio(2.0);
 		Assertions.assertEquals(2.0, pj.getRatio());
@@ -150,7 +150,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setRatioNegative() {
-		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
+		PulleyJoint<Body> pj = new PulleyJoint<>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setRatio(-1.0));
 	}
@@ -160,7 +160,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setRatioZero() {
-		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
+		PulleyJoint<Body> pj = new PulleyJoint<>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setRatio(0.0));
 	}
@@ -170,7 +170,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setRatioSleep() {
-		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
+		PulleyJoint<Body> pj = new PulleyJoint<>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		double ratio = pj.getRatio();
 		Assertions.assertEquals(1.0, ratio);
@@ -196,7 +196,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setSlackEnabled() {
-		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
+		PulleyJoint<Body> pj = new PulleyJoint<>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		Assertions.assertFalse(pj.isSlackEnabled());
 		
@@ -212,7 +212,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLength() {
-		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
+		PulleyJoint<Body> pj = new PulleyJoint<>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		pj.setLength(2.0);
 		Assertions.assertEquals(2.0, pj.getLength());
@@ -223,7 +223,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLengthNegative() {
-		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
+		PulleyJoint<Body> pj = new PulleyJoint<>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setLength(-1.0));
 	}
@@ -233,7 +233,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLengthSleep() {
-		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
+		PulleyJoint<Body> pj = new PulleyJoint<>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		double length = pj.getLength();
 		Assertions.assertEquals(0.0, length);
@@ -260,7 +260,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void shiftCoordinates() {
-		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(1.0, 0.0), new Vector2(-1.0, 1.0), new Vector2(), new Vector2());
+		PulleyJoint<Body> pj = new PulleyJoint<>(b1, b2, new Vector2(1.0, 0.0), new Vector2(-1.0, 1.0), new Vector2(), new Vector2());
 		
 		pj.shift(new Vector2(-1.0, 2.0));
 		
@@ -275,7 +275,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void copy() {
-		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(1.0, 0.0), new Vector2(-1.0, 0.0), new Vector2(1.0, -1.0), new Vector2(-1.0, -1.0));
+		PulleyJoint<Body> pj = new PulleyJoint<>(b1, b2, new Vector2(1.0, 0.0), new Vector2(-1.0, 0.0), new Vector2(1.0, -1.0), new Vector2(-1.0, -1.0));
 		pj.setCollisionAllowed(true);
 		pj.setLength(5);
 		pj.setRatio(0.4);
@@ -367,7 +367,7 @@ public class PulleyJointTest extends BaseJointTest {
 		TestBody b1 = new TestBody();
 		TestBody b2 = new TestBody();
 		
-		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(1.0, 0.0), new Vector2(-1.0, 1.0), new Vector2(), new Vector2());
+		PulleyJoint<Body> pj = new PulleyJoint<>(b1, b2, new Vector2(1.0, 0.0), new Vector2(-1.0, 1.0), new Vector2(), new Vector2());
 		
 		Assertions.assertThrows(ClassCastException.class, () -> pj.copy());
 	}

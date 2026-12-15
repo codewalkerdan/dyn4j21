@@ -75,9 +75,9 @@ public final class Island<T extends PhysicsBody> {
 		int contactConstraintCount = Collisions.getEstimatedCollisionPairs(bodyCount);
 		
 		// estimate sizes while we stand up the island
-		this.bodies = new ArrayList<T>(bodyCount);
-		this.joints = new ArrayList<Joint<T>>(jointCount);
-		this.contactConstraints = new ArrayList<ContactConstraint<T>>(contactConstraintCount);
+		this.bodies = new ArrayList<>(bodyCount);
+		this.joints = new ArrayList<>(jointCount);
+		this.contactConstraints = new ArrayList<>(contactConstraintCount);
 	}
 
 	/**

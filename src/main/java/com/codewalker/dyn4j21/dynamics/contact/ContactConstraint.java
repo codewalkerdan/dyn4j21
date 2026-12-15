@@ -100,7 +100,7 @@ public final class ContactConstraint<T extends PhysicsBody> implements Shiftable
 		// set the pair
 		this.pair = pair;
 		// create contact array
-		this.contacts = new ArrayList<SolvableContact>(2);
+		this.contacts = new ArrayList<>(2);
 		this.contactsUnmodifiable = Collections.unmodifiableList(this.contacts);
 		// set the normal
 		this.normal = new Vector2();
@@ -156,7 +156,7 @@ public final class ContactConstraint<T extends PhysicsBody> implements Shiftable
 		// get the manifold point size
 		int mSize = points.size();
 		// create contact array
-		List<SolvableContact> contacts = new ArrayList<SolvableContact>(mSize);
+		List<SolvableContact> contacts = new ArrayList<>(mSize);
 		// create contacts for each point
 		for (int l = 0; l < mSize; l++) {
 			// get the manifold point

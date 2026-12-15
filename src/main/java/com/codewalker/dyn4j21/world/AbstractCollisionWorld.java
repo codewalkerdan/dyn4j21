@@ -202,31 +202,31 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 		this.bounds = null;
 		
 		// build the broadphase detector
-		final BroadphaseFilter<CollisionItem<T, E>> broadphaseFilter = new CollisionItemBroadphaseFilter<T, E>();
-		final AABBProducer<CollisionItem<T, E>> aabbProducer = new CollisionItemAABBProducer<T, E>();
-		final AABBExpansionMethod<CollisionItem<T, E>> expansionMethod = new StaticValueAABBExpansionMethod<CollisionItem<T, E>>(0.2);
-		final BroadphaseDetector<CollisionItem<T, E>> broadphase = new DynamicAABBTree<CollisionItem<T,E>>(
+		final BroadphaseFilter<CollisionItem<T, E>> broadphaseFilter = new CollisionItemBroadphaseFilter<>();
+		final AABBProducer<CollisionItem<T, E>> aabbProducer = new CollisionItemAABBProducer<>();
+		final AABBExpansionMethod<CollisionItem<T, E>> expansionMethod = new StaticValueAABBExpansionMethod<>(0.2);
+		final BroadphaseDetector<CollisionItem<T, E>> broadphase = new DynamicAABBTree<>(
 				broadphaseFilter,
 				aabbProducer, 
 				expansionMethod, 
 				initialBodyCapacity);
-		this.broadphaseDetector = new CollisionItemBroadphaseDetectorAdapter<T, E>(broadphase);
+		this.broadphaseDetector = new CollisionItemBroadphaseDetectorAdapter<>(broadphase);
 		this.broadphaseDetector.setUpdateTrackingEnabled(true);
 		
-		this.broadphaseFilter = new CollisionBodyBroadphaseCollisionDataFilter<T, E>();
+		this.broadphaseFilter = new CollisionBodyBroadphaseCollisionDataFilter<>();
 		this.narrowphaseDetector = new Gjk();
 		this.narrowphasePostProcessor = new LinkPostProcessor();
 		this.manifoldSolver = new ClippingManifoldSolver();
 		this.raycastDetector = new Gjk();
 		this.timeOfImpactDetector = new ConservativeAdvancement();
 		
-		this.bodies = new ArrayList<T>(initialBodyCapacity);
+		this.bodies = new ArrayList<>(initialBodyCapacity);
 		this.bodiesUnmodifiable = Collections.unmodifiableList(this.bodies);
 		
-		this.collisionData = new LinkedHashMap<CollisionPair<CollisionItem<T, E>>, V>(Collisions.getEstimatedCollisionPairs(initialBodyCapacity));
+		this.collisionData = new LinkedHashMap<>(Collisions.getEstimatedCollisionPairs(initialBodyCapacity));
 		
-		this.collisionListeners = new ArrayList<CollisionListener<T,E>>(10);
-		this.boundsListeners = new ArrayList<BoundsListener<T,E>>(10);
+		this.collisionListeners = new ArrayList<>(10);
+		this.boundsListeners = new ArrayList<>(10);
 		this.boundsListenersUnmodifiable = Collections.unmodifiableList(this.boundsListeners);
 		this.collisionListenersUnmodifiable = Collections.unmodifiableList(this.collisionListeners);
 	}
@@ -560,7 +560,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	public V getCollisionData(T body1, E fixture1, T body2, E fixture2) {
 		if (body1 == null || body2 == null || fixture1 == null || fixture2 == null) return null;
 		
-		CollisionItemAdapter<T, E> item = new CollisionItemAdapter<T, E>();
+		CollisionItemAdapter<T, E> item = new CollisionItemAdapter<>();
 		
 		// makes sure the body and fixture are still part of this world
 		item.set(body1, fixture1);
@@ -574,9 +574,9 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 			return null;
 		}
 		
-		CollisionPair<CollisionItem<T, E>> pair = new BasicCollisionPair<CollisionItem<T, E>>(
-				new BasicCollisionItem<T, E>(body1, fixture1),
-				new BasicCollisionItem<T, E>(body2, fixture2));
+		CollisionPair<CollisionItem<T, E>> pair = new BasicCollisionPair<>(
+				new BasicCollisionItem<>(body1, fixture1),
+				new BasicCollisionItem<>(body2, fixture2));
 		
 		return this.collisionData.get(pair);
 	}
@@ -687,7 +687,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 		this.broadphaseDetector.update();
 		
 		// update all AABBs in the broadphase
-		CollisionItemAdapter<T, E> bAdapter = new CollisionItemAdapter<T, E>();
+		CollisionItemAdapter<T, E> bAdapter = new CollisionItemAdapter<>();
 		for (int i = 0; i < bSize; i++) {
 			T body = this.bodies.get(i);
 			Transform tx = body.getTransform();
@@ -795,7 +795,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	 */
 	@Override
 	public List<DetectResult<T, E>> detect(AABB aabb, DetectFilter<T, E> filter) {
-		List<DetectResult<T, E>> results = new ArrayList<DetectResult<T, E>>();
+		List<DetectResult<T, E>> results = new ArrayList<>();
 		
 		Iterator<DetectResult<T, E>> iterator = this.detectIterator(aabb, filter);
 		while (iterator.hasNext()) {
@@ -818,7 +818,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	 */
 	@Override
 	public List<DetectResult<T, E>> detect(AABB aabb, T body, DetectFilter<T, E> filter) {
-		List<DetectResult<T, E>> results = new ArrayList<DetectResult<T, E>>();
+		List<DetectResult<T, E>> results = new ArrayList<>();
 		
 		Iterator<DetectResult<T, E>> iterator = this.detectIterator(aabb, body, filter);
 		while (iterator.hasNext()) {
@@ -843,7 +843,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	 */
 	@Override
 	public List<ConvexDetectResult<T, E>> detect(Convex convex, Transform transform, DetectFilter<T, E> filter) {
-		List<ConvexDetectResult<T, E>> results = new ArrayList<ConvexDetectResult<T, E>>();
+		List<ConvexDetectResult<T, E>> results = new ArrayList<>();
 		
 		Iterator<ConvexDetectResult<T, E>> iterator = this.detectIterator(convex, transform, filter);
 		while (iterator.hasNext()) {
@@ -866,7 +866,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	 */
 	@Override
 	public List<ConvexDetectResult<T, E>> detect(Convex convex, Transform transform, T body, DetectFilter<T, E> filter) {
-		List<ConvexDetectResult<T, E>> results = new ArrayList<ConvexDetectResult<T, E>>();
+		List<ConvexDetectResult<T, E>> results = new ArrayList<>();
 		
 		Iterator<ConvexDetectResult<T, E>> iterator = this.detectIterator(convex, transform, body, filter);
 		while (iterator.hasNext()) {
@@ -891,7 +891,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	 */
 	@Override
 	public List<RaycastResult<T, E>> raycast(Ray ray, double maxLength, DetectFilter<T, E> filter) {
-		List<RaycastResult<T, E>> results = new ArrayList<RaycastResult<T, E>>();
+		List<RaycastResult<T, E>> results = new ArrayList<>();
 		
 		Iterator<RaycastResult<T, E>> iterator = this.raycastIterator(ray, maxLength, filter);
 		while (iterator.hasNext()) {
@@ -914,7 +914,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	 */
 	@Override
 	public List<RaycastResult<T, E>> raycast(Ray ray, double maxLength, T body, DetectFilter<T, E> filter) {
-		List<RaycastResult<T, E>> results = new ArrayList<RaycastResult<T, E>>();
+		List<RaycastResult<T, E>> results = new ArrayList<>();
 		
 		Iterator<RaycastResult<T, E>> iterator = this.raycastIterator(ray, maxLength, body, filter);
 		while (iterator.hasNext()) {
@@ -966,7 +966,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 			// perform the raycast
 			if (this.raycastDetector.raycast(ray, max, convex, transform, raycast)) {
 				if (result == null) {
-					result = new RaycastResult<T, E>();
+					result = new RaycastResult<>();
 				}
 				
 				result.setBody(body);
@@ -1016,7 +1016,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 			// perform the raycast
 			if (this.raycastDetector.raycast(ray, max, convex, transform, raycast)) {
 				if (result == null) {
-					result = new RaycastResult<T, E>();
+					result = new RaycastResult<>();
 				}
 				// if the raycast detected a collision then set the new
 				// maximum distance
@@ -1069,7 +1069,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 				t2 = toi.getTime();
 				
 				if (result == null) {
-					result = new ConvexCastResult<T, E>();
+					result = new ConvexCastResult<>();
 				}
 				
 				// save the min time of impact
@@ -1087,7 +1087,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	 */
 	@Override
 	public List<ConvexCastResult<T, E>> convexCast(Convex convex, Transform transform, Vector2 deltaPosition, double deltaAngle, DetectFilter<T, E> filter) {
-		List<ConvexCastResult<T, E>> results = new ArrayList<ConvexCastResult<T, E>>();
+		List<ConvexCastResult<T, E>> results = new ArrayList<>();
 		
 		Iterator<ConvexCastResult<T, E>> iterator = this.convexCastIterator(convex, transform, deltaPosition, deltaAngle, filter);
 		while (iterator.hasNext()) {
@@ -1148,7 +1148,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 				// only save the minimum
 				if (min == null || timeOfImpact.getTime() < min.getTimeOfImpact().getTime()) {
 					if (min == null) {
-						min = new ConvexCastResult<T, E>();
+						min = new ConvexCastResult<>();
 					}
 					ft2 = timeOfImpact.getTime();
 					min.setBody(body);
@@ -1176,8 +1176,8 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 		private final List<CollisionListener<T, E>> listeners;
 		private final int clSize;
 		
-		private final CollisionItemAdapter<T, E> adapter1 = new CollisionItemAdapter<T, E>();
-		private final CollisionItemAdapter<T, E> adapter2 = new CollisionItemAdapter<T, E>();
+		private final CollisionItemAdapter<T, E> adapter1 = new CollisionItemAdapter<>();
+		private final CollisionItemAdapter<T, E> adapter2 = new CollisionItemAdapter<>();
 		
 		public DetectIterator(Iterator<V> iterator) {
 			this.iterator = iterator;
@@ -1421,8 +1421,8 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 			this.filter = filter;
 			this.iterator = AbstractCollisionWorld.this.broadphaseDetector.detectIterator(aabb);
 			
-			this.currentResult = new DetectResult<T, E>();
-			this.nextResult = new DetectResult<T, E>();
+			this.currentResult = new DetectResult<>();
+			this.nextResult = new DetectResult<>();
 			
 			this.hasNext = this.findNext();
 		}
@@ -1497,8 +1497,8 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 			this.filter = filter;
 			this.iterator = body.getFixtureIterator();
 			
-			this.currentResult = new DetectResult<T, E>();
-			this.nextResult = new DetectResult<T, E>();
+			this.currentResult = new DetectResult<>();
+			this.nextResult = new DetectResult<>();
 			
 			this.hasNext = this.findNext();
 		}
@@ -1576,8 +1576,8 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 			this.aabb = convex.createAABB(transform);
 			this.iterator = AbstractCollisionWorld.this.broadphaseDetector.detectIterator(this.aabb);
 			
-			this.currentResult = new ConvexDetectResult<T, E>();
-			this.nextResult = new ConvexDetectResult<T, E>();
+			this.currentResult = new ConvexDetectResult<>();
+			this.nextResult = new ConvexDetectResult<>();
 			this.hasNext = this.findNext();
 		}
 		
@@ -1660,8 +1660,8 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 			this.aabb = convex.createAABB(transform);
 			this.iterator = body.getFixtureIterator();
 			
-			this.currentResult = new ConvexDetectResult<T, E>();
-			this.nextResult = new ConvexDetectResult<T, E>();
+			this.currentResult = new ConvexDetectResult<>();
+			this.nextResult = new ConvexDetectResult<>();
 			this.hasNext = this.findNext();
 		}
 		
@@ -1745,8 +1745,8 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 			}
 			this.max = max;
 			
-			this.currentResult = new RaycastResult<T, E>();
-			this.nextResult = new RaycastResult<T, E>();
+			this.currentResult = new RaycastResult<>();
+			this.nextResult = new RaycastResult<>();
 			this.hasNext = this.findNext();
 		}
 		
@@ -1834,8 +1834,8 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 			}
 			this.max = max;
 			
-			this.currentResult = new RaycastResult<T, E>();
-			this.nextResult = new RaycastResult<T, E>();
+			this.currentResult = new RaycastResult<>();
+			this.nextResult = new RaycastResult<>();
 			this.hasNext = this.findNext();
 		}
 		
@@ -1935,8 +1935,8 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 			
 			this.iterator = AbstractCollisionWorld.this.broadphaseDetector.detectIterator(this.aabb);
 			
-			this.currentResult = new ConvexCastResult<T, E>();
-			this.nextResult = new ConvexCastResult<T, E>();
+			this.currentResult = new ConvexCastResult<>();
+			this.nextResult = new ConvexCastResult<>();
 			this.hasNext = this.findNext();
 		}
 		
@@ -2009,7 +2009,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 
 	private final class CollisionDataIterator implements Iterator<V> {
 		private final Iterator<V> iterator;
-		private final CollisionItemAdapter<T, E> item = new CollisionItemAdapter<T, E>();
+		private final CollisionItemAdapter<T, E> item = new CollisionItemAdapter<>();
 		private V current;
 		
 		private boolean hasNext;

@@ -122,6 +122,6 @@ public class ConvexCastResult<T extends CollisionBody<E>, E extends Fixture> ext
 	 */
 	@Override
 	public ConvexCastResult<T, E> copy() {
-		return new ConvexCastResult<T, E>(this);
+		return new ConvexCastResult<>(this);
 	}
 }

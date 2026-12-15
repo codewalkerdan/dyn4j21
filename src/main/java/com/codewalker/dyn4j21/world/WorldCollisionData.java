@@ -91,7 +91,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 		this.pair = pair;
 		this.penetration = new Penetration();
 		this.manifold = new Manifold();
-		this.contactConstraint = new ContactConstraint<T>(pair);
+		this.contactConstraint = new ContactConstraint<>(pair);
 		
 		this.broadphaseCollision = false;
 		this.narrowphaseCollision = false;

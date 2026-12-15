@@ -68,8 +68,8 @@ public final class ConstraintGraphNode<T extends PhysicsBody> {
 	 */
 	public ConstraintGraphNode(T body) {
 		this.body = body;
-		this.contactConstraints = new ArrayList<ContactConstraint<T>>();
-		this.joints = new ArrayList<Joint<T>>();
+		this.contactConstraints = new ArrayList<>();
+		this.joints = new ArrayList<>();
 		
 		this.jointsUnmodifiable = Collections.unmodifiableList(this.joints);
 		this.contactConstraintsUnmodifiable = Collections.unmodifiableList(this.contactConstraints);

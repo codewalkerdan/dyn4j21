@@ -87,9 +87,9 @@ public class ContactConstraintTest {
 		this.b2 = new Body();
 		this.f1 = b1.addFixture(Geometry.createCircle(0.5));
 		this.f2 = b2.addFixture(Geometry.createCircle(0.5));
-		this.cp = new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
-				new BasicCollisionItem<Body, BodyFixture>(this.b1, this.f1), 
-				new BasicCollisionItem<Body, BodyFixture>(this.b2, this.f2));
+		this.cp = new BasicCollisionPair<>(
+				new BasicCollisionItem<>(this.b1, this.f1), 
+				new BasicCollisionItem<>(this.b2, this.f2));
 
 		this.cuh = new CountingContactUpdateHandler();
 	}
@@ -99,7 +99,7 @@ public class ContactConstraintTest {
 	 */
 	@Test
 	public void create() {
-		ContactConstraint<Body> cc = new ContactConstraint<Body>(this.cp);
+		ContactConstraint<Body> cc = new ContactConstraint<>(this.cp);
 		
 		// test initialization state
 		Assertions.assertNotNull(cc.contacts);
@@ -159,7 +159,7 @@ public class ContactConstraintTest {
 	 */
 	@Test
 	public void update() {
-		ContactConstraint<Body> cc = new ContactConstraint<Body>(this.cp);
+		ContactConstraint<Body> cc = new ContactConstraint<>(this.cp);
 		Settings s = new Settings();
 		
 		Manifold m = new Manifold();
@@ -372,7 +372,7 @@ public class ContactConstraintTest {
 	 */
 	@Test
 	public void getSetEnabled() {
-		ContactConstraint<Body> cc = new ContactConstraint<Body>(this.cp);
+		ContactConstraint<Body> cc = new ContactConstraint<>(this.cp);
 		
 		cc.setEnabled(true);
 		Assertions.assertTrue(cc.isEnabled());
@@ -389,7 +389,7 @@ public class ContactConstraintTest {
 	 */
 	@Test
 	public void getSetTangentSpeed() {
-		ContactConstraint<Body> cc = new ContactConstraint<Body>(this.cp);
+		ContactConstraint<Body> cc = new ContactConstraint<>(this.cp);
 		
 		cc.setTangentSpeed(0.5);
 		Assertions.assertEquals(0.5, cc.getTangentSpeed());
@@ -409,7 +409,7 @@ public class ContactConstraintTest {
 	 */
 	@Test
 	public void tostring() {
-		ContactConstraint<Body> cc = new ContactConstraint<Body>(this.cp);
+		ContactConstraint<Body> cc = new ContactConstraint<>(this.cp);
 		Settings s = new Settings();
 		
 		Manifold m = new Manifold();
@@ -435,7 +435,7 @@ public class ContactConstraintTest {
 	 */
 	@Test
 	public void shift() {
-		ContactConstraint<Body> cc = new ContactConstraint<Body>(this.cp);
+		ContactConstraint<Body> cc = new ContactConstraint<>(this.cp);
 		Settings s = new Settings();
 		
 		Manifold m = new Manifold();

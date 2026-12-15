@@ -128,6 +128,6 @@ final class CollisionItemAdapter<T extends CollisionBody<E>, E extends Fixture> 
 	 */
 	@Override
 	public CollisionItemAdapter<T, E> copy() {
-		return new CollisionItemAdapter<T, E>(this);
+		return new CollisionItemAdapter<>(this);
 	}
 }

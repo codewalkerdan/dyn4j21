@@ -45,7 +45,7 @@ public class TorqueSimulationTest {
 	 */
 	@Test
 	public void applyTimed() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		Body b = new Body();
 		b.addFixture(Geometry.createCircle(1.0));
 		b.setMass(MassType.NORMAL);

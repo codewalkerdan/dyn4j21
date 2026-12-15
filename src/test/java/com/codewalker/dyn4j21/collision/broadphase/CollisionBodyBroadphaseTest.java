@@ -66,28 +66,28 @@ public class CollisionBodyBroadphaseTest {
 	 */
     public static Collection<Object[]> data() {
     	
-    	BroadphaseFilter<TestCollisionBody> broadphaseFilter = new CollisionBodyBroadphaseFilter<TestCollisionBody>();
-    	AABBProducer<TestCollisionBody> aabbProducer = new CollisionBodyAABBProducer<TestCollisionBody>();
-    	AABBExpansionMethod<TestCollisionBody> aabbExpansionMethod = new StaticValueAABBExpansionMethod<TestCollisionBody>(EXPANSION);
+    	BroadphaseFilter<TestCollisionBody> broadphaseFilter = new CollisionBodyBroadphaseFilter<>();
+    	AABBProducer<TestCollisionBody> aabbProducer = new CollisionBodyAABBProducer<>();
+    	AABBExpansionMethod<TestCollisionBody> aabbExpansionMethod = new StaticValueAABBExpansionMethod<>(EXPANSION);
     	
     	// SAP without update tracking
-    	BroadphaseDetector<TestCollisionBody> sap1 = new Sap<TestCollisionBody>(broadphaseFilter, aabbProducer, aabbExpansionMethod); 
+    	BroadphaseDetector<TestCollisionBody> sap1 = new Sap<>(broadphaseFilter, aabbProducer, aabbExpansionMethod); 
     	sap1.setUpdateTrackingEnabled(false);
     	
     	// SAP with update tracking
-    	BroadphaseDetector<TestCollisionBody> sap2 = new Sap<TestCollisionBody>(broadphaseFilter, aabbProducer, aabbExpansionMethod);
+    	BroadphaseDetector<TestCollisionBody> sap2 = new Sap<>(broadphaseFilter, aabbProducer, aabbExpansionMethod);
     	sap2.setUpdateTrackingEnabled(true);
 
     	// DynamicAABBTree without update tracking
-    	BroadphaseDetector<TestCollisionBody> tree1 = new DynamicAABBTree<TestCollisionBody>(broadphaseFilter, aabbProducer, aabbExpansionMethod);
+    	BroadphaseDetector<TestCollisionBody> tree1 = new DynamicAABBTree<>(broadphaseFilter, aabbProducer, aabbExpansionMethod);
     	tree1.setUpdateTrackingEnabled(false);
     	
     	// DynamicAABBTree with update tracking
-    	BroadphaseDetector<TestCollisionBody> tree2 = new DynamicAABBTree<TestCollisionBody>(broadphaseFilter, aabbProducer, aabbExpansionMethod);
+    	BroadphaseDetector<TestCollisionBody> tree2 = new DynamicAABBTree<>(broadphaseFilter, aabbProducer, aabbExpansionMethod);
     	tree2.setUpdateTrackingEnabled(true);
     	
     	// BruteForce
-    	BroadphaseDetector<TestCollisionBody> bf1 = new BruteForceBroadphase<TestCollisionBody>(broadphaseFilter, aabbProducer);
+    	BroadphaseDetector<TestCollisionBody> bf1 = new BruteForceBroadphase<>(broadphaseFilter, aabbProducer);
     	
     	return Arrays.asList(
 			new Object[] { sap1 },
@@ -979,11 +979,11 @@ public class CollisionBodyBroadphaseTest {
 	@Test
 	public void randomizedTest() {
 		// The reference broad-phase is bruteforce
-		BroadphaseDetector<TestCollisionBody> reference = new BruteForceBroadphase<TestCollisionBody>(
-				new CollisionBodyBroadphaseFilter<TestCollisionBody>(),
-				new CollisionBodyAABBProducer<TestCollisionBody>());
+		BroadphaseDetector<TestCollisionBody> reference = new BruteForceBroadphase<>(
+				new CollisionBodyBroadphaseFilter<>(),
+				new CollisionBodyAABBProducer<>());
 		
-		List<TestCollisionBody> collidables = new ArrayList<TestCollisionBody>();
+		List<TestCollisionBody> collidables = new ArrayList<>();
 		
 		// Constant seed so we always get the same sequence of randoms
 		Random random = new Random(SEED);

@@ -107,6 +107,6 @@ final class BroadphasePair<T> implements CollisionPair<T> {
 	 */
 	@Override
 	public BroadphasePair<T> copy() {
-		return new BroadphasePair<T>(this.first, this.second);
+		return new BroadphasePair<>(this.first, this.second);
 	}
 }

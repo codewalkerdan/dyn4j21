@@ -47,7 +47,7 @@ public class PulleyJointSimulationTest {
 	 */
 	@Test
 	public void simpleLinkage() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		
 		// take friction and damping out of the picture
 		
@@ -74,7 +74,7 @@ public class PulleyJointSimulationTest {
 		Vector2 a1 = new Vector2(-1.0, 0.0);
 		Vector2 a2 = new Vector2(1.0, 0.0);
 		
-		PulleyJoint<Body> aj = new PulleyJoint<Body>(b1, b2, pa1, pa2, a1, a2);
+		PulleyJoint<Body> aj = new PulleyJoint<>(b1, b2, pa1, pa2, a1, a2);
 		w.addJoint(aj);
 		
 		double invdt = w.getTimeStep().getInverseDeltaTime();
@@ -115,7 +115,7 @@ public class PulleyJointSimulationTest {
 	 */
 	@Test
 	public void withAndWithoutSlack() {
-		World<Body> w = new World<Body>();
+		World<Body> w = new World<>();
 		
 		// take friction and damping out of the picture
 
@@ -151,7 +151,7 @@ public class PulleyJointSimulationTest {
 		Vector2 a1 = new Vector2(-1.0, 0.0);
 		Vector2 a2 = new Vector2(1.0, 0.5);
 		
-		PulleyJoint<Body> aj = new PulleyJoint<Body>(b1, b2, pa1, pa2, a1, a2);
+		PulleyJoint<Body> aj = new PulleyJoint<>(b1, b2, pa1, pa2, a1, a2);
 		w.addJoint(aj);
 		
 		w.step(1);

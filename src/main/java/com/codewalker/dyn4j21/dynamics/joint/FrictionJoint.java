@@ -162,7 +162,7 @@ public class FrictionJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 */
 	@Override
 	public FrictionJoint<T> copy() {
-		return new FrictionJoint<T>(this);
+		return new FrictionJoint<>(this);
 	}
 	
 	/**
@@ -172,7 +172,7 @@ public class FrictionJoint<T extends PhysicsBody> extends AbstractPairedBodyJoin
 	 */
 	@Override
 	public FrictionJoint<T> copy(T body1, T body2) {
-		return new FrictionJoint<T>(this, body1, body2);
+		return new FrictionJoint<>(this, body1, body2);
 	}
 	
 	/* (non-Javadoc)

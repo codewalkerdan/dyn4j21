@@ -45,7 +45,7 @@ public class BroadphaseItemTest {
 	public void create() {
 		TestCollisionBody body = new TestCollisionBody();
 		Fixture fixture = new Fixture(Geometry.createCircle(0.5));
-		BroadphaseItem<TestCollisionBody, Fixture> item = new BroadphaseItem<TestCollisionBody, Fixture>(body, fixture);
+		BroadphaseItem<TestCollisionBody, Fixture> item = new BroadphaseItem<>(body, fixture);
 		
 		Assertions.assertEquals(body, item.getBody());
 		Assertions.assertEquals(fixture, item.getFixture());
@@ -60,7 +60,7 @@ public class BroadphaseItemTest {
 	public void copy() {
 		TestCollisionBody body = new TestCollisionBody();
 		Fixture fixture = new Fixture(Geometry.createCircle(0.5));
-		BroadphaseItem<TestCollisionBody, Fixture> item = new BroadphaseItem<TestCollisionBody, Fixture>(body, fixture);
+		BroadphaseItem<TestCollisionBody, Fixture> item = new BroadphaseItem<>(body, fixture);
 		
 		BroadphaseItem<TestCollisionBody, Fixture> copy = item.copy();
 		
@@ -78,7 +78,7 @@ public class BroadphaseItemTest {
 	public void tostring() {
 		TestCollisionBody body = new TestCollisionBody();
 		Fixture fixture = new Fixture(Geometry.createCircle(0.5));
-		BroadphaseItem<TestCollisionBody, Fixture> item = new BroadphaseItem<TestCollisionBody, Fixture>(body, fixture);
+		BroadphaseItem<TestCollisionBody, Fixture> item = new BroadphaseItem<>(body, fixture);
 		
 		Assertions.assertNotNull(item.toString());
 	}

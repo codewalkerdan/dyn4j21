@@ -88,7 +88,7 @@ public class AbstractPhysicsWorldTest {
 
 		@Override
 		protected WorldCollisionData<Body> createCollisionData(CollisionPair<CollisionItem<Body, BodyFixture>> pair) {
-			return new WorldCollisionData<Body>(pair);
+			return new WorldCollisionData<>(pair);
 		}
 	}
 	
@@ -236,7 +236,7 @@ public class AbstractPhysicsWorldTest {
 		Body b1 = new Body(); b1.addFixture(Geometry.createCapsule(1.0, 0.5));
 		Body b2 = new Body(); b2.addFixture(Geometry.createCapsule(1.0, 0.5));
 		
-		Joint<Body> j = new AngleJoint<Body>(b1, b2);
+		Joint<Body> j = new AngleJoint<>(b1, b2);
 		
 		Assertions.assertNull(j.getOwner());
 		Assertions.assertEquals(0, w.joints.size());
@@ -287,7 +287,7 @@ public class AbstractPhysicsWorldTest {
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
-		Joint<Body> j = new AngleJoint<Body>(b1, b2);
+		Joint<Body> j = new AngleJoint<>(b1, b2);
 		
 		w1.addBody(b1);
 		w1.addBody(b2);
@@ -305,7 +305,7 @@ public class AbstractPhysicsWorldTest {
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
-		Joint<Body> j = new AngleJoint<Body>(b1, b2);
+		Joint<Body> j = new AngleJoint<>(b1, b2);
 		
 		w.addBody(b1);
 		w.addBody(b2);
@@ -323,7 +323,7 @@ public class AbstractPhysicsWorldTest {
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
-		Joint<Body> j = new AngleJoint<Body>(b1, b2);
+		Joint<Body> j = new AngleJoint<>(b1, b2);
 		
 		// you must add the bodies first
 		Assertions.assertThrows(IllegalArgumentException.class, () -> w.addJoint(j));
@@ -335,7 +335,7 @@ public class AbstractPhysicsWorldTest {
 	@Test
 	public void getJointsAndAdd() {
 		TestWorld w = new TestWorld();
-		Assertions.assertThrows(UnsupportedOperationException.class, () -> w.getJoints().add(new AngleJoint<Body>(new Body(), new Body())));
+		Assertions.assertThrows(UnsupportedOperationException.class, () -> w.getJoints().add(new AngleJoint<>(new Body(), new Body())));
 	}
 
 	/**
@@ -356,7 +356,7 @@ public class AbstractPhysicsWorldTest {
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
-		Joint<Body> j = new AngleJoint<Body>(b1, b2);
+		Joint<Body> j = new AngleJoint<>(b1, b2);
 		
 		w.addBody(b1);
 		w.addBody(b2);
@@ -394,7 +394,7 @@ public class AbstractPhysicsWorldTest {
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
-		Joint<Body> j = new AngleJoint<Body>(b1, b2);
+		Joint<Body> j = new AngleJoint<>(b1, b2);
 		
 		w.addBody(b1);
 		w.addBody(b2);
@@ -420,8 +420,8 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		Joint<Body> j1 = new AngleJoint<Body>(b1, b2);
-		Joint<Body> j2 = new AngleJoint<Body>(b1, b2);
+		Joint<Body> j1 = new AngleJoint<>(b1, b2);
+		Joint<Body> j2 = new AngleJoint<>(b1, b2);
 		
 		w.addJoint(j1);
 		w.addJoint(j2);
@@ -462,8 +462,8 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		Joint<Body> j1 = new AngleJoint<Body>(b1, b2);
-		Joint<Body> j2 = new AngleJoint<Body>(b1, b2);
+		Joint<Body> j1 = new AngleJoint<>(b1, b2);
+		Joint<Body> j2 = new AngleJoint<>(b1, b2);
 		
 		w.addJoint(j1);
 		w.addJoint(j2);
@@ -529,13 +529,13 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		Joint<Body> j1 = new AngleJoint<Body>(b1, b2);
+		Joint<Body> j1 = new AngleJoint<>(b1, b2);
 		
 		w.addJoint(j1);
 
 		Assertions.assertTrue(w.containsJoint(j1));
 		Assertions.assertFalse(w.containsJoint(null));
-		Assertions.assertFalse(w.containsJoint(new AngleJoint<Body>(b1, b2)));
+		Assertions.assertFalse(w.containsJoint(new AngleJoint<>(b1, b2)));
 	}
 
 	/**
@@ -578,7 +578,7 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b2);
 		
 		// create a joint
-		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
+		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
 		j.setCollisionAllowed(true);
 		w.addJoint(j);
 		
@@ -624,7 +624,7 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b2);
 		
 		// create a joint
-		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
+		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
 		j.setCollisionAllowed(true);
 		w.addJoint(j);
 		
@@ -768,10 +768,10 @@ public class AbstractPhysicsWorldTest {
 	public void listeners() {
 		TestWorld w = new TestWorld();
 		
-		ContactListener<Body> cl = new ContactListenerAdapter<Body>();
-		StepListener<Body> sl = new StepListenerAdapter<Body>();
-		DestructionListener<Body> dl = new DestructionListenerAdapter<Body>();
-		TimeOfImpactListener<Body> tl = new TimeOfImpactListenerAdapter<Body>();
+		ContactListener<Body> cl = new ContactListenerAdapter<>();
+		StepListener<Body> sl = new StepListenerAdapter<>();
+		DestructionListener<Body> dl = new DestructionListenerAdapter<>();
+		TimeOfImpactListener<Body> tl = new TimeOfImpactListenerAdapter<>();
 		
 		w.addContactListener(cl);
 		w.addStepListener(sl);
@@ -979,7 +979,7 @@ public class AbstractPhysicsWorldTest {
 	public void getSetContactConstraintSolver() {
 		TestWorld w = new TestWorld();
 		
-		ContactConstraintSolver<Body> ccs = new ContactConstraintSolver<Body>() {
+		ContactConstraintSolver<Body> ccs = new ContactConstraintSolver<>() {
 			@Override
 			public void solveVelocityContraints(List<ContactConstraint<Body>> contactConstraints, TimeStep step, Settings settings) {}
 			@Override
@@ -1053,10 +1053,10 @@ public class AbstractPhysicsWorldTest {
 		BroadphaseDetector<Body> original = w.getContinuousCollisionDetectionBroadphaseDetector();
 		Assertions.assertNotNull(original);
 		
-		BroadphaseFilter<Body> broadphaseFilter = new CollisionBodyBroadphaseFilter<Body>();
-		AABBProducer<Body> aabbProducer = new CollisionBodyAABBProducer<Body>();
-    	AABBExpansionMethod<Body> aabbExpansionMethod = new StaticValueAABBExpansionMethod<Body>(0.2);
-    	BroadphaseDetector<Body> bd = new Sap<Body>(broadphaseFilter, aabbProducer, aabbExpansionMethod); 
+		BroadphaseFilter<Body> broadphaseFilter = new CollisionBodyBroadphaseFilter<>();
+		AABBProducer<Body> aabbProducer = new CollisionBodyAABBProducer<>();
+    	AABBExpansionMethod<Body> aabbExpansionMethod = new StaticValueAABBExpansionMethod<>(0.2);
+    	BroadphaseDetector<Body> bd = new Sap<>(broadphaseFilter, aabbProducer, aabbExpansionMethod); 
 		
 		w.setContinuousCollisionDetectionBroadphaseDetector(bd);
 		Assertions.assertSame(bd, w.getContinuousCollisionDetectionBroadphaseDetector());
@@ -1087,7 +1087,7 @@ public class AbstractPhysicsWorldTest {
 		// test no connections
 		Assertions.assertFalse(w.isJoined(b1, b2));
 				
-		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
+		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
 		
 		w.addJoint(j);
 		
@@ -1114,8 +1114,8 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		RevoluteJoint<Body> rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
-		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
+		RevoluteJoint<Body> rj = new RevoluteJoint<>(b1, b2, new Vector2());
+		AngleJoint<Body> aj = new AngleJoint<>(b1, b2);
 		
 		w.addJoint(rj);
 		w.addJoint(aj);
@@ -1146,7 +1146,7 @@ public class AbstractPhysicsWorldTest {
 		Assertions.assertNotNull(bodies);
 		Assertions.assertTrue(bodies.isEmpty());
 		
-		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
+		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
 		
 		w.addJoint(j);
 		
@@ -1173,7 +1173,7 @@ public class AbstractPhysicsWorldTest {
 		Assertions.assertNotNull(joints);
 		Assertions.assertTrue(joints.isEmpty());
 		
-		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
+		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
 		
 		w.addJoint(j);
 		
@@ -1306,8 +1306,8 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		Joint<Body> j1 = new AngleJoint<Body>(b1, b2);
-		Joint<Body> j2 = new AngleJoint<Body>(b1, b2);
+		Joint<Body> j1 = new AngleJoint<>(b1, b2);
+		Joint<Body> j2 = new AngleJoint<>(b1, b2);
 		
 		w.addJoint(j1);
 		w.addJoint(j2);
@@ -1382,7 +1382,7 @@ public class AbstractPhysicsWorldTest {
 	public void getSetTimeOfImpactSolver() {
 		TestWorld w = new TestWorld();
 		
-		ForceCollisionTimeOfImpactSolver<Body> tois = new ForceCollisionTimeOfImpactSolver<Body>();
+		ForceCollisionTimeOfImpactSolver<Body> tois = new ForceCollisionTimeOfImpactSolver<>();
 		w.setTimeOfImpactSolver(tois);
 		
 		Assertions.assertEquals(tois, w.getTimeOfImpactSolver());
@@ -1426,7 +1426,7 @@ public class AbstractPhysicsWorldTest {
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
-		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
+		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
 		
 		w.addBody(b1);
 		Assertions.assertFalse(w.isEmpty());
@@ -1479,7 +1479,7 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		PinJoint<Body> joint = new PinJoint<Body>(b1, new Vector2());
+		PinJoint<Body> joint = new PinJoint<>(b1, new Vector2());
 		
 		w.addJoint(joint);
 		
@@ -1638,7 +1638,7 @@ public class AbstractPhysicsWorldTest {
 		Assertions.assertTrue(w.broadphaseDetector.contains(b1));
 		
 		// create a joint
-		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
+		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
 		j.setCollisionAllowed(true);
 		w.addJoint(j);
 		
@@ -1754,7 +1754,7 @@ public class AbstractPhysicsWorldTest {
 		Assertions.assertTrue(w.broadphaseDetector.contains(b1));
 		
 		// create a joint
-		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
+		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
 		j.setCollisionAllowed(true);
 		w.addJoint(j);
 		
@@ -1878,7 +1878,7 @@ public class AbstractPhysicsWorldTest {
 		Assertions.assertTrue(w.broadphaseDetector.contains(b1));
 		
 		// create a joint
-		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
+		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
 		j.setCollisionAllowed(true);
 		w.addJoint(j);
 		
@@ -1942,7 +1942,7 @@ public class AbstractPhysicsWorldTest {
 		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// setup the joint
-		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
+		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
 		j.setCollisionAllowed(true);
 		
 		w.addBody(b1);
@@ -1986,7 +1986,7 @@ public class AbstractPhysicsWorldTest {
 		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
 		// setup the joint
-		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
+		Joint<Body> j = new DistanceJoint<>(b1, b2, new Vector2(), new Vector2());
 		j.setCollisionAllowed(true);
 		
 		w.addBody(b1);
@@ -2121,7 +2121,7 @@ public class AbstractPhysicsWorldTest {
 		world.addBody(b4);
 		
 		// override the contact adapter to simulate a disabled contact
-		world.addContactListener(new ContactListenerAdapter<Body>() {
+		world.addContactListener(new ContactListenerAdapter<>() {
 			@Override
 			public void begin(ContactCollisionData<Body> collision, Contact contact) {
 				
@@ -2136,7 +2136,7 @@ public class AbstractPhysicsWorldTest {
 		
 		// override the contact constraint solver
 		// to check for any disabled or sensor contacts
-		world.setContactConstraintSolver(new SequentialImpulses<Body>() {
+		world.setContactConstraintSolver(new SequentialImpulses<>() {
 			@Override
 			public void initialize(List<ContactConstraint<Body>> contactConstraints, TimeStep step, Settings settings) {
 				for (ContactConstraint<Body> cc : contactConstraints) {
@@ -2197,7 +2197,7 @@ public class AbstractPhysicsWorldTest {
 		bf.setSensor(false);
 		b1.addFixture(bf);
 		
-		w.addContactListener(new ContactListenerAdapter<Body>() {
+		w.addContactListener(new ContactListenerAdapter<>() {
 			@Override
 			public void collision(ContactCollisionData<Body> collision) {
 				collision.getContactConstraint().setEnabled(false);

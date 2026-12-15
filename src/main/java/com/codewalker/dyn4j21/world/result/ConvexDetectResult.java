@@ -113,6 +113,6 @@ public class ConvexDetectResult<T extends CollisionBody<E>, E extends Fixture> e
 	 * @return {@link ConvexDetectResult}
 	 */
 	public ConvexDetectResult<T, E> copy() {
-		return new ConvexDetectResult<T, E>(this);
+		return new ConvexDetectResult<>(this);
 	}
 }

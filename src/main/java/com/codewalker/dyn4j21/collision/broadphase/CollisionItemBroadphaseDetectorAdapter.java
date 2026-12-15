@@ -40,7 +40,7 @@ import com.codewalker.dyn4j21.geometry.AABB;
  */
 public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBody<E>, E extends Fixture> extends BroadphaseDetectorDecoratorAdapter<CollisionItem<T, E>> implements CollisionItemBroadphaseDetector<T, E> {
 	/** A reusable collision item to avoid allocation as much as possible */
-	private final BroadphaseItem<T, E> reusableItem = new BroadphaseItem<T, E>(null, null);
+	private final BroadphaseItem<T, E> reusableItem = new BroadphaseItem<>(null, null);
 	
 	/**
 	 * Minimal constructor.
@@ -57,7 +57,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	public void add(T body) {
 		int size = body.getFixtureCount();
 		for (int i = 0; i < size; i++) {
-			CollisionItem<T, E> item = new BasicCollisionItem<T, E>(body, body.getFixture(i));
+			CollisionItem<T, E> item = new BasicCollisionItem<>(body, body.getFixture(i));
 			this.detector.add(item);
 		}
 	}
@@ -67,7 +67,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	 */
 	@Override
 	public void add(T body, E fixture) {
-		CollisionItem<T, E> item = new BasicCollisionItem<T, E>(body, fixture);
+		CollisionItem<T, E> item = new BasicCollisionItem<>(body, fixture);
 		this.detector.add(item);
 	}
 	
@@ -117,8 +117,8 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	 */
 	@Override
 	public boolean detect(T body1, E fixture1, T body2, E fixture2) {
-		CollisionItem<T, E> item1 = new BasicCollisionItem<T, E>(body1, fixture1);
-		CollisionItem<T, E> item2 = new BasicCollisionItem<T, E>(body2, fixture2);
+		CollisionItem<T, E> item1 = new BasicCollisionItem<>(body1, fixture1);
+		CollisionItem<T, E> item2 = new BasicCollisionItem<>(body2, fixture2);
 		return this.detector.detect(item1, item2);
 	}
 
@@ -211,7 +211,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	public void setUpdated(T body) {
 		int size = body.getFixtureCount();
 		for (int i = 0; i < size; i++) {
-			CollisionItem<T, E> item = new BroadphaseItem<T, E>(body, body.getFixture(i));
+			CollisionItem<T, E> item = new BroadphaseItem<>(body, body.getFixture(i));
 			this.detector.setUpdated(item);
 		}
 	}
@@ -221,7 +221,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	 */
 	@Override
 	public void setUpdated(T body, E fixture) {
-		CollisionItem<T, E> item = new BroadphaseItem<T, E>(body, fixture);
+		CollisionItem<T, E> item = new BroadphaseItem<>(body, fixture);
 		this.detector.setUpdated(item);
 	}
 
@@ -232,7 +232,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	public void update(T body) {
 		int size = body.getFixtureCount();
 		for (int i = 0; i < size; i++) {
-			CollisionItem<T, E> item = new BroadphaseItem<T, E>(body, body.getFixture(i));
+			CollisionItem<T, E> item = new BroadphaseItem<>(body, body.getFixture(i));
 			this.detector.update(item);
 		}
 	}
@@ -242,7 +242,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	 */
 	@Override
 	public void update(T body, E fixture) {
-		CollisionItem<T, E> item = new BroadphaseItem<T, E>(body, fixture);
+		CollisionItem<T, E> item = new BroadphaseItem<>(body, fixture);
 		this.detector.update(item);
 	}
 }

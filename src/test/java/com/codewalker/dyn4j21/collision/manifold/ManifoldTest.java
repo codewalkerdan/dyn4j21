@@ -165,7 +165,7 @@ public class ManifoldTest {
 		Assertions.assertNotNull(m.getPoints());
 		Assertions.assertEquals(0, m.points.size());
 		
-		List<ManifoldPoint> pts = new ArrayList<ManifoldPoint>();
+		List<ManifoldPoint> pts = new ArrayList<>();
 		pts.add(new ManifoldPoint(ManifoldPointId.DISTANCE, new Vector2(2.0, 3.0), 5.0));
 		m.setPoints(pts);
 		

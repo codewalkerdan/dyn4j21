@@ -1328,7 +1328,7 @@ public final class Geometry {
 		// check the size
 		if (size == 0) return points;
 		// create a result list
-		List<Vector2> result = new ArrayList<Vector2>(size);
+		List<Vector2> result = new ArrayList<>(size);
 		
 		double winding = 0.0;
 		
@@ -1632,7 +1632,7 @@ public final class Geometry {
 		int n1 = c1 + i;
 		int n2 = c2 + j;
 		// the maximum number of vertices for the output shape is m + n
-		List<Vector2> sum = new ArrayList<Vector2>(c1 + c2);
+		List<Vector2> sum = new ArrayList<>(c1 + c2);
 		for (; i < n1 || j < n2;) {
 			// get the current edges
 			Vector2 v1s = p1v[i % c1];
@@ -2000,7 +2000,7 @@ public final class Geometry {
 			throw new ValueOutOfRangeException("vertices.length", size, ValueOutOfRangeException.MUST_BE_GREATER_THAN_OR_EQUAL_TO, 2);
 		
 		// generate the links
-		List<Link> links = new ArrayList<Link>();
+		List<Link> links = new ArrayList<>();
 		for (int i = 0; i < size - 1; i++) {
 			Vector2 p0 = null;
 			if (i == 0) {
@@ -2075,7 +2075,7 @@ public final class Geometry {
 		int firstIntersectionP = -1;
 		int firstIntersectionQ = -1;
 		
-		List<Vector2> result = new ArrayList<Vector2>();
+		List<Vector2> result = new ArrayList<>();
 		
 		final int pn = p1.vertices.length;
 		final int qn = p2.vertices.length;

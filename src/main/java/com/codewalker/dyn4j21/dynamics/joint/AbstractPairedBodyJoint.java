@@ -163,7 +163,7 @@ public abstract class AbstractPairedBodyJoint<T extends PhysicsBody> extends Abs
 	 * @since 6.0.0
 	 */
 	private static final <T> List<T> createBodyList(T body1, T body2) {
-		List<T> list = new ArrayList<T>();
+		List<T> list = new ArrayList<>();
 		list.add(body1);
 		list.add(body2);
 		return list;

@@ -46,7 +46,7 @@ public class CollisionItemAABBProducerTest {
 	 */
 	@Test
 	public void computeNull() {
-		CollisionItemAABBProducer<TestCollisionBody, Fixture> producer = new CollisionItemAABBProducer<TestCollisionBody, Fixture>();
+		CollisionItemAABBProducer<TestCollisionBody, Fixture> producer = new CollisionItemAABBProducer<>();
 		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null));
 	}
 	
@@ -55,7 +55,7 @@ public class CollisionItemAABBProducerTest {
 	 */
 	@Test
 	public void computeNullBody() {
-		CollisionItemAABBProducer<TestCollisionBody, Fixture> producer = new CollisionItemAABBProducer<TestCollisionBody, Fixture>();
+		CollisionItemAABBProducer<TestCollisionBody, Fixture> producer = new CollisionItemAABBProducer<>();
 		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null, new AABB(0,0,0,0)));
 	}
 	
@@ -64,8 +64,8 @@ public class CollisionItemAABBProducerTest {
 	 */
 	@Test
 	public void computeNullResult() {
-		CollisionItemAABBProducer<TestCollisionBody, Fixture> producer = new CollisionItemAABBProducer<TestCollisionBody, Fixture>();
-		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(new BasicCollisionItem<TestCollisionBody, Fixture>(null, null), null));
+		CollisionItemAABBProducer<TestCollisionBody, Fixture> producer = new CollisionItemAABBProducer<>();
+		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(new BasicCollisionItem<>(null, null), null));
 	}
 	
 	/**
@@ -73,7 +73,7 @@ public class CollisionItemAABBProducerTest {
 	 */
 	@Test
 	public void computeNullBoth() {
-		CollisionItemAABBProducer<TestCollisionBody, Fixture> producer = new CollisionItemAABBProducer<TestCollisionBody, Fixture>();
+		CollisionItemAABBProducer<TestCollisionBody, Fixture> producer = new CollisionItemAABBProducer<>();
 		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null, null));
 	}
 	
@@ -82,13 +82,13 @@ public class CollisionItemAABBProducerTest {
 	 */
 	@Test
 	public void computeSuccess() {
-		CollisionItemAABBProducer<TestCollisionBody, Fixture> producer = new CollisionItemAABBProducer<TestCollisionBody, Fixture>();
+		CollisionItemAABBProducer<TestCollisionBody, Fixture> producer = new CollisionItemAABBProducer<>();
 		
 		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		
-		CollisionItem<TestCollisionBody, Fixture> item1 = new BasicCollisionItem<TestCollisionBody, Fixture>(ct1, ct1.getFixture(0));
-		CollisionItem<TestCollisionBody, Fixture> item2 = new BasicCollisionItem<TestCollisionBody, Fixture>(ct2, ct2.getFixture(0));
+		CollisionItem<TestCollisionBody, Fixture> item1 = new BasicCollisionItem<>(ct1, ct1.getFixture(0));
+		CollisionItem<TestCollisionBody, Fixture> item2 = new BasicCollisionItem<>(ct2, ct2.getFixture(0));
 		
 		AABB aabb1 = ct1.getFixture(0).getShape().createAABB();
 		AABB aabb2 = ct2.getFixture(0).getShape().createAABB();

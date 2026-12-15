@@ -185,7 +185,7 @@ public class LinkTest {
 	 */
 	@Test
 	public void copyNonLoop() {
-		List<Vector2> points = new ArrayList<Vector2>();
+		List<Vector2> points = new ArrayList<>();
 		points.add(new Vector2(0, 0));
 		points.add(new Vector2(1, 0));
 		points.add(new Vector2(2, 1));

@@ -42,7 +42,7 @@ public class MotorJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createWithTwoDifferentBodies() {
-		MotorJoint<Body> mj = new MotorJoint<Body>(b1, b2);
+		MotorJoint<Body> mj = new MotorJoint<>(b1, b2);
 
 		Assertions.assertEquals(0.0, mj.getAngularTarget());
 		Assertions.assertEquals(b2.getWorldCenter(), mj.getLinearTarget());
@@ -69,7 +69,7 @@ public class MotorJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createWithNullBody2() {
-		Assertions.assertThrows(NullPointerException.class, () -> new MotorJoint<Body>(b1, null));
+		Assertions.assertThrows(NullPointerException.class, () -> new MotorJoint<>(b1, null));
 	}
 	
 	/**
@@ -77,7 +77,7 @@ public class MotorJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createWithNullBody1() {
-		Assertions.assertThrows(NullPointerException.class, () -> new MotorJoint<Body>(null, b2));
+		Assertions.assertThrows(NullPointerException.class, () -> new MotorJoint<>(null, b2));
 	}
 	
 	/**
@@ -85,7 +85,7 @@ public class MotorJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void createWithSameBody() {
-		Assertions.assertThrows(IllegalArgumentException.class, () -> new MotorJoint<Body>(b1, b1));
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new MotorJoint<>(b1, b1));
 	}
 	
 	/**
@@ -93,7 +93,7 @@ public class MotorJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setValidCorrectionFactor() {
-		MotorJoint<Body> mj = new MotorJoint<Body>(b1, b2);
+		MotorJoint<Body> mj = new MotorJoint<>(b1, b2);
 		
 		mj.setCorrectionFactor(0.0);
 		Assertions.assertEquals(0.0, mj.getCorrectionFactor());
@@ -110,7 +110,7 @@ public class MotorJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setNegativeCorrectionFactor() {
-		MotorJoint<Body> mj = new MotorJoint<Body>(b1, b2);
+		MotorJoint<Body> mj = new MotorJoint<>(b1, b2);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> mj.setCorrectionFactor(-1.0));
 	}
 
@@ -119,7 +119,7 @@ public class MotorJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setCorrectionFactorGreaterThan1() {
-		MotorJoint<Body> mj = new MotorJoint<Body>(b1, b2);
+		MotorJoint<Body> mj = new MotorJoint<>(b1, b2);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> mj.setCorrectionFactor(1.1));
 	}
 
@@ -128,7 +128,7 @@ public class MotorJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setMaximumTorque() {
-		MotorJoint<Body> mj = new MotorJoint<Body>(b1, b2);
+		MotorJoint<Body> mj = new MotorJoint<>(b1, b2);
 		
 		mj.setMaximumTorque(0.0);
 		Assertions.assertEquals(0.0, mj.getMaximumTorque());
@@ -145,7 +145,7 @@ public class MotorJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setNegativeMaximumTorque() {
-		MotorJoint<Body> mj = new MotorJoint<Body>(b1, b2);
+		MotorJoint<Body> mj = new MotorJoint<>(b1, b2);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> mj.setMaximumTorque(-2.0));
 	}
 	
@@ -154,7 +154,7 @@ public class MotorJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setMaximumForce() {
-		MotorJoint<Body> mj = new MotorJoint<Body>(b1, b2);
+		MotorJoint<Body> mj = new MotorJoint<>(b1, b2);
 		
 		mj.setMaximumForce(0.0);
 		Assertions.assertEquals(0.0, mj.getMaximumForce());
@@ -171,7 +171,7 @@ public class MotorJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setNegativeMaximumForce() {
-		MotorJoint<Body> mj = new MotorJoint<Body>(b1, b2);
+		MotorJoint<Body> mj = new MotorJoint<>(b1, b2);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> mj.setMaximumForce(-2.0));
 	}
 	
@@ -180,7 +180,7 @@ public class MotorJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setLinearTargetSleep() {
-		MotorJoint<Body> mj = new MotorJoint<Body>(b1, b2);
+		MotorJoint<Body> mj = new MotorJoint<>(b1, b2);
 		
 		Vector2 defaultLinearTarget = mj.getLinearTarget();
 		
@@ -219,7 +219,7 @@ public class MotorJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void setAngularTargetSleep() {
-		MotorJoint<Body> mj = new MotorJoint<Body>(b1, b2);
+		MotorJoint<Body> mj = new MotorJoint<>(b1, b2);
 		
 		double defaultAngularTarget = mj.getAngularTarget();
 		
@@ -257,7 +257,7 @@ public class MotorJointTest extends BaseJointTest {
 	 */
 	@Test
 	public void copy() {
-		MotorJoint<Body> mj = new MotorJoint<Body>(b1, b2);
+		MotorJoint<Body> mj = new MotorJoint<>(b1, b2);
 		mj.setCollisionAllowed(true);
 		mj.setOwner(new Object());
 		mj.setUserData(new Object());
@@ -356,7 +356,7 @@ public class MotorJointTest extends BaseJointTest {
 		TestBody b1 = new TestBody();
 		TestBody b2 = new TestBody();
 		
-		MotorJoint<Body> mj = new MotorJoint<Body>(b1, b2);
+		MotorJoint<Body> mj = new MotorJoint<>(b1, b2);
 		
 		Assertions.assertThrows(ClassCastException.class, () -> mj.copy());
 	}

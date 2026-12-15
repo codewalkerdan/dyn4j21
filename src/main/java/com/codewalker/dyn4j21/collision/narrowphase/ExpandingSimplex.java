@@ -59,7 +59,7 @@ final class ExpandingSimplex {
 		// compute the winding
 		this.winding = this.getSimplexWinding(simplex);
 		// build the initial edge queue
-		this.queue = new PriorityQueue<ExpandingSimplexEdge>();
+		this.queue = new PriorityQueue<>();
 		
 		for (int i = 0; i < size; i++) {
 			// compute j
