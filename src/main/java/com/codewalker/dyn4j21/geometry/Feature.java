@@ -32,7 +32,7 @@ import com.codewalker.dyn4j21.Copyable;
  * @version 6.0.0
  * @since 1.0.0
  */
-public abstract class Feature implements Copyable<Feature> {
+public abstract sealed class Feature implements Copyable<Feature> permits PointFeature, EdgeFeature {
 	/** Index for non-indexed vertices */
 	public static final int NOT_INDEXED = -1;
 
