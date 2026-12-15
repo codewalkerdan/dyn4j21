@@ -141,7 +141,7 @@ public class VertexClusterReduction extends AbstractSimplifier implements Simpli
 	 * @param polygon the polygon vertices
 	 * @return List&lt;{@link SimplePolygonVertex}&gt;
 	 */
-	protected final List<SimplePolygonVertex> buildVertexList(List<Vector2> polygon) {
+	final List<SimplePolygonVertex> buildVertexList(List<Vector2> polygon) {
 		int size = polygon.size();
 		List<SimplePolygonVertex> list = new ArrayList<>();
 		

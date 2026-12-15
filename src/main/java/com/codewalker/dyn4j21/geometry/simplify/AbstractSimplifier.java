@@ -63,7 +63,7 @@ public abstract class AbstractSimplifier implements Simplifier {
 	 * @param start the start vertex
 	 * @return {@link SegmentTree}
 	 */
-	protected final SegmentTree buildSegmentTree(SimplePolygonVertex start) {
+	final SegmentTree buildSegmentTree(SimplePolygonVertex start) {
 		var tree = new SegmentTree();
 		SimplePolygonVertex s = start;
 		SimplePolygonVertex v = s.next;
@@ -80,7 +80,7 @@ public abstract class AbstractSimplifier implements Simplifier {
 	 * @param start the vertex to begin building the result from
 	 * @return List&lt;{@link Vector2}&gt;
 	 */
-	protected final List<Vector2> buildResult(SimplePolygonVertex start) { 
+	final List<Vector2> buildResult(SimplePolygonVertex start) { 
 		List<Vector2> result = new ArrayList<>();
 		// use the linked list of vertices
 		// to build the simplified polygon
@@ -100,7 +100,7 @@ public abstract class AbstractSimplifier implements Simplifier {
 	 * @param tree the segment tree for accelerated detection
 	 * @return boolean
 	 */
-	protected final boolean isSelfIntersectionProduced(SimplePolygonVertex vertex, SegmentTree tree) {
+	final boolean isSelfIntersectionProduced(SimplePolygonVertex vertex, SegmentTree tree) {
 		Vector2 v1 = vertex.prev.point;
 		Vector2 v2 = vertex.next.point;
 		
@@ -141,7 +141,7 @@ public abstract class AbstractSimplifier implements Simplifier {
 	 * @param tree the segment tree for accelerated detection
 	 * @return boolean
 	 */
-	protected final boolean isSelfIntersectionProduced(SimplePolygonVertex vertex1, SimplePolygonVertex vertex2, SegmentTree tree) {
+	final boolean isSelfIntersectionProduced(SimplePolygonVertex vertex1, SimplePolygonVertex vertex2, SegmentTree tree) {
 		Vector2 v1 = vertex1.point;
 		Vector2 v2 = vertex2.point;
 

@@ -54,10 +54,10 @@ public final class ContactConstraint<T extends PhysicsBody> implements Shiftable
 	protected final CollisionPair<CollisionItem<T, BodyFixture>> pair;
 	
 	/** The {@link Contact}s */
-	protected final List<SolvableContact> contacts;
+	final List<SolvableContact> contacts;
 	
 	/** An unmodifiable view of the {@link Contact}s */
-	protected final List<SolvableContact> contactsUnmodifiable;
+	final List<SolvableContact> contactsUnmodifiable;
 	
 	/** The penetration normal */
 	protected final Vector2 normal;
