@@ -29,3 +29,6 @@ jobs:
 
       - name: Compile benchmarks
         run: ./mvnw -B -f benchmarks/pom.xml clean package
+
+      - name: Check README code samples match ReadmeExamplesTest
+        run: python3 scripts/readme_snippets.py --check

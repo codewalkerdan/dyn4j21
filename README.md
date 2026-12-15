@@ -4,111 +4,175 @@
 ![License](https://img.shields.io/github/license/codewalkerdan/dyn4j21)
 ![Java](https://img.shields.io/badge/java-21+-orange)
 
-## Java 21 Collision Detection and Physics Engine
+A 100% Java 2D collision detection and physics engine, modernized for Java 21.
+Rigid bodies, convex shapes, joints, continuous collision detection, raycasts
+and other world queries, with no runtime dependencies.
 
-A 100% Java 2D collision detection and physics engine, designed to be fast, stable,
-extensible, and easy to use, modernized for Java 21.
-
-### Origin
+## Origin
 
 dyn4j21 is a fork of [dyn4j](https://github.com/dyn4j/dyn4j) by William Bittle,
-forked from dyn4j 6.0.0. The original code is Copyright (c) 2010-2026 William Bittle and
-licensed under the [BSD 3-Clause License](LICENSE.md). This fork is independent and not
-endorsed by the original author. See [NOTICE.md](NOTICE.md) for details and a summary of
-what changed.
+forked from dyn4j 6.0.0. The original code is Copyright (c) 2010-2026 William Bittle
+and licensed under the [BSD 3-Clause License](LICENSE.md). This fork is independent
+and not endorsed by the original author. See [NOTICE.md](NOTICE.md) for details.
 
-For background documentation, the original [dyn4j.org](https://dyn4j.org) site and
-[dyn4j-samples](https://github.com/dyn4j/dyn4j-samples) remain a good reference. Note
-that dyn4j21 uses different package names and may differ in API.
+The original [dyn4j.org](https://dyn4j.org) documentation and
+[dyn4j-samples](https://github.com/dyn4j/dyn4j-samples) still describe the engine's
+concepts well; note that dyn4j21 uses different package names and has a few API
+differences (see [Coming from dyn4j](#coming-from-dyn4j)).
 
-### Requirements
-* Java 21+
+## Requirements
 
-### Getting Started
+* Java 21 or newer (it is built with `--release 21` and tested on JDK 21 and 25)
+* No runtime dependencies
 
-#### Step 1: Add dyn4j21 to Your Project
-dyn4j21 is not yet published to a public repository. Build and install it locally:
+## Installation
+
+dyn4j21 is not yet published to a public Maven repository. Build and install it
+into your local Maven repository:
+
 ```bash
+git clone https://github.com/codewalkerdan/dyn4j21.git
+cd dyn4j21
 ./mvnw clean install
 ```
-then add the dependency:
+
+Then add the dependency:
+
 ```xml
 <dependency>
     <groupId>com.codewalker</groupId>
     <artifactId>dyn4j21</artifactId>
-    <version>7.0.0-SNAPSHOT</version>
+    <version>7.0.0</version>
 </dependency>
 ```
-When using the Java Platform Module System, add `requires com.codewalker.dyn4j21;` to your `module-info.java`.
 
-#### Step 2: Create a World
+dyn4j21 is a Java module. In a modular application add:
+
 ```java
-World<Body> world = new World<Body>();
+requires com.codewalker.dyn4j21;
 ```
-This creates a new simulation environment with default settings.  The default settings use the meter-kilogram-seconds system and include the default pipeline classes for collision detection, manifold generation, and collision resolution.  You can adjust the pipeline classes using the respective methods on the `World` class and update the settings using the `getSettings` method.
 
-#### Step 3: Add Some Bodies
-```java
-Body body = new Body();
-body.addFixture(Geometry.createCircle(1.0));
-body.translate(1.0, 0.0);
-body.setMass(MassType.NORMAL);
-world.addBody(body);
-```
-A `Body` is the primary unit of simulation and completely rigid.  A `Body` is comprised of one or more `BodyFixture`s.  Each `Fixture` has one `Shape`.  While the shapes of dyn4j are all convex (and must be), a collection of these shapes can be used to create a body that is not.  A body can be initially placed in a scene by translating or rotating it.  Once the shape(s) of a body is defined, it must be given a mass by calling a `setMass` method.  The mass type is typically `MassType.NORMAL` or `MassType.INFINITE`.  When set to `NORMAL`, the mass will be calculated based on the shapes.  An `INFINITE` mass body might represent a floor, ground, or something immovable.
+## Getting started
 
-#### Step 4: Add Some Joints
-```java
-PinJoint<Body> joint = new PinJoint<Body>(body, new Vector2(0, 0));
-joint.setSpringEnabled(true);
-joint.setSpringDamperEnabled(true);
-joint.setMaximumSpringForceEnabled(true);
-joint.setSpringFrequency(8.0);
-joint.setSpringDampingRatio(0.3);
-joint.setMaximumSpringForce(1000.0);
-world.addJoint(joint);
-```
-A `Joint` is a constraint on the motion of one or more `Body`s.  There are many joint types that serve different purposes.  Generally, joints are used to link bodies together in a specified way.  Bodies can have multiple joints attached to them making for some interesting combinations.  Review each joint's class documentation for details on usage.
+A `World` holds `Body` objects and advances them in time. A body is made of one or
+more fixtures, each with a convex shape (create them with `Geometry`); after adding
+fixtures, give the body a mass. `MassType.INFINITE` makes it immovable, which is
+what you want for floors and walls. Joints constrain how bodies move relative to
+each other or to a point in the world.
 
-#### Step 5: Run the Simulation
+<!-- snippet: getting-started -->
 ```java
+// 1. create a world (meters, kilograms, seconds; earth gravity by default)
+var world = new World<Body>();
+
+// 2. add a static floor and a falling circle
+var floor = new Body();
+floor.addFixture(Geometry.createRectangle(20.0, 1.0));
+floor.setMass(MassType.INFINITE);
+world.addBody(floor);
+
+var ball = new Body();
+ball.addFixture(Geometry.createCircle(0.5));
+ball.translate(0.0, 5.0);
+ball.setMass(MassType.NORMAL);
+world.addBody(ball);
+
+// 3. hang the ball from a springy pin
+var pin = new PinJoint<>(ball, new Vector2(0.0, 6.0));
+pin.setSpringEnabled(true);
+pin.setSpringDamperEnabled(true);
+pin.setSpringFrequency(8.0);
+pin.setSpringDampingRatio(0.3);
+pin.setMaximumSpringForceEnabled(true);
+pin.setMaximumSpringForce(1000.0);
+world.addJoint(pin);
+
+// 4. advance the simulation: fixed steps here; in a game loop call
+//    world.update(elapsedSeconds) once per frame instead
 for (int i = 0; i < 100; i++) {
     world.step(1);
 }
 ```
-Unlike this example, a GUI based application you would call the `World.update(elapsedTime)` method in it's render loop.  Either way, each time the world is advanced forward in time (which may or may not occur when using the `World.update(elapsedTime)` methods) the bodies added to it will be moved based on the world gravity (if any) and will interact with other bodies placed in the world. 
+<!-- /snippet -->
 
-#### Step 6: Get output from the simulation
-After each update of the world, each body's `Transform` reflects the changes caused by the simulation.  Each `Body` stores it's current position and rotation in a `Transform`.  Using the `Transform` you can convert from local body space to world space coordinates.  For example:
+### Reading the results
 
+After each step every body's `Transform` holds its new position and rotation. Use
+the body to convert local shape coordinates into world coordinates, for example to
+draw it:
+
+<!-- snippet: reading-output -->
 ```java
 for (Body body : world.getBodies()) {
-    // get the updated body center
-    Vector2 xy = body.getWorldCenter();
-    
-    for (BodyFixture fixture : body.getFixtures()) {
-        Convex c = fixture.getShape();
+    Vector2 center = body.getWorldCenter();
 
-        // if your fixture shape has vertices
-        if (c instanceof Wound) {
-            Wound w = (Wound)c;
-            Vector2[] vertices = w.getVerticies();
-            for (int i = 0; i < vertices.length; i++) {
-                // get the updated fixture vertices
-                xy = body.getWorldPoint(vertices[i]);
-                // or
-                // body.getTransform().getTransformed(vertices[i]);
+    for (BodyFixture fixture : body.getFixtures()) {
+        Convex shape = fixture.getShape();
+        // polygons, rectangles, triangles and segments have vertices
+        if (shape instanceof Wound wound) {
+            for (Vector2 local : wound.getVertices()) {
+                Vector2 point = body.getWorldPoint(local);
+                drawn.add(point); // e.g. draw a line to the next vertex
             }
         }
     }
 }
 ```
+<!-- /snippet -->
 
-#### Next Steps
-From here you should take a look at the [dyn4j-samples](https://github.com/dyn4j/dyn4j-samples) sub project to get a jump start with a simple Java2D framework. You can also check out the [full getting started documentation](https://dyn4j.org/pages/getting-started).
+### Callbacks and queries
 
-### Building
-* Build, test and package: `./mvnw clean verify`
-* Run the benchmarks: see [benchmarks/README.md](benchmarks/README.md)
-* Check the class file version of the jar (65 = Java 21):
-  `javap -v -cp target/dyn4j21-*.jar com.codewalker.dyn4j21.Version | grep major`
+Single-method callbacks such as `BoundsListener`, `BroadphaseFilter` and
+`AABBExpansionMethod` are functional interfaces, so lambdas work. Small value types
+such as `CategoryFilter` and `DetectFilter` are records.
+
+<!-- snippet: lambdas-and-queries -->
+```java
+// remove bodies that leave a 100 x 100 area (BoundsListener is a functional interface)
+world.setBounds(new AxisAlignedBounds(100.0, 100.0));
+world.addBoundsListener(body -> System.out.println("left the world: " + body));
+
+// collision categories are a record: category bits and mask bits
+target.getFixture(0).setFilter(new CategoryFilter(0b01, 0b11));
+
+// cast a ray to the right, ignoring sensors and disabled bodies
+var ray = new Ray(new Vector2(0.0, 0.0), new Vector2(1.0, 0.0));
+var filter = new DetectFilter<Body, BodyFixture>(true, true, null);
+List<RaycastResult<Body, BodyFixture>> hits = world.raycast(ray, 10.0, filter);
+for (RaycastResult<Body, BodyFixture> hit : hits) {
+    System.out.println(hit.getBody() + " at " + hit.getRaycast().getPoint());
+}
+```
+<!-- /snippet -->
+
+The samples above are compiled and run as part of the test suite
+(`ReadmeExamplesTest`), so they always match the current API.
+
+## Coming from dyn4j
+
+dyn4j21 7.0.0 is based on dyn4j 6.0.0. To migrate:
+
+* change the dependency to `com.codewalker:dyn4j21` and the imports from
+  `org.dyn4j.*` to `com.codewalker.dyn4j21.*` (and `requires org.dyn4j` to
+  `requires com.codewalker.dyn4j21`)
+* replace the APIs that were deprecated in dyn4j 6.0.0 and are now removed, for
+  example `copy(other)` becomes `set(other)`
+* apply the small API changes listed in [RELEASE-NOTES.md](RELEASE-NOTES.md), such as
+  `SpringMode` replacing the `SPRING_MODE_*` int constants and record accessors like
+  `CategoryFilter.category()` replacing `getCategory()`
+
+## Building
+
+```bash
+./mvnw clean verify      # compile (all lint and javadoc checks are errors), test, package
+```
+
+* Tests: about 2,400 JUnit 6 tests (`src/test/java`)
+* Benchmarks: JMH benchmarks for world stepping and collision detection, with
+  profiling notes, in [benchmarks/](benchmarks/README.md)
+* README samples: after changing `ReadmeExamplesTest`, run
+  `python3 scripts/readme_snippets.py` (CI checks that they match)
+
+## License
+
+BSD 3-Clause; see [LICENSE.md](LICENSE.md) and [NOTICE.md](NOTICE.md).
