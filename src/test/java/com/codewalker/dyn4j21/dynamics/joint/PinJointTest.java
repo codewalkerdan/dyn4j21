@@ -54,7 +54,7 @@ class PinJointTest extends BaseJointTest {
 		Assertions.assertTrue(pj.isSpringDamperEnabled());
 		Assertions.assertTrue(pj.isSpringEnabled());
 		Assertions.assertTrue(pj.isMaximumSpringForceEnabled());
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, pj.getSpringMode());
 		
 		Assertions.assertEquals(b1, pj.getBody());
 		
@@ -248,7 +248,7 @@ class PinJointTest extends BaseJointTest {
 		
 		pj.setSpringFrequency(0.001);
 		Assertions.assertEquals(0.001, pj.getSpringFrequency());
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, pj.getSpringMode());
 		
 		pj.setSpringFrequency(1.0);
 		Assertions.assertEquals(1.0, pj.getSpringFrequency());
@@ -294,11 +294,11 @@ class PinJointTest extends BaseJointTest {
 	void setSpringMode() {
 		var pj = new PinJoint<Body>(b1, new Vector2());
 		// test mode swapping
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, pj.getSpringMode());
 		pj.setSpringStiffness(0.3);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, pj.getSpringMode());
+		Assertions.assertEquals(SpringMode.STIFFNESS, pj.getSpringMode());
 		pj.setSpringFrequency(0.5);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, pj.getSpringMode());
 	}
 	
 	/**
@@ -444,7 +444,7 @@ class PinJointTest extends BaseJointTest {
 		
 		Assertions.assertEquals(8.0, pj.springFrequency);
 		Assertions.assertEquals(0.5, pj.springDampingRatio);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, pj.getSpringMode());
 		Assertions.assertEquals(7937.606, pj.springStiffness, 1e-3);
 		
 		pj.setSpringStiffness(1000.0);
@@ -452,7 +452,7 @@ class PinJointTest extends BaseJointTest {
 		
 		Assertions.assertEquals(2.839, pj.springFrequency, 1e-3);
 		Assertions.assertEquals(0.5, pj.springDampingRatio);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, pj.getSpringMode());
+		Assertions.assertEquals(SpringMode.STIFFNESS, pj.getSpringMode());
 		Assertions.assertEquals(1000.0, pj.springStiffness, 1e-3);
 	}
 	

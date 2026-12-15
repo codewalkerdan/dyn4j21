@@ -153,9 +153,9 @@ public interface AngularSpringJoint {
 	 * Use this method to store the spring mode when saving the simulation state
 	 * and use the value to call either {@link #setSpringFrequency(double)} or
 	 * {@link #setSpringStiffness(double)}.
-	 * @return int
-	 * @see Joint#SPRING_MODE_FREQUENCY
-	 * @see Joint#SPRING_MODE_STIFFNESS
+	 * @return {@link SpringMode}
+	 * @see SpringMode#FREQUENCY
+	 * @see SpringMode#STIFFNESS
 	 */
-	public int getSpringMode();
+	public SpringMode getSpringMode();
 }

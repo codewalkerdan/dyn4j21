@@ -87,7 +87,7 @@ public class PinJoint<T extends PhysicsBody> extends AbstractSingleBodyJoint<T> 
 	protected boolean springEnabled;
 	
 	/** The current spring mode */
-	protected int springMode;
+	protected SpringMode springMode;
 	
 	/** The oscillation frequency in hz */
 	protected double springFrequency;
@@ -156,7 +156,7 @@ public class PinJoint<T extends PhysicsBody> extends AbstractSingleBodyJoint<T> 
 		this.target = anchor.copy();
 		this.localAnchor = body.getLocalPoint(anchor);
 		
-		this.springMode = SPRING_MODE_FREQUENCY;
+		this.springMode = SpringMode.FREQUENCY;
 		this.springEnabled = true;
 		this.springFrequency = 8.0;
 		this.springStiffness = 0.0;
@@ -420,11 +420,11 @@ public class PinJoint<T extends PhysicsBody> extends AbstractSingleBodyJoint<T> 
 		
 		double nf = 0.0;
 		
-		if (this.springMode == SPRING_MODE_FREQUENCY) {
+		if (this.springMode == SpringMode.FREQUENCY) {
 			// compute the stiffness based on the frequency
 			nf = getNaturalFrequency(this.springFrequency);
 			this.springStiffness = getSpringStiffness(m, nf);
-		} else if (this.springMode == SPRING_MODE_STIFFNESS) {
+		} else if (this.springMode == SpringMode.STIFFNESS) {
 			// compute the frequency based on the stiffness
 			nf = getNaturalFrequency(this.springStiffness, m);
 			this.springFrequency = getFrequency(nf);
@@ -538,7 +538,7 @@ public class PinJoint<T extends PhysicsBody> extends AbstractSingleBodyJoint<T> 
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#getSpringMode()
 	 */
 	@Override
-	public int getSpringMode() {
+	public SpringMode getSpringMode() {
 		return this.springMode;
 	}
 	
@@ -657,7 +657,7 @@ public class PinJoint<T extends PhysicsBody> extends AbstractSingleBodyJoint<T> 
 			throw new ValueOutOfRangeException("frequency", frequency, ValueOutOfRangeException.MUST_BE_GREATER_THAN_OR_EQUAL_TO, 0.0);
 		
 		// set the spring mode
-		this.springMode = SPRING_MODE_FREQUENCY;
+		this.springMode = SpringMode.FREQUENCY;
 		// check for change
 		if (this.springFrequency != frequency) {
 			// make the change
@@ -680,7 +680,7 @@ public class PinJoint<T extends PhysicsBody> extends AbstractSingleBodyJoint<T> 
 			throw new ValueOutOfRangeException("stiffness", stiffness, ValueOutOfRangeException.MUST_BE_GREATER_THAN_OR_EQUAL_TO, 0.0);
 		
 		// set the spring mode
-		this.springMode = SPRING_MODE_STIFFNESS;
+		this.springMode = SpringMode.STIFFNESS;
 		// only update if necessary
 		if (this.springStiffness != stiffness) {
 			this.springStiffness = stiffness;

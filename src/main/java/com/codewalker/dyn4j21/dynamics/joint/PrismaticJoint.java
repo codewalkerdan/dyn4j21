@@ -163,7 +163,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	protected boolean springDamperEnabled;
 	
 	/** The spring mode (frequency or stiffness) */
-	protected int springMode;
+	protected SpringMode springMode;
 	
 	/** The oscillation frequency in hz */
 	protected double springFrequency;
@@ -293,7 +293,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 		this.maximumMotorForce = 1000.0;
 
 		// spring
-		this.springMode = SPRING_MODE_FREQUENCY;
+		this.springMode = SpringMode.FREQUENCY;
 		this.springEnabled = false;
 		this.springDamperEnabled = false;
 		this.springMaximumForce = 1000.0;
@@ -877,11 +877,11 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 		double lm = this.getReducedMass();
 		double nf = 0.0;
 		
-		if (this.springMode == SPRING_MODE_FREQUENCY) {
+		if (this.springMode == SpringMode.FREQUENCY) {
 			// compute the stiffness based on the frequency
 			nf = getNaturalFrequency(this.springFrequency);
 			this.springStiffness = getSpringStiffness(lm, nf);
-		} else if (this.springMode == SPRING_MODE_STIFFNESS) {
+		} else if (this.springMode == SpringMode.STIFFNESS) {
 			// compute the frequency based on the stiffness
 			nf = getNaturalFrequency(this.springStiffness, lm);
 			this.springFrequency = getFrequency(nf);
@@ -1170,7 +1170,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 			throw new ValueOutOfRangeException("frequency", frequency, ValueOutOfRangeException.MUST_BE_GREATER_THAN_OR_EQUAL_TO, 0.0);
 		
 		// set the spring mode
-		this.springMode = SPRING_MODE_FREQUENCY;
+		this.springMode = SpringMode.FREQUENCY;
 		// check for change
 		if (this.springFrequency != frequency) {
 			// make the change
@@ -1194,7 +1194,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 			throw new ValueOutOfRangeException("stiffness", stiffness, ValueOutOfRangeException.MUST_BE_GREATER_THAN_OR_EQUAL_TO, 0.0);
 		
 		// set the spring mode
-		this.springMode = SPRING_MODE_STIFFNESS;
+		this.springMode = SpringMode.STIFFNESS;
 		// only update if necessary
 		if (this.springStiffness != stiffness) {
 			this.springStiffness = stiffness;
@@ -1317,7 +1317,7 @@ public class PrismaticJoint<T extends PhysicsBody> extends AbstractPairedBodyJoi
 	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#getSpringMode()
 	 */
 	@Override
-	public int getSpringMode() {
+	public SpringMode getSpringMode() {
 		return this.springMode;
 	}
 	

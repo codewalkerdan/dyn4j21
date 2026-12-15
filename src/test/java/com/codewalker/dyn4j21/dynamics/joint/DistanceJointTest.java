@@ -60,7 +60,7 @@ class DistanceJointTest extends BaseJointTest {
 		Assertions.assertEquals(8.0, dj.getSpringFrequency());
 		Assertions.assertEquals(1000.0, dj.getMaximumSpringForce());
 		Assertions.assertEquals(0.0, dj.getSpringStiffness());
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, dj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, dj.getSpringMode());
 		
 		Assertions.assertEquals(d, dj.getLowerLimit());
 		Assertions.assertEquals(d, dj.getUpperLimit());
@@ -298,7 +298,7 @@ class DistanceJointTest extends BaseJointTest {
 		
 		dj.setSpringFrequency(0.001);
 		Assertions.assertEquals(0.001, dj.getSpringFrequency());
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, dj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, dj.getSpringMode());
 		
 		dj.setSpringFrequency(1.0);
 		Assertions.assertEquals(1.0, dj.getSpringFrequency());
@@ -351,11 +351,11 @@ class DistanceJointTest extends BaseJointTest {
 	void setSpringMode() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		// test mode swapping
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, dj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, dj.getSpringMode());
 		dj.setSpringStiffness(0.3);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, dj.getSpringMode());
+		Assertions.assertEquals(SpringMode.STIFFNESS, dj.getSpringMode());
 		dj.setSpringFrequency(0.5);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, dj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, dj.getSpringMode());
 	}
 	
 	/**
@@ -513,7 +513,7 @@ class DistanceJointTest extends BaseJointTest {
 		
 		Assertions.assertEquals(8.0, dj.springFrequency);
 		Assertions.assertEquals(0.5, dj.springDampingRatio);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, dj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, dj.getSpringMode());
 		Assertions.assertEquals(3968.803, dj.springStiffness, 1e-3);
 		
 		dj.setSpringStiffness(1000.0);
@@ -521,7 +521,7 @@ class DistanceJointTest extends BaseJointTest {
 		
 		Assertions.assertEquals(4.015, dj.springFrequency, 1e-3);
 		Assertions.assertEquals(0.5, dj.springDampingRatio);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, dj.getSpringMode());
+		Assertions.assertEquals(SpringMode.STIFFNESS, dj.getSpringMode());
 		Assertions.assertEquals(1000.0, dj.springStiffness, 1e-3);
 	}
 	

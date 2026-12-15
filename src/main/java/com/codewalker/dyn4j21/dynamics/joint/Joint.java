@@ -45,12 +45,6 @@ import com.codewalker.dyn4j21.geometry.Vector2;
  * @param <T> the {@link PhysicsBody} type
  */
 public interface Joint<T extends PhysicsBody> extends Shiftable, DataContainer, Ownable, Copyable<Joint<T>> {
-	/** Mode indicating that the current frequency should be used to calculate the spring stiffness */
-	public static final int SPRING_MODE_FREQUENCY = 1;
-	
-	/** Mode indicating that the current stiffness should be used to calculate the spring frequency */
-	public static final int SPRING_MODE_STIFFNESS = 2;
-	
 	/**
 	 * {@inheritDoc}
 	 * <p>

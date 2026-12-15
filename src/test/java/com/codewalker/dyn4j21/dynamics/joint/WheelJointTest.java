@@ -274,7 +274,7 @@ class WheelJointTest extends BaseJointTest {
 		
 		wj.setSpringFrequency(0.001);
 		Assertions.assertEquals(0.001, wj.getSpringFrequency());
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, wj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, wj.getSpringMode());
 		
 		wj.setSpringFrequency(1.0);
 		Assertions.assertEquals(1.0, wj.getSpringFrequency());
@@ -329,11 +329,11 @@ class WheelJointTest extends BaseJointTest {
 	void setSpringMode() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		// test mode swapping
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, wj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, wj.getSpringMode());
 		wj.setSpringStiffness(0.3);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, wj.getSpringMode());
+		Assertions.assertEquals(SpringMode.STIFFNESS, wj.getSpringMode());
 		wj.setSpringFrequency(0.5);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, wj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, wj.getSpringMode());
 	}
 	
 	/**
@@ -495,7 +495,7 @@ class WheelJointTest extends BaseJointTest {
 		
 		Assertions.assertEquals(8.0, wj.springFrequency);
 		Assertions.assertEquals(0.5, wj.springDampingRatio);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, wj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, wj.getSpringMode());
 		Assertions.assertEquals(3968.803, wj.springStiffness, 1e-3);
 		
 		wj.setSpringStiffness(1000.0);
@@ -503,7 +503,7 @@ class WheelJointTest extends BaseJointTest {
 		
 		Assertions.assertEquals(4.015, wj.springFrequency, 1e-3);
 		Assertions.assertEquals(0.5, wj.springDampingRatio);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, wj.getSpringMode());
+		Assertions.assertEquals(SpringMode.STIFFNESS, wj.getSpringMode());
 		Assertions.assertEquals(1000.0, wj.springStiffness, 1e-3);
 	}
 	

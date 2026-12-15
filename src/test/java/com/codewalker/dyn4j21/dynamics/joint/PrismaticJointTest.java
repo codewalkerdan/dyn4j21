@@ -1140,7 +1140,7 @@ class PrismaticJointTest extends BaseJointTest {
 		
 		pj.setSpringFrequency(0.001);
 		Assertions.assertEquals(0.001, pj.getSpringFrequency());
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, pj.getSpringMode());
 		
 		pj.setSpringFrequency(1.0);
 		Assertions.assertEquals(1.0, pj.getSpringFrequency());
@@ -1195,11 +1195,11 @@ class PrismaticJointTest extends BaseJointTest {
 	void setSpringMode() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		// test mode swapping
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, pj.getSpringMode());
 		pj.setSpringStiffness(0.3);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, pj.getSpringMode());
+		Assertions.assertEquals(SpringMode.STIFFNESS, pj.getSpringMode());
 		pj.setSpringFrequency(0.5);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, pj.getSpringMode());
 	}
 	
 	/**
@@ -1364,7 +1364,7 @@ class PrismaticJointTest extends BaseJointTest {
 		
 		Assertions.assertEquals(8.0, pj.springFrequency);
 		Assertions.assertEquals(0.5, pj.springDampingRatio);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
+		Assertions.assertEquals(SpringMode.FREQUENCY, pj.getSpringMode());
 		Assertions.assertEquals(3968.803, pj.springStiffness, 1e-3);
 		
 		pj.setSpringStiffness(1000.0);
@@ -1372,7 +1372,7 @@ class PrismaticJointTest extends BaseJointTest {
 		
 		Assertions.assertEquals(4.015, pj.springFrequency, 1e-3);
 		Assertions.assertEquals(0.5, pj.springDampingRatio);
-		Assertions.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, pj.getSpringMode());
+		Assertions.assertEquals(SpringMode.STIFFNESS, pj.getSpringMode());
 		Assertions.assertEquals(1000.0, pj.springStiffness, 1e-3);
 	}
 	
