@@ -19,8 +19,11 @@ dyn4j21 modernizes the code base from Java 6 to Java 21. Among other changes:
 - Java packages renamed from `org.dyn4j.*` to `com.codewalker.dyn4j21.*`
 - Java Platform Module renamed from `org.dyn4j` to `com.codewalker.dyn4j21`
 - Requires Java 21 or newer; OSGi bundle metadata removed
+- APIs deprecated in dyn4j 6.0.0 removed, and a few small API changes (enums, records,
+  sealed types); the simulation algorithms are unchanged
 
-See the git history of this repository for the full list of changes.
+See [RELEASE-NOTES.md](RELEASE-NOTES.md) (v7.0.0) for the full list and a migration guide.
+Release notes for earlier versions in that file are from the original dyn4j project.
 
 ## Endorsement
 

@@ -1,3 +1,60 @@
+## v7.0.0 (dyn4j21) - unreleased
+
+First release of **dyn4j21**, a fork of dyn4j 6.0.0 modernized for Java 21. The physics and
+collision algorithms are unchanged apart from the fixes listed below, and simulations produce the
+same results as dyn4j 6.0.0: the benchmark scenes (715 bodies, 600 steps) end in bit-identical
+positions, angles and velocities. See [NOTICE.md](NOTICE.md) for the origin of the code.
+
+### Requirements and packaging
+
+* Java 21 or newer (previously Java 6). Compiled with `--release 21`; tested on JDK 21 and 25.
+* Maven coordinates `com.codewalker:dyn4j21` (previously `org.dyn4j:dyn4j`).
+* Packages `com.codewalker.dyn4j21.*` (previously `org.dyn4j.*`) and Java module
+  `com.codewalker.dyn4j21` (previously `org.dyn4j`).
+* Plain jar; the OSGi bundle metadata was removed.
+
+### Migrating from dyn4j 6.0.0
+
+| dyn4j 6.0.0 | dyn4j21 7.0.0 |
+|---|---|
+| `import org.dyn4j.…` | `import com.codewalker.dyn4j21.…` |
+| `requires org.dyn4j;` | `requires com.codewalker.dyn4j21;` |
+| `x.copy(other)` on `Settings`, `Raycast`, `Separation`, `Penetration`, `Containment`, `Manifold`, `ManifoldPoint`, `TimeOfImpact`, `DetectResult`, `RaycastResult`, `ConvexDetectResult`, `ConvexCastResult` | `x.set(other)` |
+| `AdaptiveDecimal.copyFrom(other)` | `set(other)` |
+| `Settings.DEFAULT_SOLVER_ITERATIONS` | `DEFAULT_VELOCITY_CONSTRAINT_SOLVER_ITERATIONS` / `DEFAULT_POSITION_CONSTRAINT_SOLVER_ITERATIONS` |
+| `AngleJoint.getJointAngle()` | `getAngularTranslation()` |
+| `ContactConstraint.setFriction/setRestitution/setRestitutionVelocity/setSensor` | set them on the bodies and fixtures |
+| `Joint.SPRING_MODE_FREQUENCY` / `SPRING_MODE_STIFFNESS` (`int`) | `SpringMode.FREQUENCY` / `SpringMode.STIFFNESS`; `getSpringMode()` returns `SpringMode` |
+| `CategoryFilter.getCategory()` / `getMask()` | `category()` / `mask()` (now a record) |
+| `IndexedManifoldPointId.getReferenceEdgeIndex()` etc., `isFlipped()` | `referenceEdgeIndex()` etc., `flipped()` (now a record) |
+| `StaticValueAABBExpansionMethod.getExpansion()` | `expansion()` (now a record) |
+| `DetectFilter.isIgnoreSensorsEnabled()` / `IsIgnoreDisabledEnabled()` / `getFilter()` | `ignoreSensors()` / `ignoreDisabled()` / `filter()` (now a record) |
+| `new Geometry()`, `new RobustGeometry()` | not possible; both only have static members |
+| subclasses using `ContactConstraint.contacts` or the `AbstractSimplifier` helpers from another package | these used package-private types and are now package-private |
+| custom subclasses of `Feature` | not possible; `Feature` is sealed (`PointFeature`, `EdgeFeature`) |
+
+### Behavior changes and fixes
+
+* Hull generators (`GiftWrap`, `GrahamScan`, `MonotoneChain`, `DivideAndConquer`) no longer
+  reorder the array passed to `generate(Vector2...)`; inputs of two points or fewer are returned
+  as a copy instead of the caller's array. The javadoc also no longer claims that a null array
+  returns null (it throws).
+* `CategoryFilter`, `IndexedManifoldPointId`, `StaticValueAABBExpansionMethod` and `DetectFilter`
+  are records. Equality was already value-based for the first two; `hashCode` values differ.
+
+### Other changes
+
+* `BroadphaseFilter`, `AABBExpansionMethod`, `BroadphaseCollisionDataFilter` and `BoundsListener`
+  are marked `@FunctionalInterface`.
+* Every public class has an explicit constructor; the published API is fully documented, and the
+  build treats all `javac` lint and javadoc warnings as errors.
+* Source modernized for Java 21 (diamond operator, `var`, pattern matching for `instanceof`,
+  missing `@Override`s added). The compiled code of the library is otherwise unchanged.
+* Tests moved from JUnit 4 to JUnit 6 (Jupiter API); `@Test(expected=…)` tests now assert the
+  exception on the statement that throws it.
+* New JMH benchmarks and profiling notes in `benchmarks/`. A `Math.fma` experiment was evaluated
+  and rejected (no speedup, and it broke geometric predicates); see `benchmarks/README.md`.
+
 ## v6.0.0 - July 17th, 2026
 
 [Milestone](https://github.com/dyn4j/dyn4j/milestone/18?closed=1) |
