@@ -22,20 +22,20 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.broadphase;
+package com.codewalker.dyn4j21.collision.broadphase;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import org.dyn4j.collision.CollisionPair;
-import org.dyn4j.collision.Collisions;
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.geometry.AABB;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Ray;
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.collision.CollisionPair;
+import com.codewalker.dyn4j21.collision.Collisions;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.geometry.AABB;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Ray;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Abstract implementation of a {@link BroadphaseDetector}.
@@ -88,7 +88,7 @@ public abstract class AbstractBroadphaseDetector<T> implements BroadphaseDetecto
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detect(java.lang.Object, java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detect(java.lang.Object, java.lang.Object)
 	 */
 	@Override
 	public boolean detect(T a, T b) {
@@ -103,7 +103,7 @@ public abstract class AbstractBroadphaseDetector<T> implements BroadphaseDetecto
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detect(org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detect(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public boolean detect(Convex convex1, Transform transform1, Convex convex2, Transform transform2) {
@@ -120,7 +120,7 @@ public abstract class AbstractBroadphaseDetector<T> implements BroadphaseDetecto
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detect()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detect()
 	 */
 	@Override
 	public List<CollisionPair<T>> detect() {
@@ -128,7 +128,7 @@ public abstract class AbstractBroadphaseDetector<T> implements BroadphaseDetecto
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detect(boolean)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detect(boolean)
 	 */
 	@Override
 	public List<CollisionPair<T>> detect(boolean forceFullDetection) {
@@ -143,7 +143,7 @@ public abstract class AbstractBroadphaseDetector<T> implements BroadphaseDetecto
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detectIterator()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detectIterator()
 	 */
 	@Override
 	public Iterator<CollisionPair<T>> detectIterator() {
@@ -151,7 +151,7 @@ public abstract class AbstractBroadphaseDetector<T> implements BroadphaseDetecto
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detect(org.dyn4j.geometry.AABB)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detect(com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	@Override
 	public List<T> detect(AABB aabb) {
@@ -166,7 +166,7 @@ public abstract class AbstractBroadphaseDetector<T> implements BroadphaseDetecto
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#raycast(org.dyn4j.geometry.Ray, double)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#raycast(com.codewalker.dyn4j21.geometry.Ray, double)
 	 */
 	@Override
 	public List<T> raycast(Ray ray, double length) {
@@ -217,7 +217,7 @@ public abstract class AbstractBroadphaseDetector<T> implements BroadphaseDetecto
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#getAABBProducer()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#getAABBProducer()
 	 */
 	@Override
 	public AABBProducer<T> getAABBProducer() {
@@ -225,7 +225,7 @@ public abstract class AbstractBroadphaseDetector<T> implements BroadphaseDetecto
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#getAABBExpansionMethod()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#getAABBExpansionMethod()
 	 */
 	@Override
 	public AABBExpansionMethod<T> getAABBExpansionMethod() {
@@ -233,7 +233,7 @@ public abstract class AbstractBroadphaseDetector<T> implements BroadphaseDetecto
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#getBroadphaseFilter()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#getBroadphaseFilter()
 	 */
 	@Override
 	public BroadphaseFilter<T> getBroadphaseFilter() {
@@ -241,7 +241,7 @@ public abstract class AbstractBroadphaseDetector<T> implements BroadphaseDetecto
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#isUpdateTrackingEnabled()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#isUpdateTrackingEnabled()
 	 */
 	@Override
 	public boolean isUpdateTrackingEnabled() {
@@ -249,7 +249,7 @@ public abstract class AbstractBroadphaseDetector<T> implements BroadphaseDetecto
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#setUpdateTrackingEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#setUpdateTrackingEnabled(boolean)
 	 */
 	@Override
 	public void setUpdateTrackingEnabled(boolean flag) {

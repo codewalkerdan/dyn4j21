@@ -22,12 +22,12 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry.decompose;
+package com.codewalker.dyn4j21.geometry.decompose;
 
 import java.util.List;
 
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Represents an algorithm to decompose a given polygon (as a list of points) into {@link Convex} pieces.

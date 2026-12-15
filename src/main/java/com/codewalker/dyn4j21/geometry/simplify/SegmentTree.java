@@ -22,12 +22,12 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry.simplify;
+package com.codewalker.dyn4j21.geometry.simplify;
 
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-import org.dyn4j.geometry.AABB;
+import com.codewalker.dyn4j21.geometry.AABB;
 
 /**
  * An adaptation of the DynamicAABBTree implementation specifically for segments

@@ -22,13 +22,13 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.manifold;
+package com.codewalker.dyn4j21.collision.manifold;
 
-import org.dyn4j.Copyable;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Feature;
-import org.dyn4j.geometry.PointFeature;
-import org.dyn4j.geometry.Shape;
+import com.codewalker.dyn4j21.Copyable;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Feature;
+import com.codewalker.dyn4j21.geometry.PointFeature;
+import com.codewalker.dyn4j21.geometry.Shape;
 
 /**
  * Represents the identification of a specific contact point of a {@link Manifold}.

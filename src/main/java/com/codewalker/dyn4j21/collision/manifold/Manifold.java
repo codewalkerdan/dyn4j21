@@ -22,17 +22,17 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.manifold;
+package com.codewalker.dyn4j21.collision.manifold;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.dyn4j.Copyable;
-import org.dyn4j.collision.narrowphase.Penetration;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Shape;
-import org.dyn4j.geometry.Shiftable;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.Copyable;
+import com.codewalker.dyn4j21.collision.narrowphase.Penetration;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Shape;
+import com.codewalker.dyn4j21.geometry.Shiftable;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Represents a contact {@link Manifold} for a collision between two {@link Convex} {@link Shape}s.
@@ -178,7 +178,7 @@ public class Manifold implements Shiftable, Copyable<Manifold> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shiftable#shift(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shiftable#shift(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void shift(Vector2 shift) {
@@ -189,7 +189,7 @@ public class Manifold implements Shiftable, Copyable<Manifold> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.Copyable#copy()
+	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
 	@Override
 	public Manifold copy() {

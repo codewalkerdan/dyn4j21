@@ -22,16 +22,16 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.world;
+package com.codewalker.dyn4j21.world;
 
-import org.dyn4j.collision.CollisionItem;
-import org.dyn4j.collision.CollisionPair;
-import org.dyn4j.collision.manifold.Manifold;
-import org.dyn4j.collision.narrowphase.Penetration;
-import org.dyn4j.dynamics.BodyFixture;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.dynamics.contact.ContactConstraint;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.collision.CollisionItem;
+import com.codewalker.dyn4j21.collision.CollisionPair;
+import com.codewalker.dyn4j21.collision.manifold.Manifold;
+import com.codewalker.dyn4j21.collision.narrowphase.Penetration;
+import com.codewalker.dyn4j21.dynamics.BodyFixture;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.contact.ContactConstraint;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Represents the collision data for the {@link World} class.
@@ -105,7 +105,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.BroadphaseCollisionData#getPair()
+	 * @see com.codewalker.dyn4j21.world.BroadphaseCollisionData#getPair()
 	 */
 	@Override
 	public CollisionPair<CollisionItem<T, BodyFixture>> getPair() {
@@ -113,7 +113,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.BroadphaseCollisionData#getBody1()
+	 * @see com.codewalker.dyn4j21.world.BroadphaseCollisionData#getBody1()
 	 */
 	@Override
 	public T getBody1() {
@@ -121,7 +121,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.BroadphaseCollisionData#getFixture1()
+	 * @see com.codewalker.dyn4j21.world.BroadphaseCollisionData#getFixture1()
 	 */
 	@Override
 	public BodyFixture getFixture1() {
@@ -129,7 +129,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.BroadphaseCollisionData#getBody2()
+	 * @see com.codewalker.dyn4j21.world.BroadphaseCollisionData#getBody2()
 	 */
 	@Override
 	public T getBody2() {
@@ -137,7 +137,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.BroadphaseCollisionData#getFixture2()
+	 * @see com.codewalker.dyn4j21.world.BroadphaseCollisionData#getFixture2()
 	 */
 	@Override
 	public BodyFixture getFixture2() {
@@ -145,7 +145,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shiftable#shift(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shiftable#shift(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void shift(Vector2 shift) {
@@ -153,7 +153,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.ManifoldCollisionData#getManifold()
+	 * @see com.codewalker.dyn4j21.world.ManifoldCollisionData#getManifold()
 	 */
 	@Override
 	public Manifold getManifold() {
@@ -161,7 +161,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.NarrowphaseCollisionData#getPenetration()
+	 * @see com.codewalker.dyn4j21.world.NarrowphaseCollisionData#getPenetration()
 	 */
 	@Override
 	public Penetration getPenetration() {
@@ -169,7 +169,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.ContactCollisionData#getContactConstraint()
+	 * @see com.codewalker.dyn4j21.world.ContactCollisionData#getContactConstraint()
 	 */
 	@Override
 	public ContactConstraint<T> getContactConstraint() {
@@ -177,7 +177,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionData#isBroadphaseCollision()
+	 * @see com.codewalker.dyn4j21.world.CollisionData#isBroadphaseCollision()
 	 */
 	@Override
 	public boolean isBroadphaseCollision() {
@@ -185,7 +185,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionData#setBroadphaseCollision(boolean)
+	 * @see com.codewalker.dyn4j21.world.CollisionData#setBroadphaseCollision(boolean)
 	 */
 	@Override
 	public void setBroadphaseCollision(boolean flag) {
@@ -193,7 +193,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionData#isNarrowphaseCollision()
+	 * @see com.codewalker.dyn4j21.world.CollisionData#isNarrowphaseCollision()
 	 */
 	@Override
 	public boolean isNarrowphaseCollision() {
@@ -201,7 +201,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionData#setNarrowphaseCollision(boolean)
+	 * @see com.codewalker.dyn4j21.world.CollisionData#setNarrowphaseCollision(boolean)
 	 */
 	@Override
 	public void setNarrowphaseCollision(boolean flag) {
@@ -209,7 +209,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionData#isManifoldCollision()
+	 * @see com.codewalker.dyn4j21.world.CollisionData#isManifoldCollision()
 	 */
 	@Override
 	public boolean isManifoldCollision() {
@@ -217,7 +217,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionData#setManifoldCollision(boolean)
+	 * @see com.codewalker.dyn4j21.world.CollisionData#setManifoldCollision(boolean)
 	 */
 	@Override
 	public void setManifoldCollision(boolean flag) {
@@ -225,7 +225,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.ContactCollisionData#isContactConstraintCollision()
+	 * @see com.codewalker.dyn4j21.world.ContactCollisionData#isContactConstraintCollision()
 	 */
 	@Override
 	public boolean isContactConstraintCollision() {
@@ -233,7 +233,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.ContactCollisionData#setContactConstraintCollision(boolean)
+	 * @see com.codewalker.dyn4j21.world.ContactCollisionData#setContactConstraintCollision(boolean)
 	 */
 	@Override
 	public void setContactConstraintCollision(boolean flag) {
@@ -241,7 +241,7 @@ public class WorldCollisionData<T extends PhysicsBody> implements ContactCollisi
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionData#reset()
+	 * @see com.codewalker.dyn4j21.world.CollisionData#reset()
 	 */
 	@Override
 	public void reset() {

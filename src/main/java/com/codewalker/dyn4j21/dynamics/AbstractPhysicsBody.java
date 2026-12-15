@@ -22,28 +22,28 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics;
+package com.codewalker.dyn4j21.dynamics;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.Epsilon;
-import org.dyn4j.Ownable;
-import org.dyn4j.collision.AbstractCollisionBody;
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.exception.ValueOutOfRangeException;
-import org.dyn4j.geometry.AABB;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Geometry;
-import org.dyn4j.geometry.Interval;
-import org.dyn4j.geometry.Mass;
-import org.dyn4j.geometry.MassType;
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Transformable;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.Ownable;
+import com.codewalker.dyn4j21.collision.AbstractCollisionBody;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.geometry.AABB;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Geometry;
+import com.codewalker.dyn4j21.geometry.Interval;
+import com.codewalker.dyn4j21.geometry.Mass;
+import com.codewalker.dyn4j21.geometry.MassType;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Transformable;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Abstract implementation of the {@link PhysicsBody} interface.
@@ -218,7 +218,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#addFixture(org.dyn4j.geometry.Convex, double)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#addFixture(com.codewalker.dyn4j21.geometry.Convex, double)
 	 */
 	@Override
 	public BodyFixture addFixture(Convex convex, double density) {
@@ -226,7 +226,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#addFixture(org.dyn4j.geometry.Convex, double, double, double)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#addFixture(com.codewalker.dyn4j21.geometry.Convex, double, double, double)
 	 */
 	@Override
 	public BodyFixture addFixture(Convex convex, double density, double friction, double restitution) {
@@ -334,7 +334,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#updateMass()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#updateMass()
 	 */
 	@Override
 	public AbstractPhysicsBody updateMass() {
@@ -342,7 +342,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#setMass(org.dyn4j.geometry.MassType)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#setMass(com.codewalker.dyn4j21.geometry.MassType)
 	 */
 	@Override
 	public AbstractPhysicsBody setMass(MassType type) {
@@ -390,7 +390,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#setMass(org.dyn4j.geometry.Mass)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#setMass(com.codewalker.dyn4j21.geometry.Mass)
 	 */
 	@Override
 	public AbstractPhysicsBody setMass(Mass mass) {
@@ -408,7 +408,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#setMassType(org.dyn4j.geometry.MassType)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#setMassType(com.codewalker.dyn4j21.geometry.MassType)
 	 */
 	@Override
 	public AbstractPhysicsBody setMassType(MassType type) {
@@ -428,7 +428,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#getMass()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#getMass()
 	 */
 	@Override
 	public Mass getMass() {
@@ -436,7 +436,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#applyForce(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#applyForce(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public AbstractPhysicsBody applyForce(Vector2 force) {
@@ -459,7 +459,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#applyForce(org.dyn4j.dynamics.Force)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#applyForce(com.codewalker.dyn4j21.dynamics.Force)
 	 */
 	@Override
 	public AbstractPhysicsBody applyForce(Force force) {
@@ -482,7 +482,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#applyTorque(double)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#applyTorque(double)
 	 */
 	@Override
 	public AbstractPhysicsBody applyTorque(double torque) {
@@ -501,7 +501,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#applyTorque(org.dyn4j.dynamics.Torque)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#applyTorque(com.codewalker.dyn4j21.dynamics.Torque)
 	 */
 	@Override
 	public AbstractPhysicsBody applyTorque(Torque torque) {
@@ -524,7 +524,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#applyForce(org.dyn4j.geometry.Vector2, org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#applyForce(com.codewalker.dyn4j21.geometry.Vector2, com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public AbstractPhysicsBody applyForce(Vector2 force, Vector2 point) {
@@ -565,7 +565,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#applyImpulse(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#applyImpulse(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public AbstractPhysicsBody applyImpulse(Vector2 impulse) {
@@ -590,7 +590,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#applyImpulse(double)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#applyImpulse(double)
 	 */
 	@Override
 	public AbstractPhysicsBody applyImpulse(double impulse) {
@@ -610,7 +610,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#applyImpulse(org.dyn4j.geometry.Vector2, org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#applyImpulse(com.codewalker.dyn4j21.geometry.Vector2, com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public AbstractPhysicsBody applyImpulse(Vector2 impulse, Vector2 point) {
@@ -646,7 +646,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#clearForce()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#clearForce()
 	 */
 	@Override
 	public void clearForce() {
@@ -654,7 +654,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#clearAccumulatedForce()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#clearAccumulatedForce()
 	 */
 	@Override
 	public void clearAccumulatedForce() {
@@ -662,7 +662,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#clearTorque()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#clearTorque()
 	 */
 	@Override
 	public void clearTorque() {
@@ -670,7 +670,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#clearAccumulatedTorque()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#clearAccumulatedTorque()
 	 */
 	@Override
 	public void clearAccumulatedTorque() {
@@ -720,7 +720,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#integrateVelocity(org.dyn4j.geometry.Vector2, org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#integrateVelocity(com.codewalker.dyn4j21.geometry.Vector2, com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public void integrateVelocity(Vector2 gravity, TimeStep timestep, Settings settings) {
@@ -782,7 +782,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#integratePosition(org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#integratePosition(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public void integratePosition(TimeStep timestep, Settings settings) {
@@ -828,7 +828,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#updateAtRestTime(org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#updateAtRestTime(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public double updateAtRestTime(TimeStep timestep, Settings settings) {
@@ -861,7 +861,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#isStatic()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#isStatic()
 	 */
 	@Override
 	public boolean isStatic() {
@@ -872,7 +872,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#isKinematic()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#isKinematic()
 	 */
 	@Override
 	public boolean isKinematic() {
@@ -883,7 +883,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#isDynamic()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#isDynamic()
 	 */
 	@Override
 	public boolean isDynamic() {
@@ -891,7 +891,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#setAtRestDetectionEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#setAtRestDetectionEnabled(boolean)
 	 */
 	@Override
 	public void setAtRestDetectionEnabled(boolean flag) {
@@ -902,7 +902,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#isAtRestDetectionEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#isAtRestDetectionEnabled()
 	 */
 	@Override
 	public boolean isAtRestDetectionEnabled() {
@@ -910,7 +910,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#isAtRest()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#isAtRest()
 	 */
 	@Override
 	public boolean isAtRest() {
@@ -918,7 +918,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#setAtRest(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#setAtRest(boolean)
 	 */
 	@Override
 	public void setAtRest(boolean flag) {
@@ -940,7 +940,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#isBullet()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#isBullet()
 	 */
 	@Override
 	public boolean isBullet() {
@@ -948,7 +948,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#setBullet(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#setBullet(boolean)
 	 */
 	@Override
 	public void setBullet(boolean flag) {
@@ -956,7 +956,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#createSweptAABB()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#createSweptAABB()
 	 */
 	@Override
 	public AABB createSweptAABB() {
@@ -966,7 +966,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#createSweptAABB(org.dyn4j.geometry.Transform, org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#createSweptAABB(com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public AABB createSweptAABB(Transform initialTransform, Transform finalTransform) {
@@ -976,7 +976,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#computeSweptAABB(org.dyn4j.geometry.AABB)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#computeSweptAABB(com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	@Override
 	public void computeSweptAABB(AABB result) {
@@ -984,7 +984,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#computeSweptAABB(org.dyn4j.geometry.Transform, org.dyn4j.geometry.Transform, org.dyn4j.geometry.AABB)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#computeSweptAABB(com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	@Override
 	public void computeSweptAABB(Transform initialTransform, Transform finalTransform, AABB result) {
@@ -1056,7 +1056,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#getChangeInPosition()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#getChangeInPosition()
 	 */
 	@Override
 	public Vector2 getChangeInPosition() {
@@ -1064,7 +1064,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#getChangeInOrientation()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#getChangeInOrientation()
 	 */
 	@Override
 	public double getChangeInOrientation() {
@@ -1102,7 +1102,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#getLocalCenter()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#getLocalCenter()
 	 */
 	@Override
 	public Vector2 getLocalCenter() {
@@ -1110,7 +1110,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#getWorldCenter()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#getWorldCenter()
 	 */
 	@Override
 	public Vector2 getWorldCenter() {
@@ -1118,7 +1118,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#getLinearVelocity()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#getLinearVelocity()
 	 */
 	@Override
 	public Vector2 getLinearVelocity() {
@@ -1126,7 +1126,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#getLinearVelocity(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#getLinearVelocity(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public Vector2 getLinearVelocity(Vector2 point) {
@@ -1139,7 +1139,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#setLinearVelocity(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#setLinearVelocity(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void setLinearVelocity(Vector2 velocity) {
@@ -1150,7 +1150,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#setLinearVelocity(double, double)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#setLinearVelocity(double, double)
 	 */
 	@Override
 	public void setLinearVelocity(double x, double y) {
@@ -1159,7 +1159,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#getAngularVelocity()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#getAngularVelocity()
 	 */
 	@Override
 	public double getAngularVelocity() {
@@ -1167,7 +1167,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#setAngularVelocity(double)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#setAngularVelocity(double)
 	 */
 	@Override
 	public void setAngularVelocity(double angularVelocity) {
@@ -1175,7 +1175,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#getForce()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#getForce()
 	 */
 	@Override
 	public Vector2 getForce() {
@@ -1183,7 +1183,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#getAccumulatedForce()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#getAccumulatedForce()
 	 */
 	@Override
 	public Vector2 getAccumulatedForce() {
@@ -1197,7 +1197,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#getTorque()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#getTorque()
 	 */
 	@Override
 	public double getTorque() {
@@ -1205,7 +1205,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#getAccumulatedTorque()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#getAccumulatedTorque()
 	 */
 	@Override
 	public double getAccumulatedTorque() {
@@ -1218,7 +1218,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#getLinearDamping()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#getLinearDamping()
 	 */
 	@Override
 	public double getLinearDamping() {
@@ -1226,7 +1226,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#setLinearDamping(double)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#setLinearDamping(double)
 	 */
 	@Override
 	public void setLinearDamping(double linearDamping) {
@@ -1241,7 +1241,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#getAngularDamping()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#getAngularDamping()
 	 */
 	@Override
 	public double getAngularDamping() {
@@ -1249,7 +1249,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#setAngularDamping(double)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#setAngularDamping(double)
 	 */
 	@Override
 	public void setAngularDamping(double angularDamping) {
@@ -1264,7 +1264,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#getGravityScale()
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#getGravityScale()
 	 */
 	@Override
 	public double getGravityScale() {
@@ -1272,7 +1272,7 @@ public abstract class AbstractPhysicsBody extends AbstractCollisionBody<BodyFixt
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.PhysicsBody#setGravityScale(double)
+	 * @see com.codewalker.dyn4j21.dynamics.PhysicsBody#setGravityScale(double)
 	 */
 	@Override
 	public void setGravityScale(double scale) {

@@ -22,21 +22,21 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision;
+package com.codewalker.dyn4j21.collision;
 
 import java.util.Iterator;
 import java.util.List;
 
-import org.dyn4j.Copyable;
-import org.dyn4j.DataContainer;
-import org.dyn4j.Ownable;
-import org.dyn4j.geometry.AABB;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Shape;
-import org.dyn4j.geometry.Shiftable;
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Transformable;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.Copyable;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.Ownable;
+import com.codewalker.dyn4j21.geometry.AABB;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Shape;
+import com.codewalker.dyn4j21.geometry.Shiftable;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Transformable;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Represents an object that can collide with other objects.

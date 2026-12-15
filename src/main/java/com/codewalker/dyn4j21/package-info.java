@@ -26,28 +26,28 @@
 /**
  * Main package containing general classes used by the library.
  * <p>
- * The {@link org.dyn4j.Version} class can be used to retrieve the version of the library that is
+ * The {@link com.codewalker.dyn4j21.Version} class can be used to retrieve the version of the library that is
  * currently running.
  * <p>
- * The {@link org.dyn4j.Epsilon} class can be used to test near zero values (using an estimated
+ * The {@link com.codewalker.dyn4j21.Epsilon} class can be used to test near zero values (using an estimated
  * double precision value).
  * <p>
  * The library is designed to work with MKS (meters-kilograms-seconds) units.  Many default settings
- * in a variety of classes are defined based on the MKS unit system.  Use the {@link org.dyn4j.UnitConversion}
+ * in a variety of classes are defined based on the MKS unit system.  Use the {@link com.codewalker.dyn4j21.UnitConversion}
  * class to help convert from other units to MKS.
  * <p>
- * Many classes in the library implement the {@link org.dyn4j.DataContainer} interface.  This interface defines
+ * Many classes in the library implement the {@link com.codewalker.dyn4j21.DataContainer} interface.  This interface defines
  * a simple set of methods for store custom data along with the objects in the library.
  * <p>
- * The {@link org.dyn4j.BinarySearchTree} class is a generic implementation of an optionally self-balanced
- * binary tree and a supporting class to the library. Use the {@link org.dyn4j.BinarySearchTreeSearchCriteria} 
+ * The {@link com.codewalker.dyn4j21.BinarySearchTree} class is a generic implementation of an optionally self-balanced
+ * binary tree and a supporting class to the library. Use the {@link com.codewalker.dyn4j21.BinarySearchTreeSearchCriteria} 
  * interface to perform custom searches on the tree.
  * <p>
- * The {@link org.dyn4j.Reference} class is another supporting class. This class is typically used
+ * The {@link com.codewalker.dyn4j21.Reference} class is another supporting class. This class is typically used
  * to create a member variable which encapsulates a reference to another piece of data, a primitive for
  * example to provide mutability on a single reference.
  * @author William Bittle
  * @version 4.0.0
  * @since 2.2.2
  */
-package org.dyn4j;
+package com.codewalker.dyn4j21;

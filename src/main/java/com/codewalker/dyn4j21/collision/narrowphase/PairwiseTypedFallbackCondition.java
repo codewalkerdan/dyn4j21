@@ -22,9 +22,9 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.narrowphase;
+package com.codewalker.dyn4j21.collision.narrowphase;
 
-import org.dyn4j.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Convex;
 
 /**
  * Represents a {@link TypedFallbackCondition} that filters on a particular pair of types.
@@ -149,7 +149,7 @@ public class PairwiseTypedFallbackCondition extends TypedFallbackCondition imple
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.extras.TypedFallbackCondition#isMatch(java.lang.Class, java.lang.Class)
+	 * @see com.codewalker.dyn4j21.extras.TypedFallbackCondition#isMatch(java.lang.Class, java.lang.Class)
 	 */
 	public boolean isMatch(Class<? extends Convex> type1, Class<? extends Convex> type2) {
 		if (this.strict1) {

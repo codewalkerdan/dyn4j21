@@ -22,11 +22,11 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.world.listener;
+package com.codewalker.dyn4j21.world.listener;
 
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.dynamics.contact.ContactConstraint;
-import org.dyn4j.dynamics.joint.Joint;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.contact.ContactConstraint;
+import com.codewalker.dyn4j21.dynamics.joint.Joint;
 
 /**
  * Convenience class for implementing the {@link DestructionListener} interface.
@@ -40,19 +40,19 @@ import org.dyn4j.dynamics.joint.Joint;
  */
 public class DestructionListenerAdapter<T extends PhysicsBody> implements DestructionListener<T> {
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.listener.DestructionListener#destroyed(org.dyn4j.dynamics.joint.Joint)
+	 * @see com.codewalker.dyn4j21.world.listener.DestructionListener#destroyed(com.codewalker.dyn4j21.dynamics.joint.Joint)
 	 */
 	@Override
 	public void destroyed(Joint<T> joint) {}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.listener.DestructionListener#destroyed(org.dyn4j.dynamics.PhysicsBody)
+	 * @see com.codewalker.dyn4j21.world.listener.DestructionListener#destroyed(com.codewalker.dyn4j21.dynamics.PhysicsBody)
 	 */
 	@Override
 	public void destroyed(T body) {}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.listener.DestructionListener#destroyed(org.dyn4j.dynamics.contact.ContactConstraint)
+	 * @see com.codewalker.dyn4j21.world.listener.DestructionListener#destroyed(com.codewalker.dyn4j21.dynamics.contact.ContactConstraint)
 	 */
 	@Override
 	public void destroyed(ContactConstraint<T> contactConstraint) {}

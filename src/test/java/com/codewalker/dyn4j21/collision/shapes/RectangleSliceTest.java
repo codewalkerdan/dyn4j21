@@ -22,18 +22,18 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.shapes;
+package com.codewalker.dyn4j21.collision.shapes;
 
-import org.dyn4j.collision.manifold.ClippingManifoldSolver;
-import org.dyn4j.collision.manifold.Manifold;
-import org.dyn4j.collision.manifold.ManifoldPoint;
-import org.dyn4j.collision.narrowphase.Gjk;
-import org.dyn4j.collision.narrowphase.Penetration;
-import org.dyn4j.collision.narrowphase.Separation;
-import org.dyn4j.geometry.Rectangle;
-import org.dyn4j.geometry.Slice;
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.collision.manifold.ClippingManifoldSolver;
+import com.codewalker.dyn4j21.collision.manifold.Manifold;
+import com.codewalker.dyn4j21.collision.manifold.ManifoldPoint;
+import com.codewalker.dyn4j21.collision.narrowphase.Gjk;
+import com.codewalker.dyn4j21.collision.narrowphase.Penetration;
+import com.codewalker.dyn4j21.collision.narrowphase.Separation;
+import com.codewalker.dyn4j21.geometry.Rectangle;
+import com.codewalker.dyn4j21.geometry.Slice;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Vector2;
 import org.junit.Before;
 import org.junit.Test;
 

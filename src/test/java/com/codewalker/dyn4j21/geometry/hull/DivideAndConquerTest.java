@@ -22,13 +22,13 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry.hull;
+package com.codewalker.dyn4j21.geometry.hull;
 
 import java.util.Random;
 
-import org.dyn4j.geometry.Polygon;
-import org.dyn4j.geometry.RobustGeometryTest;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.geometry.Polygon;
+import com.codewalker.dyn4j21.geometry.RobustGeometryTest;
+import com.codewalker.dyn4j21.geometry.Vector2;
 import org.junit.Test;
 
 import junit.framework.TestCase;

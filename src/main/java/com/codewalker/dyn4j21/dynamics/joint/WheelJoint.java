@@ -22,21 +22,21 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics.joint;
+package com.codewalker.dyn4j21.dynamics.joint;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.Epsilon;
-import org.dyn4j.Ownable;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.dynamics.Settings;
-import org.dyn4j.dynamics.TimeStep;
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.exception.ValueOutOfRangeException;
-import org.dyn4j.geometry.Interval;
-import org.dyn4j.geometry.Mass;
-import org.dyn4j.geometry.Shiftable;
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.Ownable;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.Settings;
+import com.codewalker.dyn4j21.dynamics.TimeStep;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.geometry.Interval;
+import com.codewalker.dyn4j21.geometry.Mass;
+import com.codewalker.dyn4j21.geometry.Shiftable;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Implementation of a wheel joint.
@@ -401,7 +401,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#toString()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#toString()
 	 */
 	@Override
 	public String toString() {
@@ -419,7 +419,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#initializeConstraints(org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#initializeConstraints(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public void initializeConstraints(TimeStep step, Settings settings) {
@@ -560,7 +560,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#solveVelocityConstraints(org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#solveVelocityConstraints(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public void solveVelocityConstraints(TimeStep step, Settings settings) {
@@ -700,7 +700,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#solvePositionConstraints(org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#solvePositionConstraints(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public boolean solvePositionConstraints(TimeStep step, Settings settings) {
@@ -856,7 +856,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#getReactionForce(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#getReactionForce(double)
 	 */
 	@Override
 	public Vector2 getReactionForce(double invdt) {
@@ -870,7 +870,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#getReactionTorque(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#getReactionTorque(double)
 	 */
 	@Override
 	public double getReactionTorque(double invdt) {
@@ -878,7 +878,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shiftable#shift(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shiftable#shift(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void shift(Vector2 shift) {
@@ -991,14 +991,14 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularMotorJoint#isMotorEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularMotorJoint#isMotorEnabled()
 	 */
 	public boolean isMotorEnabled() {
 		return motorEnabled;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularMotorJoint#setMotorEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularMotorJoint#setMotorEnabled(boolean)
 	 */
 	public void setMotorEnabled(boolean motorEnabled) {
 		if (this.motorEnabled != motorEnabled) {
@@ -1011,14 +1011,14 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularMotorJoint#getMotorSpeed()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularMotorJoint#getMotorSpeed()
 	 */
 	public double getMotorSpeed() {
 		return this.motorSpeed;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularMotorJoint#setMotorSpeed(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularMotorJoint#setMotorSpeed(double)
 	 */
 	public void setMotorSpeed(double motorSpeed) {
 		if (this.motorSpeed != motorSpeed) {
@@ -1033,7 +1033,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularMotorJoint#isMotorMaximumTorqueEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularMotorJoint#isMotorMaximumTorqueEnabled()
 	 */
 	@Override
 	public boolean isMaximumMotorTorqueEnabled() {
@@ -1041,7 +1041,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularMotorJoint#setMotorMaximumTorqueEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularMotorJoint#setMotorMaximumTorqueEnabled(boolean)
 	 */
 	@Override
 	public void setMaximumMotorTorqueEnabled(boolean enabled) {
@@ -1057,14 +1057,14 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularMotorJoint#getMotorMaximumTorque()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularMotorJoint#getMotorMaximumTorque()
 	 */
 	public double getMaximumMotorTorque() {
 		return this.motorMaximumTorque;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularMotorJoint#setMotorMaximumTorque(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularMotorJoint#setMotorMaximumTorque(double)
 	 */
 	public void setMaximumMotorTorque(double maximumMotorTorque) {
 		// make sure its greater than or equal to zero
@@ -1083,14 +1083,14 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularMotorJoint#getMotorTorque(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularMotorJoint#getMotorTorque(double)
 	 */
 	public double getMotorTorque(double invdt) {
 		return this.motorImpulse * invdt;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#getSpringDampingRatio()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#getSpringDampingRatio()
 	 */
 	@Override
 	public double getSpringDampingRatio() {
@@ -1098,7 +1098,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#setSpringDampingRatio(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#setSpringDampingRatio(double)
 	 */
 	@Override
 	public void setSpringDampingRatio(double dampingRatio) {
@@ -1123,7 +1123,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#getSpringFrequency()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#getSpringFrequency()
 	 */
 	@Override
 	public double getSpringFrequency() {
@@ -1131,7 +1131,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#getSpringStiffness()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#getSpringStiffness()
 	 */
 	@Override
 	public double getSpringStiffness() {
@@ -1139,7 +1139,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#setSpringFrequency(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#setSpringFrequency(double)
 	 */
 	@Override
 	public void setSpringFrequency(double frequency) {
@@ -1163,7 +1163,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#setSpringStiffness(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#setSpringStiffness(double)
 	 */
 	@Override
 	public void setSpringStiffness(double stiffness) {
@@ -1185,7 +1185,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#getSpringMaximumForce()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#getSpringMaximumForce()
 	 */
 	@Override
 	public double getMaximumSpringForce() {
@@ -1193,7 +1193,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#setSpringMaximumForce(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#setSpringMaximumForce(double)
 	 */
 	@Override
 	public void setMaximumSpringForce(double maximum) {
@@ -1213,7 +1213,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#isSpringMaximumForceEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#isSpringMaximumForceEnabled()
 	 */
 	@Override
 	public boolean isMaximumSpringForceEnabled() {
@@ -1221,7 +1221,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#setSpringMaximumForceEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#setSpringMaximumForceEnabled(boolean)
 	 */
 	@Override
 	public void setMaximumSpringForceEnabled(boolean enabled) {
@@ -1237,14 +1237,14 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#isSpringEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#isSpringEnabled()
 	 */
 	public boolean isSpringEnabled() {
 		return this.springEnabled;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#setSpringEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#setSpringEnabled(boolean)
 	 */
 	@Override
 	public void setSpringEnabled(boolean enabled) {
@@ -1258,14 +1258,14 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#isSpringDamperEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#isSpringDamperEnabled()
 	 */
 	public boolean isSpringDamperEnabled() {
 		return this.springDamperEnabled;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#setSpringDamperEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#setSpringDamperEnabled(boolean)
 	 */
 	@Override
 	public void setSpringDamperEnabled(boolean enabled) {
@@ -1282,7 +1282,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#getSpringForce(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#getSpringForce(double)
 	 */
 	@Override
 	public double getSpringForce(double invdt) {
@@ -1290,7 +1290,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#getSpringMode()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#getSpringMode()
 	 */
 	@Override
 	public int getSpringMode() {
@@ -1298,14 +1298,14 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearLimitsJoint#getUpperLimit()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#getUpperLimit()
 	 */
 	public double getUpperLimit() {
 		return this.upperLimit;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearLimitsJoint#setUpperLimit(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setUpperLimit(double)
 	 */
 	public void setUpperLimit(double upperLimit) {
 		// make sure the minimum is less than or equal to the maximum
@@ -1327,7 +1327,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearLimitsJoint#setUpperLimitEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setUpperLimitEnabled(boolean)
 	 */
 	public void setUpperLimitEnabled(boolean flag) {
 		if (this.upperLimitEnabled != flag) {
@@ -1342,21 +1342,21 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearLimitsJoint#isUpperLimitEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#isUpperLimitEnabled()
 	 */
 	public boolean isUpperLimitEnabled() {
 		return this.upperLimitEnabled;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearLimitsJoint#getLowerLimit()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#getLowerLimit()
 	 */
 	public double getLowerLimit() {
 		return this.lowerLimit;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearLimitsJoint#setLowerLimit(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setLowerLimit(double)
 	 */
 	public void setLowerLimit(double lowerLimit) {
 		// make sure the minimum is less than or equal to the maximum
@@ -1378,7 +1378,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearLimitsJoint#setLowerLimitEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setLowerLimitEnabled(boolean)
 	 */
 	public void setLowerLimitEnabled(boolean flag) {
 		if (this.lowerLimitEnabled != flag) {
@@ -1393,14 +1393,14 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearLimitsJoint#isLowerLimitEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#isLowerLimitEnabled()
 	 */
 	public boolean isLowerLimitEnabled() {
 		return this.lowerLimitEnabled;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LimitsJoint#setLimits(double, double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LimitsJoint#setLimits(double, double)
 	 */
 	public void setLimits(double lowerLimit, double upperLimit) {
 		// make sure the min < max
@@ -1424,7 +1424,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LimitsJoint#setLimitsEnabled(double, double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LimitsJoint#setLimitsEnabled(double, double)
 	 */
 	public void setLimitsEnabled(double lowerLimit, double upperLimit) {
 		// enable the limits
@@ -1434,7 +1434,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LimitsJoint#setLimitsEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LimitsJoint#setLimitsEnabled(boolean)
 	 */
 	public void setLimitsEnabled(boolean flag) {
 		if (this.upperLimitEnabled != flag || this.lowerLimitEnabled != flag) {
@@ -1450,7 +1450,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearLimitsJoint#setLimits(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setLimits(double)
 	 */
 	public void setLimits(double limit) {
 		if (this.lowerLimit != limit || this.upperLimit != limit) {
@@ -1470,7 +1470,7 @@ public class WheelJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearLimitsJoint#setLimitsEnabled(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearLimitsJoint#setLimitsEnabled(double)
 	 */
 	public void setLimitsEnabled(double limit) {
 		// enable the limits

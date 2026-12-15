@@ -22,11 +22,11 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry;
+package com.codewalker.dyn4j21.geometry;
 
-import org.dyn4j.Copyable;
-import org.dyn4j.Epsilon;
-import org.dyn4j.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.Copyable;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
 
 /**
  * Represents a 2x2 Matrix.
@@ -100,7 +100,7 @@ public class Matrix22 implements Copyable<Matrix22> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.Copyable#copy()
+	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
 	public Matrix22 copy() {
 		return new Matrix22(this);

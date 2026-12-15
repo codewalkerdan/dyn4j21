@@ -22,15 +22,15 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.narrowphase;
+package com.codewalker.dyn4j21.collision.narrowphase;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Transform;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Transform;
 
 /**
  * Represents a delegating {@link NarrowphaseDetector} that uses a primary {@link NarrowphaseDetector} and
@@ -165,7 +165,7 @@ public class FallbackNarrowphaseDetector implements NarrowphaseDetector {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.narrowphase.NarrowphaseDetector#detect(org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.collision.narrowphase.NarrowphaseDetector#detect(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public boolean detect(Convex convex1, Transform transform1, Convex convex2, Transform transform2) {
@@ -176,7 +176,7 @@ public class FallbackNarrowphaseDetector implements NarrowphaseDetector {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.narrowphase.NarrowphaseDetector#detect(org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.collision.narrowphase.Penetration)
+	 * @see com.codewalker.dyn4j21.collision.narrowphase.NarrowphaseDetector#detect(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.collision.narrowphase.Penetration)
 	 */
 	@Override
 	public boolean detect(Convex convex1, Transform transform1, Convex convex2, Transform transform2, Penetration penetration) {

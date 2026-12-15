@@ -22,21 +22,21 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.broadphase;
+package com.codewalker.dyn4j21.collision.broadphase;
 
 import java.util.Iterator;
 import java.util.List;
 
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.collision.CollisionItem;
-import org.dyn4j.collision.CollisionPair;
-import org.dyn4j.collision.narrowphase.NarrowphaseDetector;
-import org.dyn4j.geometry.AABB;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Ray;
-import org.dyn4j.geometry.Shape;
-import org.dyn4j.geometry.Shiftable;
-import org.dyn4j.geometry.Transform;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.collision.CollisionItem;
+import com.codewalker.dyn4j21.collision.CollisionPair;
+import com.codewalker.dyn4j21.collision.narrowphase.NarrowphaseDetector;
+import com.codewalker.dyn4j21.geometry.AABB;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Ray;
+import com.codewalker.dyn4j21.geometry.Shape;
+import com.codewalker.dyn4j21.geometry.Shiftable;
+import com.codewalker.dyn4j21.geometry.Transform;
 
 /**
  * Represents a broad-phase collision detection algorithm.

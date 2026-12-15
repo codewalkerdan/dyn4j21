@@ -34,26 +34,26 @@
  * </ul>
  * <b>Physical Bodies</b>
  * <p>
- * Physical bodies are respresented by the {@link org.dyn4j.dynamics.PhysicsBody}
- * interface and the {@link org.dyn4j.dynamics.Body} class. These add the concepts
- * of velocity, force, impulse, etc. to the {@link org.dyn4j.collision.CollisionBody}.
+ * Physical bodies are respresented by the {@link com.codewalker.dyn4j21.dynamics.PhysicsBody}
+ * interface and the {@link com.codewalker.dyn4j21.dynamics.Body} class. These add the concepts
+ * of velocity, force, impulse, etc. to the {@link com.codewalker.dyn4j21.collision.CollisionBody}.
  * <p>
  * <b>Contacts</b>
  * <p>
- * Contacts are represented by the {@link org.dyn4j.dynamics.contact.Contact} interface
- * and the {@link org.dyn4j.dynamics.contact.ContactConstraint} class. Together these
- * define contact between two {@link org.dyn4j.dynamics.PhysicsBody}s that needs to be
- * resolved. The {@link org.dyn4j.dynamics.contact.ContactConstraintSolver} defines the
+ * Contacts are represented by the {@link com.codewalker.dyn4j21.dynamics.contact.Contact} interface
+ * and the {@link com.codewalker.dyn4j21.dynamics.contact.ContactConstraint} class. Together these
+ * define contact between two {@link com.codewalker.dyn4j21.dynamics.PhysicsBody}s that needs to be
+ * resolved. The {@link com.codewalker.dyn4j21.dynamics.contact.ContactConstraintSolver} defines the
  * process to solve a set of contacts.
  * <p>
  * <b>Joints</b>
  * <p>
- * Joints are rules placed between two {@link org.dyn4j.dynamics.PhysicsBody}s that 
- * governs their motion. For example the {@link org.dyn4j.dynamics.joint.DistanceJoint}
- * is used to keep two {@link org.dyn4j.dynamics.PhysicsBody}s within some distance
+ * Joints are rules placed between two {@link com.codewalker.dyn4j21.dynamics.PhysicsBody}s that 
+ * governs their motion. For example the {@link com.codewalker.dyn4j21.dynamics.joint.DistanceJoint}
+ * is used to keep two {@link com.codewalker.dyn4j21.dynamics.PhysicsBody}s within some distance
  * of each other.
  * @author William Bittle
  * @version 4.0.0
  * @since 1.0.0
  */
-package org.dyn4j.dynamics;
+package com.codewalker.dyn4j21.dynamics;

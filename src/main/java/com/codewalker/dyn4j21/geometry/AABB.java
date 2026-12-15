@@ -22,10 +22,10 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry;
+package com.codewalker.dyn4j21.geometry;
 
-import org.dyn4j.Copyable;
-import org.dyn4j.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.Copyable;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
 
 /**
  * Implementation of an Axis-Align Bounding Box.
@@ -203,7 +203,7 @@ public class AABB implements Translatable, Copyable<AABB> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.Copyable#copy()
+	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
 	public AABB copy() {
 		return new AABB(this);
@@ -295,7 +295,7 @@ public class AABB implements Translatable, Copyable<AABB> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Translatable#translate(double, double)
+	 * @see com.codewalker.dyn4j21.geometry.Translatable#translate(double, double)
 	 */
 	@Override
 	public void translate(double x, double y) {
@@ -306,7 +306,7 @@ public class AABB implements Translatable, Copyable<AABB> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Translatable#translate(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Translatable#translate(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void translate(Vector2 translation) {

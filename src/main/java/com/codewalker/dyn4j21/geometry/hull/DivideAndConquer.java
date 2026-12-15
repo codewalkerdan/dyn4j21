@@ -22,13 +22,13 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry.hull;
+package com.codewalker.dyn4j21.geometry.hull;
 
 import java.util.Arrays;
 
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.exception.NullElementException;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.exception.NullElementException;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Implementation of the Divide and Conquer convex hull algorithm.
@@ -43,7 +43,7 @@ import org.dyn4j.geometry.Vector2;
  */
 public class DivideAndConquer extends AbstractHullGenerator implements HullGenerator {
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.hull.HullGenerator#generate(org.dyn4j.geometry.Vector2[])
+	 * @see com.codewalker.dyn4j21.geometry.hull.HullGenerator#generate(com.codewalker.dyn4j21.geometry.Vector2[])
 	 */
 	@Override
 	public Vector2[] generate(Vector2... points) {

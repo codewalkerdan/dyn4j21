@@ -22,16 +22,16 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics.contact;
+package com.codewalker.dyn4j21.dynamics.contact;
 
-import org.dyn4j.collision.continuous.TimeOfImpact;
-import org.dyn4j.collision.narrowphase.Separation;
-import org.dyn4j.dynamics.Body;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.dynamics.Settings;
-import org.dyn4j.geometry.Interval;
-import org.dyn4j.geometry.Mass;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.collision.continuous.TimeOfImpact;
+import com.codewalker.dyn4j21.collision.narrowphase.Separation;
+import com.codewalker.dyn4j21.dynamics.Body;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.Settings;
+import com.codewalker.dyn4j21.geometry.Interval;
+import com.codewalker.dyn4j21.geometry.Mass;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Represents a position solver for a pair of {@link Body}s who came in
@@ -46,7 +46,7 @@ import org.dyn4j.geometry.Vector2;
  */
 public class ForceCollisionTimeOfImpactSolver<T extends PhysicsBody> implements TimeOfImpactSolver<T> {
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.contact.TimeOfImpactSolver#solve(org.dyn4j.dynamics.PhysicsBody, org.dyn4j.dynamics.PhysicsBody, org.dyn4j.collision.continuous.TimeOfImpact, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.contact.TimeOfImpactSolver#solve(com.codewalker.dyn4j21.dynamics.PhysicsBody, com.codewalker.dyn4j21.dynamics.PhysicsBody, com.codewalker.dyn4j21.collision.continuous.TimeOfImpact, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	public void solve(T body1, T body2, TimeOfImpact timeOfImpact, Settings settings) {
 		double linearTolerance = settings.getLinearTolerance();

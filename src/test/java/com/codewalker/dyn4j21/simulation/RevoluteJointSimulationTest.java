@@ -22,15 +22,15 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.simulation;
+package com.codewalker.dyn4j21.simulation;
 
-import org.dyn4j.dynamics.Body;
-import org.dyn4j.dynamics.BodyFixture;
-import org.dyn4j.dynamics.joint.RevoluteJoint;
-import org.dyn4j.geometry.Geometry;
-import org.dyn4j.geometry.MassType;
-import org.dyn4j.geometry.Vector2;
-import org.dyn4j.world.World;
+import com.codewalker.dyn4j21.dynamics.Body;
+import com.codewalker.dyn4j21.dynamics.BodyFixture;
+import com.codewalker.dyn4j21.dynamics.joint.RevoluteJoint;
+import com.codewalker.dyn4j21.geometry.Geometry;
+import com.codewalker.dyn4j21.geometry.MassType;
+import com.codewalker.dyn4j21.geometry.Vector2;
+import com.codewalker.dyn4j21.world.World;
 import org.junit.Test;
 
 import junit.framework.TestCase;

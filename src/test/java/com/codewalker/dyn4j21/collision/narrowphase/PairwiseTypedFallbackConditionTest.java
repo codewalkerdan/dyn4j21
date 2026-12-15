@@ -22,12 +22,12 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.narrowphase;
+package com.codewalker.dyn4j21.collision.narrowphase;
 
-import org.dyn4j.geometry.Circle;
-import org.dyn4j.geometry.Ellipse;
-import org.dyn4j.geometry.Polygon;
-import org.dyn4j.geometry.Rectangle;
+import com.codewalker.dyn4j21.geometry.Circle;
+import com.codewalker.dyn4j21.geometry.Ellipse;
+import com.codewalker.dyn4j21.geometry.Polygon;
+import com.codewalker.dyn4j21.geometry.Rectangle;
 import org.junit.Test;
 
 import junit.framework.TestCase;

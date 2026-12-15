@@ -22,9 +22,9 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision;
+package com.codewalker.dyn4j21.collision;
 
-import org.dyn4j.Copyable;
+import com.codewalker.dyn4j21.Copyable;
 
 /**
  * Interface representing a filter for collision detection.
@@ -41,7 +41,7 @@ public interface Filter extends Copyable<Filter> {
 	/** The default filter which always returns true */
 	public static final Filter DEFAULT_FILTER = new Filter() {
 		/* (non-Javadoc)
-		 * @see org.dyn4j.collision.Filter#isAllowed(org.dyn4j.collision.Filter)
+		 * @see com.codewalker.dyn4j21.collision.Filter#isAllowed(com.codewalker.dyn4j21.collision.Filter)
 		 */
 		@Override
 		public boolean isAllowed(Filter filter) {
@@ -57,7 +57,7 @@ public interface Filter extends Copyable<Filter> {
 		}
 		
 		/* (non-Javadoc)
-		 * @see org.dyn4j.Copyable#copy()
+		 * @see com.codewalker.dyn4j21.Copyable#copy()
 		 */
 		@Override
 		public Filter copy() {

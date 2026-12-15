@@ -22,7 +22,7 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision;
+package com.codewalker.dyn4j21.collision;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -30,16 +30,16 @@ import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.List;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.Ownable;
-import org.dyn4j.Unsafe;
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.geometry.AABB;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Rotation;
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Transformable;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.Ownable;
+import com.codewalker.dyn4j21.Unsafe;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.geometry.AABB;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Rotation;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Transformable;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * A base implementation of the {@link CollisionBody} interface.
@@ -124,7 +124,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#addFixture(org.dyn4j.collision.Fixture)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#addFixture(com.codewalker.dyn4j21.collision.Fixture)
 	 */
 	@Override
 	public CollisionBody<T> addFixture(T fixture) {
@@ -142,7 +142,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#removeFixture(org.dyn4j.collision.Fixture)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#removeFixture(com.codewalker.dyn4j21.collision.Fixture)
 	 */
 	public boolean removeFixture(T fixture) {
 		// because the fixture list contains no nulls, this handles the case fixture == null as well
@@ -154,7 +154,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#removeFixture(int)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#removeFixture(int)
 	 */
 	public T removeFixture(int index) {
 		T fixture = this.fixtures.remove(index);
@@ -165,7 +165,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#removeAllFixtures()
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#removeAllFixtures()
 	 */
 	public List<T> removeAllFixtures() {
 		// return a list of the current fixtures
@@ -180,7 +180,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#removeFixture(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#removeFixture(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	public T removeFixture(Vector2 point) {
 		int size = this.fixtures.size();
@@ -199,7 +199,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#removeFixtures(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#removeFixtures(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	public List<T> removeFixtures(Vector2 point) {
 		List<T> fixtures = new ArrayList<T>();
@@ -219,7 +219,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#containsFixture(org.dyn4j.collision.Fixture)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#containsFixture(com.codewalker.dyn4j21.collision.Fixture)
 	 */
 	public boolean containsFixture(T fixture) {
 		// because the fixture list contains no nulls, this handles the case fixture == null as well
@@ -227,14 +227,14 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getFixture(int)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getFixture(int)
 	 */
 	public T getFixture(int index) {
 		return this.fixtures.get(index);
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getFixture(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getFixture(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	public T getFixture(Vector2 point) {
 		int size = this.fixtures.size();
@@ -249,7 +249,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getFixtures(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getFixtures(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	public List<T> getFixtures(Vector2 point) {
 		List<T> fixtures = new ArrayList<T>();
@@ -265,21 +265,21 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getFixtureCount()
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getFixtureCount()
 	 */
 	public int getFixtureCount() {
 		return this.fixtures.size();
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getFixtures()
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getFixtures()
 	 */
 	public List<T> getFixtures() {
 		return this.fixturesUnmodifiable;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getFixtureIterator()
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getFixtureIterator()
 	 */
 	@Override
 	public Iterator<T> getFixtureIterator() {
@@ -324,7 +324,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Rotatable#rotate(double, double, double)
+	 * @see com.codewalker.dyn4j21.geometry.Rotatable#rotate(double, double, double)
 	 */
 	@Override
 	public void rotate(double theta, double x, double y) {
@@ -332,7 +332,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Rotatable#rotate(org.dyn4j.geometry.Rotation, double, double)
+	 * @see com.codewalker.dyn4j21.geometry.Rotatable#rotate(com.codewalker.dyn4j21.geometry.Rotation, double, double)
 	 */
 	@Override
 	public void rotate(Rotation rotation, double x, double y) {
@@ -340,7 +340,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Rotatable#rotate(double, org.dyn4j.geometry.Vector)
+	 * @see com.codewalker.dyn4j21.geometry.Rotatable#rotate(double, com.codewalker.dyn4j21.geometry.Vector)
 	 */
 	@Override
 	public void rotate(double theta, Vector2 point) {
@@ -348,7 +348,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Rotatable#rotate(org.dyn4j.geometry.Rotation, org.dyn4j.geometry.Vector)
+	 * @see com.codewalker.dyn4j21.geometry.Rotatable#rotate(com.codewalker.dyn4j21.geometry.Rotation, com.codewalker.dyn4j21.geometry.Vector)
 	 */
 	@Override
 	public void rotate(Rotation rotation, Vector2 point) {
@@ -356,7 +356,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Rotatable#rotate(double)
+	 * @see com.codewalker.dyn4j21.geometry.Rotatable#rotate(double)
 	 */
 	@Override
 	public void rotate(double theta) {
@@ -364,7 +364,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Rotatable#rotate(org.dyn4j.geometry.Rotation)
+	 * @see com.codewalker.dyn4j21.geometry.Rotatable#rotate(com.codewalker.dyn4j21.geometry.Rotation)
 	 */
 	@Override
 	public void rotate(Rotation rotation) {
@@ -372,7 +372,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#rotateAboutCenter(double)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#rotateAboutCenter(double)
 	 */
 	public void rotateAboutCenter(double theta) {
 		Vector2 center = this.getWorldCenter();
@@ -380,7 +380,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Translatable#translate(double, double)
+	 * @see com.codewalker.dyn4j21.geometry.Translatable#translate(double, double)
 	 */
 	@Override
 	public void translate(double x, double y) {
@@ -388,7 +388,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Translatable#translate(org.dyn4j.geometry.Vector)
+	 * @see com.codewalker.dyn4j21.geometry.Translatable#translate(com.codewalker.dyn4j21.geometry.Vector)
 	 */
 	@Override
 	public void translate(Vector2 vector) {
@@ -396,7 +396,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#translateToOrigin()
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#translateToOrigin()
 	 */
 	public void translateToOrigin() {
 		// get the world space center of mass
@@ -406,21 +406,21 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shiftable#shift(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shiftable#shift(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	public void shift(Vector2 shift) {
 		this.transform.translate(shift);
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getTransform()
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getTransform()
 	 */
 	public Transform getTransform() {
 		return this.transform;
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getPreviousTransform()
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getPreviousTransform()
 	 */
 	@Override
 	public Transform getPreviousTransform() {
@@ -428,14 +428,14 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getRotationDiscRadius()
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getRotationDiscRadius()
 	 */
 	public double getRotationDiscRadius() {
 		return this.radius;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#setTransform(org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#setTransform(com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	public void setTransform(Transform transform) {
 		if (transform == null) return;
@@ -443,21 +443,21 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.DataContainer#getUserData()
+	 * @see com.codewalker.dyn4j21.DataContainer#getUserData()
 	 */
 	public Object getUserData() {
 		return this.userData;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.DataContainer#setUserData(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.DataContainer#setUserData(java.lang.Object)
 	 */
 	public void setUserData(Object userData) {
 		this.userData = userData;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#createAABB()
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#createAABB()
 	 */
 	@Override
 	public AABB createAABB() {
@@ -467,7 +467,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#createAABB(org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#createAABB(com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	public AABB createAABB(Transform transform) {
 		AABB aabb = new AABB(0,0,0,0);
@@ -476,7 +476,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#computeAABB(org.dyn4j.geometry.AABB)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#computeAABB(com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	@Override
 	public void computeAABB(AABB result) {
@@ -484,7 +484,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#computeAABB(org.dyn4j.geometry.Transform, org.dyn4j.geometry.AABB)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#computeAABB(com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	public void computeAABB(Transform transform, AABB result) {
 		// get the number of fixtures
@@ -507,14 +507,14 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getLocalPoint(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getLocalPoint(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	public Vector2 getLocalPoint(Vector2 worldPoint) {
 		return this.transform.getInverseTransformed(worldPoint);
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getLocalPoint(org.dyn4j.geometry.Vector2, org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getLocalPoint(com.codewalker.dyn4j21.geometry.Vector2, com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void getLocalPoint(Vector2 worldPoint, Vector2 destination) {
@@ -522,14 +522,14 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getWorldPoint(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getWorldPoint(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	public Vector2 getWorldPoint(Vector2 localPoint) {
 		return this.transform.getTransformed(localPoint);
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getWorldPoint(org.dyn4j.geometry.Vector2, org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getWorldPoint(com.codewalker.dyn4j21.geometry.Vector2, com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void getWorldPoint(Vector2 localPoint, Vector2 destination) {
@@ -537,14 +537,14 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getLocalVector(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getLocalVector(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	public Vector2 getLocalVector(Vector2 worldVector) {
 		return this.transform.getInverseTransformedR(worldVector);
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getLocalVector(org.dyn4j.geometry.Vector2, org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getLocalVector(com.codewalker.dyn4j21.geometry.Vector2, com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void getLocalVector(Vector2 worldVector, Vector2 destination) {
@@ -552,14 +552,14 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getWorldVector(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getWorldVector(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	public Vector2 getWorldVector(Vector2 localVector) {
 		return this.transform.getTransformedR(localVector);
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getWorldVector(org.dyn4j.geometry.Vector2, org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getWorldVector(com.codewalker.dyn4j21.geometry.Vector2, com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void getWorldVector(Vector2 localVector, Vector2 destination) {
@@ -567,7 +567,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getWorldCenter()
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getWorldCenter()
 	 */
 	@Override
 	public Vector2 getWorldCenter() {
@@ -575,7 +575,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#contains(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#contains(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	public boolean contains(Vector2 point) {
 		int size = this.fixtures.size();
@@ -590,7 +590,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#isEnabled()
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#isEnabled()
 	 */
 	@Override
 	public boolean isEnabled() {
@@ -598,7 +598,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#setEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#setEnabled(boolean)
 	 */
 	@Override
 	public void setEnabled(boolean enabled) {
@@ -606,7 +606,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.Ownable#getOwner()
+	 * @see com.codewalker.dyn4j21.Ownable#getOwner()
 	 */
 	@Override
 	public Object getOwner() {
@@ -614,7 +614,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.Ownable#setOwner(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.Ownable#setOwner(java.lang.Object)
 	 */
 	@Override
 	public void setOwner(Object owner) {
@@ -622,7 +622,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getFixtureModificationHandler()
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getFixtureModificationHandler()
 	 */
 	@Override
 	public FixtureModificationHandler<T> getFixtureModificationHandler() {
@@ -630,7 +630,7 @@ public abstract class AbstractCollisionBody<T extends Fixture> implements Collis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#setFixtureModificationHandler(org.dyn4j.collision.FixtureModificationHandler)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#setFixtureModificationHandler(com.codewalker.dyn4j21.collision.FixtureModificationHandler)
 	 */
 	@Override
 	public void setFixtureModificationHandler(FixtureModificationHandler<T> handler) {

@@ -24,8 +24,8 @@
  */
 
 /**
- * Package contains the listeners used in the {@link org.dyn4j.world.CollisionWorld} and 
- * {@link org.dyn4j.world.PhysicsWorld} classes to notify a user of events occurring in
+ * Package contains the listeners used in the {@link com.codewalker.dyn4j21.world.CollisionWorld} and 
+ * {@link com.codewalker.dyn4j21.world.PhysicsWorld} classes to notify a user of events occurring in
  * the engine.
  * <p>
  * Generally, actions that modify the world that this event is generated from should be avoided.
@@ -35,4 +35,4 @@
  * @version 4.0.0
  * @since 4.0.0
  */
-package org.dyn4j.world.listener;
+package com.codewalker.dyn4j21.world.listener;

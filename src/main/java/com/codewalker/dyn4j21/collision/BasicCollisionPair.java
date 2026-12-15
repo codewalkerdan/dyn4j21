@@ -22,7 +22,7 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision;
+package com.codewalker.dyn4j21.collision;
 
 /**
  * Represents a basic, immutable implementation of the {@link CollisionPair} interface.
@@ -84,7 +84,7 @@ public final class BasicCollisionPair<T> extends AbstractCollisionPair<T> implem
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionPair#getFirst()
+	 * @see com.codewalker.dyn4j21.collision.CollisionPair#getFirst()
 	 */
 	@Override
 	public T getFirst() {
@@ -92,7 +92,7 @@ public final class BasicCollisionPair<T> extends AbstractCollisionPair<T> implem
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionPair#getSecond()
+	 * @see com.codewalker.dyn4j21.collision.CollisionPair#getSecond()
 	 */
 	@Override
 	public T getSecond() {

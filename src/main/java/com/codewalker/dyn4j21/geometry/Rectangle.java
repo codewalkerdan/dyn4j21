@@ -22,10 +22,10 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry;
+package com.codewalker.dyn4j21.geometry;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
 
 /**
  * Implementation of a Rectangle {@link Convex} {@link Shape}.
@@ -124,7 +124,7 @@ public class Rectangle extends Polygon implements Convex, Wound, Shape, Transfor
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Wound#toString()
+	 * @see com.codewalker.dyn4j21.geometry.Wound#toString()
 	 */
 	@Override
 	public String toString() {
@@ -174,7 +174,7 @@ public class Rectangle extends Polygon implements Convex, Wound, Shape, Transfor
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Polygon#getAxes(java.util.List, org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.geometry.Polygon#getAxes(java.util.List, com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public Vector2[] getAxes(Vector2[] foci, Transform transform) {
@@ -222,7 +222,7 @@ public class Rectangle extends Polygon implements Convex, Wound, Shape, Transfor
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Polygon#contains(org.dyn4j.geometry.Vector, org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.geometry.Polygon#contains(com.codewalker.dyn4j21.geometry.Vector, com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public boolean contains(Vector2 point, Transform transform) {
@@ -259,7 +259,7 @@ public class Rectangle extends Polygon implements Convex, Wound, Shape, Transfor
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Polygon#project(org.dyn4j.geometry.Vector2, org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.geometry.Polygon#project(com.codewalker.dyn4j21.geometry.Vector2, com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public Interval project(Vector2 vector, Transform transform) {
@@ -297,7 +297,7 @@ public class Rectangle extends Polygon implements Convex, Wound, Shape, Transfor
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Polygon#setAABB(org.dyn4j.geometry.Transform, org.dyn4j.geometry.AABB)
+	 * @see com.codewalker.dyn4j21.geometry.Polygon#setAABB(com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	@Override
 	public void computeAABB(Transform transform, AABB aabb) {

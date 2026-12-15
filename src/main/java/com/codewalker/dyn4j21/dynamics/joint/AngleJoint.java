@@ -22,20 +22,20 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics.joint;
+package com.codewalker.dyn4j21.dynamics.joint;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.Epsilon;
-import org.dyn4j.Ownable;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.dynamics.Settings;
-import org.dyn4j.dynamics.TimeStep;
-import org.dyn4j.exception.ValueOutOfRangeException;
-import org.dyn4j.geometry.Interval;
-import org.dyn4j.geometry.Mass;
-import org.dyn4j.geometry.Rotation;
-import org.dyn4j.geometry.Shiftable;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.Ownable;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.Settings;
+import com.codewalker.dyn4j21.dynamics.TimeStep;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.geometry.Interval;
+import com.codewalker.dyn4j21.geometry.Mass;
+import com.codewalker.dyn4j21.geometry.Rotation;
+import com.codewalker.dyn4j21.geometry.Shiftable;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Implementation of an angle joint.
@@ -259,7 +259,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#toString()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#toString()
 	 */
 	@Override
 	public String toString() {
@@ -275,7 +275,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#initializeConstraints(org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#initializeConstraints(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public void initializeConstraints(TimeStep step, Settings settings) {
@@ -329,7 +329,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#solveVelocityConstraints(org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#solveVelocityConstraints(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public void solveVelocityConstraints(TimeStep step, Settings settings) {
@@ -392,7 +392,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#solvePositionConstraints(org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#solvePositionConstraints(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public boolean solvePositionConstraints(TimeStep step, Settings settings) {
@@ -503,7 +503,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#getReactionTorque(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#getReactionTorque(double)
 	 */
 	@Override
 	public double getReactionTorque(double invdt) {
@@ -511,7 +511,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shiftable#shift(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shiftable#shift(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void shift(Vector2 shift) {
@@ -573,7 +573,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#isLimitsEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#isLimitsEnabled()
 	 */
 	@Override
 	public boolean isLimitsEnabled() {
@@ -581,7 +581,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setLimitsEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setLimitsEnabled(boolean)
 	 */
 	@Override
 	public void setLimitsEnabled(boolean flag) {
@@ -599,7 +599,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#getUpperLimit()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#getUpperLimit()
 	 */
 	@Override
 	public double getUpperLimit() {
@@ -607,7 +607,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setUpperLimit(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setUpperLimit(double)
 	 */
 	@Override
 	public void setUpperLimit(double upperLimit) {
@@ -627,7 +627,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#getLowerLimit()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#getLowerLimit()
 	 */
 	@Override
 	public double getLowerLimit() {
@@ -635,7 +635,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setLowerLimit(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setLowerLimit(double)
 	 */
 	@Override
 	public void setLowerLimit(double lowerLimit) {
@@ -655,7 +655,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setLimits(double, double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setLimits(double, double)
 	 */
 	@Override
 	public void setLimits(double lowerLimit, double upperLimit) {
@@ -677,7 +677,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setLimitsEnabled(double, double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setLimitsEnabled(double, double)
 	 */
 	@Override
 	public void setLimitsEnabled(double lowerLimit, double upperLimit) {
@@ -688,7 +688,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setLimitsEnabled(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setLimitsEnabled(double)
 	 */
 	@Override
 	public void setLimitsEnabled(double limit) {
@@ -696,7 +696,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setLimits(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setLimits(double)
 	 */
 	@Override
 	public void setLimits(double limit) {
@@ -718,7 +718,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#getLimitsReferenceAngle()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#getLimitsReferenceAngle()
 	 */
 	@Override
 	public double getLimitsReferenceAngle() {
@@ -726,7 +726,7 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setLimitsReferenceAngle(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setLimitsReferenceAngle(double)
 	 */
 	@Override
 	public void setLimitsReferenceAngle(double angle) {

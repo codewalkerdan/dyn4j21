@@ -22,10 +22,10 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.narrowphase;
+package com.codewalker.dyn4j21.collision.narrowphase;
 
-import org.dyn4j.Copyable;
-import org.dyn4j.geometry.Convex;
+import com.codewalker.dyn4j21.Copyable;
+import com.codewalker.dyn4j21.geometry.Convex;
 
 /**
  * Represents the {@link Containment} of one {@link Convex} shape in another.
@@ -114,7 +114,7 @@ public class Containment implements Copyable<Containment> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.Copyable#copy()
+	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
 	@Override
 	public Containment copy() {

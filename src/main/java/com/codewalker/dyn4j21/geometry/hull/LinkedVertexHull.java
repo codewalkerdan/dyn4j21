@@ -22,10 +22,10 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry.hull;
+package com.codewalker.dyn4j21.geometry.hull;
 
-import org.dyn4j.geometry.RobustGeometry;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.geometry.RobustGeometry;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Represents a convex hull of {@link LinkedVertex}es.

@@ -22,9 +22,9 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry;
+package com.codewalker.dyn4j21.geometry;
 
-import org.dyn4j.DataContainer;
+import com.codewalker.dyn4j21.DataContainer;
 
 /**
  * Implementation of a Triangle {@link Convex} {@link Shape}.
@@ -76,7 +76,7 @@ public class Triangle extends Polygon implements Convex, Wound, Shape, Transform
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Wound#toString()
+	 * @see com.codewalker.dyn4j21.geometry.Wound#toString()
 	 */
 	@Override
 	public String toString() {

@@ -22,19 +22,19 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics.joint;
+package com.codewalker.dyn4j21.dynamics.joint;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.Ownable;
-import org.dyn4j.Unsafe;
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.exception.InvalidIndexException;
-import org.dyn4j.exception.SameObjectException;
-import org.dyn4j.geometry.Shiftable;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.Ownable;
+import com.codewalker.dyn4j21.Unsafe;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.exception.InvalidIndexException;
+import com.codewalker.dyn4j21.exception.SameObjectException;
+import com.codewalker.dyn4j21.geometry.Shiftable;
 
 /**
  * Represents an abstract implementation of constrained motion between two 
@@ -213,14 +213,14 @@ public abstract class AbstractPairedBodyJoint<T extends PhysicsBody> extends Abs
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#isEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#isEnabled()
 	 */
 	public final boolean isEnabled() {
 		return this.body1.isEnabled() && this.body2.isEnabled();
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#getBody(int)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#getBody(int)
 	 */
 	@Override
 	public final T getBody(int i) {
@@ -230,7 +230,7 @@ public abstract class AbstractPairedBodyJoint<T extends PhysicsBody> extends Abs
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#getBodyCount()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#getBodyCount()
 	 */
 	@Override
 	public final int getBodyCount() {
@@ -238,7 +238,7 @@ public abstract class AbstractPairedBodyJoint<T extends PhysicsBody> extends Abs
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#isMember(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#isMember(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	@Override
 	public final boolean isMember(CollisionBody<?> body) {
@@ -249,7 +249,7 @@ public abstract class AbstractPairedBodyJoint<T extends PhysicsBody> extends Abs
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AbstractJoint#setCollisionAllowed(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AbstractJoint#setCollisionAllowed(boolean)
 	 */
 	@Override
 	public final void setCollisionAllowed(boolean flag) {
@@ -261,7 +261,7 @@ public abstract class AbstractPairedBodyJoint<T extends PhysicsBody> extends Abs
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.BinaryJoint#getOtherBody(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.BinaryJoint#getOtherBody(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	public final T getOtherBody(CollisionBody<?> body) {
 		if (this.body1 == body) {
@@ -273,14 +273,14 @@ public abstract class AbstractPairedBodyJoint<T extends PhysicsBody> extends Abs
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.BinaryJoint#getBody1()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.BinaryJoint#getBody1()
 	 */
 	public final T getBody1() {
 		return this.body1;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.BinaryJoint#getBody2()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.BinaryJoint#getBody2()
 	 */
 	public final T getBody2() {
 		return this.body2;

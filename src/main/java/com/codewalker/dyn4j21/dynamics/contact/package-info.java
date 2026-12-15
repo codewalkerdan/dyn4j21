@@ -29,25 +29,25 @@
  * Contacts are solved using an iterative constraint based approach.
  * <p>
  * Contact between bodies are tracked and solved via 
- * {@link org.dyn4j.dynamics.contact.ContactConstraint}s. A contact constraint can
- * have one or more {@link org.dyn4j.dynamics.contact.Contact}s.  The
- * {@link org.dyn4j.dynamics.contact.ContactConstraint}s are then used in a
- * {@link org.dyn4j.dynamics.contact.ContactConstraintSolver} to resolve the
+ * {@link com.codewalker.dyn4j21.dynamics.contact.ContactConstraint}s. A contact constraint can
+ * have one or more {@link com.codewalker.dyn4j21.dynamics.contact.Contact}s.  The
+ * {@link com.codewalker.dyn4j21.dynamics.contact.ContactConstraint}s are then used in a
+ * {@link com.codewalker.dyn4j21.dynamics.contact.ContactConstraintSolver} to resolve the
  * collisions in a physical way. 
  * <p>
- * {@link org.dyn4j.dynamics.contact.SequentialImpulses} is the only implementation
- * of the {@link org.dyn4j.dynamics.contact.ContactConstraintSolver}.
+ * {@link com.codewalker.dyn4j21.dynamics.contact.SequentialImpulses} is the only implementation
+ * of the {@link com.codewalker.dyn4j21.dynamics.contact.ContactConstraintSolver}.
  * <p>
- * In addition to solving the {@link org.dyn4j.dynamics.contact.ContactConstraint}s, 
+ * In addition to solving the {@link com.codewalker.dyn4j21.dynamics.contact.ContactConstraint}s, 
  * they can be updated to facilitate warm starting the solver.  Warm starting provides
  * a way to jump start the solving with last frame's solution to decrease the time
  * required to achieve solution convergence.
  * <p> 
  * During the update process, notifications of begin, end, persisted 
- * {@link org.dyn4j.dynamics.contact.Contact}s
- * are generated through the {@link org.dyn4j.dynamics.contact.ContactUpdateHandler}.
+ * {@link com.codewalker.dyn4j21.dynamics.contact.Contact}s
+ * are generated through the {@link com.codewalker.dyn4j21.dynamics.contact.ContactUpdateHandler}.
  * @author William Bittle
  * @version 4.0.0
  * @since 1.0.0
  */
-package org.dyn4j.dynamics.contact;
+package com.codewalker.dyn4j21.dynamics.contact;

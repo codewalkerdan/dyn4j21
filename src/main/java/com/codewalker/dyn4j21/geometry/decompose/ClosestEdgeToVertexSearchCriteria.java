@@ -22,9 +22,9 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry.decompose;
+package com.codewalker.dyn4j21.geometry.decompose;
 
-import org.dyn4j.BinarySearchTreeSearchCriteria;
+import com.codewalker.dyn4j21.BinarySearchTreeSearchCriteria;
 
 /**
  * Represents a {@link BinarySearchTreeSearchCriteria} for finding the closest edge to the left of
@@ -50,7 +50,7 @@ final class ClosestEdgeToVertexSearchCriteria implements BinarySearchTreeSearchC
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.BinarySearchTreeSearchCriteria#evaluate(java.lang.Comparable)
+	 * @see com.codewalker.dyn4j21.BinarySearchTreeSearchCriteria#evaluate(java.lang.Comparable)
 	 */
 	@Override
 	public int evaluate(SweepLineEdge edge) {

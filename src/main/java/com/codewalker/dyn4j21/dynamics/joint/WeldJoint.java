@@ -22,24 +22,24 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics.joint;
+package com.codewalker.dyn4j21.dynamics.joint;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.Epsilon;
-import org.dyn4j.Ownable;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.dynamics.Settings;
-import org.dyn4j.dynamics.TimeStep;
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.exception.ValueOutOfRangeException;
-import org.dyn4j.geometry.Interval;
-import org.dyn4j.geometry.Mass;
-import org.dyn4j.geometry.Matrix33;
-import org.dyn4j.geometry.Rotation;
-import org.dyn4j.geometry.Shiftable;
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Vector2;
-import org.dyn4j.geometry.Vector3;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.Ownable;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.Settings;
+import com.codewalker.dyn4j21.dynamics.TimeStep;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.geometry.Interval;
+import com.codewalker.dyn4j21.geometry.Mass;
+import com.codewalker.dyn4j21.geometry.Matrix33;
+import com.codewalker.dyn4j21.geometry.Rotation;
+import com.codewalker.dyn4j21.geometry.Shiftable;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Vector2;
+import com.codewalker.dyn4j21.geometry.Vector3;
 
 /**
  * Implementation of a weld joint.
@@ -365,7 +365,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#toString()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#toString()
 	 */
 	@Override
 	public String toString() {
@@ -380,7 +380,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#initializeConstraints(org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#initializeConstraints(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public void initializeConstraints(TimeStep step, Settings settings) {
@@ -480,7 +480,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#solveVelocityConstraints(org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#solveVelocityConstraints(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public void solveVelocityConstraints(TimeStep step, Settings settings) {
@@ -588,7 +588,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#solvePositionConstraints(org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#solvePositionConstraints(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public boolean solvePositionConstraints(TimeStep step, Settings settings) {
@@ -800,7 +800,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#getReactionForce(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#getReactionForce(double)
 	 */
 	@Override
 	public Vector2 getReactionForce(double invdt) {
@@ -809,7 +809,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#getReactionTorque(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#getReactionTorque(double)
 	 */
 	@Override
 	public double getReactionTorque(double invdt) {
@@ -817,7 +817,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shiftable#shift(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shiftable#shift(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void shift(Vector2 shift) {
@@ -826,7 +826,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularSpringJoint#getSpringDampingRatio()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#getSpringDampingRatio()
 	 */
 	@Override
 	public double getSpringDampingRatio() {
@@ -834,7 +834,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularSpringJoint#setSpringDampingRatio(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#setSpringDampingRatio(double)
 	 */
 	@Override
 	public void setSpringDampingRatio(double dampingRatio) {
@@ -859,7 +859,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularSpringJoint#getSpringFrequency()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#getSpringFrequency()
 	 */
 	@Override
 	public double getSpringFrequency() {
@@ -867,7 +867,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularSpringJoint#getSpringStiffness()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#getSpringStiffness()
 	 */
 	@Override
 	public double getSpringStiffness() {
@@ -875,7 +875,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularSpringJoint#setSpringFrequency(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#setSpringFrequency(double)
 	 */
 	@Override
 	public void setSpringFrequency(double frequency) {
@@ -899,7 +899,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularSpringJoint#setSpringStiffness(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#setSpringStiffness(double)
 	 */
 	@Override
 	public void setSpringStiffness(double stiffness) {
@@ -921,7 +921,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularSpringJoint#getSpringMaximumTorque()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#getSpringMaximumTorque()
 	 */
 	@Override
 	public double getMaximumSpringTorque() {
@@ -929,7 +929,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularSpringJoint#setSpringMaximumTorque(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#setSpringMaximumTorque(double)
 	 */
 	@Override
 	public void setMaximumSpringTorque(double maximum) {
@@ -949,7 +949,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularSpringJoint#isSpringMaximumTorqueEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#isSpringMaximumTorqueEnabled()
 	 */
 	@Override
 	public boolean isMaximumSpringTorqueEnabled() {
@@ -957,7 +957,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularSpringJoint#setSpringMaximumTorqueEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#setSpringMaximumTorqueEnabled(boolean)
 	 */
 	@Override
 	public void setMaximumSpringTorqueEnabled(boolean enabled) {
@@ -973,14 +973,14 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularSpringJoint#isSpringEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#isSpringEnabled()
 	 */
 	public boolean isSpringEnabled() {
 		return this.springEnabled;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularSpringJoint#setSpringEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#setSpringEnabled(boolean)
 	 */
 	@Override
 	public void setSpringEnabled(boolean enabled) {
@@ -994,14 +994,14 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularSpringJoint#isSpringDamperEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#isSpringDamperEnabled()
 	 */
 	public boolean isSpringDamperEnabled() {
 		return this.springDamperEnabled;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularSpringJoint#setSpringDamperEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#setSpringDamperEnabled(boolean)
 	 */
 	@Override
 	public void setSpringDamperEnabled(boolean enabled) {
@@ -1018,7 +1018,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularSpringJoint#getSpringTorque(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularSpringJoint#getSpringTorque(double)
 	 */
 	@Override
 	public double getSpringTorque(double invdt) {
@@ -1026,7 +1026,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.LinearSpringJoint#getSpringMode()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.LinearSpringJoint#getSpringMode()
 	 */
 	@Override
 	public int getSpringMode() {
@@ -1034,7 +1034,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#isLimitsEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#isLimitsEnabled()
 	 */
 	@Override
 	public boolean isLimitsEnabled() {
@@ -1042,7 +1042,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setLimitsEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setLimitsEnabled(boolean)
 	 */
 	@Override
 	public void setLimitsEnabled(boolean flag) {
@@ -1060,7 +1060,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#getUpperLimit()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#getUpperLimit()
 	 */
 	@Override
 	public double getUpperLimit() {
@@ -1068,7 +1068,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setUpperLimit(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setUpperLimit(double)
 	 */
 	@Override
 	public void setUpperLimit(double upperLimit) {
@@ -1088,7 +1088,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#getLowerLimit()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#getLowerLimit()
 	 */
 	@Override
 	public double getLowerLimit() {
@@ -1096,7 +1096,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setLowerLimit(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setLowerLimit(double)
 	 */
 	@Override
 	public void setLowerLimit(double lowerLimit) {
@@ -1116,7 +1116,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setLimits(double, double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setLimits(double, double)
 	 */
 	@Override
 	public void setLimits(double lowerLimit, double upperLimit) {
@@ -1138,7 +1138,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setLimitsEnabled(double, double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setLimitsEnabled(double, double)
 	 */
 	@Override
 	public void setLimitsEnabled(double lowerLimit, double upperLimit) {
@@ -1149,7 +1149,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setLimitsEnabled(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setLimitsEnabled(double)
 	 */
 	@Override
 	public void setLimitsEnabled(double limit) {
@@ -1157,7 +1157,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setLimits(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setLimits(double)
 	 */
 	@Override
 	public void setLimits(double limit) {
@@ -1179,7 +1179,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#getLimitsReferenceAngle()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#getLimitsReferenceAngle()
 	 */
 	@Override
 	public double getLimitsReferenceAngle() {
@@ -1187,7 +1187,7 @@ public class WeldJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T>
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.AngularLimitsJoint#setLimitsReferenceAngle(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.AngularLimitsJoint#setLimitsReferenceAngle(double)
 	 */
 	@Override
 	public void setLimitsReferenceAngle(double angle) {

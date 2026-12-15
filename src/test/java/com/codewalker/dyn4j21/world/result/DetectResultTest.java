@@ -22,14 +22,14 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.world.result;
+package com.codewalker.dyn4j21.world.result;
 
-import org.dyn4j.collision.continuous.TimeOfImpact;
-import org.dyn4j.collision.narrowphase.Penetration;
-import org.dyn4j.collision.narrowphase.Raycast;
-import org.dyn4j.dynamics.Body;
-import org.dyn4j.dynamics.BodyFixture;
-import org.dyn4j.geometry.Geometry;
+import com.codewalker.dyn4j21.collision.continuous.TimeOfImpact;
+import com.codewalker.dyn4j21.collision.narrowphase.Penetration;
+import com.codewalker.dyn4j21.collision.narrowphase.Raycast;
+import com.codewalker.dyn4j21.dynamics.Body;
+import com.codewalker.dyn4j21.dynamics.BodyFixture;
+import com.codewalker.dyn4j21.geometry.Geometry;
 import org.junit.Test;
 
 import junit.framework.TestCase;

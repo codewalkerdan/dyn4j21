@@ -22,13 +22,13 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry.simplify;
+package com.codewalker.dyn4j21.geometry.simplify;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.dyn4j.exception.ValueOutOfRangeException;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Simple polygon (without holes) simplifier that reduces the number of vertices by 
@@ -73,7 +73,7 @@ public class VertexClusterReduction extends AbstractSimplifier implements Simpli
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.simplify.Simplifier#simplify(java.util.List)
+	 * @see com.codewalker.dyn4j21.geometry.simplify.Simplifier#simplify(java.util.List)
 	 */
 	public List<Vector2> simplify(List<Vector2> vertices) {
 		// check for null vertices list

@@ -22,7 +22,7 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.world;
+package com.codewalker.dyn4j21.world;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -34,45 +34,45 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.collision.CollisionPair;
-import org.dyn4j.collision.Collisions;
-import org.dyn4j.collision.Filter;
-import org.dyn4j.collision.broadphase.AABBExpansionMethod;
-import org.dyn4j.collision.broadphase.AABBProducer;
-import org.dyn4j.collision.broadphase.BroadphaseDetector;
-import org.dyn4j.collision.broadphase.BroadphaseFilter;
-import org.dyn4j.collision.broadphase.CollisionBodyBroadphaseFilter;
-import org.dyn4j.collision.broadphase.DynamicAABBTree;
-import org.dyn4j.collision.broadphase.StaticValueAABBExpansionMethod;
-import org.dyn4j.collision.continuous.TimeOfImpact;
-import org.dyn4j.dynamics.Body;
-import org.dyn4j.dynamics.BodyFixture;
-import org.dyn4j.dynamics.ContinuousDetectionMode;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.dynamics.Settings;
-import org.dyn4j.dynamics.TimeStep;
-import org.dyn4j.dynamics.contact.Contact;
-import org.dyn4j.dynamics.contact.ContactConstraint;
-import org.dyn4j.dynamics.contact.ContactConstraintSolver;
-import org.dyn4j.dynamics.contact.ContactUpdateHandler;
-import org.dyn4j.dynamics.contact.ForceCollisionTimeOfImpactSolver;
-import org.dyn4j.dynamics.contact.SequentialImpulses;
-import org.dyn4j.dynamics.contact.SolvedContact;
-import org.dyn4j.dynamics.contact.TimeOfImpactSolver;
-import org.dyn4j.dynamics.joint.Joint;
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.exception.ObjectAlreadyExistsException;
-import org.dyn4j.exception.ObjectAlreadyOwnedException;
-import org.dyn4j.geometry.AABB;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Shiftable;
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Vector2;
-import org.dyn4j.world.listener.ContactListener;
-import org.dyn4j.world.listener.DestructionListener;
-import org.dyn4j.world.listener.StepListener;
-import org.dyn4j.world.listener.TimeOfImpactListener;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.collision.CollisionPair;
+import com.codewalker.dyn4j21.collision.Collisions;
+import com.codewalker.dyn4j21.collision.Filter;
+import com.codewalker.dyn4j21.collision.broadphase.AABBExpansionMethod;
+import com.codewalker.dyn4j21.collision.broadphase.AABBProducer;
+import com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector;
+import com.codewalker.dyn4j21.collision.broadphase.BroadphaseFilter;
+import com.codewalker.dyn4j21.collision.broadphase.CollisionBodyBroadphaseFilter;
+import com.codewalker.dyn4j21.collision.broadphase.DynamicAABBTree;
+import com.codewalker.dyn4j21.collision.broadphase.StaticValueAABBExpansionMethod;
+import com.codewalker.dyn4j21.collision.continuous.TimeOfImpact;
+import com.codewalker.dyn4j21.dynamics.Body;
+import com.codewalker.dyn4j21.dynamics.BodyFixture;
+import com.codewalker.dyn4j21.dynamics.ContinuousDetectionMode;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.Settings;
+import com.codewalker.dyn4j21.dynamics.TimeStep;
+import com.codewalker.dyn4j21.dynamics.contact.Contact;
+import com.codewalker.dyn4j21.dynamics.contact.ContactConstraint;
+import com.codewalker.dyn4j21.dynamics.contact.ContactConstraintSolver;
+import com.codewalker.dyn4j21.dynamics.contact.ContactUpdateHandler;
+import com.codewalker.dyn4j21.dynamics.contact.ForceCollisionTimeOfImpactSolver;
+import com.codewalker.dyn4j21.dynamics.contact.SequentialImpulses;
+import com.codewalker.dyn4j21.dynamics.contact.SolvedContact;
+import com.codewalker.dyn4j21.dynamics.contact.TimeOfImpactSolver;
+import com.codewalker.dyn4j21.dynamics.joint.Joint;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.exception.ObjectAlreadyExistsException;
+import com.codewalker.dyn4j21.exception.ObjectAlreadyOwnedException;
+import com.codewalker.dyn4j21.geometry.AABB;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Shiftable;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Vector2;
+import com.codewalker.dyn4j21.world.listener.ContactListener;
+import com.codewalker.dyn4j21.world.listener.DestructionListener;
+import com.codewalker.dyn4j21.world.listener.StepListener;
+import com.codewalker.dyn4j21.world.listener.TimeOfImpactListener;
 
 /**
  * Abstract implementation of the {@link PhysicsWorld} interface.
@@ -82,11 +82,11 @@ import org.dyn4j.world.listener.TimeOfImpactListener;
  * method and uses it to build a {@link ConstraintGraph} which is then used to solve
  * {@link ContactConstraint}s and {@link Joint}s.
  * <p>
- * Extenders only need to implement the {@link #createCollisionData(org.dyn4j.collision.CollisionPair)} method
+ * Extenders only need to implement the {@link #createCollisionData(com.codewalker.dyn4j21.collision.CollisionPair)} method
  * to ensure the correct type of collision data is used for tracking.
  * <p>
  * <b>NOTE</b>: This class uses the {@link Body#setOwner(Object)} and 
- * {@link Body#setFixtureModificationHandler(org.dyn4j.collision.FixtureModificationHandler)}
+ * {@link Body#setFixtureModificationHandler(com.codewalker.dyn4j21.collision.FixtureModificationHandler)}
  * methods to handle certain scenarios like fixture removal on a body or bodies added to
  * more than one world. Likewise, the {@link Joint#setOwner(Object)} method is used to handle
  * joints being added to the world. Callers should <b>NOT</b> use the methods.
@@ -244,7 +244,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#update(double)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#update(double)
 	 */
 	@Override
 	public boolean update(double elapsedTime) {
@@ -252,7 +252,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#update(double, int)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#update(double, int)
 	 */
 	@Override
 	public boolean update(double elapsedTime, int maximumSteps) {
@@ -260,7 +260,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#update(double, double)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#update(double, double)
 	 */
 	@Override
 	public boolean update(double elapsedTime, double stepElapsedTime) {
@@ -268,7 +268,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#update(double, double, int)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#update(double, double, int)
 	 */
 	@Override
 	public boolean update(double elapsedTime, double stepElapsedTime, int maximumSteps) {
@@ -294,7 +294,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#updatev(double)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#updatev(double)
 	 */
 	@Override
 	public void updatev(double elapsedTime) {
@@ -307,7 +307,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#step(int)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#step(int)
 	 */
 	@Override
 	public void step(int steps) {
@@ -318,7 +318,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#step(int, double)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#step(int, double)
 	 */
 	@Override
 	public void step(int steps, double elapsedTime) {
@@ -336,7 +336,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.AbstractCollisionWorld#addBody(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.world.AbstractCollisionWorld#addBody(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	@Override
 	public void addBody(T body) {
@@ -346,7 +346,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#addJoint(org.dyn4j.dynamics.joint.Joint)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#addJoint(com.codewalker.dyn4j21.dynamics.joint.Joint)
 	 */
 	@Override
 	public void addJoint(Joint<T> joint) {
@@ -380,7 +380,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#containsJoint(org.dyn4j.dynamics.joint.Joint)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#containsJoint(com.codewalker.dyn4j21.dynamics.joint.Joint)
 	 */
 	@Override
 	public boolean containsJoint(Joint<T> joint) {
@@ -388,7 +388,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeJoint(int)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeJoint(int)
 	 */
 	@Override
 	public boolean removeJoint(int index) {
@@ -397,7 +397,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.AbstractCollisionWorld#removeAllBodies()
+	 * @see com.codewalker.dyn4j21.world.AbstractCollisionWorld#removeAllBodies()
 	 */
 	@Override
 	public void removeAllBodies() {
@@ -405,7 +405,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.AbstractCollisionWorld#removeBody(int)
+	 * @see com.codewalker.dyn4j21.world.AbstractCollisionWorld#removeBody(int)
 	 */
 	@Override
 	public boolean removeBody(int index) {
@@ -413,7 +413,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeBody(int, boolean)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeBody(int, boolean)
 	 */
 	@Override
 	public boolean removeBody(int index, boolean notify) {
@@ -422,7 +422,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.AbstractCollisionWorld#removeBody(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.world.AbstractCollisionWorld#removeBody(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	@Override
 	public boolean removeBody(T body) {
@@ -430,7 +430,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeAllBodiesAndJoints()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeAllBodiesAndJoints()
 	 */
 	@Override
 	public void removeAllBodiesAndJoints() {
@@ -438,7 +438,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeAllJoints()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeAllJoints()
 	 */
 	@Override
 	public void removeAllJoints() {
@@ -446,7 +446,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeAllBodiesAndJoints(boolean)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeAllBodiesAndJoints(boolean)
 	 */
 	@Override
 	public void removeAllBodiesAndJoints(boolean notify) {
@@ -589,7 +589,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeBody(org.dyn4j.dynamics.PhysicsBody, boolean)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeBody(com.codewalker.dyn4j21.dynamics.PhysicsBody, boolean)
 	 */
 	@Override
 	public boolean removeBody(T body, boolean notify) {
@@ -625,7 +625,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeJoint(org.dyn4j.dynamics.joint.Joint)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeJoint(com.codewalker.dyn4j21.dynamics.joint.Joint)
 	 */
 	@Override
 	public boolean removeJoint(Joint<T> joint) {
@@ -651,7 +651,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeAllBodies(boolean)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeAllBodies(boolean)
 	 */
 	@Override
 	public void removeAllBodies(boolean notify) {
@@ -729,7 +729,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeAllJoints(boolean)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeAllJoints(boolean)
 	 */
 	@Override
 	public void removeAllJoints(boolean notify) {
@@ -764,7 +764,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.AbstractCollisionWorld#handleFixtureRemoved(org.dyn4j.collision.CollisionBody, org.dyn4j.collision.Fixture)
+	 * @see com.codewalker.dyn4j21.world.AbstractCollisionWorld#handleFixtureRemoved(com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.Fixture)
 	 */
 	@Override
 	protected void handleFixtureRemoved(T body, BodyFixture fixture) {
@@ -779,7 +779,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.AbstractCollisionWorld#handleAllFixturesRemoved(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.world.AbstractCollisionWorld#handleAllFixturesRemoved(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	@Override
 	protected void handleAllFixturesRemoved(T body) {
@@ -794,7 +794,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getSettings()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getSettings()
 	 */
 	@Override
 	public Settings getSettings() {
@@ -802,7 +802,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#setSettings(org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#setSettings(com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public void setSettings(Settings settings) {
@@ -813,7 +813,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#setGravity(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#setGravity(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void setGravity(Vector2 gravity) {
@@ -825,7 +825,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#setGravity(double, double)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#setGravity(double, double)
 	 */
 	@Override
 	public void setGravity(double x, double y) {
@@ -834,7 +834,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getGravity()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getGravity()
 	 */
 	@Override
 	public Vector2 getGravity() {
@@ -842,7 +842,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getValueMixer()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getValueMixer()
 	 */
 	@Override
 	public ValueMixer getValueMixer() {
@@ -850,7 +850,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#setValueMixer(org.dyn4j.world.ValueMixer)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#setValueMixer(com.codewalker.dyn4j21.world.ValueMixer)
 	 */
 	@Override
 	public void setValueMixer(ValueMixer valueMixer) {
@@ -861,7 +861,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#setContactConstraintSolver(org.dyn4j.dynamics.contact.ContactConstraintSolver)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#setContactConstraintSolver(com.codewalker.dyn4j21.dynamics.contact.ContactConstraintSolver)
 	 */
 	@Override
 	public void setContactConstraintSolver(ContactConstraintSolver<T> constraintSolver) {
@@ -872,7 +872,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getContactConstraintSolver()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getContactConstraintSolver()
 	 */
 	@Override
 	public ContactConstraintSolver<T> getContactConstraintSolver() {
@@ -880,7 +880,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getContinuousCollisionDetectionBroadphaseDetector()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getContinuousCollisionDetectionBroadphaseDetector()
 	 */
 	@Override
 	public BroadphaseDetector<T> getContinuousCollisionDetectionBroadphaseDetector() {
@@ -888,7 +888,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#setContinuousCollisionDetectionBroadphaseDetector(org.dyn4j.collision.broadphase.BroadphaseDetector)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#setContinuousCollisionDetectionBroadphaseDetector(com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector)
 	 */
 	@Override
 	public void setContinuousCollisionDetectionBroadphaseDetector(BroadphaseDetector<T> broadphaseDetector) {
@@ -908,7 +908,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#setTimeOfImpactSolver(org.dyn4j.dynamics.contact.TimeOfImpactSolver)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#setTimeOfImpactSolver(com.codewalker.dyn4j21.dynamics.contact.TimeOfImpactSolver)
 	 */
 	@Override
 	public void setTimeOfImpactSolver(TimeOfImpactSolver<T> timeOfImpactSolver) {
@@ -919,7 +919,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getTimeOfImpactSolver()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getTimeOfImpactSolver()
 	 */
 	@Override
 	public TimeOfImpactSolver<T> getTimeOfImpactSolver() {
@@ -927,7 +927,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getJointCount()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getJointCount()
 	 */
 	@Override
 	public int getJointCount() {
@@ -935,7 +935,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getJoint(int)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getJoint(int)
 	 */
 	@Override
 	public Joint<T> getJoint(int index) {
@@ -943,7 +943,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getJoints()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getJoints()
 	 */
 	@Override
 	public List<Joint<T>> getJoints() {
@@ -951,7 +951,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getJointIterator()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getJointIterator()
 	 */
 	@Override
 	public Iterator<Joint<T>> getJointIterator() {
@@ -959,7 +959,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getStep()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getStep()
 	 */
 	@Override
 	public TimeStep getTimeStep() {
@@ -967,7 +967,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getAccumulatedTime()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getAccumulatedTime()
 	 */
 	@Override
 	public double getAccumulatedTime() {
@@ -975,7 +975,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#setAccumulatedTime(double)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#setAccumulatedTime(double)
 	 */
 	@Override
 	public void setAccumulatedTime(double elapsedTime) {
@@ -984,7 +984,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#setUpdateRequired(boolean)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#setUpdateRequired(boolean)
 	 */
 	@Override
 	public void setUpdateRequired(boolean flag) {
@@ -992,7 +992,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#isUpdateRequired()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#isUpdateRequired()
 	 */
 	@Override
 	public boolean isUpdateRequired() {
@@ -1000,7 +1000,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.AbstractCollisionWorld#isEmpty()
+	 * @see com.codewalker.dyn4j21.world.AbstractCollisionWorld#isEmpty()
 	 */
 	@Override
 	public boolean isEmpty() {
@@ -1010,7 +1010,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.AbstractCollisionWorld#shift(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.world.AbstractCollisionWorld#shift(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void shift(Vector2 shift) {
@@ -1025,7 +1025,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#isInContact(org.dyn4j.dynamics.PhysicsBody, org.dyn4j.dynamics.PhysicsBody)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#isInContact(com.codewalker.dyn4j21.dynamics.PhysicsBody, com.codewalker.dyn4j21.dynamics.PhysicsBody)
 	 */
 	@Override
 	public boolean isInContact(T body1, T body2) {
@@ -1033,7 +1033,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getContacts(org.dyn4j.dynamics.PhysicsBody)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getContacts(com.codewalker.dyn4j21.dynamics.PhysicsBody)
 	 */
 	@Override
 	public List<ContactConstraint<T>> getContacts(T body) {
@@ -1041,7 +1041,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getInContactBodies(org.dyn4j.dynamics.PhysicsBody, boolean)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getInContactBodies(com.codewalker.dyn4j21.dynamics.PhysicsBody, boolean)
 	 */
 	@Override
 	public List<T> getInContactBodies(T body, boolean includeSensedContact) {
@@ -1049,7 +1049,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#isJointCollisionAllowed(org.dyn4j.dynamics.PhysicsBody, org.dyn4j.dynamics.PhysicsBody)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#isJointCollisionAllowed(com.codewalker.dyn4j21.dynamics.PhysicsBody, com.codewalker.dyn4j21.dynamics.PhysicsBody)
 	 */
 	@Override
 	public boolean isJointCollisionAllowed(T body1, T body2) {
@@ -1057,7 +1057,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#isJoined(org.dyn4j.dynamics.PhysicsBody, org.dyn4j.dynamics.PhysicsBody, boolean)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#isJoined(com.codewalker.dyn4j21.dynamics.PhysicsBody, com.codewalker.dyn4j21.dynamics.PhysicsBody, boolean)
 	 */
 	@Override
 	public boolean isJoined(T body1, T body2) {
@@ -1065,7 +1065,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getJoints(org.dyn4j.dynamics.PhysicsBody)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getJoints(com.codewalker.dyn4j21.dynamics.PhysicsBody)
 	 */
 	@Override
 	public List<Joint<T>> getJoints(T body) {
@@ -1073,7 +1073,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getJoinedBodies(org.dyn4j.dynamics.PhysicsBody)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getJoinedBodies(com.codewalker.dyn4j21.dynamics.PhysicsBody)
 	 */
 	@Override
 	public List<T> getJoinedBodies(T body) {
@@ -1081,7 +1081,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getContactListeners()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getContactListeners()
 	 */
 	@Override
 	public List<ContactListener<T>> getContactListeners() {
@@ -1089,7 +1089,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getDestructionListeners()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getDestructionListeners()
 	 */
 	@Override
 	public List<DestructionListener<T>> getDestructionListeners() {
@@ -1097,7 +1097,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getStepListeners()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getStepListeners()
 	 */
 	@Override
 	public List<StepListener<T>> getStepListeners() {
@@ -1105,7 +1105,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#getTimeOfImpactListeners()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#getTimeOfImpactListeners()
 	 */
 	@Override
 	public List<TimeOfImpactListener<T>> getTimeOfImpactListeners() {
@@ -1113,7 +1113,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.AbstractCollisionWorld#removeAllListeners()
+	 * @see com.codewalker.dyn4j21.world.AbstractCollisionWorld#removeAllListeners()
 	 */
 	@Override
 	public void removeAllListeners() {
@@ -1126,7 +1126,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeAllContactListeners()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeAllContactListeners()
 	 */
 	@Override
 	public void removeAllContactListeners() {
@@ -1134,7 +1134,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeAllDestructionListeners()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeAllDestructionListeners()
 	 */
 	@Override
 	public void removeAllDestructionListeners() {
@@ -1142,7 +1142,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeAllStepListeners()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeAllStepListeners()
 	 */
 	@Override
 	public void removeAllStepListeners() {
@@ -1150,7 +1150,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeAllTimeOfImpactListeners()
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeAllTimeOfImpactListeners()
 	 */
 	@Override
 	public void removeAllTimeOfImpactListeners() {
@@ -1158,7 +1158,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeContactListener(org.dyn4j.world.listener.ContactListener)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeContactListener(com.codewalker.dyn4j21.world.listener.ContactListener)
 	 */
 	@Override
 	public boolean removeContactListener(ContactListener<T> listener) {
@@ -1166,7 +1166,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeDestructionListener(org.dyn4j.world.listener.DestructionListener)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeDestructionListener(com.codewalker.dyn4j21.world.listener.DestructionListener)
 	 */
 	@Override
 	public boolean removeDestructionListener(DestructionListener<T> listener) {
@@ -1174,7 +1174,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeStepListener(org.dyn4j.world.listener.StepListener)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeStepListener(com.codewalker.dyn4j21.world.listener.StepListener)
 	 */
 	@Override
 	public boolean removeStepListener(StepListener<T> listener) {
@@ -1182,7 +1182,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#removeTimeOfImpactListener(org.dyn4j.world.listener.TimeOfImpactListener)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#removeTimeOfImpactListener(com.codewalker.dyn4j21.world.listener.TimeOfImpactListener)
 	 */
 	@Override
 	public boolean removeTimeOfImpactListener(TimeOfImpactListener<T> listener) {
@@ -1190,7 +1190,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#addContactListener(org.dyn4j.world.listener.ContactListener)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#addContactListener(com.codewalker.dyn4j21.world.listener.ContactListener)
 	 */
 	@Override
 	public boolean addContactListener(ContactListener<T> listener) {
@@ -1198,7 +1198,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#addDestructionListener(org.dyn4j.world.listener.DestructionListener)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#addDestructionListener(com.codewalker.dyn4j21.world.listener.DestructionListener)
 	 */
 	@Override
 	public boolean addDestructionListener(DestructionListener<T> listener) {
@@ -1206,7 +1206,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#addStepListener(org.dyn4j.world.listener.StepListener)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#addStepListener(com.codewalker.dyn4j21.world.listener.StepListener)
 	 */
 	@Override
 	public boolean addStepListener(StepListener<T> listener) {
@@ -1214,7 +1214,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.PhysicsWorld#addTimeOfImpactListener(org.dyn4j.world.listener.TimeOfImpactListener)
+	 * @see com.codewalker.dyn4j21.world.PhysicsWorld#addTimeOfImpactListener(com.codewalker.dyn4j21.world.listener.TimeOfImpactListener)
 	 */
 	@Override
 	public boolean addTimeOfImpactListener(TimeOfImpactListener<T> listener) {
@@ -1324,7 +1324,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.AbstractCollisionWorld#detectCollisions(java.util.Iterator)
+	 * @see com.codewalker.dyn4j21.world.AbstractCollisionWorld#detectCollisions(java.util.Iterator)
 	 */
 	@Override
 	protected void processCollisions(Iterator<V> iterator) {
@@ -1746,7 +1746,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 		}
 
 		/* (non-Javadoc)
-		 * @see org.dyn4j.dynamics.contact.ContactUpdateHandler#getFriction(org.dyn4j.dynamics.BodyFixture, org.dyn4j.dynamics.BodyFixture)
+		 * @see com.codewalker.dyn4j21.dynamics.contact.ContactUpdateHandler#getFriction(com.codewalker.dyn4j21.dynamics.BodyFixture, com.codewalker.dyn4j21.dynamics.BodyFixture)
 		 */
 		@Override
 		public double getFriction(BodyFixture fixture1, BodyFixture fixture2) {
@@ -1754,7 +1754,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 		}
 
 		/* (non-Javadoc)
-		 * @see org.dyn4j.dynamics.contact.ContactUpdateHandler#getRestitution(org.dyn4j.dynamics.BodyFixture, org.dyn4j.dynamics.BodyFixture)
+		 * @see com.codewalker.dyn4j21.dynamics.contact.ContactUpdateHandler#getRestitution(com.codewalker.dyn4j21.dynamics.BodyFixture, com.codewalker.dyn4j21.dynamics.BodyFixture)
 		 */
 		@Override
 		public double getRestitution(BodyFixture fixture1, BodyFixture fixture2) {
@@ -1762,7 +1762,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 		}
 		
 		/* (non-Javadoc)
-		 * @see org.dyn4j.dynamics.contact.ContactUpdateHandler#getRestitutionVelocity(org.dyn4j.dynamics.BodyFixture, org.dyn4j.dynamics.BodyFixture)
+		 * @see com.codewalker.dyn4j21.dynamics.contact.ContactUpdateHandler#getRestitutionVelocity(com.codewalker.dyn4j21.dynamics.BodyFixture, com.codewalker.dyn4j21.dynamics.BodyFixture)
 		 */
 		@Override
 		public double getRestitutionVelocity(BodyFixture fixture1, BodyFixture fixture2) {
@@ -1770,7 +1770,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 		}
 
 		/* (non-Javadoc)
-		 * @see org.dyn4j.dynamics.contact.ContactUpdateHandler#begin(org.dyn4j.dynamics.contact.Contact)
+		 * @see com.codewalker.dyn4j21.dynamics.contact.ContactUpdateHandler#begin(com.codewalker.dyn4j21.dynamics.contact.Contact)
 		 */
 		@Override
 		public void begin(Contact contact) {
@@ -1782,7 +1782,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 		}
 
 		/* (non-Javadoc)
-		 * @see org.dyn4j.dynamics.contact.ContactUpdateHandler#persist(org.dyn4j.dynamics.contact.Contact, org.dyn4j.dynamics.contact.Contact)
+		 * @see com.codewalker.dyn4j21.dynamics.contact.ContactUpdateHandler#persist(com.codewalker.dyn4j21.dynamics.contact.Contact, com.codewalker.dyn4j21.dynamics.contact.Contact)
 		 */
 		@Override
 		public void persist(Contact oldContact, Contact newContact) {
@@ -1794,7 +1794,7 @@ public abstract class AbstractPhysicsWorld<T extends PhysicsBody, V extends Cont
 		}
 
 		/* (non-Javadoc)
-		 * @see org.dyn4j.dynamics.contact.ContactUpdateHandler#end(org.dyn4j.dynamics.contact.Contact)
+		 * @see com.codewalker.dyn4j21.dynamics.contact.ContactUpdateHandler#end(com.codewalker.dyn4j21.dynamics.contact.Contact)
 		 */
 		@Override
 		public void end(Contact contact) {

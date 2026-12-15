@@ -22,13 +22,13 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics;
+package com.codewalker.dyn4j21.dynamics;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.Ownable;
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.geometry.Mass;
-import org.dyn4j.geometry.Transformable;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.Ownable;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.geometry.Mass;
+import com.codewalker.dyn4j21.geometry.Transformable;
 
 /**
  * Represents an object in a simulation that reacts as defined by newtonian mechanics.
@@ -38,10 +38,10 @@ import org.dyn4j.geometry.Transformable;
  * is first created the body is a shapeless infinite mass body.  Add fixtures to
  * the body using the <code>addFixture</code> methods.
  * <p>
- * Use the {@link #setMass(org.dyn4j.geometry.MassType)} methods to calculate the 
+ * Use the {@link #setMass(com.codewalker.dyn4j21.geometry.MassType)} methods to calculate the 
  * mass of the entire {@link Body} given the currently attached
  * {@link BodyFixture}s.  The {@link #setMass(Mass)} method can be used to set
- * the mass directly.  Use the {@link #setMassType(org.dyn4j.geometry.MassType)}
+ * the mass directly.  Use the {@link #setMassType(com.codewalker.dyn4j21.geometry.MassType)}
  * method to toggle the mass type between the special types.
  * <p>
  * The coefficient of friction and restitution and the linear and angular damping

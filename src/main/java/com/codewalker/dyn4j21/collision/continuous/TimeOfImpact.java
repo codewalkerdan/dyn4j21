@@ -22,10 +22,10 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.continuous;
+package com.codewalker.dyn4j21.collision.continuous;
 
-import org.dyn4j.Copyable;
-import org.dyn4j.collision.narrowphase.Separation;
+import com.codewalker.dyn4j21.Copyable;
+import com.codewalker.dyn4j21.collision.narrowphase.Separation;
 
 /**
  * Represents the time of impact information between two objects.
@@ -129,7 +129,7 @@ public class TimeOfImpact implements Copyable<TimeOfImpact> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.Copyable#copy()
+	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
 	@Override
 	public TimeOfImpact copy() {

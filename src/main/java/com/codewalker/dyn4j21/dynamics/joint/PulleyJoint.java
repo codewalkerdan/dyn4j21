@@ -22,20 +22,20 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics.joint;
+package com.codewalker.dyn4j21.dynamics.joint;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.Epsilon;
-import org.dyn4j.Ownable;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.dynamics.Settings;
-import org.dyn4j.dynamics.TimeStep;
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.exception.ValueOutOfRangeException;
-import org.dyn4j.geometry.Mass;
-import org.dyn4j.geometry.Shiftable;
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.Ownable;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.Settings;
+import com.codewalker.dyn4j21.dynamics.TimeStep;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.geometry.Mass;
+import com.codewalker.dyn4j21.geometry.Shiftable;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Implementation of a pulley joint.
@@ -225,7 +225,7 @@ public class PulleyJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#toString()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#toString()
 	 */
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
@@ -242,7 +242,7 @@ public class PulleyJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#initializeConstraints(org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#initializeConstraints(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public void initializeConstraints(TimeStep step, Settings settings) {
@@ -338,7 +338,7 @@ public class PulleyJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#solveVelocityConstraints(org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#solveVelocityConstraints(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public void solveVelocityConstraints(TimeStep step, Settings settings) {
@@ -380,7 +380,7 @@ public class PulleyJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#solvePositionConstraints(org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#solvePositionConstraints(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	@Override
 	public boolean solvePositionConstraints(TimeStep step, Settings settings) {
@@ -478,7 +478,7 @@ public class PulleyJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#getReactionForce(double)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#getReactionForce(double)
 	 */
 	@Override
 	public Vector2 getReactionForce(double invdt) {
@@ -497,7 +497,7 @@ public class PulleyJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shiftable#shift(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shiftable#shift(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void shift(Vector2 shift) {

@@ -22,28 +22,28 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics.contact;
+package com.codewalker.dyn4j21.dynamics.contact;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.dyn4j.collision.BasicCollisionItem;
-import org.dyn4j.collision.BasicCollisionPair;
-import org.dyn4j.collision.CollisionItem;
-import org.dyn4j.collision.CollisionPair;
-import org.dyn4j.collision.manifold.ClippingManifoldSolver;
-import org.dyn4j.collision.manifold.Manifold;
-import org.dyn4j.collision.manifold.ManifoldSolver;
-import org.dyn4j.collision.narrowphase.Gjk;
-import org.dyn4j.collision.narrowphase.NarrowphaseDetector;
-import org.dyn4j.collision.narrowphase.Penetration;
-import org.dyn4j.dynamics.Body;
-import org.dyn4j.dynamics.BodyFixture;
-import org.dyn4j.dynamics.Settings;
-import org.dyn4j.dynamics.TimeStep;
-import org.dyn4j.geometry.Geometry;
-import org.dyn4j.geometry.MassType;
-import org.dyn4j.world.ValueMixer;
+import com.codewalker.dyn4j21.collision.BasicCollisionItem;
+import com.codewalker.dyn4j21.collision.BasicCollisionPair;
+import com.codewalker.dyn4j21.collision.CollisionItem;
+import com.codewalker.dyn4j21.collision.CollisionPair;
+import com.codewalker.dyn4j21.collision.manifold.ClippingManifoldSolver;
+import com.codewalker.dyn4j21.collision.manifold.Manifold;
+import com.codewalker.dyn4j21.collision.manifold.ManifoldSolver;
+import com.codewalker.dyn4j21.collision.narrowphase.Gjk;
+import com.codewalker.dyn4j21.collision.narrowphase.NarrowphaseDetector;
+import com.codewalker.dyn4j21.collision.narrowphase.Penetration;
+import com.codewalker.dyn4j21.dynamics.Body;
+import com.codewalker.dyn4j21.dynamics.BodyFixture;
+import com.codewalker.dyn4j21.dynamics.Settings;
+import com.codewalker.dyn4j21.dynamics.TimeStep;
+import com.codewalker.dyn4j21.geometry.Geometry;
+import com.codewalker.dyn4j21.geometry.MassType;
+import com.codewalker.dyn4j21.world.ValueMixer;
 import org.junit.Test;
 
 import junit.framework.TestCase;

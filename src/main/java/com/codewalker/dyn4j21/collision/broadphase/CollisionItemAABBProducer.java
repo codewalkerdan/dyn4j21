@@ -22,13 +22,13 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.broadphase;
+package com.codewalker.dyn4j21.collision.broadphase;
 
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.collision.CollisionItem;
-import org.dyn4j.collision.Fixture;
-import org.dyn4j.geometry.AABB;
-import org.dyn4j.geometry.Transform;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.collision.CollisionItem;
+import com.codewalker.dyn4j21.collision.Fixture;
+import com.codewalker.dyn4j21.geometry.AABB;
+import com.codewalker.dyn4j21.geometry.Transform;
 
 /**
  * {@link AABBProducer} for {@link CollisionItem}s (a {@link CollisionBody} and {@link Fixture} pair).
@@ -43,7 +43,7 @@ import org.dyn4j.geometry.Transform;
  */
 public final class CollisionItemAABBProducer<T extends CollisionBody<E>, E extends Fixture> implements AABBProducer<CollisionItem<T, E>> {
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.AABBProducer#compute(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.AABBProducer#compute(java.lang.Object)
 	 */
 	@Override
 	public AABB compute(CollisionItem<T, E> object) {
@@ -55,7 +55,7 @@ public final class CollisionItemAABBProducer<T extends CollisionBody<E>, E exten
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.AABBProducer#compute(java.lang.Object, org.dyn4j.geometry.AABB)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.AABBProducer#compute(java.lang.Object, com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	@Override
 	public void compute(CollisionItem<T, E> object, AABB result) {

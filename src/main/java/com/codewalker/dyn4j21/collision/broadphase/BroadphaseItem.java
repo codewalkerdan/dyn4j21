@@ -22,12 +22,12 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.broadphase;
+package com.codewalker.dyn4j21.collision.broadphase;
 
-import org.dyn4j.collision.AbstractCollisionItem;
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.collision.CollisionItem;
-import org.dyn4j.collision.Fixture;
+import com.codewalker.dyn4j21.collision.AbstractCollisionItem;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.collision.CollisionItem;
+import com.codewalker.dyn4j21.collision.Fixture;
 
 /**
  * An implementation of the {@link CollisionItem} interface used by the {@link BroadphaseDetector}s.
@@ -93,14 +93,14 @@ final class BroadphaseItem<T extends CollisionBody<E>, E extends Fixture> extend
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionItem#getBody()
+	 * @see com.codewalker.dyn4j21.collision.CollisionItem#getBody()
 	 */
 	public T getBody() {
 		return this.body;
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionItem#getFixture()
+	 * @see com.codewalker.dyn4j21.collision.CollisionItem#getFixture()
 	 */
 	public E getFixture() {
 		return this.fixture;

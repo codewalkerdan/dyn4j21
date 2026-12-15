@@ -22,20 +22,20 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.world;
+package com.codewalker.dyn4j21.world;
 
-import org.dyn4j.collision.CollisionItem;
-import org.dyn4j.collision.CollisionPair;
-import org.dyn4j.dynamics.Body;
-import org.dyn4j.dynamics.BodyFixture;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.dynamics.joint.Joint;
+import com.codewalker.dyn4j21.collision.CollisionItem;
+import com.codewalker.dyn4j21.collision.CollisionPair;
+import com.codewalker.dyn4j21.dynamics.Body;
+import com.codewalker.dyn4j21.dynamics.BodyFixture;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.joint.Joint;
 
 /**
  * Full implementation of both the {@link CollisionWorld} and {@link PhysicsWorld} interfaces.
  * <p>
  * <b>NOTE</b>: This class uses the {@link Body#setOwner(Object)} and 
- * {@link Body#setFixtureModificationHandler(org.dyn4j.collision.FixtureModificationHandler)}
+ * {@link Body#setFixtureModificationHandler(com.codewalker.dyn4j21.collision.FixtureModificationHandler)}
  * methods to handle certain scenarios like fixture removal on a body or bodies added to
  * more than one world. Likewise, the {@link Joint#setOwner(Object)} method is used to handle
  * joints being added to the world. Callers should <b>NOT</b> use these methods.
@@ -62,7 +62,7 @@ public class World<T extends PhysicsBody> extends AbstractPhysicsWorld<T, WorldC
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.AbstractCollisionWorld#createCollisionData(org.dyn4j.collision.CollisionPair)
+	 * @see com.codewalker.dyn4j21.world.AbstractCollisionWorld#createCollisionData(com.codewalker.dyn4j21.collision.CollisionPair)
 	 */
 	@Override
 	protected WorldCollisionData<T> createCollisionData(CollisionPair<CollisionItem<T, BodyFixture>> pair) {

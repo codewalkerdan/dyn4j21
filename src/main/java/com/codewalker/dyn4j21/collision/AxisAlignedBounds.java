@@ -22,13 +22,13 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision;
+package com.codewalker.dyn4j21.collision;
 
-import org.dyn4j.exception.ValueOutOfRangeException;
-import org.dyn4j.geometry.AABB;
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Translatable;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.geometry.AABB;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Translatable;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Represents a bounding region that is an Axis-Aligned bounding box.
@@ -95,7 +95,7 @@ public final class AxisAlignedBounds extends AbstractBounds implements Bounds, T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.Bounds#isOutside(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.collision.Bounds#isOutside(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	@Override
 	public boolean isOutside(CollisionBody<?> body) {
@@ -109,7 +109,7 @@ public final class AxisAlignedBounds extends AbstractBounds implements Bounds, T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.Bounds#isOutside(org.dyn4j.geometry.AABB)
+	 * @see com.codewalker.dyn4j21.collision.Bounds#isOutside(com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	@Override
 	public boolean isOutside(AABB aabb) {
@@ -117,7 +117,7 @@ public final class AxisAlignedBounds extends AbstractBounds implements Bounds, T
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.Bounds#isOutside(org.dyn4j.geometry.AABB, org.dyn4j.geometry.Transform, org.dyn4j.collision.Fixture)
+	 * @see com.codewalker.dyn4j21.collision.Bounds#isOutside(com.codewalker.dyn4j21.geometry.AABB, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.collision.Fixture)
 	 */
 	@Override
 	public boolean isOutside(AABB aabb, Transform transform, Fixture fixture) {

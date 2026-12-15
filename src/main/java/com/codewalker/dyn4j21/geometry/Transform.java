@@ -22,9 +22,9 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry;
+package com.codewalker.dyn4j21.geometry;
 
-import org.dyn4j.Copyable;
+import com.codewalker.dyn4j21.Copyable;
 
 /**
  * Represents a transformation matrix.
@@ -113,7 +113,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#rotate(double)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#rotate(double)
 	 */
 	@Override
 	public void rotate(double theta) {
@@ -121,7 +121,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#rotate(org.dyn4j.geometry.Rotation)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#rotate(com.codewalker.dyn4j21.geometry.Rotation)
 	 */
 	@Override
 	public void rotate(Rotation rotation) {
@@ -151,7 +151,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#rotate(double, double, double)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#rotate(double, double, double)
 	 */
 	@Override
 	public void rotate(double theta, double x, double y) {
@@ -159,14 +159,14 @@ public class Transform implements Transformable, Copyable<Transform> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#rotate(org.dyn4j.geometry.Rotation, double, double)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#rotate(com.codewalker.dyn4j21.geometry.Rotation, double, double)
 	 */
 	public void rotate(Rotation rotation, double x, double y) {
 		this.rotate(rotation.cost, rotation.sint, x, y);
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#rotate(double, org.dyn4j.geometry.Vector)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#rotate(double, com.codewalker.dyn4j21.geometry.Vector)
 	 */
 	@Override
 	public void rotate(double theta, Vector2 point) {
@@ -174,7 +174,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#rotate(org.dyn4j.geometry.Rotation, org.dyn4j.geometry.Vector)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#rotate(com.codewalker.dyn4j21.geometry.Rotation, com.codewalker.dyn4j21.geometry.Vector)
 	 */
 	@Override
 	public void rotate(Rotation rotation, Vector2 point) {
@@ -182,7 +182,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#translate(double, double)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#translate(double, double)
 	 */
 	@Override
 	public void translate(double x, double y) {
@@ -191,7 +191,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#translate(org.dyn4j.geometry.Vector)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#translate(com.codewalker.dyn4j21.geometry.Vector)
 	 */
 	@Override
 	public void translate(Vector2 vector) {
@@ -200,7 +200,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.Copyable#copy()
+	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
 	public Transform copy() {
 		return new Transform(this);

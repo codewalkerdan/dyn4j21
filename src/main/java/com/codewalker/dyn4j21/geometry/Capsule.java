@@ -22,11 +22,11 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry;
+package com.codewalker.dyn4j21.geometry;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.Epsilon;
-import org.dyn4j.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
 
 /**
  * Implementation of a Capsule {@link Convex} {@link Shape}.
@@ -177,7 +177,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.AbstractShape#toString()
+	 * @see com.codewalker.dyn4j21.geometry.AbstractShape#toString()
 	 */
 	@Override
 	public String toString() {
@@ -190,7 +190,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Convex#getAxes(org.dyn4j.geometry.Vector2[], org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.geometry.Convex#getAxes(com.codewalker.dyn4j21.geometry.Vector2[], com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public Vector2[] getAxes(Vector2[] foci, Transform transform) {
@@ -230,7 +230,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Convex#getFoci(org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.geometry.Convex#getFoci(com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public Vector2[] getFoci(Transform transform) {
@@ -242,7 +242,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Convex#getFarthestPoint(org.dyn4j.geometry.Vector2, org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.geometry.Convex#getFarthestPoint(com.codewalker.dyn4j21.geometry.Vector2, com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public Vector2 getFarthestPoint(Vector2 vector, Transform transform) {
@@ -255,7 +255,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Convex#getFarthestFeature(org.dyn4j.geometry.Vector2, org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.geometry.Convex#getFarthestFeature(com.codewalker.dyn4j21.geometry.Vector2, com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public Feature getFarthestFeature(Vector2 vector, Transform transform) {
@@ -295,7 +295,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#project(org.dyn4j.geometry.Vector2, org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#project(com.codewalker.dyn4j21.geometry.Vector2, com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public Interval project(Vector2 vector, Transform transform) {
@@ -312,7 +312,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#computeAABB(org.dyn4j.geometry.Transform, org.dyn4j.geometry.AABB)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#computeAABB(com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	@Override
 	public void computeAABB(Transform transform, AABB aabb) {
@@ -337,7 +337,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#createMass(double)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#createMass(double)
 	 */
 	@Override
 	public Mass createMass(double density) {
@@ -369,7 +369,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#getArea()
+	 * @see com.codewalker.dyn4j21.geometry.Shape#getArea()
 	 */
 	@Override
 	public double getArea() {
@@ -387,7 +387,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#getRadius(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#getRadius(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public double getRadius(Vector2 center) {
@@ -395,7 +395,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#contains(org.dyn4j.geometry.Vector2, org.dyn4j.geometry.Transform, boolean)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#contains(com.codewalker.dyn4j21.geometry.Vector2, com.codewalker.dyn4j21.geometry.Transform, boolean)
 	 */
 	@Override
 	public boolean contains(Vector2 point, Transform transform, boolean inclusive) {
@@ -407,7 +407,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.AbstractShape#rotate(org.dyn4j.geometry.Rotation, double, double)
+	 * @see com.codewalker.dyn4j21.geometry.AbstractShape#rotate(com.codewalker.dyn4j21.geometry.Rotation, double, double)
 	 */
 	@Override
 	public void rotate(Rotation rotation, double x, double y) {
@@ -421,7 +421,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.AbstractShape#translate(double, double)
+	 * @see com.codewalker.dyn4j21.geometry.AbstractShape#translate(double, double)
 	 */
 	@Override
 	public void translate(double x, double y) {

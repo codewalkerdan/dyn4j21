@@ -22,11 +22,11 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry;
+package com.codewalker.dyn4j21.geometry;
 
 import java.util.Iterator;
 
-import org.dyn4j.DataContainer;
+import com.codewalker.dyn4j21.DataContainer;
 
 /**
  * Represents a shape that is defined by vertices with line segment connections

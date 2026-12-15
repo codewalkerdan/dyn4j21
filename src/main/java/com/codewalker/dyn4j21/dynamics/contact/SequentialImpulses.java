@@ -22,20 +22,20 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics.contact;
+package com.codewalker.dyn4j21.dynamics.contact;
 
 import java.util.Collections;
 import java.util.List;
 
-import org.dyn4j.Epsilon;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.dynamics.Settings;
-import org.dyn4j.dynamics.TimeStep;
-import org.dyn4j.geometry.Interval;
-import org.dyn4j.geometry.Mass;
-import org.dyn4j.geometry.Matrix22;
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.Settings;
+import com.codewalker.dyn4j21.dynamics.TimeStep;
+import com.codewalker.dyn4j21.geometry.Interval;
+import com.codewalker.dyn4j21.geometry.Mass;
+import com.codewalker.dyn4j21.geometry.Matrix22;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Represents an impulse based rigid {@link PhysicsBody} physics collision resolver.
@@ -111,7 +111,7 @@ public class SequentialImpulses<T extends PhysicsBody> implements ContactConstra
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.contact.ContactConstraintSolver#initialize(java.util.List, org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.contact.ContactConstraintSolver#initialize(java.util.List, com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	public void initialize(List<ContactConstraint<T>> contactConstraints, TimeStep step, Settings settings) {
 		// loop through the contact constraints
@@ -298,7 +298,7 @@ public class SequentialImpulses<T extends PhysicsBody> implements ContactConstra
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.contact.ContactConstraintSolver#solveVelocityContraints(java.util.List, org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.contact.ContactConstraintSolver#solveVelocityContraints(java.util.List, com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	public void solveVelocityContraints(List<ContactConstraint<T>> contactConstraints, TimeStep step, Settings settings) {
 		// loop through the contact constraints
@@ -534,7 +534,7 @@ public class SequentialImpulses<T extends PhysicsBody> implements ContactConstra
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.contact.ContactConstraintSolver#solvePositionContraints(java.util.List, org.dyn4j.dynamics.TimeStep, org.dyn4j.dynamics.Settings)
+	 * @see com.codewalker.dyn4j21.dynamics.contact.ContactConstraintSolver#solvePositionContraints(java.util.List, com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.dynamics.Settings)
 	 */
 	public boolean solvePositionContraints(List<ContactConstraint<T>> contactConstraints, TimeStep step, Settings settings) {
 		int size = contactConstraints.size();

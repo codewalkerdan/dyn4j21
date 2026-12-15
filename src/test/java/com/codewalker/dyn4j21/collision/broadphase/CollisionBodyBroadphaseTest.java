@@ -22,7 +22,7 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.broadphase;
+package com.codewalker.dyn4j21.collision.broadphase;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -32,16 +32,16 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Random;
 
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.collision.CollisionItem;
-import org.dyn4j.collision.CollisionPair;
-import org.dyn4j.collision.Fixture;
-import org.dyn4j.collision.TestCollisionBody;
-import org.dyn4j.geometry.AABB;
-import org.dyn4j.geometry.Geometry;
-import org.dyn4j.geometry.Ray;
-import org.dyn4j.geometry.Rectangle;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.collision.CollisionItem;
+import com.codewalker.dyn4j21.collision.CollisionPair;
+import com.codewalker.dyn4j21.collision.Fixture;
+import com.codewalker.dyn4j21.collision.TestCollisionBody;
+import com.codewalker.dyn4j21.geometry.AABB;
+import com.codewalker.dyn4j21.geometry.Geometry;
+import com.codewalker.dyn4j21.geometry.Ray;
+import com.codewalker.dyn4j21.geometry.Rectangle;
+import com.codewalker.dyn4j21.geometry.Vector2;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;

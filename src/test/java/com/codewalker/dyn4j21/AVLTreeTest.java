@@ -1,4 +1,4 @@
-package org.dyn4j;
+package com.codewalker.dyn4j21;
 
 import java.util.ArrayList;
 import java.util.Collections;

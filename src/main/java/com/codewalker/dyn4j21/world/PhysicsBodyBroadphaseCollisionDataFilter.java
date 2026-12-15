@@ -22,10 +22,10 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.world;
+package com.codewalker.dyn4j21.world;
 
-import org.dyn4j.dynamics.BodyFixture;
-import org.dyn4j.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.BodyFixture;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
 
 /**
  * Encapsulates logic used to filter the broadphase pairs based on filters, body state, etc.
@@ -49,7 +49,7 @@ public class PhysicsBodyBroadphaseCollisionDataFilter<T extends PhysicsBody> ext
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseFilter#isAllowed(org.dyn4j.collision.Collidable, org.dyn4j.collision.Fixture, org.dyn4j.collision.Collidable, org.dyn4j.collision.Fixture)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseFilter#isAllowed(com.codewalker.dyn4j21.collision.Collidable, com.codewalker.dyn4j21.collision.Fixture, com.codewalker.dyn4j21.collision.Collidable, com.codewalker.dyn4j21.collision.Fixture)
 	 */
 	@Override
 	public boolean isAllowed(T body1, BodyFixture fixture1, T body2, BodyFixture fixture2) {

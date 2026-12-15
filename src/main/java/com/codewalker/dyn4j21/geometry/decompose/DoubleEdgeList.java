@@ -22,18 +22,18 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry.decompose;
+package com.codewalker.dyn4j21.geometry.decompose;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.dyn4j.Epsilon;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Geometry;
-import org.dyn4j.geometry.Polygon;
-import org.dyn4j.geometry.Segment;
-import org.dyn4j.geometry.Triangle;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Geometry;
+import com.codewalker.dyn4j21.geometry.Polygon;
+import com.codewalker.dyn4j21.geometry.Segment;
+import com.codewalker.dyn4j21.geometry.Triangle;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Highly specialized Doubly Connected Edge List (DCEL) used to store vertices of a simple polygon and then be used

@@ -27,15 +27,15 @@
  * This package contains algorithms to simplify <a href="https://en.wikipedia.org/wiki/Simple_polygon">simple polygons</a> 
  * without holes with the intent for better performance and stability within dyn4j.
  * <p>
- * Three implementations of the {@link org.dyn4j.geometry.simplify.Simplifier} interface are provided: 
- * {@link org.dyn4j.geometry.simplify.VertexClusterReduction}, 
- * {@link org.dyn4j.geometry.simplify.Visvalingam}, and 
- * {@link org.dyn4j.geometry.simplify.DouglasPeucker}.
+ * Three implementations of the {@link com.codewalker.dyn4j21.geometry.simplify.Simplifier} interface are provided: 
+ * {@link com.codewalker.dyn4j21.geometry.simplify.VertexClusterReduction}, 
+ * {@link com.codewalker.dyn4j21.geometry.simplify.Visvalingam}, and 
+ * {@link com.codewalker.dyn4j21.geometry.simplify.DouglasPeucker}.
  * <p>
- * All three {@link org.dyn4j.geometry.simplify.Simplifier} require tuning parameters to set the level
+ * All three {@link com.codewalker.dyn4j21.geometry.simplify.Simplifier} require tuning parameters to set the level
  * of allowed simplification.
  * <p>
- * <strong>NOTE: All {@link org.dyn4j.geometry.simplify.Simplifier} algorithms operate on simple
+ * <strong>NOTE: All {@link com.codewalker.dyn4j21.geometry.simplify.Simplifier} algorithms operate on simple
  * polygons <u>without holes</u></strong> and assume the input already confirms to this constraint.
  * <p>
  * All the algorithms in this package have O(n log n) complexity and are intended for use real-time, but
@@ -45,9 +45,9 @@
  * units.  These might be the same polygon, but scaled, but would require different tuning parameters.  The
  * recommendation is to first scale the polygon down to a known range, then apply the simplification.
  * <p>
- * The {@link org.dyn4j.geometry.simplify.VertexClusterReduction} algorithm is primarily for pre-processing
- * but can be used by itself.  It's used, by default, in both the {@link org.dyn4j.geometry.simplify.Visvalingam}
- * and {@link org.dyn4j.geometry.simplify.DouglasPeucker} classes.
+ * The {@link com.codewalker.dyn4j21.geometry.simplify.VertexClusterReduction} algorithm is primarily for pre-processing
+ * but can be used by itself.  It's used, by default, in both the {@link com.codewalker.dyn4j21.geometry.simplify.Visvalingam}
+ * and {@link com.codewalker.dyn4j21.geometry.simplify.DouglasPeucker} classes.
  * <p>
  * Each algorithm has a different method for simplifying the input polygon and will therefore produce
  * different results.  It's also not guaranteed that the algorithms will produce a valid output in the case
@@ -56,11 +56,11 @@
  * <p>
  * If the input is null, null is returned.  If the input contains null elements, they are removed before
  * simplification.  If the input is less than 4 vertices, no simplification is done and the input is returned
- * with exception of {@link org.dyn4j.geometry.simplify.VertexClusterReduction}. If the tuning parameters, as
+ * with exception of {@link com.codewalker.dyn4j21.geometry.simplify.VertexClusterReduction}. If the tuning parameters, as
  * mentioned above, are not appropriate, the output can contain 0, 1, or 2 vertices - i.e. not a valid
  * simple polygon.
  * @author William Bittle 
  * @version 4.2.0
  * @since 4.2.0
  */
-package org.dyn4j.geometry.simplify;
+package com.codewalker.dyn4j21.geometry.simplify;

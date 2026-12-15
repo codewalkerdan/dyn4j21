@@ -22,16 +22,16 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.narrowphase;
+package com.codewalker.dyn4j21.collision.narrowphase;
 
 import java.util.List;
 
-import org.dyn4j.Epsilon;
-import org.dyn4j.exception.ValueOutOfRangeException;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Polygon;
-import org.dyn4j.geometry.Shape;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Polygon;
+import com.codewalker.dyn4j21.geometry.Shape;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * {@link Epa}, or Expanding Polytope Algorithm, is used to find the 
@@ -81,7 +81,7 @@ public class Epa implements MinkowskiPenetrationSolver {
 	protected double distanceEpsilon = Epa.DEFAULT_DISTANCE_EPSILON;
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.narrowphase.MinkowskiPenetrationSolver#getPenetration(java.util.List, org.dyn4j.collision.narrowphase.MinkowskiSum, org.dyn4j.collision.narrowphase.Penetration)
+	 * @see com.codewalker.dyn4j21.collision.narrowphase.MinkowskiPenetrationSolver#getPenetration(java.util.List, com.codewalker.dyn4j21.collision.narrowphase.MinkowskiSum, com.codewalker.dyn4j21.collision.narrowphase.Penetration)
 	 */
 	public void getPenetration(List<Vector2> simplex, MinkowskiSum minkowskiSum, Penetration penetration) {
 		// create an expandable simplex

@@ -22,11 +22,11 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.world.listener;
+package com.codewalker.dyn4j21.world.listener;
 
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.dynamics.TimeStep;
-import org.dyn4j.world.PhysicsWorld;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.TimeStep;
+import com.codewalker.dyn4j21.world.PhysicsWorld;
 
 /**
  * Convenience class for implementing the {@link StepListener} interface.
@@ -37,25 +37,25 @@ import org.dyn4j.world.PhysicsWorld;
  */
 public class StepListenerAdapter<T extends PhysicsBody> implements StepListener<T> {
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.listener.StepListener#begin(org.dyn4j.dynamics.TimeStep, org.dyn4j.world.PhysicsWorld)
+	 * @see com.codewalker.dyn4j21.world.listener.StepListener#begin(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.world.PhysicsWorld)
 	 */
 	@Override
 	public void begin(TimeStep step, PhysicsWorld<T, ?> world) {}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.listener.StepListener#updatePerformed(org.dyn4j.dynamics.TimeStep, org.dyn4j.world.PhysicsWorld)
+	 * @see com.codewalker.dyn4j21.world.listener.StepListener#updatePerformed(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.world.PhysicsWorld)
 	 */
 	@Override
 	public void updatePerformed(TimeStep step, PhysicsWorld<T, ?> world) {}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.listener.StepListener#postSolve(org.dyn4j.dynamics.TimeStep, org.dyn4j.world.PhysicsWorld)
+	 * @see com.codewalker.dyn4j21.world.listener.StepListener#postSolve(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.world.PhysicsWorld)
 	 */
 	@Override
 	public void postSolve(TimeStep step, PhysicsWorld<T, ?> world) {}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.listener.StepListener#end(org.dyn4j.dynamics.TimeStep, org.dyn4j.world.PhysicsWorld)
+	 * @see com.codewalker.dyn4j21.world.listener.StepListener#end(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.world.PhysicsWorld)
 	 */
 	@Override
 	public void end(TimeStep step, PhysicsWorld<T, ?> world) {}

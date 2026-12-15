@@ -22,9 +22,9 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry;
+package com.codewalker.dyn4j21.geometry;
 
-import org.dyn4j.DataContainer;
+import com.codewalker.dyn4j21.DataContainer;
 
 /**
  * This class is a specialization of the {@link Segment} class that provides smooth sliding across
@@ -101,7 +101,7 @@ public class Link extends Segment implements Convex, Wound, Shape, Transformable
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Segment#toString()
+	 * @see com.codewalker.dyn4j21.geometry.Segment#toString()
 	 */
 	@Override
 	public String toString() {
@@ -115,7 +115,7 @@ public class Link extends Segment implements Convex, Wound, Shape, Transformable
 	// NOTE: local rotation and translation throw
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.AbstractShape#rotate(double)
+	 * @see com.codewalker.dyn4j21.geometry.AbstractShape#rotate(double)
 	 */
 	@Override
 	public void rotate(double theta) {
@@ -123,7 +123,7 @@ public class Link extends Segment implements Convex, Wound, Shape, Transformable
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Segment#rotate(org.dyn4j.geometry.Rotation, double, double)
+	 * @see com.codewalker.dyn4j21.geometry.Segment#rotate(com.codewalker.dyn4j21.geometry.Rotation, double, double)
 	 */
 	@Override
 	public void rotate(Rotation rotation, double x, double y) {
@@ -131,7 +131,7 @@ public class Link extends Segment implements Convex, Wound, Shape, Transformable
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.AbstractShape#rotate(double, double, double)
+	 * @see com.codewalker.dyn4j21.geometry.AbstractShape#rotate(double, double, double)
 	 */
 	@Override
 	public final void rotate(double theta, double x, double y) {
@@ -139,7 +139,7 @@ public class Link extends Segment implements Convex, Wound, Shape, Transformable
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.AbstractShape#rotate(double, org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.AbstractShape#rotate(double, com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void rotate(double theta, Vector2 point) {
@@ -147,7 +147,7 @@ public class Link extends Segment implements Convex, Wound, Shape, Transformable
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.AbstractShape#rotate(org.dyn4j.geometry.Rotation)
+	 * @see com.codewalker.dyn4j21.geometry.AbstractShape#rotate(com.codewalker.dyn4j21.geometry.Rotation)
 	 */
 	@Override
 	public void rotate(Rotation rotation) {
@@ -155,7 +155,7 @@ public class Link extends Segment implements Convex, Wound, Shape, Transformable
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.AbstractShape#rotate(org.dyn4j.geometry.Rotation, org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.AbstractShape#rotate(com.codewalker.dyn4j21.geometry.Rotation, com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void rotate(Rotation rotation, Vector2 point) {
@@ -163,7 +163,7 @@ public class Link extends Segment implements Convex, Wound, Shape, Transformable
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.AbstractShape#rotateAboutCenter(double)
+	 * @see com.codewalker.dyn4j21.geometry.AbstractShape#rotateAboutCenter(double)
 	 */
 	@Override
 	public void rotateAboutCenter(double theta) {
@@ -171,7 +171,7 @@ public class Link extends Segment implements Convex, Wound, Shape, Transformable
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.AbstractShape#translate(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.AbstractShape#translate(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void translate(Vector2 vector) {
@@ -179,7 +179,7 @@ public class Link extends Segment implements Convex, Wound, Shape, Transformable
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Segment#translate(double, double)
+	 * @see com.codewalker.dyn4j21.geometry.Segment#translate(double, double)
 	 */
 	@Override
 	public final void translate(double x, double y) {

@@ -22,11 +22,11 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics.contact;
+package com.codewalker.dyn4j21.dynamics.contact;
 
-import org.dyn4j.collision.manifold.ManifoldPointId;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.collision.manifold.ManifoldPointId;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Represents a contact point between two {@link PhysicsBody} objects that
@@ -113,42 +113,42 @@ final class SolvableContact implements Contact, SolvedContact {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.contact.Contact#getId()
+	 * @see com.codewalker.dyn4j21.dynamics.contact.Contact#getId()
 	 */
 	public ManifoldPointId getId() {
 		return this.id;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.contact.Contact#getPoint()
+	 * @see com.codewalker.dyn4j21.dynamics.contact.Contact#getPoint()
 	 */
 	public Vector2 getPoint() {
 		return this.p;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.contact.Contact#getDepth()
+	 * @see com.codewalker.dyn4j21.dynamics.contact.Contact#getDepth()
 	 */
 	public double getDepth() {
 		return this.depth;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.contact.SolvedContact#getNormalImpulse()
+	 * @see com.codewalker.dyn4j21.dynamics.contact.SolvedContact#getNormalImpulse()
 	 */
 	public double getNormalImpulse() {
 		return this.jn;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.contact.SolvedContact#getTangentialImpulse()
+	 * @see com.codewalker.dyn4j21.dynamics.contact.SolvedContact#getTangentialImpulse()
 	 */
 	public double getTangentialImpulse() {
 		return this.jt;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.contact.SolvedContact#isSolved()
+	 * @see com.codewalker.dyn4j21.dynamics.contact.SolvedContact#isSolved()
 	 */
 	@Override
 	public boolean isSolved() {
@@ -156,7 +156,7 @@ final class SolvableContact implements Contact, SolvedContact {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.contact.Contact#isIgnored()
+	 * @see com.codewalker.dyn4j21.dynamics.contact.Contact#isIgnored()
 	 */
 	@Override
 	public boolean isIgnored() {

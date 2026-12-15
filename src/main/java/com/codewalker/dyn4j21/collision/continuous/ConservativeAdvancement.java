@@ -22,17 +22,17 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.continuous;
+package com.codewalker.dyn4j21.collision.continuous;
 
-import org.dyn4j.Epsilon;
-import org.dyn4j.collision.narrowphase.DistanceDetector;
-import org.dyn4j.collision.narrowphase.Gjk;
-import org.dyn4j.collision.narrowphase.Separation;
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.exception.ValueOutOfRangeException;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.collision.narrowphase.DistanceDetector;
+import com.codewalker.dyn4j21.collision.narrowphase.Gjk;
+import com.codewalker.dyn4j21.collision.narrowphase.Separation;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Implements the Conservative Advancement technique to solve for the time of impact.
@@ -81,7 +81,7 @@ public class ConservativeAdvancement implements TimeOfImpactDetector {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.continuous.TimeOfImpactDetector#getTimeOfImpact(org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.geometry.Vector2, double, org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.geometry.Vector2, double, org.dyn4j.collision.continuous.TimeOfImpact)
+	 * @see com.codewalker.dyn4j21.collision.continuous.TimeOfImpactDetector#getTimeOfImpact(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Vector2, double, com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Vector2, double, com.codewalker.dyn4j21.collision.continuous.TimeOfImpact)
 	 */
 	@Override
 	public boolean getTimeOfImpact(Convex convex1, Transform transform1, Vector2 dp1, double da1, Convex convex2, Transform transform2, Vector2 dp2, double da2, TimeOfImpact toi) {
@@ -89,7 +89,7 @@ public class ConservativeAdvancement implements TimeOfImpactDetector {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.continuous.TimeOfImpactDetector#getTimeOfImpact(org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.geometry.Vector2, double, org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.geometry.Vector2, double, double, double, org.dyn4j.collision.continuous.TimeOfImpact)
+	 * @see com.codewalker.dyn4j21.collision.continuous.TimeOfImpactDetector#getTimeOfImpact(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Vector2, double, com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Vector2, double, double, double, com.codewalker.dyn4j21.collision.continuous.TimeOfImpact)
 	 */
 	@Override
 	public boolean getTimeOfImpact(Convex convex1, Transform transform1, Vector2 dp1, double da1, Convex convex2, Transform transform2, Vector2 dp2, double da2, double t1, double t2, TimeOfImpact toi) {

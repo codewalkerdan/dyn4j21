@@ -22,9 +22,9 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry;
+package com.codewalker.dyn4j21.geometry;
 
-import org.dyn4j.DataContainer;
+import com.codewalker.dyn4j21.DataContainer;
 
 /**
  * Base implementation of the {@link Shape} interface.
@@ -89,7 +89,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#getCenter()
+	 * @see com.codewalker.dyn4j21.geometry.Shape#getCenter()
 	 */
 	@Override
 	public Vector2 getCenter() {
@@ -97,7 +97,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#getRadius()
+	 * @see com.codewalker.dyn4j21.geometry.Shape#getRadius()
 	 */
 	@Override
 	public double getRadius() {
@@ -105,7 +105,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.DataContainer#getUserData()
+	 * @see com.codewalker.dyn4j21.DataContainer#getUserData()
 	 */
 	@Override
 	public Object getUserData() {
@@ -113,7 +113,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.DataContainer#setUserData(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.DataContainer#setUserData(java.lang.Object)
 	 */
 	@Override
 	public void setUserData(Object userData) {
@@ -121,7 +121,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#rotate(double)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#rotate(double)
 	 */
 	@Override
 	public void rotate(double theta) {
@@ -129,7 +129,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#rotate(org.dyn4j.geometry.Rotation)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#rotate(com.codewalker.dyn4j21.geometry.Rotation)
 	 */
 	@Override
 	public void rotate(Rotation rotation) {
@@ -137,7 +137,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#rotateAboutCenter(double)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#rotateAboutCenter(double)
 	 */
 	@Override
 	public void rotateAboutCenter(double theta) {
@@ -145,7 +145,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#rotate(double, org.dyn4j.geometry.Vector)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#rotate(double, com.codewalker.dyn4j21.geometry.Vector)
 	 */
 	@Override
 	public void rotate(double theta, Vector2 point) {
@@ -153,7 +153,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#rotate(org.dyn4j.geometry.Rotation, org.dyn4j.geometry.Vector)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#rotate(com.codewalker.dyn4j21.geometry.Rotation, com.codewalker.dyn4j21.geometry.Vector)
 	 */
 	@Override
 	public void rotate(Rotation rotation, Vector2 point) {
@@ -161,7 +161,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#rotate(double, double, double)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#rotate(double, double, double)
 	 */
 	@Override
 	public void rotate(double theta, double x, double y) {
@@ -173,7 +173,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	 * if they need to perform additional operations on rotations.
 	 */
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#rotate(org.dyn4j.geometry.Rotation, double, double)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#rotate(com.codewalker.dyn4j21.geometry.Rotation, double, double)
 	 */
 	@Override
 	public void rotate(Rotation rotation, double x, double y) {
@@ -185,7 +185,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#translate(double, double)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#translate(double, double)
 	 */
 	@Override
 	public void translate(double x, double y) {
@@ -193,7 +193,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#translate(org.dyn4j.geometry.Vector)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#translate(com.codewalker.dyn4j21.geometry.Vector)
 	 */
 	@Override
 	public void translate(Vector2 vector) {
@@ -201,7 +201,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#project(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#project(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public Interval project(Vector2 n) {
@@ -209,7 +209,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#contains(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#contains(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public boolean contains(Vector2 point) {
@@ -217,7 +217,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#contains(org.dyn4j.geometry.Vector2, org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#contains(com.codewalker.dyn4j21.geometry.Vector2, com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public boolean contains(Vector2 point, Transform transform) {
@@ -225,7 +225,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#createAABB()
+	 * @see com.codewalker.dyn4j21.geometry.Shape#createAABB()
 	 */
 	@Override
 	public AABB createAABB() {
@@ -233,7 +233,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#computeAABB(org.dyn4j.geometry.AABB)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#computeAABB(com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	@Override
 	public void computeAABB(AABB aabb) {
@@ -241,7 +241,7 @@ public abstract class AbstractShape implements Shape, Transformable, DataContain
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#createAABB(org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#createAABB(com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public AABB createAABB(Transform transform) {

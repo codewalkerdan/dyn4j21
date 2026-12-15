@@ -22,19 +22,19 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.world;
+package com.codewalker.dyn4j21.world;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.dyn4j.collision.Collisions;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.dynamics.Settings;
-import org.dyn4j.dynamics.TimeStep;
-import org.dyn4j.dynamics.contact.ContactConstraint;
-import org.dyn4j.dynamics.contact.ContactConstraintSolver;
-import org.dyn4j.dynamics.joint.Joint;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.collision.Collisions;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.Settings;
+import com.codewalker.dyn4j21.dynamics.TimeStep;
+import com.codewalker.dyn4j21.dynamics.contact.ContactConstraint;
+import com.codewalker.dyn4j21.dynamics.contact.ContactConstraintSolver;
+import com.codewalker.dyn4j21.dynamics.joint.Joint;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Used to solve the contact constraints and joints for a group of interconnected bodies.

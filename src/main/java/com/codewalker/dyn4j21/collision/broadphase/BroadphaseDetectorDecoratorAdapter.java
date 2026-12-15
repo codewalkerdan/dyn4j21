@@ -22,17 +22,17 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.broadphase;
+package com.codewalker.dyn4j21.collision.broadphase;
 
 import java.util.Iterator;
 import java.util.List;
 
-import org.dyn4j.collision.CollisionPair;
-import org.dyn4j.geometry.AABB;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Ray;
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.collision.CollisionPair;
+import com.codewalker.dyn4j21.geometry.AABB;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Ray;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * A default implementation of the the {@link BroadphaseDetectorDecorator} interface.
@@ -54,14 +54,14 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetectorDecorator#getDecoratedBroadphaseDetector()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetectorDecorator#getDecoratedBroadphaseDetector()
 	 */
 	public BroadphaseDetector<T> getDecoratedBroadphaseDetector() {
 		return this.detector;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shiftable#shift(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shiftable#shift(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void shift(Vector2 shift) {
@@ -69,7 +69,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#add(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#add(java.lang.Object)
 	 */
 	@Override
 	public void add(T object) {
@@ -77,7 +77,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#remove(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#remove(java.lang.Object)
 	 */
 	@Override
 	public boolean remove(T object) {
@@ -85,7 +85,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#update()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#update()
 	 */
 	@Override
 	public void update() {
@@ -93,7 +93,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#update(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#update(java.lang.Object)
 	 */
 	@Override
 	public void update(T object) {
@@ -101,7 +101,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#setUpdated(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#setUpdated(java.lang.Object)
 	 */
 	@Override
 	public void setUpdated(T object) {
@@ -109,7 +109,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#isUpdated(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#isUpdated(java.lang.Object)
 	 */
 	@Override
 	public boolean isUpdated(T object) {
@@ -117,7 +117,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#clearUpdates()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#clearUpdates()
 	 */
 	@Override
 	public void clearUpdates() {
@@ -125,7 +125,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#getAABB(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#getAABB(java.lang.Object)
 	 */
 	@Override
 	public AABB getAABB(T object) {
@@ -133,7 +133,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#contains(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#contains(java.lang.Object)
 	 */
 	@Override
 	public boolean contains(T object) {
@@ -141,7 +141,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#clear()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#clear()
 	 */
 	@Override
 	public void clear() {
@@ -149,7 +149,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#size()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#size()
 	 */
 	@Override
 	public int size() {
@@ -157,7 +157,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detect()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detect()
 	 */
 	@Override
 	public List<CollisionPair<T>> detect() {
@@ -165,7 +165,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detect(boolean)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detect(boolean)
 	 */
 	@Override
 	public List<CollisionPair<T>> detect(boolean forceFullDetection) {
@@ -173,7 +173,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detectIterator()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detectIterator()
 	 */
 	@Override
 	public Iterator<CollisionPair<T>> detectIterator() {
@@ -181,7 +181,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detectIterator(boolean)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detectIterator(boolean)
 	 */
 	@Override
 	public Iterator<CollisionPair<T>> detectIterator(boolean forceFullDetection) {
@@ -189,7 +189,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detect(org.dyn4j.geometry.AABB)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detect(com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	@Override
 	public List<T> detect(AABB shape) {
@@ -197,7 +197,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detectIterator(org.dyn4j.geometry.AABB)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detectIterator(com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	@Override
 	public Iterator<T> detectIterator(AABB shape) {
@@ -205,7 +205,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#raycast(org.dyn4j.geometry.Ray, double)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#raycast(com.codewalker.dyn4j21.geometry.Ray, double)
 	 */
 	@Override
 	public List<T> raycast(Ray ray, double length) {
@@ -213,7 +213,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#raycastIterator(org.dyn4j.geometry.Ray, double)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#raycastIterator(com.codewalker.dyn4j21.geometry.Ray, double)
 	 */
 	@Override
 	public Iterator<T> raycastIterator(Ray ray, double length) {
@@ -221,7 +221,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detect(java.lang.Object, java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detect(java.lang.Object, java.lang.Object)
 	 */
 	@Override
 	public boolean detect(T a, T b) {
@@ -229,7 +229,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detect(org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detect(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public boolean detect(Convex convex1, Transform transform1, Convex convex2, Transform transform2) {
@@ -237,7 +237,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#isUpdateTrackingSupported()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#isUpdateTrackingSupported()
 	 */
 	@Override
 	public boolean isUpdateTrackingSupported() {
@@ -245,7 +245,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#isUpdateTrackingEnabled()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#isUpdateTrackingEnabled()
 	 */
 	@Override
 	public boolean isUpdateTrackingEnabled() {
@@ -253,7 +253,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#setUpdateTrackingEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#setUpdateTrackingEnabled(boolean)
 	 */
 	@Override
 	public void setUpdateTrackingEnabled(boolean flag) {
@@ -261,7 +261,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#getAABBProducer()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#getAABBProducer()
 	 */
 	@Override
 	public AABBProducer<T> getAABBProducer() {
@@ -269,7 +269,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#getAABBExpansionMethod()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#getAABBExpansionMethod()
 	 */
 	@Override
 	public AABBExpansionMethod<T> getAABBExpansionMethod() {
@@ -277,7 +277,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#getBroadphaseFilter()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#getBroadphaseFilter()
 	 */
 	@Override
 	public BroadphaseFilter<T> getBroadphaseFilter() {
@@ -285,7 +285,7 @@ public class BroadphaseDetectorDecoratorAdapter<T> implements BroadphaseDetector
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#optimize()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#optimize()
 	 */
 	@Override
 	public void optimize() {

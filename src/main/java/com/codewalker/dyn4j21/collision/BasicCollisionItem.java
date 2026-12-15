@@ -22,7 +22,7 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision;
+package com.codewalker.dyn4j21.collision;
 
 /**
  * Represents a basic, immutable implementation of the {@link CollisionItem} interface.
@@ -85,7 +85,7 @@ public final class BasicCollisionItem<T extends CollisionBody<E>, E extends Fixt
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionItem#getBody()
+	 * @see com.codewalker.dyn4j21.collision.CollisionItem#getBody()
 	 */
 	@Override
 	public T getBody() {
@@ -93,7 +93,7 @@ public final class BasicCollisionItem<T extends CollisionBody<E>, E extends Fixt
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionItem#getFixture()
+	 * @see com.codewalker.dyn4j21.collision.CollisionItem#getFixture()
 	 */
 	@Override
 	public E getFixture() {

@@ -22,7 +22,7 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.narrowphase;
+package com.codewalker.dyn4j21.collision.narrowphase;
 
 /**
  * Abstract implementation of the {@link FallbackCondition} interface.
@@ -53,7 +53,7 @@ public abstract class AbstractFallbackCondition implements FallbackCondition, Co
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.narrowphase.FallbackCondition#getSortIndex()
+	 * @see com.codewalker.dyn4j21.collision.narrowphase.FallbackCondition#getSortIndex()
 	 */
 	@Override
 	public int getSortIndex() {

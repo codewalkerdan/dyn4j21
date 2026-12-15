@@ -25,7 +25,7 @@
 
 /**
  * Package containing supporting classes to detect collisions between 
- * {@link org.dyn4j.geometry.Convex} {@link org.dyn4j.geometry.Shape}s.
+ * {@link com.codewalker.dyn4j21.geometry.Convex} {@link com.codewalker.dyn4j21.geometry.Shape}s.
  * <p>
  * Collision detection can be an expensive process.  To avoid unnecessary processing
  * a two phase approach to collision detection is used.  First a inaccurate, yet
@@ -37,36 +37,36 @@
  * <p>
  * <b>Broad-phase</b>
  * <p>
- * The {@link org.dyn4j.collision.broadphase.BroadphaseDetector}s will determine whether 
- * two {@link org.dyn4j.geometry.Convex} {@link org.dyn4j.geometry.Shape}s can possibly 
- * penetrate, returning only valid {@link org.dyn4j.collision.CollisionPair}s, which 
- * should then be sent to a {@link org.dyn4j.collision.narrowphase.NarrowphaseDetector}.
+ * The {@link com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector}s will determine whether 
+ * two {@link com.codewalker.dyn4j21.geometry.Convex} {@link com.codewalker.dyn4j21.geometry.Shape}s can possibly 
+ * penetrate, returning only valid {@link com.codewalker.dyn4j21.collision.CollisionPair}s, which 
+ * should then be sent to a {@link com.codewalker.dyn4j21.collision.narrowphase.NarrowphaseDetector}.
  * <p>
  * <b>Narrow-phase</b>
  * <p>
- * The {@link org.dyn4j.collision.narrowphase.NarrowphaseDetector}s will determine whether two 
- * {@link org.dyn4j.geometry.Convex} {@link org.dyn4j.geometry.Shape}s penetrate and 
- * return a {@link org.dyn4j.collision.narrowphase.Penetration}.
+ * The {@link com.codewalker.dyn4j21.collision.narrowphase.NarrowphaseDetector}s will determine whether two 
+ * {@link com.codewalker.dyn4j21.geometry.Convex} {@link com.codewalker.dyn4j21.geometry.Shape}s penetrate and 
+ * return a {@link com.codewalker.dyn4j21.collision.narrowphase.Penetration}.
  * <p>
- * The {@link org.dyn4j.collision.narrowphase.Penetration} object represents the minimum distance 
- * along some vector required to push the {@link org.dyn4j.geometry.Shape}s out of the penetration.
+ * The {@link com.codewalker.dyn4j21.collision.narrowphase.Penetration} object represents the minimum distance 
+ * along some vector required to push the {@link com.codewalker.dyn4j21.geometry.Shape}s out of the penetration.
  * <p>
  * The narrow-phase also contains classes for supporting multiple detectors at once via the
- * {@link org.dyn4j.collision.narrowphase.FallbackNarrowphaseDetector} class. Using the 
- * {@link org.dyn4j.collision.narrowphase.FallbackCondition}s the detector will determine whether to
- * use the primary {@link org.dyn4j.collision.narrowphase.NarrowphaseDetector} or the fallback.
+ * {@link com.codewalker.dyn4j21.collision.narrowphase.FallbackNarrowphaseDetector} class. Using the 
+ * {@link com.codewalker.dyn4j21.collision.narrowphase.FallbackCondition}s the detector will determine whether to
+ * use the primary {@link com.codewalker.dyn4j21.collision.narrowphase.NarrowphaseDetector} or the fallback.
  * <p>
  * <b>Manifold Generation</b>
  * <p>
- * Once a {@link org.dyn4j.collision.narrowphase.Penetration} object is obtained, it should be passed
- * to a {@link org.dyn4j.collision.manifold.ManifoldSolver}.  A 
- * {@link org.dyn4j.collision.manifold.ManifoldSolver} will use the 
- * {@link org.dyn4j.collision.narrowphase.Penetration} object and the given 
- * {@link org.dyn4j.geometry.Convex} {@link org.dyn4j.geometry.Shape}s to create a collision 
- * {@link org.dyn4j.collision.manifold.Manifold}.
+ * Once a {@link com.codewalker.dyn4j21.collision.narrowphase.Penetration} object is obtained, it should be passed
+ * to a {@link com.codewalker.dyn4j21.collision.manifold.ManifoldSolver}.  A 
+ * {@link com.codewalker.dyn4j21.collision.manifold.ManifoldSolver} will use the 
+ * {@link com.codewalker.dyn4j21.collision.narrowphase.Penetration} object and the given 
+ * {@link com.codewalker.dyn4j21.geometry.Convex} {@link com.codewalker.dyn4j21.geometry.Shape}s to create a collision 
+ * {@link com.codewalker.dyn4j21.collision.manifold.Manifold}.
  * <p>
- * A collision {@link org.dyn4j.collision.manifold.Manifold} represents the collision point(s) between 
- * the two {@link org.dyn4j.geometry.Convex} {@link org.dyn4j.geometry.Shape}s.
+ * A collision {@link com.codewalker.dyn4j21.collision.manifold.Manifold} represents the collision point(s) between 
+ * the two {@link com.codewalker.dyn4j21.geometry.Convex} {@link com.codewalker.dyn4j21.geometry.Shape}s.
  * <p>
  * <b>Continuous Collision Detection (CCD) and Raycasting</b>
  * <p>
@@ -76,41 +76,41 @@
  * Continuous collision detection (CCD) is the process
  * of detecting missed collisions that the discrete process couldn't detect. The discrete process fails
  * to detect some collisions due to it being run on a set interval - if a sufficiently small object is going
- * fast enough, for example.  CCD detectors implement the {@link org.dyn4j.collision.continuous.TimeOfImpactDetector}
- * interface and return a {@link org.dyn4j.collision.continuous.TimeOfImpact} object when a collision is
+ * fast enough, for example.  CCD detectors implement the {@link com.codewalker.dyn4j21.collision.continuous.TimeOfImpactDetector}
+ * interface and return a {@link com.codewalker.dyn4j21.collision.continuous.TimeOfImpact} object when a collision is
  * detected.
  * <p>
  * This package also supports raycasting for both the broad and narrow phases. These detectors implement
- * the {@link org.dyn4j.collision.narrowphase.RaycastDetector} interface and return 
- * {@link org.dyn4j.collision.narrowphase.Raycast} objects when a ray hits a {@link org.dyn4j.collision.Fixture}.
+ * the {@link com.codewalker.dyn4j21.collision.narrowphase.RaycastDetector} interface and return 
+ * {@link com.codewalker.dyn4j21.collision.narrowphase.Raycast} objects when a ray hits a {@link com.codewalker.dyn4j21.collision.Fixture}.
  * <p>
  * The following is a list of implementations of the above interfaces:
  * <ul>
- * <li>{@link org.dyn4j.collision.broadphase.BroadphaseDetector}s
+ * <li>{@link com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector}s
  * 	<ul>
- *  <li>{@link org.dyn4j.collision.broadphase.DynamicAABBTree} [DEFAULT]</li>	
- *  <li>{@link org.dyn4j.collision.broadphase.Sap}</li>
+ *  <li>{@link com.codewalker.dyn4j21.collision.broadphase.DynamicAABBTree} [DEFAULT]</li>	
+ *  <li>{@link com.codewalker.dyn4j21.collision.broadphase.Sap}</li>
  * 	</ul>
  * </li>
- * <li>{@link org.dyn4j.collision.narrowphase.NarrowphaseDetector}
+ * <li>{@link com.codewalker.dyn4j21.collision.narrowphase.NarrowphaseDetector}
  * 	<ul>
- * 	<li>{@link org.dyn4j.collision.narrowphase.Gjk} [DEFAULT]</li>
- * 	<li>{@link org.dyn4j.collision.narrowphase.Sat}</li>
+ * 	<li>{@link com.codewalker.dyn4j21.collision.narrowphase.Gjk} [DEFAULT]</li>
+ * 	<li>{@link com.codewalker.dyn4j21.collision.narrowphase.Sat}</li>
  * 	</ul>
  * </li>
- * <li>{@link org.dyn4j.collision.manifold.ManifoldSolver}
+ * <li>{@link com.codewalker.dyn4j21.collision.manifold.ManifoldSolver}
  * 	<ul>
- * 	<li>{@link org.dyn4j.collision.manifold.ClippingManifoldSolver}</li>
+ * 	<li>{@link com.codewalker.dyn4j21.collision.manifold.ClippingManifoldSolver}</li>
  * 	</ul>
  * </li>
- * <li>{@link org.dyn4j.collision.continuous.TimeOfImpactDetector}
+ * <li>{@link com.codewalker.dyn4j21.collision.continuous.TimeOfImpactDetector}
  * 	<ul>
- * 	<li>{@link org.dyn4j.collision.continuous.ConservativeAdvancement}</li>
+ * 	<li>{@link com.codewalker.dyn4j21.collision.continuous.ConservativeAdvancement}</li>
  * 	</ul>
  * </li>
- * <li>{@link org.dyn4j.collision.narrowphase.RaycastDetector}
+ * <li>{@link com.codewalker.dyn4j21.collision.narrowphase.RaycastDetector}
  * 	<ul>
- * 	<li>{@link org.dyn4j.collision.narrowphase.Gjk}</li>
+ * 	<li>{@link com.codewalker.dyn4j21.collision.narrowphase.Gjk}</li>
  * 	</ul>
  * </li>
  * </ul>
@@ -118,4 +118,4 @@
  * @version 4.0.0
  * @since 1.0.0
  */
-package org.dyn4j.collision;
+package com.codewalker.dyn4j21.collision;

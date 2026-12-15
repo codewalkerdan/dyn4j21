@@ -22,11 +22,11 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.broadphase;
+package com.codewalker.dyn4j21.collision.broadphase;
 
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.collision.CollisionItem;
-import org.dyn4j.collision.Fixture;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.collision.CollisionItem;
+import com.codewalker.dyn4j21.collision.Fixture;
 
 /**
  * A {@link BroadphaseFilter} that ensures {@link CollisionItem}s of the same body are not compared.
@@ -38,7 +38,7 @@ import org.dyn4j.collision.Fixture;
  */
 public final class CollisionItemBroadphaseFilter<T extends CollisionBody<E>, E extends Fixture> implements BroadphaseFilter<CollisionItem<T, E>> {
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseFilter#isAllowed(java.lang.Object, java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseFilter#isAllowed(java.lang.Object, java.lang.Object)
 	 */
 	@Override
 	public boolean isAllowed(CollisionItem<T, E> object1, CollisionItem<T, E> object2) {

@@ -24,37 +24,37 @@
  */
 
 /**
- * This package contains algorithms to decompose polygons into {@link org.dyn4j.geometry.Convex} pieces.
+ * This package contains algorithms to decompose polygons into {@link com.codewalker.dyn4j21.geometry.Convex} pieces.
  * <p>
- * Three implementations of the {@link org.dyn4j.geometry.decompose.Decomposer} 
- * interface are provided: {@link org.dyn4j.geometry.decompose.Bayazit}, 
- * {@link org.dyn4j.geometry.decompose.EarClipping}, and 
- * {@link org.dyn4j.geometry.decompose.SweepLine}.
+ * Three implementations of the {@link com.codewalker.dyn4j21.geometry.decompose.Decomposer} 
+ * interface are provided: {@link com.codewalker.dyn4j21.geometry.decompose.Bayazit}, 
+ * {@link com.codewalker.dyn4j21.geometry.decompose.EarClipping}, and 
+ * {@link com.codewalker.dyn4j21.geometry.decompose.SweepLine}.
  * <p>
- * All three {@link org.dyn4j.geometry.decompose.Decomposer} algorithms are non-optimal, meaning they do
+ * All three {@link com.codewalker.dyn4j21.geometry.decompose.Decomposer} algorithms are non-optimal, meaning they do
  * not always produce a decomposition with the minimum number of convex pieces.  Instead, they get close
  * in exchange for performance.
  * <p>
- * <strong>NOTE: All three {@link org.dyn4j.geometry.decompose.Decomposer} algorithms operate on simple
+ * <strong>NOTE: All three {@link com.codewalker.dyn4j21.geometry.decompose.Decomposer} algorithms operate on simple
  * polygons <u>without holes</u>.</strong>
  * <p>
- * The {@link org.dyn4j.geometry.decompose.EarClipping} and {@link org.dyn4j.geometry.decompose.SweepLine}
+ * The {@link com.codewalker.dyn4j21.geometry.decompose.EarClipping} and {@link com.codewalker.dyn4j21.geometry.decompose.SweepLine}
  * algorithms both triangulate the simple polygon first, then run Hertel-Mehlhorn to recombine triangles
  * into convex pieces.  Hertel-Mehlhorn is guarenteed to produce a convex decomposition with no more than
  * 4 times the minimum number of convex pieces.
  * <p>
- * The {@link org.dyn4j.geometry.decompose.EarClipping} and {@link org.dyn4j.geometry.decompose.SweepLine}
- * algorithms also implement the {@link org.dyn4j.geometry.decompose.Triangulator} interface to provide
+ * The {@link com.codewalker.dyn4j21.geometry.decompose.EarClipping} and {@link com.codewalker.dyn4j21.geometry.decompose.SweepLine}
+ * algorithms also implement the {@link com.codewalker.dyn4j21.geometry.decompose.Triangulator} interface to provide
  * the ability to get a triangulation as well.
  * <p>
- * The {@link org.dyn4j.geometry.decompose.Bayazit} algorithm has O(nr) time-complexity.
+ * The {@link com.codewalker.dyn4j21.geometry.decompose.Bayazit} algorithm has O(nr) time-complexity.
  * <p>
- * The {@link org.dyn4j.geometry.decompose.EarClipping} algorithm has O(n<sup>2</sup>) time-complexity.  
+ * The {@link com.codewalker.dyn4j21.geometry.decompose.EarClipping} algorithm has O(n<sup>2</sup>) time-complexity.  
  * <p>
- * The {@link org.dyn4j.geometry.decompose.SweepLine} algorithm has O(n log n) time-complexity.
+ * The {@link com.codewalker.dyn4j21.geometry.decompose.SweepLine} algorithm has O(n log n) time-complexity.
  * <p>
  * In general the algorithms will generate different decompositions.  If used for pre-processing just
- * choose the best result, for runtime generation, the {@link org.dyn4j.geometry.decompose.Bayazit} 
+ * choose the best result, for runtime generation, the {@link com.codewalker.dyn4j21.geometry.decompose.Bayazit} 
  * may be slower but will generally produce a better decomposition.
  * <p>
  * A "better" decomposition is one that contains fewer convex pieces and the convex pieces that are created
@@ -63,4 +63,4 @@
  * @version 3.2.0
  * @since 2.2.0
  */
-package org.dyn4j.geometry.decompose;
+package com.codewalker.dyn4j21.geometry.decompose;

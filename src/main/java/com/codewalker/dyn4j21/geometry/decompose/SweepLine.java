@@ -22,17 +22,17 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry.decompose;
+package com.codewalker.dyn4j21.geometry.decompose;
 
 import java.util.List;
 import java.util.PriorityQueue;
 
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.exception.ValueOutOfRangeException;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Geometry;
-import org.dyn4j.geometry.Triangle;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Geometry;
+import com.codewalker.dyn4j21.geometry.Triangle;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Implementation of the Sweep convex decomposition algorithm for simple polygons.
@@ -54,7 +54,7 @@ import org.dyn4j.geometry.Vector2;
  */
 public class SweepLine extends AbstractDecomposer implements Decomposer, Triangulator {
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.decompose.Decomposer#decompose(org.dyn4j.geometry.Vector2[])
+	 * @see com.codewalker.dyn4j21.geometry.decompose.Decomposer#decompose(com.codewalker.dyn4j21.geometry.Vector2[])
 	 */
 	@Override
 	public List<Convex> decompose(Vector2... points) {
@@ -72,7 +72,7 @@ public class SweepLine extends AbstractDecomposer implements Decomposer, Triangu
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.decompose.Triangulator#triangulate(org.dyn4j.geometry.Vector2[])
+	 * @see com.codewalker.dyn4j21.geometry.decompose.Triangulator#triangulate(com.codewalker.dyn4j21.geometry.Vector2[])
 	 */
 	@Override
 	public List<Triangle> triangulate(Vector2... points) {

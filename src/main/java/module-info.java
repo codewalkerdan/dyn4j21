@@ -27,21 +27,21 @@
 @SuppressWarnings("module")
 module com.codewalker.dyn4j21
 {
-  exports org.dyn4j.collision.broadphase;
-  exports org.dyn4j.collision.continuous;
-  exports org.dyn4j.collision.manifold;
-  exports org.dyn4j.collision.narrowphase;
-  exports org.dyn4j.collision;
-  exports org.dyn4j.dynamics.contact;
-  exports org.dyn4j.dynamics.joint;
-  exports org.dyn4j.dynamics;
-  exports org.dyn4j.exception;
-  exports org.dyn4j.geometry.simplify;
-  exports org.dyn4j.geometry.decompose;
-  exports org.dyn4j.geometry.hull;
-  exports org.dyn4j.geometry;
-  exports org.dyn4j.world;
-  exports org.dyn4j.world.listener;
-  exports org.dyn4j.world.result;
-  exports org.dyn4j;
+  exports com.codewalker.dyn4j21.collision.broadphase;
+  exports com.codewalker.dyn4j21.collision.continuous;
+  exports com.codewalker.dyn4j21.collision.manifold;
+  exports com.codewalker.dyn4j21.collision.narrowphase;
+  exports com.codewalker.dyn4j21.collision;
+  exports com.codewalker.dyn4j21.dynamics.contact;
+  exports com.codewalker.dyn4j21.dynamics.joint;
+  exports com.codewalker.dyn4j21.dynamics;
+  exports com.codewalker.dyn4j21.exception;
+  exports com.codewalker.dyn4j21.geometry.simplify;
+  exports com.codewalker.dyn4j21.geometry.decompose;
+  exports com.codewalker.dyn4j21.geometry.hull;
+  exports com.codewalker.dyn4j21.geometry;
+  exports com.codewalker.dyn4j21.world;
+  exports com.codewalker.dyn4j21.world.listener;
+  exports com.codewalker.dyn4j21.world.result;
+  exports com.codewalker.dyn4j21;
 }

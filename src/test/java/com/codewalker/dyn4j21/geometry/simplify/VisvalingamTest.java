@@ -22,12 +22,12 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry.simplify;
+package com.codewalker.dyn4j21.geometry.simplify;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.geometry.Vector2;
 import org.junit.Test;
 
 import junit.framework.TestCase;
@@ -69,7 +69,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	@Test
 	public void noChange() {
 		Simplifier simplifier = new Visvalingam(0, 0);
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/bird.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/bird.dat"));
 		Vector2[] simplified = simplifier.simplify(vertices);
 		
 		TestCase.assertEquals(vertices.length, simplified.length);
@@ -206,7 +206,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void successBird() {
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/bird.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/bird.dat"));
 		Simplifier simplifier = new Visvalingam(0.1, 0.5);
 		vertices = simplifier.simplify(vertices);
 		TestCase.assertEquals(35, vertices.length);
@@ -217,7 +217,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void successTank() {
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/tank.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tank.dat"));
 		Simplifier simplifier = new Visvalingam(10.0, 10.0);
 		vertices = simplifier.simplify(vertices);
 		// the original shape is so optimized we can't get much more out of it
@@ -253,7 +253,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void successNazcaMonkey() {
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/nazca_monkey.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nazca_monkey.dat"));
 		Simplifier simplifier = new Visvalingam(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
 		TestCase.assertEquals(446, vertices.length);
@@ -264,7 +264,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void successNazcaHeron() {
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/nazca_heron.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nazca_heron.dat"));
 		Simplifier simplifier = new Visvalingam(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
 		TestCase.assertEquals(198, vertices.length);
@@ -275,7 +275,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void successZoom1() {
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/zoom1.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom1.dat"));
 		Simplifier simplifier = new Visvalingam(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
 		TestCase.assertEquals(46, vertices.length);
@@ -286,7 +286,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void successZoom2() {
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/zoom2.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom2.dat"));
 		Simplifier simplifier = new Visvalingam(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
 		TestCase.assertEquals(46, vertices.length);
@@ -297,7 +297,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void successZoom3() {
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/zoom3.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom3.dat"));
 		Simplifier simplifier = new Visvalingam(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
 		TestCase.assertEquals(46, vertices.length);
@@ -308,7 +308,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void successZoom4() {
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/zoom4.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom4.dat"));
 		Simplifier simplifier = new Visvalingam(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
 		TestCase.assertEquals(30, vertices.length);
@@ -319,7 +319,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void successZoom5() {
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/zoom5.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom5.dat"));
 		Simplifier simplifier = new Visvalingam(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
 		TestCase.assertEquals(45, vertices.length);
@@ -330,7 +330,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void successZoom6() {
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/zoom6.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom6.dat"));
 		Simplifier simplifier = new Visvalingam(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
 		TestCase.assertEquals(59, vertices.length);
@@ -341,7 +341,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void successZoom7() {
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/zoom7.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom7.dat"));
 		Simplifier simplifier = new Visvalingam(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
 		TestCase.assertEquals(21, vertices.length);
@@ -352,7 +352,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void successTridol1() {
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/tridol1.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol1.dat"));
 		Simplifier simplifier = new Visvalingam(1.5, 0.5);
 		vertices = simplifier.simplify(vertices);
 		TestCase.assertEquals(18, vertices.length);
@@ -363,7 +363,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void successTridol2() {
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/tridol2.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol2.dat"));
 		Simplifier simplifier = new Visvalingam(1.5, 0.5);
 		vertices = simplifier.simplify(vertices);
 		TestCase.assertEquals(11, vertices.length);
@@ -374,7 +374,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void successTridol3() {
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/tridol3.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol3.dat"));
 		Simplifier simplifier = new Visvalingam(1.5, 0.5);
 		vertices = simplifier.simplify(vertices);
 		TestCase.assertEquals(18, vertices.length);
@@ -385,7 +385,7 @@ public class VisvalingamTest extends AbstractSimplifyTest {
 	 */
 	@Test
 	public void successNsoft1() {
-		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/org/dyn4j/data/nsoft1.dat"));
+		Vector2[] vertices = this.load(VisvalingamTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nsoft1.dat"));
 		Simplifier simplifier = new Visvalingam(0.1, 0.1);
 		vertices = simplifier.simplify(vertices);
 		TestCase.assertEquals(9, vertices.length);

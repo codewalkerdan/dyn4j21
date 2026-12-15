@@ -23,12 +23,12 @@
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-package org.dyn4j.geometry.hull;
+package com.codewalker.dyn4j21.geometry.hull;
 
 import java.util.Arrays;
 import java.util.List;
 
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Abstract implementation of the {@link HullGenerator} interface.
@@ -38,7 +38,7 @@ import org.dyn4j.geometry.Vector2;
  */
 public abstract class AbstractHullGenerator implements HullGenerator {
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.hull.HullGenerator#generate(java.util.List)
+	 * @see com.codewalker.dyn4j21.geometry.hull.HullGenerator#generate(java.util.List)
 	 */
 	@Override
 	public List<Vector2> generate(List<Vector2> points) {

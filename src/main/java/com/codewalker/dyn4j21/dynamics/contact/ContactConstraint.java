@@ -22,25 +22,25 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics.contact;
+package com.codewalker.dyn4j21.dynamics.contact;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.collision.CollisionItem;
-import org.dyn4j.collision.CollisionPair;
-import org.dyn4j.collision.manifold.Manifold;
-import org.dyn4j.collision.manifold.ManifoldPoint;
-import org.dyn4j.collision.manifold.ManifoldPointId;
-import org.dyn4j.dynamics.BodyFixture;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.dynamics.Settings;
-import org.dyn4j.exception.ValueOutOfRangeException;
-import org.dyn4j.geometry.Matrix22;
-import org.dyn4j.geometry.Shiftable;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.collision.CollisionItem;
+import com.codewalker.dyn4j21.collision.CollisionPair;
+import com.codewalker.dyn4j21.collision.manifold.Manifold;
+import com.codewalker.dyn4j21.collision.manifold.ManifoldPoint;
+import com.codewalker.dyn4j21.collision.manifold.ManifoldPointId;
+import com.codewalker.dyn4j21.dynamics.BodyFixture;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.Settings;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.geometry.Matrix22;
+import com.codewalker.dyn4j21.geometry.Shiftable;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Represents a {@link SolvableContact} constraint for each {@link PhysicsBody} pair.  
@@ -249,7 +249,7 @@ public final class ContactConstraint<T extends PhysicsBody> implements Shiftable
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shiftable#shift(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shiftable#shift(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void shift(Vector2 shift) {

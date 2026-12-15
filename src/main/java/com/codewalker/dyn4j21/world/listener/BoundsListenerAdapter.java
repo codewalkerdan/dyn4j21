@@ -22,10 +22,10 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.world.listener;
+package com.codewalker.dyn4j21.world.listener;
 
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.collision.Fixture;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.collision.Fixture;
 
 /**
  * Convenience class for implementing the {@link BoundsListener} interface.
@@ -40,7 +40,7 @@ import org.dyn4j.collision.Fixture;
  */
 public class BoundsListenerAdapter<T extends CollisionBody<E>, E extends Fixture> implements BoundsListener<T, E> {
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.listener.BoundsListener#outside(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.world.listener.BoundsListener#outside(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	public void outside(T body) {}
 }

@@ -22,13 +22,13 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.broadphase;
+package com.codewalker.dyn4j21.collision.broadphase;
 
-import org.dyn4j.collision.BasicCollisionItem;
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.collision.CollisionItem;
-import org.dyn4j.collision.Fixture;
-import org.dyn4j.geometry.AABB;
+import com.codewalker.dyn4j21.collision.BasicCollisionItem;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.collision.CollisionItem;
+import com.codewalker.dyn4j21.collision.Fixture;
+import com.codewalker.dyn4j21.geometry.AABB;
 
 /**
  * Wraps any {@link BroadphaseDetector} for use as a {@link CollisionItemBroadphaseDetector}.
@@ -51,7 +51,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#add(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#add(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	@Override
 	public void add(T body) {
@@ -63,7 +63,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#add(org.dyn4j.collision.CollisionBody, org.dyn4j.collision.Fixture)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#add(com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.Fixture)
 	 */
 	@Override
 	public void add(T body, E fixture) {
@@ -72,7 +72,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#contains(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#contains(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	@Override
 	public boolean contains(T body) {
@@ -89,7 +89,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#contains(org.dyn4j.collision.CollisionBody, org.dyn4j.collision.Fixture)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#contains(com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.Fixture)
 	 */
 	@Override
 	public boolean contains(T body, E fixture) {
@@ -99,7 +99,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#detect(org.dyn4j.collision.CollisionBody, org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#detect(com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	public boolean detect(T body1, T body2) {
 		// attempt to use this broadphase's cache
@@ -113,7 +113,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#detect(org.dyn4j.collision.CollisionBody, org.dyn4j.collision.Fixture, org.dyn4j.collision.CollisionBody, org.dyn4j.collision.Fixture)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#detect(com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.Fixture, com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.Fixture)
 	 */
 	@Override
 	public boolean detect(T body1, E fixture1, T body2, E fixture2) {
@@ -123,7 +123,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#getAABB(org.dyn4j.collision.CollisionBody, org.dyn4j.collision.Fixture)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#getAABB(com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.Fixture)
 	 */
 	@Override
 	public AABB getAABB(T body, E fixture) {
@@ -133,7 +133,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#getAABB(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#getAABB(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	@Override
 	public AABB getAABB(T body) {
@@ -155,7 +155,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#isUpdated(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#isUpdated(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	@Override
 	public boolean isUpdated(T body) {
@@ -170,7 +170,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#isUpdated(org.dyn4j.collision.CollisionBody, org.dyn4j.collision.Fixture)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#isUpdated(com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.Fixture)
 	 */
 	@Override
 	public boolean isUpdated(T body, E fixture) {
@@ -180,7 +180,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#remove(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#remove(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	@Override
 	public boolean remove(T body) {
@@ -195,7 +195,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#remove(org.dyn4j.collision.CollisionBody, org.dyn4j.collision.Fixture)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#remove(com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.Fixture)
 	 */
 	@Override
 	public boolean remove(T body, E fixture) {
@@ -205,7 +205,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#setUpdated(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#setUpdated(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	@Override
 	public void setUpdated(T body) {
@@ -217,7 +217,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#setUpdated(org.dyn4j.collision.CollisionBody, org.dyn4j.collision.Fixture)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#setUpdated(com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.Fixture)
 	 */
 	@Override
 	public void setUpdated(T body, E fixture) {
@@ -226,7 +226,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#update(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#update(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	@Override
 	public void update(T body) {
@@ -238,7 +238,7 @@ public final class CollisionItemBroadphaseDetectorAdapter<T extends CollisionBod
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BodyFixtureBroadphaseDetector#update(org.dyn4j.collision.CollisionBody, org.dyn4j.collision.Fixture)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BodyFixtureBroadphaseDetector#update(com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.Fixture)
 	 */
 	@Override
 	public void update(T body, E fixture) {

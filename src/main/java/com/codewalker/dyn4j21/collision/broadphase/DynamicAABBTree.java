@@ -22,7 +22,7 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.broadphase;
+package com.codewalker.dyn4j21.collision.broadphase;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -34,10 +34,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
-import org.dyn4j.collision.CollisionPair;
-import org.dyn4j.geometry.AABB;
-import org.dyn4j.geometry.Ray;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.collision.CollisionPair;
+import com.codewalker.dyn4j21.geometry.AABB;
+import com.codewalker.dyn4j21.geometry.Ray;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Implementation of a self-balancing axis-aligned bounding box tree broad-phase collision detection algorithm.
@@ -96,7 +96,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#getAABB(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#getAABB(java.lang.Object)
 	 */
 	@Override
 	public AABB getAABB(T object) {
@@ -115,7 +115,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#add(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#add(java.lang.Object)
 	 */
 	@Override
 	public void add(T obj) {
@@ -154,7 +154,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#remove(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#remove(java.lang.Object)
 	 */
 	@Override
 	public boolean remove(T obj) {
@@ -177,7 +177,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#update(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#update(java.lang.Object)
 	 */
 	@Override
 	public void update(T obj) {
@@ -249,7 +249,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#isUpdated(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#isUpdated(java.lang.Object)
 	 */
 	@Override
 	public boolean isUpdated(T obj) {
@@ -265,7 +265,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#setUpdated(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#setUpdated(java.lang.Object)
 	 */
 	@Override
 	public void setUpdated(T obj) {
@@ -278,7 +278,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.AbstractBroadphaseDetector#setUpdateTrackingEnabled(boolean)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.AbstractBroadphaseDetector#setUpdateTrackingEnabled(boolean)
 	 */
 	@Override
 	public void setUpdateTrackingEnabled(boolean flag) {
@@ -296,7 +296,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#clearUpdates()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#clearUpdates()
 	 */
 	@Override
 	public void clearUpdates() {
@@ -304,7 +304,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#contains(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#contains(java.lang.Object)
 	 */
 	@Override
 	public boolean contains(T obj) {
@@ -312,7 +312,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#clear()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#clear()
 	 */
 	@Override
 	public void clear() {
@@ -322,7 +322,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#size()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#size()
 	 */
 	@Override
 	public int size() {
@@ -330,7 +330,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detectIterator(boolean)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detectIterator(boolean)
 	 */
 	@Override
 	public Iterator<CollisionPair<T>> detectIterator(boolean forceFullDetection) {
@@ -341,7 +341,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#detectIterator(org.dyn4j.geometry.AABB)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#detectIterator(com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	@Override
 	public Iterator<T> detectIterator(AABB aabb) {
@@ -349,7 +349,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#raycastIterator(org.dyn4j.geometry.Ray, double)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#raycastIterator(com.codewalker.dyn4j21.geometry.Ray, double)
 	 */
 	@Override
 	public Iterator<T> raycastIterator(Ray ray, double length) {
@@ -357,7 +357,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shiftable#shift(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shiftable#shift(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void shift(Vector2 shift) {
@@ -398,7 +398,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#isUpdateTrackingSupported()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#isUpdateTrackingSupported()
 	 */
 	@Override
 	public boolean isUpdateTrackingSupported() {
@@ -770,7 +770,7 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.BroadphaseDetector#optimize()
+	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector#optimize()
 	 */
 	public void optimize() {
 		if (this.root == null) return;

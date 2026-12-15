@@ -22,11 +22,11 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision;
+package com.codewalker.dyn4j21.collision;
 
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Translatable;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Translatable;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Abstract implementation of the {@link Bounds} interface.
@@ -74,7 +74,7 @@ public abstract class AbstractBounds implements Bounds, Translatable {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.Bounds#getTranslation()
+	 * @see com.codewalker.dyn4j21.collision.Bounds#getTranslation()
 	 */
 	@Override
 	public Vector2 getTranslation() {
@@ -82,7 +82,7 @@ public abstract class AbstractBounds implements Bounds, Translatable {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#translate(double, double)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#translate(double, double)
 	 */
 	@Override
 	public void translate(double x, double y) {
@@ -90,7 +90,7 @@ public abstract class AbstractBounds implements Bounds, Translatable {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Transformable#translate(org.dyn4j.geometry.Vector)
+	 * @see com.codewalker.dyn4j21.geometry.Transformable#translate(com.codewalker.dyn4j21.geometry.Vector)
 	 */
 	@Override
 	public void translate(Vector2 vector) {
@@ -98,7 +98,7 @@ public abstract class AbstractBounds implements Bounds, Translatable {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shiftable#shift(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shiftable#shift(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void shift(Vector2 shift) {

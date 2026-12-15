@@ -22,9 +22,9 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j;
+package com.codewalker.dyn4j21;
 
-import org.dyn4j.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
 
 /**
  * Node class for the {@link BinarySearchTree}.

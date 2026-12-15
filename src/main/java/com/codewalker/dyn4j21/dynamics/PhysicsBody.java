@@ -22,21 +22,21 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics;
+package com.codewalker.dyn4j21.dynamics;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.Epsilon;
-import org.dyn4j.Ownable;
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.geometry.AABB;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Mass;
-import org.dyn4j.geometry.MassType;
-import org.dyn4j.geometry.Shape;
-import org.dyn4j.geometry.Shiftable;
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Transformable;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.Ownable;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.geometry.AABB;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Mass;
+import com.codewalker.dyn4j21.geometry.MassType;
+import com.codewalker.dyn4j21.geometry.Shape;
+import com.codewalker.dyn4j21.geometry.Shiftable;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Transformable;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Represents an object in a simulation that reacts as defined by newtonian mechanics.
@@ -108,14 +108,14 @@ public interface PhysicsBody extends CollisionBody<BodyFixture>, Transformable, 
 	public BodyFixture addFixture(Convex convex, double density, double friction, double restitution);
 	
 	/**
-	 * This is a shortcut method for the {@link #setMass(org.dyn4j.geometry.MassType)}
+	 * This is a shortcut method for the {@link #setMass(com.codewalker.dyn4j21.geometry.MassType)}
 	 * method that will use the current mass type as the mass type and
 	 * then recompute the mass from the body's fixtures.
 	 * <p>
 	 * Calling this method will reset the body's rest state to not at rest.
 	 * @return {@link PhysicsBody} this body
 	 * @since 3.2.0
-	 * @see #setMass(org.dyn4j.geometry.MassType)
+	 * @see #setMass(com.codewalker.dyn4j21.geometry.MassType)
 	 */
 	public PhysicsBody updateMass();
 	
@@ -126,7 +126,7 @@ public interface PhysicsBody extends CollisionBody<BodyFixture>, Transformable, 
 	 * This method will calculate a total mass for the body 
 	 * given the masses of the attached fixtures.
 	 * <p>
-	 * A {@link org.dyn4j.geometry.MassType} can be used to create special mass
+	 * A {@link com.codewalker.dyn4j21.geometry.MassType} can be used to create special mass
 	 * types.
 	 * <p>
 	 * Calling this method will reset the body's rest state to not at rest.
@@ -146,7 +146,7 @@ public interface PhysicsBody extends CollisionBody<BodyFixture>, Transformable, 
 	public PhysicsBody setMass(Mass mass);
 	
 	/**
-	 * Sets the {@link org.dyn4j.geometry.MassType} of this {@link PhysicsBody}.
+	 * Sets the {@link com.codewalker.dyn4j21.geometry.MassType} of this {@link PhysicsBody}.
 	 * <p>
 	 * This method does not compute/recompute the mass of the body but solely
 	 * sets the mass type to one of the special types.

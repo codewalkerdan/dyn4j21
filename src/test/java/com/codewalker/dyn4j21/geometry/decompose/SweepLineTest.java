@@ -22,13 +22,13 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry.decompose;
+package com.codewalker.dyn4j21.geometry.decompose;
 
 import java.util.List;
 
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Triangle;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Triangle;
+import com.codewalker.dyn4j21.geometry.Vector2;
 import org.junit.Test;
 
 import junit.framework.TestCase;
@@ -144,7 +144,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void success2() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/polygon1.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/polygon1.dat"));
 		
 		// decompose the poly
 		List<Convex> result = this.algo.decompose(vertices);
@@ -159,7 +159,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccess2() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/polygon1.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/polygon1.dat"));
 		
 		// decompose the poly
 		List<Triangle> result = this.algo.triangulate(vertices);
@@ -173,7 +173,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void success3() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/polygon2.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/polygon2.dat"));
 		
 		// decompose the poly
 		List<Convex> result = this.algo.decompose(vertices);
@@ -188,7 +188,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccess3() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/polygon2.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/polygon2.dat"));
 		
 		// decompose the poly
 		List<Triangle> result = this.algo.triangulate(vertices);
@@ -202,7 +202,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void success4() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/polygon3.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/polygon3.dat"));
 		
 		// decompose the poly
 		List<Convex> result = this.algo.decompose(vertices);
@@ -217,7 +217,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccess4() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/polygon3.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/polygon3.dat"));
 		
 		// decompose the poly
 		List<Triangle> result = this.algo.triangulate(vertices);
@@ -231,7 +231,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void success5() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/polygon4.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/polygon4.dat"));
 		
 		// decompose the poly
 		List<Convex> result = this.algo.decompose(vertices);
@@ -246,7 +246,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccess5() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/polygon4.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/polygon4.dat"));
 		
 		// decompose the poly
 		List<Triangle> result = this.algo.triangulate(vertices);
@@ -260,7 +260,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void successBird() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/bird.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/bird.dat"));
 		
 		// decompose the poly
 		List<Convex> result = this.algo.decompose(vertices);
@@ -275,7 +275,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccessBird() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/bird.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/bird.dat"));
 		
 		// decompose the poly
 		List<Triangle> result = this.algo.triangulate(vertices);
@@ -289,7 +289,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void successTank() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/tank.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tank.dat"));
 		
 		// decompose the poly
 		List<Convex> result = this.algo.decompose(vertices);
@@ -304,7 +304,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccessTank() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/tank.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tank.dat"));
 		
 		// decompose the poly
 		List<Triangle> result = this.algo.triangulate(vertices);
@@ -318,7 +318,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void successNazcaMonkey() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/nazca_monkey.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nazca_monkey.dat"));
 		
 		// decompose the poly
 		List<Convex> result = this.algo.decompose(vertices);
@@ -333,7 +333,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccessNazcaMonkey() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/nazca_monkey.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nazca_monkey.dat"));
 		
 		// decompose the poly
 		List<Triangle> result = this.algo.triangulate(vertices);
@@ -347,7 +347,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void successNazcaHeron() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/nazca_heron.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nazca_heron.dat"));
 		
 		// decompose the poly
 		List<Convex> result = this.algo.decompose(vertices);
@@ -362,7 +362,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccessNazcaHeron() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/nazca_heron.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nazca_heron.dat"));
 		
 		// decompose the poly
 		List<Triangle> result = this.algo.triangulate(vertices);
@@ -377,7 +377,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void successZoom1() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/zoom1.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom1.dat"));
 		
 		// decompose the poly
 		List<Convex> result = this.algo.decompose(vertices);
@@ -392,7 +392,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccessZoom1() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/zoom1.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom1.dat"));
 		
 		// decompose the poly
 		List<Triangle> result = this.algo.triangulate(vertices);
@@ -407,7 +407,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void successZoom2() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/zoom2.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom2.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.decompose(vertices);
@@ -422,7 +422,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccessZoom2() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/zoom2.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom2.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.triangulate(vertices);
@@ -437,7 +437,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void successZoom3() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/zoom3.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom3.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.decompose(vertices);
@@ -452,7 +452,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccessZoom3() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/zoom3.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom3.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.triangulate(vertices);
@@ -467,7 +467,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void successZoom4() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/zoom4.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom4.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.decompose(vertices);
@@ -482,7 +482,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccessZoom4() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/zoom4.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom4.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.triangulate(vertices);
@@ -497,7 +497,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void successZoom5() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/zoom5.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom5.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.decompose(vertices);
@@ -512,7 +512,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccessZoom5() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/zoom5.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom5.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.triangulate(vertices);
@@ -527,7 +527,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void successZoom6() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/zoom6.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom6.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.decompose(vertices);
@@ -542,7 +542,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccessZoom6() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/zoom6.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom6.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.triangulate(vertices);
@@ -557,7 +557,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void successZoom7() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/zoom7.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom7.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.decompose(vertices);
@@ -572,7 +572,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccessZoom7() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/zoom7.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom7.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.triangulate(vertices);
@@ -587,7 +587,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void successTridol1() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/tridol1.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol1.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.decompose(vertices);
@@ -602,7 +602,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccessTridol1() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/tridol1.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol1.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.triangulate(vertices);
@@ -617,7 +617,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void successTridol2() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/tridol2.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol2.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.decompose(vertices);
@@ -632,7 +632,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccessTridol2() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/tridol2.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol2.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.triangulate(vertices);
@@ -647,7 +647,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void successTridol3() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/tridol3.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol3.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.decompose(vertices);
@@ -662,7 +662,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	 */
 	@Test
 	public void triangulateSuccessTridol3() {
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/tridol3.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol3.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.triangulate(vertices);
@@ -802,7 +802,7 @@ public class SweepLineTest extends AbstractDecomposeTest {
 	@Test
 	public void nsoftTriangulateFailure() {
 		// degenerate ploygon
-		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/org/dyn4j/data/nsoft1.dat"));
+		Vector2[] vertices = this.load(SweepLineTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nsoft1.dat"));
 		
 		// decompose the poly
 		List<? extends Convex> result = this.algo.triangulate(vertices);

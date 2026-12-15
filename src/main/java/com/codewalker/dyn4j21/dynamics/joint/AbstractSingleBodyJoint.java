@@ -22,18 +22,18 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics.joint;
+package com.codewalker.dyn4j21.dynamics.joint;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.Ownable;
-import org.dyn4j.Unsafe;
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.exception.InvalidIndexException;
-import org.dyn4j.geometry.Shiftable;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.Ownable;
+import com.codewalker.dyn4j21.Unsafe;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.exception.InvalidIndexException;
+import com.codewalker.dyn4j21.geometry.Shiftable;
 
 /**
  * Represents an abstract implementation of constrained motion with a single 
@@ -114,7 +114,7 @@ public abstract class AbstractSingleBodyJoint<T extends PhysicsBody> extends Abs
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.UniaryJoint#getBody()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.UniaryJoint#getBody()
 	 */
 	@Override
 	public final T getBody() {
@@ -122,7 +122,7 @@ public abstract class AbstractSingleBodyJoint<T extends PhysicsBody> extends Abs
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#getBodyCount()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#getBodyCount()
 	 */
 	@Override
 	public final int getBodyCount() {
@@ -130,7 +130,7 @@ public abstract class AbstractSingleBodyJoint<T extends PhysicsBody> extends Abs
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#getBody(int)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#getBody(int)
 	 */
 	@Override
 	public final T getBody(int i) {
@@ -139,7 +139,7 @@ public abstract class AbstractSingleBodyJoint<T extends PhysicsBody> extends Abs
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#isMember(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#isMember(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	@Override
 	public final boolean isMember(CollisionBody<?> body) {
@@ -147,7 +147,7 @@ public abstract class AbstractSingleBodyJoint<T extends PhysicsBody> extends Abs
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#isEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#isEnabled()
 	 */
 	@Override
 	public final boolean isEnabled() {

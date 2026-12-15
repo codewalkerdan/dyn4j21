@@ -22,17 +22,17 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.world.listener;
+package com.codewalker.dyn4j21.world.listener;
 
-import org.dyn4j.collision.manifold.ManifoldPointId;
-import org.dyn4j.dynamics.BodyFixture;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.dynamics.Settings;
-import org.dyn4j.dynamics.contact.Contact;
-import org.dyn4j.dynamics.contact.ContactConstraint;
-import org.dyn4j.dynamics.contact.SolvedContact;
-import org.dyn4j.world.ContactCollisionData;
-import org.dyn4j.world.PhysicsWorld;
+import com.codewalker.dyn4j21.collision.manifold.ManifoldPointId;
+import com.codewalker.dyn4j21.dynamics.BodyFixture;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.Settings;
+import com.codewalker.dyn4j21.dynamics.contact.Contact;
+import com.codewalker.dyn4j21.dynamics.contact.ContactConstraint;
+import com.codewalker.dyn4j21.dynamics.contact.SolvedContact;
+import com.codewalker.dyn4j21.world.ContactCollisionData;
+import com.codewalker.dyn4j21.world.PhysicsWorld;
 
 /**
  * Represents an object that is notified of contact events.
@@ -105,7 +105,7 @@ public interface ContactListener<T extends PhysicsBody> extends WorldEventListen
 	 * {@link #end(ContactCollisionData, Contact)} applies when the fixtures separate and are no longer
 	 * in collision.
 	 * <p>
-	 * This is called before the {@link DestructionListener#destroyed(org.dyn4j.dynamics.contact.ContactConstraint)}
+	 * This is called before the {@link DestructionListener#destroyed(com.codewalker.dyn4j21.dynamics.contact.ContactConstraint)}
 	 * method in the event processing needed to occur by both listeners. There's no requirement that it must be
 	 * processed in both (or at all) though.
 	 * @param collision the collision data

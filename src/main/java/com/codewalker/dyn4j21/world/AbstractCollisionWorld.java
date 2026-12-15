@@ -22,7 +22,7 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.world;
+package com.codewalker.dyn4j21.world;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -33,56 +33,56 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.collision.BasicCollisionItem;
-import org.dyn4j.collision.BasicCollisionPair;
-import org.dyn4j.collision.Bounds;
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.collision.CollisionItem;
-import org.dyn4j.collision.CollisionPair;
-import org.dyn4j.collision.Collisions;
-import org.dyn4j.collision.Fixture;
-import org.dyn4j.collision.FixtureModificationHandler;
-import org.dyn4j.collision.broadphase.AABBExpansionMethod;
-import org.dyn4j.collision.broadphase.AABBProducer;
-import org.dyn4j.collision.broadphase.CollisionItemBroadphaseDetector;
-import org.dyn4j.collision.broadphase.CollisionItemBroadphaseDetectorAdapter;
-import org.dyn4j.collision.broadphase.CollisionItemBroadphaseFilter;
-import org.dyn4j.collision.broadphase.BroadphaseDetector;
-import org.dyn4j.collision.broadphase.BroadphaseFilter;
-import org.dyn4j.collision.broadphase.CollisionItemAABBProducer;
-import org.dyn4j.collision.broadphase.DynamicAABBTree;
-import org.dyn4j.collision.broadphase.StaticValueAABBExpansionMethod;
-import org.dyn4j.collision.continuous.ConservativeAdvancement;
-import org.dyn4j.collision.continuous.TimeOfImpact;
-import org.dyn4j.collision.continuous.TimeOfImpactDetector;
-import org.dyn4j.collision.manifold.ClippingManifoldSolver;
-import org.dyn4j.collision.manifold.Manifold;
-import org.dyn4j.collision.manifold.ManifoldSolver;
-import org.dyn4j.collision.narrowphase.Gjk;
-import org.dyn4j.collision.narrowphase.LinkPostProcessor;
-import org.dyn4j.collision.narrowphase.NarrowphaseDetector;
-import org.dyn4j.collision.narrowphase.NarrowphasePostProcessor;
-import org.dyn4j.collision.narrowphase.Penetration;
-import org.dyn4j.collision.narrowphase.Raycast;
-import org.dyn4j.collision.narrowphase.RaycastDetector;
-import org.dyn4j.dynamics.Body;
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.exception.ObjectAlreadyExistsException;
-import org.dyn4j.exception.ObjectAlreadyOwnedException;
-import org.dyn4j.geometry.AABB;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Link;
-import org.dyn4j.geometry.Ray;
-import org.dyn4j.geometry.Shiftable;
-import org.dyn4j.geometry.Transform;
-import org.dyn4j.geometry.Vector2;
-import org.dyn4j.world.listener.BoundsListener;
-import org.dyn4j.world.listener.CollisionListener;
-import org.dyn4j.world.result.ConvexCastResult;
-import org.dyn4j.world.result.ConvexDetectResult;
-import org.dyn4j.world.result.DetectResult;
-import org.dyn4j.world.result.RaycastResult;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.collision.BasicCollisionItem;
+import com.codewalker.dyn4j21.collision.BasicCollisionPair;
+import com.codewalker.dyn4j21.collision.Bounds;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.collision.CollisionItem;
+import com.codewalker.dyn4j21.collision.CollisionPair;
+import com.codewalker.dyn4j21.collision.Collisions;
+import com.codewalker.dyn4j21.collision.Fixture;
+import com.codewalker.dyn4j21.collision.FixtureModificationHandler;
+import com.codewalker.dyn4j21.collision.broadphase.AABBExpansionMethod;
+import com.codewalker.dyn4j21.collision.broadphase.AABBProducer;
+import com.codewalker.dyn4j21.collision.broadphase.CollisionItemBroadphaseDetector;
+import com.codewalker.dyn4j21.collision.broadphase.CollisionItemBroadphaseDetectorAdapter;
+import com.codewalker.dyn4j21.collision.broadphase.CollisionItemBroadphaseFilter;
+import com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector;
+import com.codewalker.dyn4j21.collision.broadphase.BroadphaseFilter;
+import com.codewalker.dyn4j21.collision.broadphase.CollisionItemAABBProducer;
+import com.codewalker.dyn4j21.collision.broadphase.DynamicAABBTree;
+import com.codewalker.dyn4j21.collision.broadphase.StaticValueAABBExpansionMethod;
+import com.codewalker.dyn4j21.collision.continuous.ConservativeAdvancement;
+import com.codewalker.dyn4j21.collision.continuous.TimeOfImpact;
+import com.codewalker.dyn4j21.collision.continuous.TimeOfImpactDetector;
+import com.codewalker.dyn4j21.collision.manifold.ClippingManifoldSolver;
+import com.codewalker.dyn4j21.collision.manifold.Manifold;
+import com.codewalker.dyn4j21.collision.manifold.ManifoldSolver;
+import com.codewalker.dyn4j21.collision.narrowphase.Gjk;
+import com.codewalker.dyn4j21.collision.narrowphase.LinkPostProcessor;
+import com.codewalker.dyn4j21.collision.narrowphase.NarrowphaseDetector;
+import com.codewalker.dyn4j21.collision.narrowphase.NarrowphasePostProcessor;
+import com.codewalker.dyn4j21.collision.narrowphase.Penetration;
+import com.codewalker.dyn4j21.collision.narrowphase.Raycast;
+import com.codewalker.dyn4j21.collision.narrowphase.RaycastDetector;
+import com.codewalker.dyn4j21.dynamics.Body;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.exception.ObjectAlreadyExistsException;
+import com.codewalker.dyn4j21.exception.ObjectAlreadyOwnedException;
+import com.codewalker.dyn4j21.geometry.AABB;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Link;
+import com.codewalker.dyn4j21.geometry.Ray;
+import com.codewalker.dyn4j21.geometry.Shiftable;
+import com.codewalker.dyn4j21.geometry.Transform;
+import com.codewalker.dyn4j21.geometry.Vector2;
+import com.codewalker.dyn4j21.world.listener.BoundsListener;
+import com.codewalker.dyn4j21.world.listener.CollisionListener;
+import com.codewalker.dyn4j21.world.result.ConvexCastResult;
+import com.codewalker.dyn4j21.world.result.ConvexDetectResult;
+import com.codewalker.dyn4j21.world.result.DetectResult;
+import com.codewalker.dyn4j21.world.result.RaycastResult;
 
 /**
  * Abstract implementation of the {@link CollisionWorld} interface.
@@ -106,7 +106,7 @@ import org.dyn4j.world.result.RaycastResult;
  * </ol>
  * <p>
  * <b>NOTE</b>: This class uses the {@link Body#setOwner(Object)} and 
- * {@link Body#setFixtureModificationHandler(org.dyn4j.collision.FixtureModificationHandler)}
+ * {@link Body#setFixtureModificationHandler(com.codewalker.dyn4j21.collision.FixtureModificationHandler)}
  * methods to handle certain scenarios like fixture removal on a body or bodies added to
  * more than one world. Callers should <b>NOT</b> use the methods.
  * @author William Bittle
@@ -232,7 +232,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#addBody(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#addBody(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	@Override
 	public void addBody(T body) {
@@ -260,7 +260,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#removeAllBodies()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#removeAllBodies()
 	 */
 	@Override
 	public void removeAllBodies() {
@@ -279,14 +279,14 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#containsBody(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#containsBody(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	public boolean containsBody(T body) {
 		return this.bodies.contains(body);
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#removeBody(int)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#removeBody(int)
 	 */
 	public boolean removeBody(int index) {
 		T body = this.bodies.get(index);
@@ -294,7 +294,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#removeBody(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#removeBody(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	public boolean removeBody(T body) {
 		// remove the body from the list
@@ -321,7 +321,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getBodies()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getBodies()
 	 */
 	@Override
 	public List<T> getBodies() {
@@ -329,7 +329,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getBody(int)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getBody(int)
 	 */
 	@Override
 	public T getBody(int index) {
@@ -337,7 +337,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getBodyCount()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getBodyCount()
 	 */
 	@Override
 	public int getBodyCount() {
@@ -345,7 +345,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#isEmpty()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#isEmpty()
 	 */
 	@Override
 	public boolean isEmpty() {
@@ -353,7 +353,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getBodyIterator()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getBodyIterator()
 	 */
 	@Override
 	public Iterator<T> getBodyIterator() {
@@ -361,7 +361,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#setBounds(org.dyn4j.collision.Bounds)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#setBounds(com.codewalker.dyn4j21.collision.Bounds)
 	 */
 	@Override
 	public void setBounds(Bounds bounds) {
@@ -369,7 +369,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getBounds()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getBounds()
 	 */
 	@Override
 	public Bounds getBounds() {
@@ -377,7 +377,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#setBroadphaseDetector(org.dyn4j.collision.broadphase.BroadphaseDetector)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#setBroadphaseDetector(com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector)
 	 */
 	@Override
 	public void setBroadphaseDetector(CollisionItemBroadphaseDetector<T, E> broadphaseDetector) {
@@ -396,7 +396,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getBroadphaseDetector()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getBroadphaseDetector()
 	 */
 	@Override
 	public CollisionItemBroadphaseDetector<T, E> getBroadphaseDetector() {
@@ -404,7 +404,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getBroadphaseCollisionDataFilter()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getBroadphaseCollisionDataFilter()
 	 */
 	@Override
 	public BroadphaseCollisionDataFilter<T, E> getBroadphaseCollisionDataFilter() {
@@ -412,7 +412,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#setBroadphaseCollisionDataFilter(org.dyn4j.world.BroadphaseCollisionDataFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#setBroadphaseCollisionDataFilter(com.codewalker.dyn4j21.world.BroadphaseCollisionDataFilter)
 	 */
 	@Override
 	public void setBroadphaseCollisionDataFilter(BroadphaseCollisionDataFilter<T, E> filter) {
@@ -423,7 +423,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#setNarrowphaseDetector(org.dyn4j.collision.narrowphase.NarrowphaseDetector)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#setNarrowphaseDetector(com.codewalker.dyn4j21.collision.narrowphase.NarrowphaseDetector)
 	 */
 	@Override
 	public void setNarrowphaseDetector(NarrowphaseDetector narrowphaseDetector) {
@@ -434,7 +434,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getNarrowphaseDetector()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getNarrowphaseDetector()
 	 */
 	@Override
 	public NarrowphaseDetector getNarrowphaseDetector() {
@@ -442,7 +442,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#setNarrowphasePostProcessor(org.dyn4j.collision.narrowphase.NarrowphasePostProcessor)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#setNarrowphasePostProcessor(com.codewalker.dyn4j21.collision.narrowphase.NarrowphasePostProcessor)
 	 */
 	@Override
 	public void setNarrowphasePostProcessor(NarrowphasePostProcessor narrowphasePostProcessor) {
@@ -453,7 +453,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getNarrowphasePostProcessor()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getNarrowphasePostProcessor()
 	 */
 	@Override
 	public NarrowphasePostProcessor getNarrowphasePostProcessor() {
@@ -461,7 +461,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#setManifoldSolver(org.dyn4j.collision.manifold.ManifoldSolver)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#setManifoldSolver(com.codewalker.dyn4j21.collision.manifold.ManifoldSolver)
 	 */
 	@Override
 	public void setManifoldSolver(ManifoldSolver manifoldSolver) {
@@ -472,7 +472,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getManifoldSolver()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getManifoldSolver()
 	 */
 	@Override
 	public ManifoldSolver getManifoldSolver() {
@@ -480,7 +480,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#setRaycastDetector(org.dyn4j.collision.narrowphase.RaycastDetector)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#setRaycastDetector(com.codewalker.dyn4j21.collision.narrowphase.RaycastDetector)
 	 */
 	@Override
 	public void setRaycastDetector(RaycastDetector raycastDetector) {
@@ -491,7 +491,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getRaycastDetector()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getRaycastDetector()
 	 */
 	@Override
 	public RaycastDetector getRaycastDetector() {
@@ -499,7 +499,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#setTimeOfImpactDetector(org.dyn4j.collision.continuous.TimeOfImpactDetector)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#setTimeOfImpactDetector(com.codewalker.dyn4j21.collision.continuous.TimeOfImpactDetector)
 	 */
 	@Override
 	public void setTimeOfImpactDetector(TimeOfImpactDetector timeOfImpactDetector) {
@@ -510,7 +510,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getTimeOfImpactDetector()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getTimeOfImpactDetector()
 	 */
 	@Override
 	public TimeOfImpactDetector getTimeOfImpactDetector() {
@@ -518,7 +518,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shiftable#shift(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shiftable#shift(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void shift(Vector2 shift) {
@@ -546,7 +546,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getCollisionDataIterator()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getCollisionDataIterator()
 	 */
 	@Override
 	public Iterator<V> getCollisionDataIterator() {
@@ -554,7 +554,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getCollisionData(org.dyn4j.collision.CollisionBody, org.dyn4j.collision.Fixture, org.dyn4j.collision.CollisionBody, org.dyn4j.collision.Fixture)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getCollisionData(com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.Fixture, com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.Fixture)
 	 */
 	@Override
 	public V getCollisionData(T body1, E fixture1, T body2, E fixture2) {
@@ -582,7 +582,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getBoundsListeners()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getBoundsListeners()
 	 */
 	@Override
 	public List<BoundsListener<T, E>> getBoundsListeners() {
@@ -590,7 +590,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#getCollisionListeners()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#getCollisionListeners()
 	 */
 	@Override
 	public List<CollisionListener<T, E>> getCollisionListeners() {
@@ -598,7 +598,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#removeAllListeners()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#removeAllListeners()
 	 */
 	@Override
 	public void removeAllListeners() {
@@ -607,7 +607,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#removeAllBoundsListeners()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#removeAllBoundsListeners()
 	 */
 	@Override
 	public void removeAllBoundsListeners() {
@@ -615,7 +615,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#removeAllCollisionListeners()
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#removeAllCollisionListeners()
 	 */
 	@Override
 	public void removeAllCollisionListeners() {
@@ -623,7 +623,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#removeBoundsListener(org.dyn4j.world.listener.BoundsListener)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#removeBoundsListener(com.codewalker.dyn4j21.world.listener.BoundsListener)
 	 */
 	@Override
 	public boolean removeBoundsListener(BoundsListener<T, E> listener) {
@@ -631,7 +631,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#removeCollisionListener(org.dyn4j.world.listener.CollisionListener)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#removeCollisionListener(com.codewalker.dyn4j21.world.listener.CollisionListener)
 	 */
 	@Override
 	public boolean removeCollisionListener(CollisionListener<T, E> listener) {
@@ -639,7 +639,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#addListener(org.dyn4j.world.listener.BoundsListener)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#addListener(com.codewalker.dyn4j21.world.listener.BoundsListener)
 	 */
 	@Override
 	public boolean addBoundsListener(BoundsListener<T, E> listener) {
@@ -647,7 +647,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#addListener(org.dyn4j.world.listener.CollisionListener)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#addListener(com.codewalker.dyn4j21.world.listener.CollisionListener)
 	 */
 	@Override
 	public boolean addCollisionListener(CollisionListener<T, E> listener) {
@@ -655,7 +655,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.DataContainer#getUserData()
+	 * @see com.codewalker.dyn4j21.DataContainer#getUserData()
 	 */
 	@Override
 	public Object getUserData() {
@@ -663,7 +663,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.DataContainer#setUserData(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.DataContainer#setUserData(java.lang.Object)
 	 */
 	@Override
 	public void setUserData(Object data) {
@@ -791,7 +791,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	// AABB
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#detect(org.dyn4j.geometry.AABB, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#detect(com.codewalker.dyn4j21.geometry.AABB, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public List<DetectResult<T, E>> detect(AABB aabb, DetectFilter<T, E> filter) {
@@ -806,7 +806,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#detectIterator(org.dyn4j.geometry.AABB, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#detectIterator(com.codewalker.dyn4j21.geometry.AABB, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public Iterator<DetectResult<T, E>> detectIterator(AABB aabb, DetectFilter<T, E> filter) {
@@ -814,7 +814,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#detect(org.dyn4j.geometry.AABB, org.dyn4j.collision.CollisionBody, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#detect(com.codewalker.dyn4j21.geometry.AABB, com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public List<DetectResult<T, E>> detect(AABB aabb, T body, DetectFilter<T, E> filter) {
@@ -829,7 +829,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#detectIterator(org.dyn4j.geometry.AABB, org.dyn4j.collision.CollisionBody, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#detectIterator(com.codewalker.dyn4j21.geometry.AABB, com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public Iterator<DetectResult<T, E>> detectIterator(AABB aabb, T body, DetectFilter<T, E> filter) {
@@ -839,7 +839,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	// convex
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#detect(org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#detect(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public List<ConvexDetectResult<T, E>> detect(Convex convex, Transform transform, DetectFilter<T, E> filter) {
@@ -854,7 +854,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#detectIterator(org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#detectIterator(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public Iterator<ConvexDetectResult<T, E>> detectIterator(Convex convex, Transform transform, DetectFilter<T, E> filter) {
@@ -862,7 +862,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#detect(org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.collision.CollisionBody, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#detect(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public List<ConvexDetectResult<T, E>> detect(Convex convex, Transform transform, T body, DetectFilter<T, E> filter) {
@@ -877,7 +877,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#detectIterator(org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.collision.CollisionBody, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#detectIterator(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public Iterator<ConvexDetectResult<T, E>> detectIterator(Convex convex, Transform transform, T body, DetectFilter<T, E> filter) {
@@ -887,7 +887,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	// raycast
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#raycast(org.dyn4j.geometry.Ray, double, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#raycast(com.codewalker.dyn4j21.geometry.Ray, double, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public List<RaycastResult<T, E>> raycast(Ray ray, double maxLength, DetectFilter<T, E> filter) {
@@ -902,7 +902,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#raycastIterator(org.dyn4j.geometry.Ray, double, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#raycastIterator(com.codewalker.dyn4j21.geometry.Ray, double, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public Iterator<RaycastResult<T, E>> raycastIterator(Ray ray, double maxLength, DetectFilter<T, E> filter) {
@@ -910,7 +910,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#raycast(org.dyn4j.geometry.Ray, double, org.dyn4j.collision.CollisionBody, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#raycast(com.codewalker.dyn4j21.geometry.Ray, double, com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public List<RaycastResult<T, E>> raycast(Ray ray, double maxLength, T body, DetectFilter<T, E> filter) {
@@ -925,7 +925,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#raycastIterator(org.dyn4j.geometry.Ray, double, org.dyn4j.collision.CollisionBody, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#raycastIterator(com.codewalker.dyn4j21.geometry.Ray, double, com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public Iterator<RaycastResult<T, E>> raycastIterator(Ray ray, double maxLength, T body, DetectFilter<T, E> filter) {
@@ -933,7 +933,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#raycastClosest(org.dyn4j.geometry.Ray, double, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#raycastClosest(com.codewalker.dyn4j21.geometry.Ray, double, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public RaycastResult<T, E> raycastClosest(Ray ray, double maxLength, DetectFilter<T, E> filter) {
@@ -983,7 +983,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#raycastClosest(org.dyn4j.geometry.Ray, double, org.dyn4j.collision.CollisionBody, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#raycastClosest(com.codewalker.dyn4j21.geometry.Ray, double, com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public RaycastResult<T, E> raycastClosest(Ray ray, double maxLength, T body, DetectFilter<T, E> filter) {
@@ -1036,7 +1036,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	// convex cast
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#convexCastClosest(org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.geometry.Vector2, double, org.dyn4j.collision.CollisionBody, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#convexCastClosest(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Vector2, double, com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public ConvexCastResult<T, E> convexCastClosest(Convex convex, Transform transform, Vector2 deltaPosition, double deltaAngle, T body, DetectFilter<T, E> filter) {
@@ -1083,7 +1083,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#convexCast(org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.geometry.Vector2, double, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#convexCast(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Vector2, double, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public List<ConvexCastResult<T, E>> convexCast(Convex convex, Transform transform, Vector2 deltaPosition, double deltaAngle, DetectFilter<T, E> filter) {
@@ -1098,7 +1098,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#convexCastClosest(org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.geometry.Vector2, double, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#convexCastClosest(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Vector2, double, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public ConvexCastResult<T, E> convexCastClosest(Convex convex, Transform transform, Vector2 deltaPosition, double deltaAngle, DetectFilter<T, E> filter) {
@@ -1162,7 +1162,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.CollisionWorld#convexCastIterator(org.dyn4j.geometry.Convex, org.dyn4j.geometry.Transform, org.dyn4j.geometry.Vector2, double, org.dyn4j.world.DetectFilter)
+	 * @see com.codewalker.dyn4j21.world.CollisionWorld#convexCastIterator(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Vector2, double, com.codewalker.dyn4j21.world.DetectFilter)
 	 */
 	@Override
 	public Iterator<ConvexCastResult<T, E>> convexCastIterator(Convex convex, Transform transform, Vector2 deltaPosition, double deltaAngle, DetectFilter<T, E> filter) {
@@ -2095,7 +2095,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 		}
 
 		/* (non-Javadoc)
-		 * @see org.dyn4j.collision.FixtureModificationHandler#onFixtureAdded(org.dyn4j.collision.Fixture)
+		 * @see com.codewalker.dyn4j21.collision.FixtureModificationHandler#onFixtureAdded(com.codewalker.dyn4j21.collision.Fixture)
 		 */
 		@Override
 		public void onFixtureAdded(E fixture) {
@@ -2103,7 +2103,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 		}
 		
 		/* (non-Javadoc)
-		 * @see org.dyn4j.collision.FixtureModificationHandler#onFixtureRemoved(org.dyn4j.collision.Fixture)
+		 * @see com.codewalker.dyn4j21.collision.FixtureModificationHandler#onFixtureRemoved(com.codewalker.dyn4j21.collision.Fixture)
 		 */
 		@Override
 		public void onFixtureRemoved(E fixture) {
@@ -2111,7 +2111,7 @@ public abstract class AbstractCollisionWorld<T extends CollisionBody<E>, E exten
 		}
 		
 		/* (non-Javadoc)
-		 * @see org.dyn4j.collision.FixtureModificationHandler#onAllFixturesRemoved()
+		 * @see com.codewalker.dyn4j21.collision.FixtureModificationHandler#onAllFixturesRemoved()
 		 */
 		@Override
 		public void onAllFixturesRemoved() {

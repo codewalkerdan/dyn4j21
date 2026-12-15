@@ -22,14 +22,14 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics;
+package com.codewalker.dyn4j21.dynamics;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.collision.Fixture;
-import org.dyn4j.exception.ValueOutOfRangeException;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Mass;
-import org.dyn4j.geometry.Shape;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.collision.Fixture;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Mass;
+import com.codewalker.dyn4j21.geometry.Shape;
 
 /**
  * Represents a piece of a {@link PhysicsBody}.

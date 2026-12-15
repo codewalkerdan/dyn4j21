@@ -24,9 +24,9 @@
  */
 
 /**
- * Package containing the result classes for static queries against the {@link org.dyn4j.world.CollisionWorld}.
+ * Package containing the result classes for static queries against the {@link com.codewalker.dyn4j21.world.CollisionWorld}.
  * @author William Bittle
  * @version 4.0.0
  * @since 4.0.0
  */
-package org.dyn4j.world.result;
+package com.codewalker.dyn4j21.world.result;

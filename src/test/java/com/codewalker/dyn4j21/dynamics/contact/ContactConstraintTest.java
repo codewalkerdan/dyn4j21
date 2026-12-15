@@ -22,22 +22,22 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics.contact;
+package com.codewalker.dyn4j21.dynamics.contact;
 
-import org.dyn4j.collision.BasicCollisionItem;
-import org.dyn4j.collision.BasicCollisionPair;
-import org.dyn4j.collision.CollisionItem;
-import org.dyn4j.collision.CollisionPair;
-import org.dyn4j.collision.manifold.IndexedManifoldPointId;
-import org.dyn4j.collision.manifold.Manifold;
-import org.dyn4j.collision.manifold.ManifoldPoint;
-import org.dyn4j.collision.manifold.ManifoldPointId;
-import org.dyn4j.dynamics.Body;
-import org.dyn4j.dynamics.BodyFixture;
-import org.dyn4j.dynamics.Settings;
-import org.dyn4j.geometry.Geometry;
-import org.dyn4j.geometry.Vector2;
-import org.dyn4j.world.ValueMixer;
+import com.codewalker.dyn4j21.collision.BasicCollisionItem;
+import com.codewalker.dyn4j21.collision.BasicCollisionPair;
+import com.codewalker.dyn4j21.collision.CollisionItem;
+import com.codewalker.dyn4j21.collision.CollisionPair;
+import com.codewalker.dyn4j21.collision.manifold.IndexedManifoldPointId;
+import com.codewalker.dyn4j21.collision.manifold.Manifold;
+import com.codewalker.dyn4j21.collision.manifold.ManifoldPoint;
+import com.codewalker.dyn4j21.collision.manifold.ManifoldPointId;
+import com.codewalker.dyn4j21.dynamics.Body;
+import com.codewalker.dyn4j21.dynamics.BodyFixture;
+import com.codewalker.dyn4j21.dynamics.Settings;
+import com.codewalker.dyn4j21.geometry.Geometry;
+import com.codewalker.dyn4j21.geometry.Vector2;
+import com.codewalker.dyn4j21.world.ValueMixer;
 import org.junit.Before;
 import org.junit.Test;
 

@@ -22,17 +22,17 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision;
+package com.codewalker.dyn4j21.collision;
 
-import org.dyn4j.geometry.AABB;
-import org.dyn4j.geometry.Circle;
-import org.dyn4j.geometry.Ellipse;
-import org.dyn4j.geometry.Geometry;
-import org.dyn4j.geometry.Polygon;
-import org.dyn4j.geometry.Rectangle;
-import org.dyn4j.geometry.Segment;
-import org.dyn4j.geometry.Triangle;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.geometry.AABB;
+import com.codewalker.dyn4j21.geometry.Circle;
+import com.codewalker.dyn4j21.geometry.Ellipse;
+import com.codewalker.dyn4j21.geometry.Geometry;
+import com.codewalker.dyn4j21.geometry.Polygon;
+import com.codewalker.dyn4j21.geometry.Rectangle;
+import com.codewalker.dyn4j21.geometry.Segment;
+import com.codewalker.dyn4j21.geometry.Triangle;
+import com.codewalker.dyn4j21.geometry.Vector2;
 import org.junit.Test;
 
 import junit.framework.TestCase;

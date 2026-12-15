@@ -22,13 +22,13 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry;
+package com.codewalker.dyn4j21.geometry;
 
 import java.util.Arrays;
 
-import org.dyn4j.Copyable;
-import org.dyn4j.exception.InvalidIndexException;
-import org.dyn4j.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.Copyable;
+import com.codewalker.dyn4j21.exception.InvalidIndexException;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
 
 /**
  * This is an implementation of multi-precision decimals based on the original work by Jonathan Richard Shewchuk,
@@ -110,7 +110,7 @@ class AdaptiveDecimal implements Copyable<AdaptiveDecimal> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.Copyable#copy()
+	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
 	public AdaptiveDecimal copy() {
 		return new AdaptiveDecimal(this);

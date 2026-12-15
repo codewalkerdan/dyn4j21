@@ -22,12 +22,12 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry.decompose;
+package com.codewalker.dyn4j21.geometry.decompose;
 
 import java.util.List;
 
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Abstract implementation of the {@link Decomposer} interface.
@@ -37,7 +37,7 @@ import org.dyn4j.geometry.Vector2;
  */
 public abstract class AbstractDecomposer implements Decomposer {
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.decompose.Decomposer#decompose(java.util.List)
+	 * @see com.codewalker.dyn4j21.geometry.decompose.Decomposer#decompose(java.util.List)
 	 */
 	@Override
 	public List<Convex> decompose(List<Vector2> points) {

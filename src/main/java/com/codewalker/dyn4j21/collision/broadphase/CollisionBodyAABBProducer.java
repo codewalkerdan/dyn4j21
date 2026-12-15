@@ -22,10 +22,10 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.broadphase;
+package com.codewalker.dyn4j21.collision.broadphase;
 
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.geometry.AABB;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.geometry.AABB;
 
 /**
  * An {@link AABBProducer} for {@link CollisionBody}'s which produces a tight fitting AABB based of the
@@ -37,7 +37,7 @@ import org.dyn4j.geometry.AABB;
  */
 public final class CollisionBodyAABBProducer<T extends CollisionBody<?>> implements AABBProducer<T> {
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.AABBProducer#compute(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.AABBProducer#compute(java.lang.Object)
 	 */
 	@Override
 	public AABB compute(T object) {
@@ -45,7 +45,7 @@ public final class CollisionBodyAABBProducer<T extends CollisionBody<?>> impleme
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.broadphase.AABBProducer#compute(java.lang.Object, org.dyn4j.geometry.AABB)
+	 * @see com.codewalker.dyn4j21.collision.broadphase.AABBProducer#compute(java.lang.Object, com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	@Override
 	public void compute(T object, AABB result) {

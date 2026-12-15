@@ -22,13 +22,13 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.world.listener;
+package com.codewalker.dyn4j21.world.listener;
 
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.collision.Fixture;
-import org.dyn4j.world.BroadphaseCollisionData;
-import org.dyn4j.world.ManifoldCollisionData;
-import org.dyn4j.world.NarrowphaseCollisionData;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.collision.Fixture;
+import com.codewalker.dyn4j21.world.BroadphaseCollisionData;
+import com.codewalker.dyn4j21.world.ManifoldCollisionData;
+import com.codewalker.dyn4j21.world.NarrowphaseCollisionData;
 
 /**
  * Convenience class for implementing the {@link CollisionListener} interface.
@@ -45,19 +45,19 @@ import org.dyn4j.world.NarrowphaseCollisionData;
  */
 public class CollisionListenerAdapter<T extends CollisionBody<E>, E extends Fixture> implements CollisionListener<T, E> {
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.listener.CollisionListener#collision(org.dyn4j.world.BroadphaseCollisionData)
+	 * @see com.codewalker.dyn4j21.world.listener.CollisionListener#collision(com.codewalker.dyn4j21.world.BroadphaseCollisionData)
 	 */
 	@Override
 	public boolean collision(BroadphaseCollisionData<T, E> collision) { return true; }
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.listener.CollisionListener#collision(org.dyn4j.world.NarrowphaseCollisionData)
+	 * @see com.codewalker.dyn4j21.world.listener.CollisionListener#collision(com.codewalker.dyn4j21.world.NarrowphaseCollisionData)
 	 */
 	@Override
 	public boolean collision(NarrowphaseCollisionData<T, E> collision) { return true; }
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.world.listener.CollisionListener#collision(org.dyn4j.world.ManifoldCollisionData)
+	 * @see com.codewalker.dyn4j21.world.listener.CollisionListener#collision(com.codewalker.dyn4j21.world.ManifoldCollisionData)
 	 */
 	@Override
 	public boolean collision(ManifoldCollisionData<T, E> collision) { return true; }

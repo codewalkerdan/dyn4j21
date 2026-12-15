@@ -22,10 +22,10 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics;
+package com.codewalker.dyn4j21.dynamics;
 
-import org.dyn4j.Copyable;
-import org.dyn4j.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.Copyable;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
 
 /**
  * Represents a torque about the z-axis.
@@ -111,7 +111,7 @@ public class Torque implements Copyable<Torque> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.Force#toString()
+	 * @see com.codewalker.dyn4j21.dynamics.Force#toString()
 	 */
 	@Override
 	public String toString() {

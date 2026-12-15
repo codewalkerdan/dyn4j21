@@ -22,11 +22,11 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.shapes;
+package com.codewalker.dyn4j21.collision.shapes;
 
-import org.dyn4j.collision.manifold.ClippingManifoldSolver;
-import org.dyn4j.collision.narrowphase.Gjk;
-import org.dyn4j.collision.narrowphase.Sat;
+import com.codewalker.dyn4j21.collision.manifold.ClippingManifoldSolver;
+import com.codewalker.dyn4j21.collision.narrowphase.Gjk;
+import com.codewalker.dyn4j21.collision.narrowphase.Sat;
 
 /**
  * Abstract test for all shape - shape test classes.

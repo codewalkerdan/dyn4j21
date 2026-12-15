@@ -22,13 +22,13 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry;
+package com.codewalker.dyn4j21.geometry;
 
 import java.util.Iterator;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.Epsilon;
-import org.dyn4j.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
 
 /**
  * Implementation of a Line Segment {@link Convex} {@link Shape}.
@@ -150,7 +150,7 @@ public class Segment extends AbstractShape implements Convex, Wound, Shape, Tran
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Wound#toString()
+	 * @see com.codewalker.dyn4j21.geometry.Wound#toString()
 	 */
 	@Override
 	public String toString() {
@@ -162,7 +162,7 @@ public class Segment extends AbstractShape implements Convex, Wound, Shape, Tran
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Wound#getVertices()
+	 * @see com.codewalker.dyn4j21.geometry.Wound#getVertices()
 	 */
 	@Override
 	public Vector2[] getVertices() {
@@ -170,7 +170,7 @@ public class Segment extends AbstractShape implements Convex, Wound, Shape, Tran
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Wound#getNormals()
+	 * @see com.codewalker.dyn4j21.geometry.Wound#getNormals()
 	 */
 	@Override
 	public Vector2[] getNormals() {
@@ -178,7 +178,7 @@ public class Segment extends AbstractShape implements Convex, Wound, Shape, Tran
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Wound#getVertexIterator()
+	 * @see com.codewalker.dyn4j21.geometry.Wound#getVertexIterator()
 	 */
 	@Override
 	public Iterator<Vector2> getVertexIterator() {
@@ -186,7 +186,7 @@ public class Segment extends AbstractShape implements Convex, Wound, Shape, Tran
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Wound#getNormalIterator()
+	 * @see com.codewalker.dyn4j21.geometry.Wound#getNormalIterator()
 	 */
 	@Override
 	public Iterator<Vector2> getNormalIterator() {
@@ -194,7 +194,7 @@ public class Segment extends AbstractShape implements Convex, Wound, Shape, Tran
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#getRadius(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#getRadius(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public double getRadius(Vector2 center) {
@@ -596,7 +596,7 @@ public class Segment extends AbstractShape implements Convex, Wound, Shape, Tran
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Convex#getAxes(java.util.List, org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.geometry.Convex#getAxes(java.util.List, com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public Vector2[] getAxes(Vector2[] foci, Transform transform) {
@@ -725,7 +725,7 @@ public class Segment extends AbstractShape implements Convex, Wound, Shape, Tran
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#project(org.dyn4j.geometry.Vector2, org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#project(com.codewalker.dyn4j21.geometry.Vector2, com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public Interval project(Vector2 vector, Transform transform) {
@@ -748,7 +748,7 @@ public class Segment extends AbstractShape implements Convex, Wound, Shape, Tran
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Convex#getFurthestPoint(org.dyn4j.geometry.Vector, org.dyn4j.geometry.Transform)
+	 * @see com.codewalker.dyn4j21.geometry.Convex#getFurthestPoint(com.codewalker.dyn4j21.geometry.Vector, com.codewalker.dyn4j21.geometry.Transform)
 	 */
 	@Override
 	public Vector2 getFarthestPoint(Vector2 vector, Transform transform) {
@@ -770,7 +770,7 @@ public class Segment extends AbstractShape implements Convex, Wound, Shape, Tran
 	
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.AbstractShape#rotate(org.dyn4j.geometry.Rotation, double, double)
+	 * @see com.codewalker.dyn4j21.geometry.AbstractShape#rotate(com.codewalker.dyn4j21.geometry.Rotation, double, double)
 	 */
 	@Override
 	public void rotate(Rotation rotation, double x, double y) {
@@ -783,7 +783,7 @@ public class Segment extends AbstractShape implements Convex, Wound, Shape, Tran
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.AbstractShape#translate(double, double)
+	 * @see com.codewalker.dyn4j21.geometry.AbstractShape#translate(double, double)
 	 */
 	@Override
 	public void translate(double x, double y) {
@@ -847,7 +847,7 @@ public class Segment extends AbstractShape implements Convex, Wound, Shape, Tran
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shape#computeAABB(org.dyn4j.geometry.Transform, org.dyn4j.geometry.AABB)
+	 * @see com.codewalker.dyn4j21.geometry.Shape#computeAABB(com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.AABB)
 	 */
 	@Override
 	public void computeAABB(Transform transform, AABB aabb) {

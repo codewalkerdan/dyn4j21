@@ -22,16 +22,16 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry;
+package com.codewalker.dyn4j21.geometry;
 
 import java.util.List;
 
-import org.dyn4j.Copyable;
-import org.dyn4j.Epsilon;
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.exception.EmptyCollectionException;
-import org.dyn4j.exception.NullElementException;
-import org.dyn4j.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.Copyable;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.exception.EmptyCollectionException;
+import com.codewalker.dyn4j21.exception.NullElementException;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
 
 /**
  * Represents {@link Mass} data for an object about a given point.
@@ -152,7 +152,7 @@ public class Mass implements Copyable<Mass> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.Copyable#copy()
+	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
 	public Mass copy() {
 		return new Mass(this);

@@ -22,35 +22,35 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.world;
+package com.codewalker.dyn4j21.world;
 
 import java.util.Arrays;
 import java.util.List;
 
-import org.dyn4j.collision.BasicCollisionItem;
-import org.dyn4j.collision.BasicCollisionPair;
-import org.dyn4j.collision.CollisionItem;
-import org.dyn4j.collision.manifold.Manifold;
-import org.dyn4j.dynamics.Body;
-import org.dyn4j.dynamics.BodyFixture;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.dynamics.Settings;
-import org.dyn4j.dynamics.TimeStep;
-import org.dyn4j.dynamics.contact.Contact;
-import org.dyn4j.dynamics.contact.ContactConstraint;
-import org.dyn4j.dynamics.contact.ContactConstraintSolver;
-import org.dyn4j.dynamics.contact.ContactUpdateHandler;
-import org.dyn4j.dynamics.contact.SequentialImpulses;
-import org.dyn4j.dynamics.joint.AbstractJoint;
-import org.dyn4j.dynamics.joint.AngleJoint;
-import org.dyn4j.dynamics.joint.DistanceJoint;
-import org.dyn4j.dynamics.joint.Joint;
-import org.dyn4j.dynamics.joint.PinJoint;
-import org.dyn4j.dynamics.joint.RevoluteJoint;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Geometry;
-import org.dyn4j.geometry.MassType;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.collision.BasicCollisionItem;
+import com.codewalker.dyn4j21.collision.BasicCollisionPair;
+import com.codewalker.dyn4j21.collision.CollisionItem;
+import com.codewalker.dyn4j21.collision.manifold.Manifold;
+import com.codewalker.dyn4j21.dynamics.Body;
+import com.codewalker.dyn4j21.dynamics.BodyFixture;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.dynamics.Settings;
+import com.codewalker.dyn4j21.dynamics.TimeStep;
+import com.codewalker.dyn4j21.dynamics.contact.Contact;
+import com.codewalker.dyn4j21.dynamics.contact.ContactConstraint;
+import com.codewalker.dyn4j21.dynamics.contact.ContactConstraintSolver;
+import com.codewalker.dyn4j21.dynamics.contact.ContactUpdateHandler;
+import com.codewalker.dyn4j21.dynamics.contact.SequentialImpulses;
+import com.codewalker.dyn4j21.dynamics.joint.AbstractJoint;
+import com.codewalker.dyn4j21.dynamics.joint.AngleJoint;
+import com.codewalker.dyn4j21.dynamics.joint.DistanceJoint;
+import com.codewalker.dyn4j21.dynamics.joint.Joint;
+import com.codewalker.dyn4j21.dynamics.joint.PinJoint;
+import com.codewalker.dyn4j21.dynamics.joint.RevoluteJoint;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Geometry;
+import com.codewalker.dyn4j21.geometry.MassType;
+import com.codewalker.dyn4j21.geometry.Vector2;
 import org.junit.Test;
 
 import junit.framework.TestCase;

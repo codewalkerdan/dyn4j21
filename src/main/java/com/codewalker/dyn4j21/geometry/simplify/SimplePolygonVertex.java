@@ -1,6 +1,6 @@
-package org.dyn4j.geometry.simplify;
+package com.codewalker.dyn4j21.geometry.simplify;
 
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Represents a vertex of a simple polygon with a linked list

@@ -22,10 +22,10 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry;
+package com.codewalker.dyn4j21.geometry;
 
-import org.dyn4j.Copyable;
-import org.dyn4j.Epsilon;
+import com.codewalker.dyn4j21.Copyable;
+import com.codewalker.dyn4j21.Epsilon;
 
 /**
  * This class represents a vector or point in 2D space.
@@ -129,7 +129,7 @@ public class Vector2 implements Copyable<Vector2> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.Copyable#copy()
+	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
 	@Override
 	public Vector2 copy() {

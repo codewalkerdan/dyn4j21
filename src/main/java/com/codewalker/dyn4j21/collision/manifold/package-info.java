@@ -26,31 +26,31 @@
 /**
  * Sub package of the Collision package handling contact manifold generation.
  * <p>
- * Once a {@link org.dyn4j.collision.narrowphase.Penetration} object has been found between two 
- * {@link org.dyn4j.geometry.Convex} {@link org.dyn4j.geometry.Shape}s using a 
- * {@link org.dyn4j.collision.narrowphase.NarrowphaseDetector}, the next step is to find where the 
- * collision occurred by using a {@link org.dyn4j.collision.manifold.ManifoldSolver}.
+ * Once a {@link com.codewalker.dyn4j21.collision.narrowphase.Penetration} object has been found between two 
+ * {@link com.codewalker.dyn4j21.geometry.Convex} {@link com.codewalker.dyn4j21.geometry.Shape}s using a 
+ * {@link com.codewalker.dyn4j21.collision.narrowphase.NarrowphaseDetector}, the next step is to find where the 
+ * collision occurred by using a {@link com.codewalker.dyn4j21.collision.manifold.ManifoldSolver}.
  * <p>
- * A {@link org.dyn4j.collision.manifold.ManifoldSolver} is an algorithm that generates a contact
- * {@link org.dyn4j.collision.manifold.Manifold} for a collision.
+ * A {@link com.codewalker.dyn4j21.collision.manifold.ManifoldSolver} is an algorithm that generates a contact
+ * {@link com.codewalker.dyn4j21.collision.manifold.Manifold} for a collision.
  * <p>
- * A contact {@link org.dyn4j.collision.manifold.Manifold} is an object representing the surface 
- * or point where the two {@link org.dyn4j.geometry.Convex} {@link org.dyn4j.geometry.Shape}s are 
+ * A contact {@link com.codewalker.dyn4j21.collision.manifold.Manifold} is an object representing the surface 
+ * or point where the two {@link com.codewalker.dyn4j21.geometry.Convex} {@link com.codewalker.dyn4j21.geometry.Shape}s are 
  * in contact in a collision.
  * <p>
- * {@link org.dyn4j.collision.manifold.Manifold}s are currently one or two points and represent either
+ * {@link com.codewalker.dyn4j21.collision.manifold.Manifold}s are currently one or two points and represent either
  * a single point or a straight edge respectively. Curved edges are not represented and instead use the single
- * point representation. In two dimensions the {@link org.dyn4j.collision.manifold.Manifold} will always
+ * point representation. In two dimensions the {@link com.codewalker.dyn4j21.collision.manifold.Manifold} will always
  * have two or less contact points.
  * <p>
- * A {@link org.dyn4j.collision.manifold.Manifold} is made up of one or more {@link org.dyn4j.collision.manifold.ManifoldPoint}s
- * which describe the information for each contact point in the collision. The {@link org.dyn4j.collision.manifold.ManifoldPoint}s
- * have a {@link org.dyn4j.collision.manifold.ManifoldPointId} associated with them to facilitate caching.
+ * A {@link com.codewalker.dyn4j21.collision.manifold.Manifold} is made up of one or more {@link com.codewalker.dyn4j21.collision.manifold.ManifoldPoint}s
+ * which describe the information for each contact point in the collision. The {@link com.codewalker.dyn4j21.collision.manifold.ManifoldPoint}s
+ * have a {@link com.codewalker.dyn4j21.collision.manifold.ManifoldPointId} associated with them to facilitate caching.
  * <p>
- * Only one implementation of the {@link org.dyn4j.collision.manifold.ManifoldSolver} is provided: 
- * {@link org.dyn4j.collision.manifold.ClippingManifoldSolver}.
+ * Only one implementation of the {@link com.codewalker.dyn4j21.collision.manifold.ManifoldSolver} is provided: 
+ * {@link com.codewalker.dyn4j21.collision.manifold.ClippingManifoldSolver}.
  * @author William Bittle
  * @version 2.2.2
  * @since 1.0.0
  */
-package org.dyn4j.collision.manifold;
+package com.codewalker.dyn4j21.collision.manifold;

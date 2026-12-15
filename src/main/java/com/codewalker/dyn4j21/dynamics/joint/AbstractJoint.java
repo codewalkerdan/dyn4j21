@@ -22,22 +22,22 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.dynamics.joint;
+package com.codewalker.dyn4j21.dynamics.joint;
 
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-import org.dyn4j.DataContainer;
-import org.dyn4j.Epsilon;
-import org.dyn4j.Ownable;
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.dynamics.PhysicsBody;
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.exception.EmptyCollectionException;
-import org.dyn4j.exception.NullElementException;
-import org.dyn4j.geometry.Geometry;
-import org.dyn4j.geometry.Shiftable;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.Ownable;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.dynamics.PhysicsBody;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.exception.EmptyCollectionException;
+import com.codewalker.dyn4j21.exception.NullElementException;
+import com.codewalker.dyn4j21.geometry.Geometry;
+import com.codewalker.dyn4j21.geometry.Shiftable;
 
 /**
  * Represents an abstract implementation of constrained motion between 
@@ -267,7 +267,7 @@ public abstract class AbstractJoint<T extends PhysicsBody> implements Joint<T>, 
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#getBodies()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#getBodies()
 	 */
 	@Override
 	public final List<T> getBodies() {
@@ -275,7 +275,7 @@ public abstract class AbstractJoint<T extends PhysicsBody> implements Joint<T>, 
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#getBodyCount()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#getBodyCount()
 	 */
 	@Override
 	public int getBodyCount() {
@@ -283,7 +283,7 @@ public abstract class AbstractJoint<T extends PhysicsBody> implements Joint<T>, 
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#getBody(int)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#getBody(int)
 	 */
 	@Override
 	public T getBody(int index) {
@@ -291,7 +291,7 @@ public abstract class AbstractJoint<T extends PhysicsBody> implements Joint<T>, 
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#getBodyIterator()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#getBodyIterator()
 	 */
 	@Override
 	public final Iterator<T> getBodyIterator() {
@@ -299,7 +299,7 @@ public abstract class AbstractJoint<T extends PhysicsBody> implements Joint<T>, 
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#isEnabled()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#isEnabled()
 	 */
 	@Override
 	public boolean isEnabled() {
@@ -314,7 +314,7 @@ public abstract class AbstractJoint<T extends PhysicsBody> implements Joint<T>, 
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#isMember(org.dyn4j.collision.CollisionBody)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#isMember(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */
 	@Override
 	public boolean isMember(CollisionBody<?> body) {
@@ -329,42 +329,42 @@ public abstract class AbstractJoint<T extends PhysicsBody> implements Joint<T>, 
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#isCollisionAllowed()
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#isCollisionAllowed()
 	 */
 	public boolean isCollisionAllowed() {
 		return this.collisionAllowed;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.dynamics.joint.Joint#setCollisionAllowed(boolean)
+	 * @see com.codewalker.dyn4j21.dynamics.joint.Joint#setCollisionAllowed(boolean)
 	 */
 	public void setCollisionAllowed(boolean flag) {
 		this.collisionAllowed = flag;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.DataContainer#getUserData()
+	 * @see com.codewalker.dyn4j21.DataContainer#getUserData()
 	 */
 	public Object getUserData() {
 		return this.userData;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.DataContainer#setUserData(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.DataContainer#setUserData(java.lang.Object)
 	 */
 	public void setUserData(Object userData) {
 		this.userData = userData;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.Ownable#getOwner()
+	 * @see com.codewalker.dyn4j21.Ownable#getOwner()
 	 */
 	public Object getOwner() {
 		return this.owner;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.Ownable#setOwner(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.Ownable#setOwner(java.lang.Object)
 	 */
 	public void setOwner(Object owner) {
 		this.owner = owner;

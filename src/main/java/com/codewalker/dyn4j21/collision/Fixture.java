@@ -22,13 +22,13 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision;
+package com.codewalker.dyn4j21.collision;
 
-import org.dyn4j.Copyable;
-import org.dyn4j.DataContainer;
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Shape;
+import com.codewalker.dyn4j21.Copyable;
+import com.codewalker.dyn4j21.DataContainer;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Shape;
 
 /**
  * Represents a geometric piece of a {@link CollisionBody}.
@@ -176,14 +176,14 @@ public class Fixture implements DataContainer, Copyable<Fixture> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.DataContainer#getUserData()
+	 * @see com.codewalker.dyn4j21.DataContainer#getUserData()
 	 */
 	public Object getUserData() {
 		return this.userData;
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.DataContainer#setUserData(java.lang.Object)
+	 * @see com.codewalker.dyn4j21.DataContainer#setUserData(java.lang.Object)
 	 */
 	public void setUserData(Object userData) {
 		this.userData = userData;

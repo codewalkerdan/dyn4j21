@@ -26,15 +26,15 @@
 /**
  * This package contains algorithms used to create convex hulls of point clouds.
  * <p>
- * {@link org.dyn4j.geometry.hull.HullGenerator} four different implementations:
+ * {@link com.codewalker.dyn4j21.geometry.hull.HullGenerator} four different implementations:
  * <ul>
- * <li>{@link org.dyn4j.geometry.hull.GiftWrap}</li>
- * <li>{@link org.dyn4j.geometry.hull.GrahamScan}</li>
- * <li>{@link org.dyn4j.geometry.hull.MonotoneChain}</li>
- * <li>{@link org.dyn4j.geometry.hull.DivideAndConquer}</li>
+ * <li>{@link com.codewalker.dyn4j21.geometry.hull.GiftWrap}</li>
+ * <li>{@link com.codewalker.dyn4j21.geometry.hull.GrahamScan}</li>
+ * <li>{@link com.codewalker.dyn4j21.geometry.hull.MonotoneChain}</li>
+ * <li>{@link com.codewalker.dyn4j21.geometry.hull.DivideAndConquer}</li>
  * </ul>
- * The hulls are returned as {@link org.dyn4j.geometry.Vector2}[]s that can then be used to create a 
- * {@link org.dyn4j.geometry.Convex} {@link org.dyn4j.geometry.Shape}.
+ * The hulls are returned as {@link com.codewalker.dyn4j21.geometry.Vector2}[]s that can then be used to create a 
+ * {@link com.codewalker.dyn4j21.geometry.Convex} {@link com.codewalker.dyn4j21.geometry.Shape}.
  * <p>
  * Algorithms implementing this interface are intended for general use but does not imply that
  * the results produced would be appropriate for the core dyn4j engine.
@@ -45,4 +45,4 @@
  * @version 3.4.0
  * @since 2.2.0
  */
-package org.dyn4j.geometry.hull;
+package com.codewalker.dyn4j21.geometry.hull;

@@ -22,13 +22,13 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision;
+package com.codewalker.dyn4j21.collision;
 
 import java.util.List;
 
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Transformable;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Transformable;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Test {@link CollisionBody} class for junit test cases.
@@ -70,7 +70,7 @@ public class TestCollisionBody extends AbstractCollisionBody<Fixture> implements
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#addFixture(org.dyn4j.geometry.Convex)
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#addFixture(com.codewalker.dyn4j21.geometry.Convex)
 	 */
 	@Override
 	public Fixture addFixture(Convex convex) {
@@ -80,7 +80,7 @@ public class TestCollisionBody extends AbstractCollisionBody<Fixture> implements
 	}
 
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#getLocalCenter()
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#getLocalCenter()
 	 */
 	@Override
 	public Vector2 getLocalCenter() {
@@ -88,7 +88,7 @@ public class TestCollisionBody extends AbstractCollisionBody<Fixture> implements
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.collision.CollisionBody#copy()
+	 * @see com.codewalker.dyn4j21.collision.CollisionBody#copy()
 	 */
 	@Override
 	public TestCollisionBody copy() {

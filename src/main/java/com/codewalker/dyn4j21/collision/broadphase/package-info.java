@@ -26,17 +26,17 @@
 /**
  * Sub package of the Collision package handling broad-phase collision detection.
  * <p>
- * Broad-phase collision detection is the process of detecting collision between all the {@link org.dyn4j.collision.CollisionBody}
- * {@link org.dyn4j.collision.Fixture}s. The broad-phase attempts to reduce the O(n<sup>2</sup>) complexity of
+ * Broad-phase collision detection is the process of detecting collision between all the {@link com.codewalker.dyn4j21.collision.CollisionBody}
+ * {@link com.codewalker.dyn4j21.collision.Fixture}s. The broad-phase attempts to reduce the O(n<sup>2</sup>) complexity of
  * this process by using specialized data structures.  The broad-phase is not exact, but instead finds pairs of
- * {@link org.dyn4j.collision.Fixture}s that could be colliding.  While not exact, the broad-phase is conservative.
+ * {@link com.codewalker.dyn4j21.collision.Fixture}s that could be colliding.  While not exact, the broad-phase is conservative.
  * In other words, the broad-phase will never miss collisions, but will detect false positives.
  * <p>
- * There are two broad-phase implementations at this time: {@link org.dyn4j.collision.broadphase.Sap} and 
- * {@link org.dyn4j.collision.broadphase.DynamicAABBTree}, each with their 
- * own merits and drawbacks. The {@link org.dyn4j.collision.broadphase.DynamicAABBTree} is the default.
+ * There are two broad-phase implementations at this time: {@link com.codewalker.dyn4j21.collision.broadphase.Sap} and 
+ * {@link com.codewalker.dyn4j21.collision.broadphase.DynamicAABBTree}, each with their 
+ * own merits and drawbacks. The {@link com.codewalker.dyn4j21.collision.broadphase.DynamicAABBTree} is the default.
  * @author William Bittle
  * @version 4.0.0
  * @since 1.0.0
  */
-package org.dyn4j.collision.broadphase;
+package com.codewalker.dyn4j21.collision.broadphase;

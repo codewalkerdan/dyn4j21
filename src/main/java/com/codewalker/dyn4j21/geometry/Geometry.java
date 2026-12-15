@@ -22,18 +22,18 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.geometry;
+package com.codewalker.dyn4j21.geometry;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-import org.dyn4j.Epsilon;
-import org.dyn4j.exception.ArgumentNullException;
-import org.dyn4j.exception.EmptyCollectionException;
-import org.dyn4j.exception.NullElementException;
-import org.dyn4j.exception.ValueOutOfRangeException;
+import com.codewalker.dyn4j21.Epsilon;
+import com.codewalker.dyn4j21.exception.ArgumentNullException;
+import com.codewalker.dyn4j21.exception.EmptyCollectionException;
+import com.codewalker.dyn4j21.exception.NullElementException;
+import com.codewalker.dyn4j21.exception.ValueOutOfRangeException;
 
 /**
  * Contains static methods to perform standard geometric operations.

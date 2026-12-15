@@ -22,9 +22,9 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.world;
+package com.codewalker.dyn4j21.world;
 
-import org.dyn4j.dynamics.BodyFixture;
+import com.codewalker.dyn4j21.dynamics.BodyFixture;
 
 /**
  * Interface used to customize the way friction and restitution coefficients are mixed.
@@ -43,7 +43,7 @@ public interface ValueMixer {
 	/** The default dynamics mixer */
 	public static final ValueMixer DEFAULT_MIXER = new ValueMixer() {
 		/* (non-Javadoc)
-		 * @see org.dyn4j.dynamics.DynamicsMixer#mixFriction(double, double)
+		 * @see com.codewalker.dyn4j21.dynamics.DynamicsMixer#mixFriction(double, double)
 		 */
 		@Override
 		public double mixFriction(double friction1, double friction2) {
@@ -51,7 +51,7 @@ public interface ValueMixer {
 		}
 		
 		/* (non-Javadoc)
-		 * @see org.dyn4j.dynamics.DynamicsMixer#mixRestitution(double, double)
+		 * @see com.codewalker.dyn4j21.dynamics.DynamicsMixer#mixRestitution(double, double)
 		 */
 		@Override
 		public double mixRestitution(double restitution1, double restitution2) {
@@ -59,7 +59,7 @@ public interface ValueMixer {
 		}
 		
 		/* (non-Javadoc)
-		 * @see org.dyn4j.world.ValueMixer#mixRestitutionVelocity(double, double)
+		 * @see com.codewalker.dyn4j21.world.ValueMixer#mixRestitutionVelocity(double, double)
 		 */
 		@Override
 		public double mixRestitutionVelocity(double restitutionVelocity1, double restitutionVelocity2) {

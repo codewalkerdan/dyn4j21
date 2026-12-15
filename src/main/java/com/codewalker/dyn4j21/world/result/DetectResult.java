@@ -22,11 +22,11 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.world.result;
+package com.codewalker.dyn4j21.world.result;
 
-import org.dyn4j.Copyable;
-import org.dyn4j.collision.CollisionBody;
-import org.dyn4j.collision.Fixture;
+import com.codewalker.dyn4j21.Copyable;
+import com.codewalker.dyn4j21.collision.CollisionBody;
+import com.codewalker.dyn4j21.collision.Fixture;
 
 /**
  * Represents a reusable result for query-based collision detection.

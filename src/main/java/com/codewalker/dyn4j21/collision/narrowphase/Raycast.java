@@ -22,14 +22,14 @@
  * IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.dyn4j.collision.narrowphase;
+package com.codewalker.dyn4j21.collision.narrowphase;
 
-import org.dyn4j.Copyable;
-import org.dyn4j.geometry.Convex;
-import org.dyn4j.geometry.Ray;
-import org.dyn4j.geometry.Shape;
-import org.dyn4j.geometry.Shiftable;
-import org.dyn4j.geometry.Vector2;
+import com.codewalker.dyn4j21.Copyable;
+import com.codewalker.dyn4j21.geometry.Convex;
+import com.codewalker.dyn4j21.geometry.Ray;
+import com.codewalker.dyn4j21.geometry.Shape;
+import com.codewalker.dyn4j21.geometry.Shiftable;
+import com.codewalker.dyn4j21.geometry.Vector2;
 
 /**
  * Represents the result of a {@link Ray} cast against (intersecting with) a 
@@ -182,7 +182,7 @@ public class Raycast implements Shiftable, Copyable<Raycast> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.geometry.Shiftable#shift(org.dyn4j.geometry.Vector2)
+	 * @see com.codewalker.dyn4j21.geometry.Shiftable#shift(com.codewalker.dyn4j21.geometry.Vector2)
 	 */
 	@Override
 	public void shift(Vector2 shift) {
@@ -191,7 +191,7 @@ public class Raycast implements Shiftable, Copyable<Raycast> {
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.dyn4j.Copyable#copy()
+	 * @see com.codewalker.dyn4j21.Copyable#copy()
 	 */
 	@Override
 	public Raycast copy() {

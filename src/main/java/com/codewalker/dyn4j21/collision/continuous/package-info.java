@@ -26,12 +26,12 @@
 /**
  * Sub package of the Collision package handling continuous collision detection.
  * <p>
- * {@link org.dyn4j.collision.continuous.ConservativeAdvancement} is currently the only 
+ * {@link com.codewalker.dyn4j21.collision.continuous.ConservativeAdvancement} is currently the only 
  * implementation of CCD.
  * <p>
- * A {@link org.dyn4j.collision.continuous.TimeOfImpactDetector} should accept a pair of 
- * {@link org.dyn4j.geometry.Convex} {@link org.dyn4j.geometry.Shape}s 
- * and return a {@link org.dyn4j.collision.continuous.TimeOfImpact} between them if a collision 
+ * A {@link com.codewalker.dyn4j21.collision.continuous.TimeOfImpactDetector} should accept a pair of 
+ * {@link com.codewalker.dyn4j21.geometry.Convex} {@link com.codewalker.dyn4j21.geometry.Shape}s 
+ * and return a {@link com.codewalker.dyn4j21.collision.continuous.TimeOfImpact} between them if a collision 
  * was detected within the time step.
  * <p>
  * CCD is a very computationally intensive process and should be used with caution.
@@ -39,4 +39,4 @@
  * @version 3.1.5
  * @since 2.0.0
  */
-package org.dyn4j.collision.continuous;
+package com.codewalker.dyn4j21.collision.continuous;
