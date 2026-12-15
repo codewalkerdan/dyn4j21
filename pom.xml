@@ -182,12 +182,9 @@
             <id>default-compile</id>
             <configuration>
               <compilerArgs>
-                <!--
-                  TODO(dyn4j21): re-enable once addressed in later phases:
-                    doclint -missing       : ~180 members without javadoc (newer JDKs check more than JDK 11 did)
-                -->
+                <!-- all lint and doclint checks are errors; doclint covers the published (public/protected) API -->
                 <arg>-Xlint:all</arg>
-                <arg>-Xdoclint:all,-missing</arg>
+                <arg>-Xdoclint:all/protected</arg>
                 <arg>-Werror</arg>
                 <arg>-Xmaxwarns</arg>
                 <arg>10000</arg>
@@ -244,7 +241,7 @@
           <overview>${project.basedir}/overview.html</overview>
           <doctitle>dyn4j21 v${project.version}</doctitle>
           <show>protected</show>
-          <doclint>all,-missing</doclint>
+          <doclint>all</doclint>
           <noqualifier>all</noqualifier>
         </configuration>
       </plugin>

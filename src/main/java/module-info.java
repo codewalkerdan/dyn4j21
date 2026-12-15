@@ -23,6 +23,15 @@
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+/**
+ * dyn4j21: a 2D collision detection and physics engine for Java 21, forked from dyn4j.
+ * <p>
+ * Start with {@link com.codewalker.dyn4j21.world.World}, add
+ * {@link com.codewalker.dyn4j21.dynamics.Body bodies} built from the shapes in
+ * {@link com.codewalker.dyn4j21.geometry.Geometry}, and call
+ * {@link com.codewalker.dyn4j21.world.World#step(int)} or
+ * {@link com.codewalker.dyn4j21.world.World#update(double)}.
+ */
 // the "dyn4j21" component ends in digits, which javac's module lint discourages; the name is intentional
 @SuppressWarnings("module")
 module com.codewalker.dyn4j21

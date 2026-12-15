@@ -440,6 +440,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	}
 	
 	/**
+	 * Returns the local rotation of this shape as a {@link Rotation}.
 	 * @return the {@link Rotation} object that represents the local rotation
 	 */
 	public Rotation getRotation() {

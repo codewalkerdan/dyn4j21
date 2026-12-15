@@ -539,6 +539,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	}
 	
 	/**
+	 * Returns the rotation of this {@link Transform} as a {@link Rotation}.
 	 * @return the {@link Rotation} object representing the rotation of this {@link Transform}
 	 * @since 3.4.0
 	 */
