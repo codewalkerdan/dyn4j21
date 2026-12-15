@@ -59,6 +59,9 @@ public class GrahamScan extends AbstractHullGenerator implements HullGenerator {
 		if (points == null) 
 			throw new ArgumentNullException("points");
 		
+		// work on a copy so the caller's array is not reordered
+		points = points.clone();
+		
 		// get the size
 		int size = points.length;
 		// check the size

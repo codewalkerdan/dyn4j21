@@ -90,12 +90,12 @@ public class GeometryBenchmark {
 	/**
 	 * Convex hull of 1000 random points.
 	 * <p>
-	 * The generators sort their input in place, so each call works on a fresh copy;
-	 * otherwise every call after the first would see presorted input. The copy
-	 * (1000 references) is a small, constant part of the measured time.
+	 * The generators copy their input before sorting, so every call sees the
+	 * same unsorted points. (Before Phase 4 the benchmark made that copy itself,
+	 * so results remain comparable.)
 	 */
 	@Benchmark
 	public Vector2[] convexHull1000() {
-		return this.hullGenerator.generate(this.points.clone());
+		return this.hullGenerator.generate(this.points);
 	}
 }

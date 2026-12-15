@@ -45,9 +45,9 @@ public interface HullGenerator {
 	/**
 	 * Returns a convex hull generated from the given point set in counter-clockwise point order.
 	 * <p>
-	 * Returns null if the given points array is null.
+	 * The given array is not modified.
 	 * <p>
-	 * Returns the array unchanged if the length is less than or equal to 2.
+	 * Returns a copy of the array if the length is less than or equal to 2.
 	 * @param points the point set or cloud
 	 * @return {@link Vector2}[] the convex hull vertices
 	 * @throws NullPointerException if points is null or contains null points
@@ -57,9 +57,9 @@ public interface HullGenerator {
 	/**
 	 * Returns a convex hull generated from the given point set in counter-clockwise point order.
 	 * <p>
-	 * Returns null if the given points array is null.
+	 * The given list is not modified.
 	 * <p>
-	 * Returns the array unchanged if the length is less than or equal to 2.
+	 * Returns a copy of the list if its size is less than or equal to 2.
 	 * @param points the point set or cloud
 	 * @return List&lt;{@link Vector2}&gt; the convex hull vertices
 	 * @throws NullPointerException if points is null or contains null points
