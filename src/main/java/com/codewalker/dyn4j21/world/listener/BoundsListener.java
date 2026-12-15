@@ -39,6 +39,7 @@ import com.codewalker.dyn4j21.collision.Fixture;
  * @param <T> the {@link CollisionBody} type
  * @param <E> the {@link Fixture} type
  */
+@FunctionalInterface
 public interface BoundsListener<T extends CollisionBody<E>, E extends Fixture> extends WorldEventListener {
 	/**
 	 * Method called when a {@link CollisionBody} is outside the {@link Bounds} of a simulation.

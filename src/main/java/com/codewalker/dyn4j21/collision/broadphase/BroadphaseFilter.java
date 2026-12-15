@@ -31,6 +31,7 @@ package com.codewalker.dyn4j21.collision.broadphase;
  * @since 4.1.0
  * @param <T> the object type
  */
+@FunctionalInterface
 public interface BroadphaseFilter<T> {
 	/**
 	 * Returns true if the detection of the objects should proceed.

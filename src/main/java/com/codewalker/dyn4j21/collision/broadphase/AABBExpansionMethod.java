@@ -40,6 +40,7 @@ import com.codewalker.dyn4j21.geometry.AABB;
  * @since 4.1.0
  * @param <T> the object type
  */
+@FunctionalInterface
 public interface AABBExpansionMethod<T> {
 	/**
 	 * Expands the given AABB.

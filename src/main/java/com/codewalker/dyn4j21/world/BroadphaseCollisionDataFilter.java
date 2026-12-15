@@ -41,6 +41,7 @@ import com.codewalker.dyn4j21.collision.broadphase.BroadphaseDetector;
  * @param <T> the {@link CollisionBody} type
  * @param <E> the {@link Fixture} type
  */
+@FunctionalInterface
 public interface BroadphaseCollisionDataFilter<T extends CollisionBody<E>, E extends Fixture> {
 	/**
 	 * Returns true if this result should be added to the results list.
