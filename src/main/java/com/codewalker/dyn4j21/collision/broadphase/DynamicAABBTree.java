@@ -25,8 +25,6 @@
 package com.codewalker.dyn4j21.collision.broadphase;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -780,16 +778,11 @@ public final class DynamicAABBTree<T> extends AbstractBroadphaseDetector<T> {
 		// get all the leaves
 		List<DynamicAABBTreeLeaf<T>> leaves = new ArrayList<>(this.leaves.values());
 		
-		// sort them by their perimeter
-		Collections.sort(leaves, new Comparator<>() {
-	    	@Override
-	    	public int compare(DynamicAABBTreeLeaf<T> o1, DynamicAABBTreeLeaf<T> o2) {
-	    		double p1 = o1.aabb.getPerimeter();
-	    		double p2 = o2.aabb.getPerimeter();
-	    		double diff = p2 - p1;
-	    		int result = diff < 0 ? -1 : diff > 0 ? 1 : 0;
-	    		return result;
-	    	}
+		// sort them by their perimeter, largest first
+		// (note: not Double.compare, which would order -0.0 before 0.0)
+		leaves.sort((o1, o2) -> {
+			double diff = o2.aabb.getPerimeter() - o1.aabb.getPerimeter();
+			return diff < 0 ? -1 : diff > 0 ? 1 : 0;
 		});
 		
 		// re-insert them in order
