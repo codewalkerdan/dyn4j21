@@ -66,8 +66,7 @@ public class Reference<T> {
 	public boolean equals(Object obj) {
 		if (obj == null) return false;
 		if (obj == this) return true;
-		if (obj instanceof Reference) {
-			Reference<?> ref = (Reference<?>)obj;
+		if (obj instanceof Reference<?> ref) {
 			if (ref.value == null && this.value != null) return false;
 			if (ref.value == this.value ||
 			    ref.value.equals(this.value)) {

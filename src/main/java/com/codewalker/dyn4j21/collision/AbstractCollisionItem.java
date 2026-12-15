@@ -61,8 +61,7 @@ public abstract class AbstractCollisionItem<T extends CollisionBody<E>, E extend
 	public static boolean equals(CollisionItem<?, ?> item, Object obj) {
 		if (obj == item) return true;
 		if (obj == null || item == null) return false;
-		if (obj instanceof CollisionItem) {
-			CollisionItem<?, ?> other = (CollisionItem<?, ?>)obj;
+		if (obj instanceof CollisionItem<?, ?> other) {
 			return other.getBody() == item.getBody() && other.getFixture() == item.getFixture();
 		}
 		return false;

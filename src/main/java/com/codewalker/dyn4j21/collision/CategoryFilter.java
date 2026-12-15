@@ -155,9 +155,7 @@ public final class CategoryFilter implements Filter {
 		// make sure the given filter is not null
 		if (filter == null) return true;
 		// check the type
-		if (filter instanceof CategoryFilter) {
-			// cast the filter
-			CategoryFilter cf = (CategoryFilter) filter;
+		if (filter instanceof CategoryFilter cf) {
 			// perform the check
 			return (this.category & cf.mask) > 0 && (cf.category & this.mask) > 0;
 		}
@@ -172,8 +170,7 @@ public final class CategoryFilter implements Filter {
 	public boolean equals(Object obj) {
 		if (obj == null) return false;
 		if (obj == this) return true;
-		if (obj instanceof CategoryFilter) {
-			CategoryFilter filter = (CategoryFilter)obj;
+		if (obj instanceof CategoryFilter filter) {
 			return filter.category == this.category && filter.mask == this.mask;
 		}
 		return false;

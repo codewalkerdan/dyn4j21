@@ -58,9 +58,9 @@ public class Sat implements NarrowphaseDetector, ContainmentDetector {
 	@Override
 	public boolean detect(Convex convex1, Transform transform1, Convex convex2, Transform transform2, Penetration penetration) {
 		// check for circles
-		if (convex1 instanceof Circle && convex2 instanceof Circle) {
+		if (convex1 instanceof Circle circle && convex2 instanceof Circle circle1) {
 			// if its a circle - circle collision use the faster method
-			return CircleDetector.detect((Circle) convex1, transform1, (Circle) convex2, transform2, penetration);
+			return CircleDetector.detect(circle, transform1, circle1, transform2, penetration);
 		}
 		
 		Vector2 n = null;
@@ -187,9 +187,9 @@ public class Sat implements NarrowphaseDetector, ContainmentDetector {
 	@Override
 	public boolean detect(Convex convex1, Transform transform1, Convex convex2, Transform transform2) {
 		// check for circles
-		if (convex1 instanceof Circle && convex2 instanceof Circle) {
+		if (convex1 instanceof Circle circle && convex2 instanceof Circle circle1) {
 			// if its a circle - circle collision use the faster method
-			return CircleDetector.detect((Circle) convex1, transform1, (Circle) convex2, transform2);
+			return CircleDetector.detect(circle, transform1, circle1, transform2);
 		}
 
 		// get the foci from both shapes, the foci are used to test any
@@ -251,9 +251,9 @@ public class Sat implements NarrowphaseDetector, ContainmentDetector {
 	@Override
 	public boolean contains(Convex convex1, Transform transform1, Convex convex2, Transform transform2, Containment containment) {
 		// check for circles
-		if (convex1 instanceof Circle && convex2 instanceof Circle) {
+		if (convex1 instanceof Circle circle && convex2 instanceof Circle circle1) {
 			// if its a circle - circle collision use the faster method
-			return CircleDetector.contains((Circle) convex1, transform1, (Circle) convex2, transform2, containment);
+			return CircleDetector.contains(circle, transform1, circle1, transform2, containment);
 		}
 		
 		// segment vs. segment containment can never be true since we treat

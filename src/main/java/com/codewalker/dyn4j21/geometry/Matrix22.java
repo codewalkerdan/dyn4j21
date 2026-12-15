@@ -132,8 +132,7 @@ public class Matrix22 implements Copyable<Matrix22> {
 	public boolean equals(Object obj) {
 		if (obj == null) return false;
 		if (obj == this) return true;
-		if (obj instanceof Matrix22) {
-			Matrix22 other = (Matrix22) obj;
+		if (obj instanceof Matrix22 other) {
 			if (other.m00 == this.m00
 			 && other.m01 == this.m01
 			 && other.m10 == this.m10

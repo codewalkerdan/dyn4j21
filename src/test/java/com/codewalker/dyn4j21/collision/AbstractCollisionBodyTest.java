@@ -270,7 +270,7 @@ public class AbstractCollisionBodyTest {
 		// test getting the first one
 		bf = b.getFixture(new Vector2(0.5, 0.25));
 		Assertions.assertNotNull(bf);
-		Assertions.assertTrue(bf.getShape() instanceof Circle);
+		Assertions.assertInstanceOf(Circle.class, bf.getShape());
 		
 		// test not in body
 		List<Fixture> bfs = b.getFixtures(new Vector2(-1.0, -1.0));
@@ -281,7 +281,7 @@ public class AbstractCollisionBodyTest {
 		bfs = b.getFixtures(new Vector2(1.25, 0.10));
 		Assertions.assertNotNull(bfs);
 		Assertions.assertEquals(1, bfs.size());
-		Assertions.assertTrue(bfs.get(0).getShape() instanceof Polygon);
+		Assertions.assertInstanceOf(Polygon.class, bfs.get(0).getShape());
 		
 		// test in body remove both
 		bfs = b.getFixtures(new Vector2(0.75, 0.10));
@@ -530,7 +530,7 @@ public class AbstractCollisionBodyTest {
 		fixtures = b.getFixtures(new Vector2(1.25, 0.10));
 		Assertions.assertNotNull(fixtures);
 		Assertions.assertEquals(1, fixtures.size());
-		Assertions.assertTrue(fixtures.get(0).getShape() instanceof Polygon);
+		Assertions.assertInstanceOf(Polygon.class, fixtures.get(0).getShape());
 	}
 	
 	/**
@@ -1006,7 +1006,7 @@ public class AbstractCollisionBodyTest {
 		// test remove the first one
 		bf = b.removeFixture(new Vector2(0.5, 0.25));
 		Assertions.assertNotNull(bf);
-		Assertions.assertTrue(bf.getShape() instanceof Circle);
+		Assertions.assertInstanceOf(Circle.class, bf.getShape());
 		Assertions.assertEquals(1, b.getFixtures().size());
 		
 		// add the fixture back
@@ -1022,7 +1022,7 @@ public class AbstractCollisionBodyTest {
 		bfs = b.removeFixtures(new Vector2(1.25, 0.10));
 		Assertions.assertNotNull(bfs);
 		Assertions.assertEquals(1, bfs.size());
-		Assertions.assertTrue(bfs.get(0).getShape() instanceof Polygon);
+		Assertions.assertInstanceOf(Polygon.class, bfs.get(0).getShape());
 		Assertions.assertEquals(1, b.getFixtures().size());
 		
 		// add the fixture back

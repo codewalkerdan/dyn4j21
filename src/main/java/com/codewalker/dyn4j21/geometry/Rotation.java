@@ -262,8 +262,7 @@ public class Rotation implements Copyable<Rotation> {
 	public boolean equals(Object obj) {
 		if (obj == null) return false;
 		if (obj == this) return true;
-		if (obj instanceof Rotation) {
-			Rotation rotation = (Rotation) obj;
+		if (obj instanceof Rotation rotation) {
 			return this.cost == rotation.cost && this.sint == rotation.sint;
 		}
 		return false;

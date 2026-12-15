@@ -199,8 +199,7 @@ public class Mass implements Copyable<Mass> {
 	@Override
 	public boolean equals(Object other) {
 		if (other == null) return false;
-		if (other instanceof Mass) {
-			Mass o = (Mass) other;
+		if (other instanceof Mass o) {
 			if (this.type == o.type
 			 && this.mass == o.mass
 			 && this.inertia == o.inertia

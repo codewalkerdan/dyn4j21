@@ -75,8 +75,7 @@ public abstract class AbstractCollisionPair<T> implements CollisionPair<T>, Copy
 	public static final boolean equals(CollisionPair<?> pairA, Object obj) {
 		if (obj == pairA) return true;
 		if (obj == null || pairA == null) return false;
-		if (obj instanceof CollisionPair) {
-			CollisionPair<?> pairB = (CollisionPair<?>)obj;
+		if (obj instanceof CollisionPair<?> pairB) {
 			
 			Object a1 = pairA.getFirst();
 			Object a2 = pairA.getSecond();

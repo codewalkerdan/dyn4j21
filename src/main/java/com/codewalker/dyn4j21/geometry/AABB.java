@@ -284,8 +284,7 @@ public class AABB implements Translatable, Copyable<AABB> {
 	public boolean equals(Object obj) {
 		if (obj == null) return false;
 		if (this == obj) return true;
-		if (obj instanceof AABB) {
-			AABB other = (AABB) obj;
+		if (obj instanceof AABB other) {
 			return this.maxX == other.maxX &&
 					this.minX == other.minX &&
 					this.maxY == other.maxY &&

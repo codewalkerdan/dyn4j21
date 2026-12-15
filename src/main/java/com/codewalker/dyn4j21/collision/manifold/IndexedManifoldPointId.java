@@ -111,8 +111,7 @@ public class IndexedManifoldPointId implements ManifoldPointId {
 	public boolean equals(Object other) {
 		if (other == null) return false;
 		if (other == this) return true;
-		if (other instanceof IndexedManifoldPointId) {
-			IndexedManifoldPointId o = (IndexedManifoldPointId) other;
+		if (other instanceof IndexedManifoldPointId o) {
 			if (this.referenceEdgeIndex == o.referenceEdgeIndex
 			 && this.incidentEdgeIndex == o.incidentEdgeIndex
 			 && this.incidentVertexIndex == o.incidentVertexIndex

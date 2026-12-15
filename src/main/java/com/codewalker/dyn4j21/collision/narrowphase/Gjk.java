@@ -189,9 +189,9 @@ public class Gjk implements NarrowphaseDetector, DistanceDetector, RaycastDetect
 	@Override
 	public boolean detect(Convex convex1, Transform transform1, Convex convex2, Transform transform2, Penetration penetration) {
 		// check for circles
-		if (convex1 instanceof Circle && convex2 instanceof Circle) {
+		if (convex1 instanceof Circle circle1 && convex2 instanceof Circle circle2) {
 			// if its a circle - circle collision use the faster method
-			return CircleDetector.detect((Circle) convex1, transform1, (Circle) convex2, transform2, penetration);
+			return CircleDetector.detect(circle1, transform1, circle2, transform2, penetration);
 		}
 		
 		// define the simplex
@@ -218,9 +218,9 @@ public class Gjk implements NarrowphaseDetector, DistanceDetector, RaycastDetect
 	@Override
 	public boolean detect(Convex convex1, Transform transform1, Convex convex2, Transform transform2) {
 		// check for circles
-		if (convex1 instanceof Circle && convex2 instanceof Circle) {
+		if (convex1 instanceof Circle circle1 && convex2 instanceof Circle circle2) {
 			// if its a circle - circle collision use the faster method
-			return CircleDetector.detect((Circle) convex1, transform1, (Circle) convex2, transform2);
+			return CircleDetector.detect(circle1, transform1, circle2, transform2);
 		}
 		
 		// define the simplex
@@ -406,9 +406,9 @@ public class Gjk implements NarrowphaseDetector, DistanceDetector, RaycastDetect
 	@Override
 	public boolean distance(Convex convex1, Transform transform1, Convex convex2, Transform transform2, Separation separation) {
 		// check for circles
-		if (convex1 instanceof Circle && convex2 instanceof Circle) {
+		if (convex1 instanceof Circle circle1 && convex2 instanceof Circle circle2) {
 			// if its a circle - circle collision use the faster method
-			return CircleDetector.distance((Circle) convex1, transform1, (Circle) convex2, transform2, separation);
+			return CircleDetector.distance(circle1, transform1, circle2, transform2, separation);
 		}
 		// create a Minkowski sum
 		MinkowskiSum ms = new MinkowskiSum(convex1, transform1, convex2, transform2);
@@ -611,14 +611,14 @@ public class Gjk implements NarrowphaseDetector, DistanceDetector, RaycastDetect
 	@Override
 	public boolean raycast(Ray ray, double maxLength, Convex convex, Transform transform, Raycast raycast) {
 		// check for circle
-		if (convex instanceof Circle) {
+		if (convex instanceof Circle circle) {
 			// if the convex is a circle then use the more efficient method
-			return CircleDetector.raycast(ray, maxLength, (Circle) convex, transform, raycast);
+			return CircleDetector.raycast(ray, maxLength, circle, transform, raycast);
 		}
 		// check for segment
-		if (convex instanceof Segment) {
+		if (convex instanceof Segment segment) {
 			// if the convex is a segment then use the more efficient method
-			return SegmentDetector.raycast(ray, maxLength, (Segment) convex, transform, raycast);
+			return SegmentDetector.raycast(ray, maxLength, segment, transform, raycast);
 		}
 		
 		// otherwise proceed with GJK raycast

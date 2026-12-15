@@ -67,9 +67,7 @@ public class ClippingManifoldSolver implements ManifoldSolver {
 		// get the reference feature for the first convex shape
 		Feature feature1 = convex1.getFarthestFeature(n, transform1);
 		// check for vertex
-		if (feature1 instanceof PointFeature) {
-			// if the maximum
-			PointFeature vertex = (PointFeature) feature1;
+		if (feature1 instanceof PointFeature vertex) {
 			ManifoldPoint mp = new ManifoldPoint(ManifoldPointId.DISTANCE, vertex.getPoint(), penetration.getDepth());
 			manifold.points.add(mp);
 			manifold.normal.x = -n.x;
@@ -81,8 +79,7 @@ public class ClippingManifoldSolver implements ManifoldSolver {
 		Vector2 ne = n.getNegative();
 		Feature feature2 = convex2.getFarthestFeature(ne, transform2);
 		// check for vertex
-		if (feature2 instanceof PointFeature) {
-			PointFeature vertex = (PointFeature) feature2;
+		if (feature2 instanceof PointFeature vertex) {
 			ManifoldPoint mp = new ManifoldPoint(ManifoldPointId.DISTANCE, vertex.getPoint(), penetration.getDepth());
 			manifold.points.add(mp);
 			manifold.normal.x = ne.x;

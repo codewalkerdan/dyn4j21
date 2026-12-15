@@ -175,8 +175,7 @@ public class Matrix33 implements Copyable<Matrix33> {
 	public boolean equals(Object obj) {
 		if (obj == null) return false;
 		if (obj == this) return true;
-		if (obj instanceof Matrix33) {
-			Matrix33 other = (Matrix33) obj;
+		if (obj instanceof Matrix33 other) {
 			if (other.m00 == this.m00
 			 && other.m01 == this.m01
 			 && other.m02 == this.m02

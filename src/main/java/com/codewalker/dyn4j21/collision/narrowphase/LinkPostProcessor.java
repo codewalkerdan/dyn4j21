@@ -46,13 +46,13 @@ public final class LinkPostProcessor implements NarrowphasePostProcessor {
 	 */
 	@Override
 	public void process(Convex convex1, Transform transform1, Convex convex2, Transform transform2, Penetration penetration) {
-		if (convex1 instanceof Link) {
-			process((Link)convex1, penetration);
-		} else if (convex2 instanceof Link) {
+		if (convex1 instanceof Link link1) {
+			process(link1, penetration);
+		} else if (convex2 instanceof Link link) {
 			// for this case we convert the parameters to match the order specified
 			// by the other method and negate the incoming and outgoing normal to match
 			penetration.normal.negate();
-			process((Link)convex2, penetration);
+			process(link, penetration);
 			penetration.normal.negate();
 		}
 	}

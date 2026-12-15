@@ -217,8 +217,7 @@ public class Vector3 implements Copyable<Vector3> {
 	public boolean equals(Object obj) {
 		if (obj == null) return false;
 		if (obj == this) return true;
-		if (obj instanceof Vector3) {
-			Vector3 other = (Vector3) obj;
+		if (obj instanceof Vector3 other) {
 			if (this.x == other.x
 			 && this.y == other.y
 			 && this.z == other.z) {

@@ -251,8 +251,7 @@ public class Vector2 implements Copyable<Vector2> {
 	public boolean equals(Object obj) {
 		if (obj == null) return false;
 		if (obj == this) return true;
-		if (obj instanceof Vector2) {
-			Vector2 vector = (Vector2)obj;
+		if (obj instanceof Vector2 vector) {
 			return this.x == vector.x && this.y == vector.y;
 		}
 		return false;
