@@ -44,12 +44,10 @@ collision detection (`Polygon.getFarthestVertexIndex`, GJK/EPA, clipping),
 small vector operations, and `HashMap`/`ArrayList` access.
 
 **Allocation.** Per simulated step: `PYRAMID` about 1.1 MB, `MIXED_PILE` about
-635 KB, `CHAIN` about 40 KB. About a third of the `PYRAMID` allocation comes
-from `Polygon.getFarthestPoint`, which returns a new `Vector2` from
-`Transform.getTransformed` on every GJK support call; escape analysis does not
-remove it because the vector is returned to the caller. Removing it would
-require a destination-vector variant of `Convex.getFarthestPoint` on all
-shapes. That is an API change with an uncertain gain and has not been done.
+635 KB, `CHAIN` about 40 KB. Garbage collection takes under 1% of the run time
+(`gc.time` from `-prof gc`: about 18 ms per 5 s of `PYRAMID`). The
+allocation experiment below shows that reducing allocation does not make the
+engine faster.
 
 **`Math.fma` was evaluated and rejected.** Raw results are in
 `results/fma-experiment/` (two interleaved rounds per variant); the code is on
@@ -67,3 +65,38 @@ returned a flipped normal. Without it the results still change (for example a
 GJK/EPA penetration depth moved from 0.654 to 0.757 in `CircleSliceTest`), and
 there is no measurable speedup. `Math.fma` is also very slow on CPUs without
 hardware FMA, where Java falls back to a software routine.
+
+**Reducing allocation was evaluated and rejected.** Raw results are in
+`results/alloc-experiment/` (`-prof gc`, two interleaved rounds per variant);
+the code is on the local `experiment/alloc` branch. All variants kept the
+simulation results bit-identical.
+
+* A: `AABB.sweep(x, y)` instead of copy, translate and union in
+  `computeSweptAABB`.
+* B: `Segment.getFarthestPoint` (used by capsules) allocates only the vector it
+  returns, not both transformed endpoints.
+* C: a `Convex.getFarthestPoint(vector, transform, destination)` default method,
+  implemented without allocation by polygons, segments, capsules and circles
+  and used by `MinkowskiSum` for the second support point.
+
+| World step | A+B time | A+B allocation | A+B+C time | A+B+C allocation |
+|---|---|---|---|---|
+| `PYRAMID` | +1.0% | -0.1% | +3.9% | +0.1% |
+| `MIXED_PILE` | +1.9% | -7.9% | +3.3% | -13.5% |
+| `CHAIN` | -0.6% | 0% | +1.2% | +0.2% |
+
+Positive time is slower; run-to-run noise on this machine is about 3%. Fewer
+allocations did not make anything faster, and C would silently bypass custom
+subclasses that override only the two-argument `getFarthestPoint`.
+
+**Do not trust JFR allocation sampling alone.** `jfr view allocation-by-site`
+attributed about 32% of `PYRAMID` allocation to the `AABB` copy in
+`computeSweptAABB`, but removing it changed `gc.alloc.rate.norm` by 0.1%: the
+JIT already eliminates that copy by escape analysis, and JFR's samples include
+the warm-up before that optimization happens. Confirm a hotspot with
+`-prof gc` (`gc.alloc.rate.norm`) before acting on it.
+
+**Conclusion.** Neither arithmetic (`Math.fma`) nor allocation limits this
+engine's speed; the time is in the solver loops and collision detection
+themselves. Meaningful gains would need algorithmic changes, for example in
+broadphase pair handling or the constraint solver.
