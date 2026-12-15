@@ -36,6 +36,11 @@ import com.codewalker.dyn4j21.world.PhysicsWorld;
  * @param <T> the {@link PhysicsBody} type
  */
 public class StepListenerAdapter<T extends PhysicsBody> implements StepListener<T> {
+	/**
+	 * Default constructor.
+	 */
+	public StepListenerAdapter() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.world.listener.StepListener#begin(com.codewalker.dyn4j21.dynamics.TimeStep, com.codewalker.dyn4j21.world.PhysicsWorld)
 	 */

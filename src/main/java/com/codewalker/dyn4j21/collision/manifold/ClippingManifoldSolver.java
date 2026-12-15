@@ -56,6 +56,11 @@ import com.codewalker.dyn4j21.geometry.Vector2;
  * @see <a href="http://www.dyn4j.org/2011/11/contact-points-using-clipping/" target="_blank">Contact Points Using Clipping</a>
  */
 public class ClippingManifoldSolver implements ManifoldSolver {
+	/**
+	 * Default constructor.
+	 */
+	public ClippingManifoldSolver() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.manifold.ManifoldSolver#getManifold(com.codewalker.dyn4j21.collision.narrowphase.Penetration, com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.collision.manifold.Manifold)
 	 */

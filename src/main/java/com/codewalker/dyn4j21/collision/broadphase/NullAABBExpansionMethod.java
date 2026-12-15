@@ -34,6 +34,11 @@ import com.codewalker.dyn4j21.geometry.AABB;
  * @param <T> the object type
  */
 public final class NullAABBExpansionMethod<T> implements AABBExpansionMethod<T> {
+	/**
+	 * Default constructor.
+	 */
+	public NullAABBExpansionMethod() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.broadphase.AABBExpansionMethod#expand(java.lang.Object, com.codewalker.dyn4j21.geometry.AABB)
 	 */

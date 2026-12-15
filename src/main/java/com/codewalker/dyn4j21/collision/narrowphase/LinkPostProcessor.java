@@ -41,6 +41,11 @@ import com.codewalker.dyn4j21.geometry.Vector2;
  * @see <a href="https://bullet.googlecode.com/files/GDC10_Coumans_Erwin_Contact.pdf">Slides 46-54</a>
  */
 public final class LinkPostProcessor implements NarrowphasePostProcessor {
+	/**
+	 * Default constructor.
+	 */
+	public LinkPostProcessor() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.narrowphase.NarrowphasePostProcessor#process(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.collision.narrowphase.Penetration)
 	 */

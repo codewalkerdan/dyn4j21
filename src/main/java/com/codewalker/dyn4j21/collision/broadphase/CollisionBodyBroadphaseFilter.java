@@ -34,6 +34,11 @@ import com.codewalker.dyn4j21.collision.CollisionBody;
  * @param <T> the {@link CollisionBody} type
  */
 public final class CollisionBodyBroadphaseFilter<T extends CollisionBody<?>> implements BroadphaseFilter<T> {
+	/**
+	 * Default constructor.
+	 */
+	public CollisionBodyBroadphaseFilter() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.broadphase.BroadphaseFilter#isAllowed(java.lang.Object, java.lang.Object)
 	 */

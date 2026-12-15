@@ -39,6 +39,11 @@ import com.codewalker.dyn4j21.collision.Fixture;
  * @param <E> the {@link Fixture} type
  */
 public class BoundsListenerAdapter<T extends CollisionBody<E>, E extends Fixture> implements BoundsListener<T, E> {
+	/**
+	 * Default constructor.
+	 */
+	public BoundsListenerAdapter() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.world.listener.BoundsListener#outside(com.codewalker.dyn4j21.collision.CollisionBody)
 	 */

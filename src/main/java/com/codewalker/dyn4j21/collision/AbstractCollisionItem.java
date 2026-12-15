@@ -39,6 +39,11 @@ public abstract class AbstractCollisionItem<T extends CollisionBody<E>, E extend
 	// NOTE: if we ever move to Java 8 or higher, move these methods to the CollisionItem interface
 	
 	/**
+	 * Default constructor.
+	 */
+	protected AbstractCollisionItem() {}
+	
+	/**
 	 * Returns the hashcode for a collision item.
 	 * @param body the first body
 	 * @param fixture the first body's fixture

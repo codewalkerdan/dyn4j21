@@ -37,6 +37,11 @@ import com.codewalker.dyn4j21.world.ContactCollisionData;
  * @param <T> the {@link PhysicsBody} type
  */
 public class ContactListenerAdapter<T extends PhysicsBody> implements ContactListener<T> {
+	/**
+	 * Default constructor.
+	 */
+	public ContactListenerAdapter() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.world.listener.ContactListener#begin(com.codewalker.dyn4j21.world.ContactCollisionData, com.codewalker.dyn4j21.dynamics.contact.Contact)
 	 */

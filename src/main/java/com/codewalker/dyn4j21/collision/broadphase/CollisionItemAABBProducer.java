@@ -42,6 +42,11 @@ import com.codewalker.dyn4j21.geometry.Transform;
  * @param <E> the {@link Fixture} type
  */
 public final class CollisionItemAABBProducer<T extends CollisionBody<E>, E extends Fixture> implements AABBProducer<CollisionItem<T, E>> {
+	/**
+	 * Default constructor.
+	 */
+	public CollisionItemAABBProducer() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.broadphase.AABBProducer#compute(java.lang.Object)
 	 */

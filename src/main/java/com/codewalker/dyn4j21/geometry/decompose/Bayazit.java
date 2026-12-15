@@ -47,6 +47,11 @@ import com.codewalker.dyn4j21.geometry.Vector2;
  * @see <a href="http://mnbayazit.com/406/bayazit" target="_blank">Bayazit</a>
  */
 public class Bayazit extends AbstractDecomposer implements Decomposer {
+	/**
+	 * Default constructor.
+	 */
+	public Bayazit() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.geometry.decompose.Decomposer#decompose(com.codewalker.dyn4j21.geometry.Vector2[])
 	 */

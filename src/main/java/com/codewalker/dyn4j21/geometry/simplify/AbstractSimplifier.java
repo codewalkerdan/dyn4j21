@@ -41,6 +41,11 @@ import com.codewalker.dyn4j21.geometry.Vector2;
  * @since 4.2.0
  */
 public abstract class AbstractSimplifier implements Simplifier {
+	/**
+	 * Default constructor.
+	 */
+	protected AbstractSimplifier() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.geometry.simplify.Simplifier#simplify(com.codewalker.dyn4j21.geometry.Vector2[])
 	 */

@@ -44,6 +44,11 @@ import com.codewalker.dyn4j21.world.NarrowphaseCollisionData;
  * @param <E> the {@link Fixture} type
  */
 public class CollisionListenerAdapter<T extends CollisionBody<E>, E extends Fixture> implements CollisionListener<T, E> {
+	/**
+	 * Default constructor.
+	 */
+	public CollisionListenerAdapter() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.world.listener.CollisionListener#collision(com.codewalker.dyn4j21.world.BroadphaseCollisionData)
 	 */

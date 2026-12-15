@@ -53,6 +53,11 @@ import com.codewalker.dyn4j21.geometry.Vector2;
  * @since 2.2.0
  */
 public class SweepLine extends AbstractDecomposer implements Decomposer, Triangulator {
+	/**
+	 * Default constructor.
+	 */
+	public SweepLine() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.geometry.decompose.Decomposer#decompose(com.codewalker.dyn4j21.geometry.Vector2[])
 	 */

@@ -45,6 +45,11 @@ import com.codewalker.dyn4j21.geometry.Vector2;
  * @since 2.2.0
  */
 public class GiftWrap extends AbstractHullGenerator implements HullGenerator {
+	/**
+	 * Default constructor.
+	 */
+	public GiftWrap() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.geometry.hull.HullGenerator#generate(com.codewalker.dyn4j21.geometry.Vector2[])
 	 */

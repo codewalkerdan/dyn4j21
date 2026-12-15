@@ -45,6 +45,11 @@ import com.codewalker.dyn4j21.geometry.Vector2;
  * @param <T> the {@link PhysicsBody} type
  */
 public class ForceCollisionTimeOfImpactSolver<T extends PhysicsBody> implements TimeOfImpactSolver<T> {
+	/**
+	 * Default constructor.
+	 */
+	public ForceCollisionTimeOfImpactSolver() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.dynamics.contact.TimeOfImpactSolver#solve(com.codewalker.dyn4j21.dynamics.PhysicsBody, com.codewalker.dyn4j21.dynamics.PhysicsBody, com.codewalker.dyn4j21.collision.continuous.TimeOfImpact, com.codewalker.dyn4j21.dynamics.Settings)
 	 */

@@ -46,6 +46,11 @@ import com.codewalker.dyn4j21.geometry.Vector2;
  */
 public class SequentialImpulses<T extends PhysicsBody> implements ContactConstraintSolver<T> {
 	/**
+	 * Default constructor.
+	 */
+	public SequentialImpulses() {}
+	
+	/**
 	 * Compute the mass coefficient for a {@link SolvableContact}.
 	 * 
 	 * @param contactConstraint The {@link ContactConstraint} of the contact

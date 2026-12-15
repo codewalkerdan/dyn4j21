@@ -52,6 +52,11 @@ import com.codewalker.dyn4j21.geometry.Vector2;
  * @see <a href="http://www.dyn4j.org/2010/01/sat/" target="_blank">SAT (Separating Axis Theorem)</a>
  */
 public class Sat implements NarrowphaseDetector, ContainmentDetector {
+	/**
+	 * Default constructor.
+	 */
+	public Sat() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.narrowphase.NarrowphaseDetector#detect(com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.geometry.Convex, com.codewalker.dyn4j21.geometry.Transform, com.codewalker.dyn4j21.collision.narrowphase.Penetration)
 	 */

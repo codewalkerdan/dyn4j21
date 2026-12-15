@@ -41,6 +41,11 @@ import com.codewalker.dyn4j21.geometry.AABB;
  * @param <T> the {@link CollisionBody} type
  */
 public final class PhysicsBodySweptAABBProducer<T extends PhysicsBody> implements AABBProducer<T> {
+	/**
+	 * Default constructor.
+	 */
+	public PhysicsBodySweptAABBProducer() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.broadphase.AABBProducer#compute(java.lang.Object)
 	 */

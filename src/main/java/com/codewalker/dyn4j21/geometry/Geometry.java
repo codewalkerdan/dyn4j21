@@ -59,6 +59,11 @@ public final class Geometry {
 	public static final double INV_SQRT_3 = 1.0 / Math.sqrt(3.0);
 	
 	/**
+	 * Hidden constructor; this class only has static members.
+	 */
+	private Geometry() {}
+	
+	/**
 	 * Returns the winding, Clockwise or Counter-Clockwise, for the given
 	 * list of points of a polygon.
 	 * <p>

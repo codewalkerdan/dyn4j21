@@ -42,6 +42,11 @@ import com.codewalker.dyn4j21.geometry.Vector2;
  * @since 2.2.0
  */
 public class DivideAndConquer extends AbstractHullGenerator implements HullGenerator {
+	/**
+	 * Default constructor.
+	 */
+	public DivideAndConquer() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.geometry.hull.HullGenerator#generate(com.codewalker.dyn4j21.geometry.Vector2[])
 	 */

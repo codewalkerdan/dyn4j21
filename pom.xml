@@ -184,11 +184,10 @@
               <compilerArgs>
                 <!--
                   TODO(dyn4j21): re-enable once addressed in later phases:
-                    -missing-explicit-ctor : public classes relying on implicit default constructors
                     -exports               : public API exposing non-public types (SolvableContact, SegmentTree, SimplePolygonVertex)
                     doclint -missing       : ~180 members without javadoc (newer JDKs check more than JDK 11 did)
                 -->
-                <arg>-Xlint:all,-missing-explicit-ctor,-exports</arg>
+                <arg>-Xlint:all,-exports</arg>
                 <arg>-Xdoclint:all,-missing</arg>
                 <arg>-Werror</arg>
                 <arg>-Xmaxwarns</arg>

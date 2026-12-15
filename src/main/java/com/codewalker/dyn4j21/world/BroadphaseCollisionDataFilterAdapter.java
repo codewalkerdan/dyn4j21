@@ -38,6 +38,11 @@ import com.codewalker.dyn4j21.collision.Fixture;
  * @param <E> the {@link Fixture} type
  */
 public class BroadphaseCollisionDataFilterAdapter<T extends CollisionBody<E>, E extends Fixture> implements BroadphaseCollisionDataFilter<T, E>{
+	/**
+	 * Default constructor.
+	 */
+	public BroadphaseCollisionDataFilterAdapter() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.world.BroadphaseCollisionDataFilter#isAllowed(com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.Fixture, com.codewalker.dyn4j21.collision.CollisionBody, com.codewalker.dyn4j21.collision.Fixture)
 	 */

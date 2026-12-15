@@ -36,6 +36,11 @@ import com.codewalker.dyn4j21.dynamics.PhysicsBody;
  * @param <T> the {@link PhysicsBody} type
  */
 public class TimeOfImpactListenerAdapter<T extends PhysicsBody> implements TimeOfImpactListener<T> {
+	/**
+	 * Default constructor.
+	 */
+	public TimeOfImpactListenerAdapter() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.world.listener.TimeOfImpactListener#collision(com.codewalker.dyn4j21.dynamics.PhysicsBody, com.codewalker.dyn4j21.dynamics.PhysicsBody)
 	 */

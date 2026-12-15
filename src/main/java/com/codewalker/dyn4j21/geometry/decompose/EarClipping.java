@@ -61,6 +61,11 @@ public class EarClipping extends AbstractDecomposer implements Decomposer, Trian
 	/** Epsilon for checking for near containment of vertices within triangles */
 	private static final double CONTAINS_EPSILON = Math.sqrt(Epsilon.E);
 	
+	/**
+	 * Default constructor.
+	 */
+	public EarClipping() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.geometry.decompose.Decomposer#decompose(com.codewalker.dyn4j21.geometry.Vector2[])
 	 */

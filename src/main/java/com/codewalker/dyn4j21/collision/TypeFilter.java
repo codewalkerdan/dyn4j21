@@ -76,6 +76,11 @@ package com.codewalker.dyn4j21.collision;
  */
 public abstract class TypeFilter implements Filter {
 	/**
+	 * Default constructor.
+	 */
+	protected TypeFilter() {}
+	
+	/**
 	 * {@inheritDoc}
 	 * @return {@link TypeFilter}
 	 * @since 6.0.0

@@ -80,6 +80,11 @@ public class Epa implements MinkowskiPenetrationSolver {
 	/** The {@link Epa} distance epsilon in meters */
 	protected double distanceEpsilon = Epa.DEFAULT_DISTANCE_EPSILON;
 	
+	/**
+	 * Default constructor.
+	 */
+	public Epa() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.collision.narrowphase.MinkowskiPenetrationSolver#getPenetration(java.util.List, com.codewalker.dyn4j21.collision.narrowphase.MinkowskiSum, com.codewalker.dyn4j21.collision.narrowphase.Penetration)
 	 */

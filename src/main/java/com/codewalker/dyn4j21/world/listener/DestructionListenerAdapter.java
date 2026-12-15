@@ -39,6 +39,11 @@ import com.codewalker.dyn4j21.dynamics.joint.Joint;
  * @param <T> the {@link PhysicsBody} type
  */
 public class DestructionListenerAdapter<T extends PhysicsBody> implements DestructionListener<T> {
+	/**
+	 * Default constructor.
+	 */
+	public DestructionListenerAdapter() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.world.listener.DestructionListener#destroyed(com.codewalker.dyn4j21.dynamics.joint.Joint)
 	 */

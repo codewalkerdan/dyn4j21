@@ -38,6 +38,11 @@ public abstract class AbstractCollisionPair<T> implements CollisionPair<T>, Copy
 	// NOTE: if we ever move to Java 8 or higher, move these methods to the CollisionPair interface
 	
 	/**
+	 * Default constructor.
+	 */
+	protected AbstractCollisionPair() {}
+	
+	/**
 	 * Returns the hashcode for a collision pair.
 	 * @param body1 the first body
 	 * @param fixture1 the first body's fixture

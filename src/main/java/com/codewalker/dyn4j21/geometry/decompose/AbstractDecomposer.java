@@ -36,6 +36,11 @@ import com.codewalker.dyn4j21.geometry.Vector2;
  * @since 4.2.0
  */
 public abstract class AbstractDecomposer implements Decomposer {
+	/**
+	 * Default constructor.
+	 */
+	protected AbstractDecomposer() {}
+	
 	/* (non-Javadoc)
 	 * @see com.codewalker.dyn4j21.geometry.decompose.Decomposer#decompose(java.util.List)
 	 */

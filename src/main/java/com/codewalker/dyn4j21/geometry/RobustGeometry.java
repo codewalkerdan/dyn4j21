@@ -70,6 +70,11 @@ public final class RobustGeometry {
 	}
 	
 	/**
+	 * Hidden constructor; this class only has static members.
+	 */
+	private RobustGeometry() {}
+	
+	/**
 	 * Performs cross product on four primitives and also allocates a new {@link AdaptiveDecimal}
 	 * with the appropriate capacity to store the result.
 	 * 
