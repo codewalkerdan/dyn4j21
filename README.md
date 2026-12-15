@@ -1,42 +1,45 @@
-![alt tag](https://github.com/dyn4j/dyn4j/blob/master/dyn4j.png)
+# dyn4j21
 
-![Actions Status](https://github.com/dyn4j/dyn4j/workflows/Maven%20CI/badge.svg)
-![License](https://img.shields.io/github/license/dyn4j/dyn4j)
-![Language](https://img.shields.io/github/languages/top/dyn4j/dyn4j)
-![Java](https://img.shields.io/badge/java-6+-orange)
-![Maven Central](https://img.shields.io/maven-central/v/org.dyn4j/dyn4j)
-[![javadoc](https://javadoc.io/badge2/org.dyn4j/dyn4j/javadoc.svg?kill_cache=1)](https://javadoc.io/doc/org.dyn4j/dyn4j)
-![Code Coverage](https://img.shields.io/badge/coverage-96.7%25-brightgreen)
+![Actions Status](https://github.com/codewalkerdan/dyn4j21/workflows/Maven%20CI/badge.svg)
+![License](https://img.shields.io/github/license/codewalkerdan/dyn4j21)
+![Java](https://img.shields.io/badge/java-21+-orange)
 
-## Java Collision Detection and Physics Engine
+## Java 21 Collision Detection and Physics Engine
 
-A 100% Java 2D collision detection and physics engine.  Designed to be fast, stable, extensible, and easy to use.  dyn4j is free for use in commercial and non-commercial applications.
+A 100% Java 2D collision detection and physics engine, designed to be fast, stable,
+extensible, and easy to use, modernized for Java 21.
 
-The project is comprised of the main project and tests managed here and a samples project:
-- [dyn4j-samples](https://github.com/dyn4j/dyn4j-samples) A collection of samples to help get started
+### Origin
+
+dyn4j21 is a fork of [dyn4j](https://github.com/dyn4j/dyn4j) by William Bittle,
+forked from dyn4j 6.0.0. The original code is Copyright (c) 2010-2026 William Bittle and
+licensed under the [BSD 3-Clause License](LICENSE.md). This fork is independent and not
+endorsed by the original author. See [NOTICE.md](NOTICE.md) for details and a summary of
+what changed.
+
+For background documentation, the original [dyn4j.org](https://dyn4j.org) site and
+[dyn4j-samples](https://github.com/dyn4j/dyn4j-samples) remain a good reference. Note
+that dyn4j21 uses different package names and may differ in API.
 
 ### Requirements
-* Java 1.6+
+* Java 21+
 
 ### Getting Started
-dyn4j comes with a lot of features and extensibility, but getting started is easy.  If you are looking for a quick start, take a look at the following video.
 
-[![Getting started with dyn4j](https://img.youtube.com/vi/OqOcT8z-m_w/0.jpg)](https://www.youtube.com/watch?v=OqOcT8z-m_w)
-
-#### Step 1: Add dyn4j to Your Project
-Add dyn4j to your classpath by adding a Maven dependency from 
-[Maven Central](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.dyn4j%22%20AND%20a%3A%22dyn4j%22) or 
-[GitHub Packages](https://github.com/dyn4j/dyn4j/packages)
+#### Step 1: Add dyn4j21 to Your Project
+dyn4j21 is not yet published to a public repository. Build and install it locally:
+```bash
+./mvnw clean install
+```
+then add the dependency:
 ```xml
 <dependency>
-    <groupId>org.dyn4j</groupId>
-    <artifactId>dyn4j</artifactId>
-    <version>6.0.0</version>
+    <groupId>com.codewalker</groupId>
+    <artifactId>dyn4j21</artifactId>
+    <version>7.0.0-SNAPSHOT</version>
 </dependency>
 ```
-
-If you are not using Maven you can download the jar from either of the links above.  
-**NOTE:** [Releases](https://github.com/wnbittle/dyn4j/releases) are no longer being created as of 3.4.0.
+When using the Java Platform Module System, add `requires com.codewalker.dyn4j21;` to your `module-info.java`.
 
 #### Step 2: Create a World
 ```java
@@ -104,16 +107,8 @@ for (Body body : world.getBodies()) {
 #### Next Steps
 From here you should take a look at the [dyn4j-samples](https://github.com/dyn4j/dyn4j-samples) sub project to get a jump start with a simple Java2D framework. You can also check out the [full getting started documentation](https://dyn4j.org/pages/getting-started).
 
-### Links
-* [dyn4j.org](https://dyn4j.org)
-* [Getting Started](https://dyn4j.org/pages/getting-started)
-* [Advanced](https://dyn4j.org/pages/advanced)
-* [Latest Release Notes](https://github.com/dyn4j/dyn4j/blob/master/RELEASE-NOTES.md)
-* [Latest Javadocs](https://www.javadoc.io/doc/org.dyn4j/dyn4j/latest/index.html)
-* [Blog](https://dyn4j.org/categories#blog)
-
 ### Building
-* Maven build goals: clean package
-* Check artifact class version: 
-    * javap -verbose -classpath /path/to/jar/dyn4j.jar org.dyn4j.Version 50
-    * javap -verbose -classpath /path/to/jar/dyn4j.jar module-info 53+
+* Build, test and package: `./mvnw clean verify`
+* Run the benchmarks: see [benchmarks/README.md](benchmarks/README.md)
+* Check the class file version of the jar (65 = Java 21):
+  `javap -v -cp target/dyn4j21-*.jar com.codewalker.dyn4j21.Version | grep major`
