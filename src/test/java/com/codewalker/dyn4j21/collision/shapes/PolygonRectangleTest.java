@@ -48,7 +48,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.1
  * @since 1.0.0
  */
-public class PolygonRectangleTest extends AbstractNarrowphaseShapeTest {
+class PolygonRectangleTest extends AbstractNarrowphaseShapeTest {
 	/** The test {@link Polygon} */
 	private Polygon poly;
 	
@@ -59,7 +59,7 @@ public class PolygonRectangleTest extends AbstractNarrowphaseShapeTest {
 	 * Sets up the test.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		this.poly = Geometry.createUnitCirclePolygon(5, 1.0);
 		this.rect = new Rectangle(1.0, 1.0);
 	}
@@ -68,7 +68,7 @@ public class PolygonRectangleTest extends AbstractNarrowphaseShapeTest {
 	 * Tests {@link Sat}.
 	 */
 	@Test
-	public void detectSat() {
+	void detectSat() {
 		var p = new Penetration();
 		var t1 = new Transform();
 		var t2 = new Transform();
@@ -138,7 +138,7 @@ public class PolygonRectangleTest extends AbstractNarrowphaseShapeTest {
 	 * Tests {@link Gjk}.
 	 */
 	@Test
-	public void detectGjk() {
+	void detectGjk() {
 		var p = new Penetration();
 		var t1 = new Transform();
 		var t2 = new Transform();
@@ -208,7 +208,7 @@ public class PolygonRectangleTest extends AbstractNarrowphaseShapeTest {
 	 * Tests the {@link Gjk} distance method.
 	 */
 	@Test
-	public void gjkDistance() {
+	void gjkDistance() {
 		var s = new Separation();
 		
 		var t1 = new Transform();
@@ -295,7 +295,7 @@ public class PolygonRectangleTest extends AbstractNarrowphaseShapeTest {
 	 * Test the {@link ClippingManifoldSolver}.
 	 */
 	@Test
-	public void getClipManifold() {
+	void getClipManifold() {
 		var m = new Manifold();
 		var p = new Penetration();
 		
@@ -408,7 +408,7 @@ public class PolygonRectangleTest extends AbstractNarrowphaseShapeTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void nearZeroDistance1() {
+	void nearZeroDistance1() {
 		Convex c1 = Geometry.createUnitCirclePolygon(5, 0.1);
 		Convex c2 = Geometry.createRectangle(20.0, 0.5);
 		

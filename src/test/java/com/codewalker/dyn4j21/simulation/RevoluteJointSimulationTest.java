@@ -41,12 +41,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 4.2.0
  */
-public class RevoluteJointSimulationTest {
+class RevoluteJointSimulationTest {
 	/**
 	 * Tests the body separation as enforced by the distance joint.
 	 */
 	@Test
-	public void noLimitsNoMotor() {
+	void noLimitsNoMotor() {
 		var w = new World<Body>();
 		
 		// take friction and damping out of the picture
@@ -118,7 +118,7 @@ public class RevoluteJointSimulationTest {
 	 * Tests the bodies not jumping to the limits when outside the bounds.
 	 */
 	@Test
-	public void limits() {
+	void limits() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
@@ -192,7 +192,7 @@ public class RevoluteJointSimulationTest {
 	 * Tests the bodies with a motor
 	 */
 	@Test
-	public void motorWithAndWithoutLimits() {
+	void motorWithAndWithoutLimits() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);

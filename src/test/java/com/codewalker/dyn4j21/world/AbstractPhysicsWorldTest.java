@@ -76,7 +76,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 5.0.1
  * @since 4.0.0
  */
-public class AbstractPhysicsWorldTest {
+class AbstractPhysicsWorldTest {
 	private class TestWorld extends AbstractPhysicsWorld<Body, WorldCollisionData<Body>> {
 		public TestWorld() {
 			super();
@@ -160,7 +160,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the successful creation of a world object.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var w = new TestWorld();
 		
 		Assertions.assertNotNull(w.bodies);
@@ -214,7 +214,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the addBody method,
 	 */
 	@Test
-	public void addBody() {
+	void addBody() {
 		var w = new TestWorld();
 		var b = new Body();
 		b.addFixture(Geometry.createCapsule(1.0, 0.5));
@@ -230,7 +230,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests adding a joint.
 	 */
 	@Test
-	public void addJoint() {
+	void addJoint() {
 		var w = new TestWorld();
 		
 		var b1 = new Body(); b1.addFixture(Geometry.createCapsule(1.0, 0.5));
@@ -272,7 +272,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the add joint method passing a null value.
 	 */
 	@Test
-	public void addNullJoint() {
+	void addNullJoint() {
 		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.addJoint((Joint<Body>) null));
 	}
@@ -281,7 +281,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests adding a joint that's on another world.
 	 */
 	@Test
-	public void addJointFromOtherWorld() {
+	void addJointFromOtherWorld() {
 		var w1 = new TestWorld();
 		var w2 = new TestWorld();
 		
@@ -300,7 +300,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests adding a joint that's already on this world.
 	 */
 	@Test
-	public void addSameJointToSameWorld() {
+	void addSameJointToSameWorld() {
 		var w = new TestWorld();
 		
 		var b1 = new Body();
@@ -318,7 +318,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests adding a joint that's already on this world.
 	 */
 	@Test
-	public void addJointWithoutBodies() {
+	void addJointWithoutBodies() {
 		var w = new TestWorld();
 		
 		var b1 = new Body();
@@ -333,7 +333,7 @@ public class AbstractPhysicsWorldTest {
 	 * Makes sure the returned list is unmodifiable.
 	 */
 	@Test
-	public void getJointsAndAdd() {
+	void getJointsAndAdd() {
 		var w = new TestWorld();
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> w.getJoints().add(new AngleJoint<>(new Body(), new Body())));
 	}
@@ -342,7 +342,7 @@ public class AbstractPhysicsWorldTest {
 	 * Makes sure the returned list is unmodifiable.
 	 */
 	@Test
-	public void getJointsAndRemove() {
+	void getJointsAndRemove() {
 		var w = new TestWorld();
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> w.getJoints().remove(0));
 	}
@@ -351,7 +351,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the successful getJoint(int) method.
 	 */
 	@Test
-	public void getJointAtIndex() {
+	void getJointAtIndex() {
 		var w = new TestWorld();
 		
 		var b1 = new Body();
@@ -369,7 +369,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the getJoint(int) method w/ a negative value.
 	 */
 	@Test
-	public void getJointAtNegativeIndex() {
+	void getJointAtNegativeIndex() {
 		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.getJoint(-1));
 	}
@@ -378,7 +378,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the getJoint(int) method w/ a value out of range.
 	 */
 	@Test
-	public void getJointAtBadIndex() {
+	void getJointAtBadIndex() {
 		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.getJoint(1));
 	}
@@ -387,7 +387,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the getJoint(int) method w/ a value out of range.
 	 */
 	@Test
-	public void getJointCount() {
+	void getJointCount() {
 		var w = new TestWorld();
 		
 		Assertions.assertEquals(0, w.getJointCount());
@@ -407,7 +407,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the getJointIterator method.
 	 */
 	@Test
-	public void getJointIterator() {
+	void getJointIterator() {
 		var w = new TestWorld();
 		
 		Assertions.assertNotNull(w.getJointIterator());
@@ -451,7 +451,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the getJointIterator method.
 	 */
 	@Test
-	public void getJointIteratorFailure() {
+	void getJointIteratorFailure() {
 		var w = new TestWorld();
 		
 		// setup the bodies
@@ -519,7 +519,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the containsJoint method.
 	 */
 	@Test
-	public void containsJoint() {
+	void containsJoint() {
 		var w = new TestWorld();
 		
 		var b1 = new Body();
@@ -542,7 +542,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the removeJoint method w/ a negative index.
 	 */
 	@Test
-	public void removeJointNegativeIndex() {
+	void removeJointNegativeIndex() {
 		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.removeJoint(-1));
 	}
@@ -551,7 +551,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the removeJoint method w/ a non-existent index.
 	 */
 	@Test
-	public void removeJointBadIndex() {
+	void removeJointBadIndex() {
 		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.removeJoint(2));
 	}
@@ -560,7 +560,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the removeJoint method.
 	 */
 	@Test
-	public void removeJoint() {
+	void removeJoint() {
 		var w = new TestWorld();
 		
 		// test removing a null body
@@ -604,7 +604,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the removeAllBodies method.
 	 */
 	@Test
-	public void removeAllJoints() {
+	void removeAllJoints() {
 		var w = new TestWorld();
 		var dlc = new DestructionListenerCounter();
 		w.addDestructionListener(dlc);
@@ -673,7 +673,7 @@ public class AbstractPhysicsWorldTest {
 	 * Test the fixture modification handler.
 	 */
 	@Test
-	public void fixtureModification() {
+	void fixtureModification() {
 		var w = new TestWorld();
 		
 		// setup the bodies
@@ -765,7 +765,7 @@ public class AbstractPhysicsWorldTest {
 	 * Test the various listener methods (add, remove, remove all, get).
 	 */
 	@Test
-	public void listeners() {
+	void listeners() {
 		var w = new TestWorld();
 		
 		ContactListener<Body> cl = new ContactListenerAdapter<>();
@@ -916,7 +916,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the get/set AccumulatedTime methods.
 	 */
 	@Test
-	public void getSetAccumulatedTime() {
+	void getSetAccumulatedTime() {
 		var w = new TestWorld();
 		
 		Assertions.assertEquals(0.0, w.getAccumulatedTime());
@@ -945,7 +945,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the get/set ValueMixer method.
 	 */
 	@Test
-	public void getSetValueMixer() {
+	void getSetValueMixer() {
 		var w = new TestWorld();
 		
 		Assertions.assertEquals(ValueMixer.DEFAULT_MIXER, w.getValueMixer());
@@ -967,7 +967,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the set value mixer method passing a null value.
 	 */
 	@Test
-	public void setNullVaueMixer() {
+	void setNullVaueMixer() {
 		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setValueMixer(null));
 	}
@@ -976,7 +976,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the get/set methods for the ContactConstraintSolver.
 	 */
 	@Test
-	public void getSetContactConstraintSolver() {
+	void getSetContactConstraintSolver() {
 		var w = new TestWorld();
 		
 		ContactConstraintSolver<Body> ccs = new ContactConstraintSolver<>() {
@@ -996,7 +996,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the set contact constraint solver method passing a null value.
 	 */
 	@Test
-	public void setNullContactConstraintSolver() {
+	void setNullContactConstraintSolver() {
 		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setContactConstraintSolver(null));
 	}
@@ -1005,7 +1005,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the get/set gravity methods.
 	 */
 	@Test
-	public void getSetGravity() {
+	void getSetGravity() {
 		var w = new TestWorld();
 		
 		Assertions.assertEquals(PhysicsWorld.EARTH_GRAVITY, w.getGravity());
@@ -1019,7 +1019,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the set gravity method passing a null value.
 	 */
 	@Test
-	public void setNullGravity() {
+	void setNullGravity() {
 		var w = new TestWorld();
 		w.setGravity(0.0, -4.0);
 		
@@ -1034,7 +1034,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the set CCD broadphase detector method.
 	 */
 	@Test
-	public void setNullCCDBroadphaseDetector() {
+	void setNullCCDBroadphaseDetector() {
 		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setContinuousCollisionDetectionBroadphaseDetector(null));
 	}
@@ -1043,7 +1043,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the set CCD broadphase detector method.
 	 */
 	@Test
-	public void getAndSetCCDBroadphaseDetector() {
+	void getAndSetCCDBroadphaseDetector() {
 		var w = new TestWorld();
 		
 		var b = new Body();
@@ -1070,7 +1070,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the isJoined method.
 	 */
 	@Test
-	public void isJoined() {
+	void isJoined() {
 		var w = new TestWorld();
 		
 		var b1 = new Body();
@@ -1105,7 +1105,7 @@ public class AbstractPhysicsWorldTest {
 	 * @since 2.2.2
 	 */
 	@Test
-	public void isJointCollisionAllowed() {
+	void isJointCollisionAllowed() {
 		var w = new TestWorld();
 		
 		var b1 = new Body();
@@ -1133,7 +1133,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the getJoinedBodies method.
 	 */
 	@Test
-	public void getJoinedBodies() {
+	void getJoinedBodies() {
 		var w = new TestWorld();
 		
 		var b1 = new Body();
@@ -1160,7 +1160,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the getJoints method.
 	 */
 	@Test
-	public void getJointsForBody() {
+	void getJointsForBody() {
 		var w = new TestWorld();
 		
 		var b1 = new Body();
@@ -1187,7 +1187,7 @@ public class AbstractPhysicsWorldTest {
 	 * Test the getInContactBodies method.
 	 */
 	@Test
-	public void getInContactBodies() {
+	void getInContactBodies() {
 		var w = new TestWorld();
 		
 		Convex c1 = Geometry.createCircle(1.0);
@@ -1235,7 +1235,7 @@ public class AbstractPhysicsWorldTest {
 	 * Test the getContacts method.
 	 */
 	@Test
-	public void getContacts() {
+	void getContacts() {
 		var w = new TestWorld();
 		
 		Convex c1 = Geometry.createCircle(1.0);
@@ -1267,7 +1267,7 @@ public class AbstractPhysicsWorldTest {
 	 * Test the isInContact method.
 	 */
 	@Test
-	public void isInContact() {
+	void isInContact() {
 		var w = new TestWorld();
 		
 		Convex c1 = Geometry.createCircle(1.0);
@@ -1297,7 +1297,7 @@ public class AbstractPhysicsWorldTest {
 	 * body.
 	 */
 	@Test
-	public void getJoinedBodiesMulti() {
+	void getJoinedBodiesMulti() {
 		var w = new TestWorld();
 		
 		var b1 = new Body();
@@ -1322,7 +1322,7 @@ public class AbstractPhysicsWorldTest {
 	 * body.
 	 */
 	@Test
-	public void getInContactBodiesMulti() {
+	void getInContactBodiesMulti() {
 		var w = new TestWorld();
 		
 		var b1 = new Body();
@@ -1352,7 +1352,7 @@ public class AbstractPhysicsWorldTest {
 	 * @since 3.0.3
 	 */
 	@Test
-	public void setSettings() {
+	void setSettings() {
 		var w = new TestWorld();
 		var s = new Settings();
 		s.setLinearTolerance(10000.0);
@@ -1365,7 +1365,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests setting the settings to null.
 	 */
 	@Test
-	public void setNullSettings() {
+	void setNullSettings() {
 		var w = new TestWorld();
 		w.getSettings().setAngularTolerance(4.0);
 		
@@ -1379,7 +1379,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the get/set methods for the TimeOfImpactSolver.
 	 */
 	@Test
-	public void getSetTimeOfImpactSolver() {
+	void getSetTimeOfImpactSolver() {
 		var w = new TestWorld();
 		
 		var tois = new ForceCollisionTimeOfImpactSolver<Body>();
@@ -1392,7 +1392,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the set contact constraint solver method passing a null value.
 	 */
 	@Test
-	public void setNullTimeOfImpactSolver() {
+	void setNullTimeOfImpactSolver() {
 		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setTimeOfImpactSolver(null));
 	}
@@ -1401,7 +1401,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the getTimeStep method.
 	 */
 	@Test
-	public void getTimeStep() {
+	void getTimeStep() {
 		var w = new TestWorld();
 		
 		Assertions.assertNotNull(w.getTimeStep());
@@ -1419,7 +1419,7 @@ public class AbstractPhysicsWorldTest {
 	 * @since 3.0.2
 	 */
 	@Test
-	public void isEmpty() {
+	void isEmpty() {
 		var w = new TestWorld();
 		
 		Assertions.assertTrue(w.isEmpty());
@@ -1446,7 +1446,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the get/set UpdateRequired methods.
 	 */
 	@Test
-	public void getSetUpdateRequired() {
+	void getSetUpdateRequired() {
 		var w = new TestWorld();
 		
 		Assertions.assertTrue(w.isUpdateRequired());
@@ -1464,7 +1464,7 @@ public class AbstractPhysicsWorldTest {
 	 * Test the shift method.
 	 */
 	@Test
-	public void shift() {
+	void shift() {
 		var w = new TestWorld();
 		var bounds = new AxisAlignedBounds(20, 20);
 		w.setBounds(bounds);
@@ -1493,7 +1493,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the update method.
 	 */
 	@Test
-	public void update() {
+	void update() {
 		var s = new Settings();
 		var w = new TestWorld();
 		
@@ -1525,7 +1525,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the updatev method.
 	 */
 	@Test
-	public void updatev() {
+	void updatev() {
 		var w = new TestWorld();
 		var sl = new StepListenerCounter();
 		w.addStepListener(sl);
@@ -1547,7 +1547,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the step a discrete number of times method.
 	 */
 	@Test
-	public void stepInt() {
+	void stepInt() {
 		var w = new TestWorld();
 		var sl = new StepListenerCounter();
 		w.addStepListener(sl);
@@ -1568,7 +1568,7 @@ public class AbstractPhysicsWorldTest {
 	 * a specified elapsed time.
 	 */
 	@Test
-	public void stepIntElapsed() {
+	void stepIntElapsed() {
 		var w = new TestWorld();
 		var sl = new StepListenerCounter();
 		w.addStepListener(sl);
@@ -1596,7 +1596,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the remove body method.
 	 */
 	@Test
-	public void removeBody() {
+	void removeBody() {
 		var w = new TestWorld();
 		
 		// setup the destruction listener
@@ -1722,7 +1722,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the remove body method.
 	 */
 	@Test
-	public void removeBodyAtIndex() {
+	void removeBodyAtIndex() {
 		var w = new TestWorld();
 		
 		// setup the destruction listener
@@ -1837,7 +1837,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the remove body method ensuring that leaked collisions are cleaned up.
 	 */
 	@Test
-	public void removeBodyMemoryLeak() {
+	void removeBodyMemoryLeak() {
 		var w = new TestWorld();
 		
 		// setup the destruction listener
@@ -1928,7 +1928,7 @@ public class AbstractPhysicsWorldTest {
 	 * Tests the removeAll method.
 	 */
 	@Test
-	public void removeAll() {
+	void removeAll() {
 		var w = new TestWorld();
 		
 		// setup the listener
@@ -1970,7 +1970,7 @@ public class AbstractPhysicsWorldTest {
 	 * @since 3.0.2
 	 */
 	@Test
-	public void removeAllBodies() {
+	void removeAllBodies() {
 		var w = new TestWorld();
 		
 		// setup the listener
@@ -2048,7 +2048,7 @@ public class AbstractPhysicsWorldTest {
 	 * @since 4.1.1
 	 */
 	@Test
-	public void removeBodyIllegalStateException() {
+	void removeBodyIllegalStateException() {
 		// NOTE: this method will throw an IllegalStateException in the following condition:
 		// 1. Two bodies are overlapping wrt. CCD AABBs
 		// 2. One of those bodies is removed
@@ -2090,7 +2090,7 @@ public class AbstractPhysicsWorldTest {
 	 * the solve stage.
 	 */
 	@Test
-	public void disabledAndSensor() {
+	void disabledAndSensor() {
 		var world = new TestWorld();
 		world.setGravity(World.ZERO_GRAVITY);
 		
@@ -2157,7 +2157,7 @@ public class AbstractPhysicsWorldTest {
 	 * @since 4.1.4
 	 */
 	@Test
-	public void sensorRemovalShouldNotClearAtRestState() {
+	void sensorRemovalShouldNotClearAtRestState() {
 		var w = new TestWorld();
 		w.setGravity(0.0, 0.0);
 		
@@ -2217,7 +2217,7 @@ public class AbstractPhysicsWorldTest {
 	 * @since 5.0.1
 	 */
 	@Test
-	public void solvedFlag() {
+	void solvedFlag() {
 		var w = new TestWorld();
 		w.setGravity(0.0, 0.0);
 		

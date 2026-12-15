@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class MinkowskiSumPointTest {
+class MinkowskiSumPointTest {
 	/**
 	 * Tests the creation of a {@link MinkowskiSumPoint}.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var p1 = new Vector2(0.0, 0.0);
 		var p2 = new Vector2(1.0, 1.0);
 		

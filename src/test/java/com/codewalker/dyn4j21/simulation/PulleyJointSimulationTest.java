@@ -41,12 +41,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.0
  * @since 4.2.0
  */
-public class PulleyJointSimulationTest {
+class PulleyJointSimulationTest {
 	/**
 	 * Tests the PulleyJoint without limits or ratio.
 	 */
 	@Test
-	public void simpleLinkage() {
+	void simpleLinkage() {
 		var w = new World<Body>();
 		
 		// take friction and damping out of the picture
@@ -114,7 +114,7 @@ public class PulleyJointSimulationTest {
 	 * Tests the PulleyJoint without limits or ratio.
 	 */
 	@Test
-	public void withAndWithoutSlack() {
+	void withAndWithoutSlack() {
 		var w = new World<Body>();
 		
 		// take friction and damping out of the picture

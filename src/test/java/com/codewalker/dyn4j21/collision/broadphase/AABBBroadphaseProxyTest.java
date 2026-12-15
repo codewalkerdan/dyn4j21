@@ -36,12 +36,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 4.1.0
  */
-public class AABBBroadphaseProxyTest {
+class AABBBroadphaseProxyTest {
 	/**
 	 * Tests the helper classes.
 	 */
 	@Test
-	public void helpers() {
+	void helpers() {
 		var proxy = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
 		Assertions.assertNotNull(proxy.toString());
 	}
@@ -50,7 +50,7 @@ public class AABBBroadphaseProxyTest {
 	 * Tests the compareTo method.
 	 */
 	@Test
-	public void compareTo() {
+	void compareTo() {
 		var proxy1 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
 		var proxy2 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
 		var proxy3 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());

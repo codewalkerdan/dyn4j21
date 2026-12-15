@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.0
  * @since 1.0.2
  */
-public class TimeStepTest {
+class TimeStepTest {
 	/**
 	 * Tests successful creation.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var ts = new TimeStep(0.3);
 		
 		Assertions.assertEquals(0.3, ts.dt);
@@ -59,7 +59,7 @@ public class TimeStepTest {
 	 * Tests creation w/ a zero delta time.
 	 */
 	@Test
-	public void createZeroDeltaTime() {
+	void createZeroDeltaTime() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new TimeStep(0.0));
 	}
 	
@@ -67,7 +67,7 @@ public class TimeStepTest {
 	 * Tests creation w/ a negative delta time.
 	 */
 	@Test
-	public void createNegativeDeltaTime() {
+	void createNegativeDeltaTime() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new TimeStep(-1.0));
 	}
 	
@@ -75,7 +75,7 @@ public class TimeStepTest {
 	 * Tests the set methods successfully.
 	 */
 	@Test
-	public void update() {
+	void update() {
 		var ts = new TimeStep(0.3);
 		
 		Assertions.assertEquals(0.3, ts.getDeltaTime());
@@ -105,7 +105,7 @@ public class TimeStepTest {
 	 * Tests update w/ a zero delta time.
 	 */
 	@Test
-	public void updateZeroDeltaTime() {
+	void updateZeroDeltaTime() {
 		var ts = new TimeStep(0.3);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> ts.update(0.0));
 	}
@@ -114,7 +114,7 @@ public class TimeStepTest {
 	 * Tests update w/ a negative delta time.
 	 */
 	@Test
-	public void updateNegativeDeltaTime() {
+	void updateNegativeDeltaTime() {
 		var ts = new TimeStep(0.3);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> ts.update(-1.0));
 	}
@@ -123,7 +123,7 @@ public class TimeStepTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		var ts = new TimeStep(0.3);
 		
 		Assertions.assertNotNull(ts.toString());

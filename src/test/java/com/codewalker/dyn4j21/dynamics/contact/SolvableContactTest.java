@@ -36,12 +36,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 5.0.1
  * @since 4.1.0
  */
-public class SolvableContactTest {
+class SolvableContactTest {
 	/**
 	 * Tests the creation.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		ManifoldPointId id = ManifoldPointId.DISTANCE;
 		var p = new Vector2(1, 3);
 		double d = 5.0;
@@ -75,7 +75,7 @@ public class SolvableContactTest {
 	 * Tests the isSolved method.
 	 */
 	@Test
-	public void isSolved() {
+	void isSolved() {
 		ManifoldPointId id = ManifoldPointId.DISTANCE;
 		var p = new Vector2(1, 3);
 		double d = 5.0;

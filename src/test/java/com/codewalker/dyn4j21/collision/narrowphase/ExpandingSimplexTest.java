@@ -38,12 +38,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class ExpandingSimplexTest {
+class ExpandingSimplexTest {
 	/**
 	 * Tests the creation of an expanding simplex.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		List<Vector2> simplex = new ArrayList<>();
 		simplex.add(new Vector2(-1.0, -1.0));
 		simplex.add(new Vector2(2.0, -1.0));
@@ -71,7 +71,7 @@ public class ExpandingSimplexTest {
 	 * Tests the winding detection.
 	 */
 	@Test
-	public void getWinding() {
+	void getWinding() {
 		List<Vector2> simplex = new ArrayList<>();
 		simplex.add(new Vector2(-1.0, -1.0));
 		simplex.add(new Vector2(2.0, -1.0));
@@ -133,7 +133,7 @@ public class ExpandingSimplexTest {
 	 * Tests the expansion of the closest edge.
 	 */
 	@Test
-	public void expandAndGetClosest() {
+	void expandAndGetClosest() {
 		List<Vector2> simplex = new ArrayList<>();
 		simplex.add(new Vector2(-1.0, -1.0));
 		simplex.add(new Vector2(2.0, -1.0));

@@ -37,7 +37,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 4.0.0
  */
-public class AbstractBoundsTest {
+class AbstractBoundsTest {
 	private class TestBounds extends AbstractBounds {
 		public TestBounds() {
 			super();
@@ -76,7 +76,7 @@ public class AbstractBoundsTest {
 	 * Tests the constructors.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		Bounds b = new TestBounds();
 		Assertions.assertEquals(0.0, b.getTranslation().x);
 		Assertions.assertEquals(0.0, b.getTranslation().y);
@@ -94,7 +94,7 @@ public class AbstractBoundsTest {
 	 * Tests the translate and getTranslation methods.
 	 */
 	@Test
-	public void translation() {
+	void translation() {
 		Bounds b = new TestBounds();
 		Assertions.assertEquals(0.0, b.getTranslation().x);
 		Assertions.assertEquals(0.0, b.getTranslation().y);
@@ -116,7 +116,7 @@ public class AbstractBoundsTest {
 	 * Tests shifting the coordinates of the bounds.
 	 */
 	@Test
-	public void shiftCoordinates() {
+	void shiftCoordinates() {
 		Bounds b = new TestBounds();
 		Assertions.assertEquals(0.0, b.getTranslation().x);
 		Assertions.assertEquals(0.0, b.getTranslation().y);

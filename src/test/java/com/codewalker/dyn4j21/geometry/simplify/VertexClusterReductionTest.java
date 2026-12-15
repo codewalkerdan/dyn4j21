@@ -38,12 +38,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.1
  * @since 4.2.0
  */
-public class VertexClusterReductionTest extends AbstractSimplifyTest {
+class VertexClusterReductionTest extends AbstractSimplifyTest {
 	/**
 	 * Tests no change due to configuration values.
 	 */
 	@Test
-	public void createInvalidTolerance() {
+	void createInvalidTolerance() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new VertexClusterReduction(-1));
 	}
 	
@@ -51,7 +51,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests no change due to configuration values.
 	 */
 	@Test
-	public void noChange() {
+	void noChange() {
 		Simplifier simplifier = new VertexClusterReduction(0);
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/bird.dat"));
 		Vector2[] simplified = simplifier.simplify(vertices);
@@ -63,7 +63,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests passing a null array.
 	 */
 	@Test
-	public void nullArray() {
+	void nullArray() {
 		Simplifier simplifier = new VertexClusterReduction(0);
 		Assertions.assertNull(simplifier.simplify((Vector2[])null));
 	}
@@ -72,7 +72,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests passing a null list.
 	 */
 	@Test
-	public void nullList() {
+	void nullList() {
 		Simplifier simplifier = new VertexClusterReduction(0);
 		Assertions.assertNull(simplifier.simplify((List<Vector2>)null));
 	}
@@ -81,7 +81,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests passing an empty array.
 	 */
 	@Test
-	public void emptyArray() {
+	void emptyArray() {
 		Vector2[] vertices = new Vector2[0];
 		Simplifier simplifier = new VertexClusterReduction(0);
 		vertices = simplifier.simplify(vertices);
@@ -92,7 +92,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests passing an empty array.
 	 */
 	@Test
-	public void emptyList() {
+	void emptyList() {
 		List<Vector2> vertices = new ArrayList<>();
 		Simplifier simplifier = new VertexClusterReduction(0);
 		vertices = simplifier.simplify(vertices);
@@ -103,7 +103,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests passing null elements
 	 */
 	@Test
-	public void nullElements() {
+	void nullElements() {
 		Vector2[] vertices = new Vector2[] {
 			null,
 			new Vector2(),
@@ -118,7 +118,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests passing identical elements.
 	 */
 	@Test
-	public void coincidentElements() {
+	void coincidentElements() {
 		Vector2[] vertices = new Vector2[] {
 			null,
 			new Vector2(),
@@ -135,7 +135,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests passing close elements.
 	 */
 	@Test
-	public void allNull() {
+	void allNull() {
 		Vector2[] vertices = new Vector2[] {
 			null,
 			null,
@@ -150,7 +150,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests passing close elements.
 	 */
 	@Test
-	public void allSamePoints() {
+	void allSamePoints() {
 		Vector2[] vertices = new Vector2[] {
 			new Vector2(1.1, 0.0),
 			new Vector2(1.11, 0.0),
@@ -167,7 +167,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests passing close elements.
 	 */
 	@Test
-	public void closeElements() {
+	void closeElements() {
 		Vector2[] vertices = new Vector2[] {
 			null,
 			new Vector2(1.1, 0.0),
@@ -188,7 +188,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with the bird dataset.
 	 */
 	@Test
-	public void successBird() {
+	void successBird() {
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/bird.dat"));
 		Simplifier simplifier = new VertexClusterReduction(1.0);
 		vertices = simplifier.simplify(vertices);
@@ -200,7 +200,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with the tank dataset.
 	 */
 	@Test
-	public void successTank() {
+	void successTank() {
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tank.dat"));
 		Simplifier simplifier = new VertexClusterReduction(10.0);
 		vertices = simplifier.simplify(vertices);
@@ -212,7 +212,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with a dataset that would produce self-intersection if there wasn't a prevention measure in place.
 	 */
 	@Test
-	public void successSelfIntersection() {
+	void successSelfIntersection() {
 		Vector2[] vertices = new Vector2[] {
 				new Vector2(-2.058,-3.576),
 				new Vector2(1.066,-3.422),
@@ -236,7 +236,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with the nazca_monkey dataset.
 	 */
 	@Test
-	public void successNazcaMonkey() {
+	void successNazcaMonkey() {
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nazca_monkey.dat"));
 		Simplifier simplifier = new VertexClusterReduction(0.5);
 		vertices = simplifier.simplify(vertices);
@@ -247,7 +247,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with the nazca_heron dataset.
 	 */
 	@Test
-	public void successNazcaHeron() {
+	void successNazcaHeron() {
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nazca_heron.dat"));
 		Simplifier simplifier = new VertexClusterReduction(0.5);
 		vertices = simplifier.simplify(vertices);
@@ -258,7 +258,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with the zoom1 dataset.
 	 */
 	@Test
-	public void successZoom1() {
+	void successZoom1() {
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom1.dat"));
 		Simplifier simplifier = new VertexClusterReduction(0.5);
 		vertices = simplifier.simplify(vertices);
@@ -269,7 +269,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with the zoom2 dataset.
 	 */
 	@Test
-	public void successZoom2() {
+	void successZoom2() {
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom2.dat"));
 		Simplifier simplifier = new VertexClusterReduction(0.5);
 		vertices = simplifier.simplify(vertices);
@@ -280,7 +280,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with the zoom3 dataset.
 	 */
 	@Test
-	public void successZoom3() {
+	void successZoom3() {
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom3.dat"));
 		Simplifier simplifier = new VertexClusterReduction(0.5);
 		vertices = simplifier.simplify(vertices);
@@ -291,7 +291,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with the zoom4 dataset.
 	 */
 	@Test
-	public void successZoom4() {
+	void successZoom4() {
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom4.dat"));
 		Simplifier simplifier = new VertexClusterReduction(0.5);
 		vertices = simplifier.simplify(vertices);
@@ -302,7 +302,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with the zoom5 dataset.
 	 */
 	@Test
-	public void successZoom5() {
+	void successZoom5() {
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom5.dat"));
 		Simplifier simplifier = new VertexClusterReduction(0.5);
 		vertices = simplifier.simplify(vertices);
@@ -313,7 +313,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with the zoom6 dataset.
 	 */
 	@Test
-	public void successZoom6() {
+	void successZoom6() {
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom6.dat"));
 		Simplifier simplifier = new VertexClusterReduction(0.5);
 		vertices = simplifier.simplify(vertices);
@@ -324,7 +324,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with the zoom7 dataset.
 	 */
 	@Test
-	public void successZoom7() {
+	void successZoom7() {
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom7.dat"));
 		Simplifier simplifier = new VertexClusterReduction(0.5);
 		vertices = simplifier.simplify(vertices);
@@ -335,7 +335,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with the tridol1 dataset.
 	 */
 	@Test
-	public void successTridol1() {
+	void successTridol1() {
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol1.dat"));
 		Simplifier simplifier = new VertexClusterReduction(1.5);
 		vertices = simplifier.simplify(vertices);
@@ -346,7 +346,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with the tridol2 dataset.
 	 */
 	@Test
-	public void successTridol2() {
+	void successTridol2() {
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol2.dat"));
 		Simplifier simplifier = new VertexClusterReduction(1.5);
 		vertices = simplifier.simplify(vertices);
@@ -357,7 +357,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with the tridol3 dataset.
 	 */
 	@Test
-	public void successTridol3() {
+	void successTridol3() {
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol3.dat"));
 		Simplifier simplifier = new VertexClusterReduction(1.5);
 		vertices = simplifier.simplify(vertices);
@@ -368,7 +368,7 @@ public class VertexClusterReductionTest extends AbstractSimplifyTest {
 	 * Tests with the nsoft1 dataset.
 	 */
 	@Test
-	public void successNsoft1() {
+	void successNsoft1() {
 		Vector2[] vertices = this.load(VertexClusterReductionTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nsoft1.dat"));
 		Simplifier simplifier = new VertexClusterReduction(0.1);
 		vertices = simplifier.simplify(vertices);

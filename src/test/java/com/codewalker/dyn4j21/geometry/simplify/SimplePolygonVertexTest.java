@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.1
  * @since 4.2.1
  */
-public class SimplePolygonVertexTest {
+class SimplePolygonVertexTest {
 	/**
 	 * Tests create.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var p1 = new Vector2(1.0, 2.0);
 		var vertex = new SimplePolygonVertex(2, p1);
 		

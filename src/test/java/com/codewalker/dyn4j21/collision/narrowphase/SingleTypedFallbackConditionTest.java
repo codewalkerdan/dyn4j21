@@ -38,12 +38,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class SingleTypedFallbackConditionTest {
+class SingleTypedFallbackConditionTest {
 	/**
 	 * Tests the constructor
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var cond = new SingleTypedFallbackCondition(Ellipse.class);
 		Assertions.assertEquals(Ellipse.class, cond.getType());
 		Assertions.assertEquals(true, cond.isStrict());
@@ -73,7 +73,7 @@ public class SingleTypedFallbackConditionTest {
 	 * Tests the isMatch method.
 	 */
 	@Test
-	public void isMatch() {
+	void isMatch() {
 		// NOTE: that order doesn't matter
 		
 		var cond1 = new SingleTypedFallbackCondition(Polygon.class);

@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 4.2.1
  */
-public class ContainmentTest {
+class ContainmentTest {
 	/**
 	 * Tests the constructor
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var con = new Containment();
 		
 		Assertions.assertFalse(con.aContainedInB);
@@ -61,7 +61,7 @@ public class ContainmentTest {
 	 * Tests the getters/setters.
 	 */
 	@Test
-	public void getSet() {
+	void getSet() {
 		var con = new Containment();
 		
 		Assertions.assertFalse(con.isAContainedInB());
@@ -94,7 +94,7 @@ public class ContainmentTest {
 	 * Tests the clear method.
 	 */
 	@Test
-	public void clear() {
+	void clear() {
 		var con = new Containment(true, true);
 		
 		Assertions.assertTrue(con.isAContainedInB());
@@ -110,7 +110,7 @@ public class ContainmentTest {
 	 * Tests the copy methods.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var con = new Containment(true, true);
 		
 		Assertions.assertTrue(con.isAContainedInB());
@@ -126,7 +126,7 @@ public class ContainmentTest {
 	 * Tests the set methods.
 	 */
 	@Test
-	public void set() {
+	void set() {
 		var con = new Containment(true, true);
 		
 		Assertions.assertTrue(con.isAContainedInB());

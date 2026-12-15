@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 5.0.2
  * @since 1.0.0
  */
-public class Vector2Test {
+class Vector2Test {
 	/**
 	 * Tests the create methods.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var v1 = new Vector2();
 		// should default to zero
 		Assertions.assertEquals(0.0, v1.x);
@@ -76,7 +76,7 @@ public class Vector2Test {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var v = new Vector2(1.0, 3.0);
 		Vector2 vc = v.copy();
 		
@@ -89,7 +89,7 @@ public class Vector2Test {
 	 * Tests the distance methods.
 	 */
 	@Test
-	public void distance() {
+	void distance() {
 		var v = new Vector2();
 		
 		Assertions.assertEquals(4.000, v.distanceSquared(2.0, 0.0), 1.0e-3);
@@ -108,7 +108,7 @@ public class Vector2Test {
 	 * @since 3.1.8
 	 */
 	@Test
-	public void distanceBugInVersions_1_1_0_to_3_1_7() {
+	void distanceBugInVersions_1_1_0_to_3_1_7() {
 		var v = new Vector2(1.0, 2.0);
 		Assertions.assertEquals(2.236, v.getMagnitude(), 1.0e-3);
 		Assertions.assertEquals(2.236, v.distance(2.0, 0.0), 1.0e-3);
@@ -121,7 +121,7 @@ public class Vector2Test {
 	 * Tests the triple product method.
 	 */
 	@Test
-	public void tripleProduct() {
+	void tripleProduct() {
 		var v1 = new Vector2(1.0, 1.0);
 		var v2 = new Vector2(1.0, -1.0);
 		
@@ -136,7 +136,7 @@ public class Vector2Test {
 	 * Tests the equals method.
 	 */
 	@Test
-	public void equals() {
+	void equals() {
 		var v = new Vector2(1.0, 2.0);
 		
 		Assertions.assertTrue(v.equals(v));
@@ -156,7 +156,7 @@ public class Vector2Test {
 	 * Tests the set methods.
 	 */
 	@Test
-	public void set() {
+	void set() {
 		var v = new Vector2();
 		
 		var v2 = new Vector2(1.0, -3.0);
@@ -194,7 +194,7 @@ public class Vector2Test {
 	 * Tests the get methods.
 	 */
 	@Test
-	public void get() {
+	void get() {
 		var v = new Vector2(3.0, 4.0);
 		
 		Vector2 x = v.getXComponent();
@@ -233,7 +233,7 @@ public class Vector2Test {
 	 * Tests the add and sum methods.
 	 */
 	@Test
-	public void add() {
+	void add() {
 		var v1 = new Vector2(1.0, 2.0);
 		var v2 = new Vector2(-2.0, 1.0);
 		
@@ -258,7 +258,7 @@ public class Vector2Test {
 	 * Tests the subtact and difference methods.
 	 */
 	@Test
-	public void subtract() {
+	void subtract() {
 		var v1 = new Vector2(1.0, 2.0);
 		var v2 = new Vector2(-2.0, 1.0);
 		
@@ -283,7 +283,7 @@ public class Vector2Test {
 	 * Tests the to method.
 	 */
 	@Test
-	public void to() {
+	void to() {
 		var p1 = new Vector2(1.0, 1.0);
 		var p2 = new Vector2(0.0, 1.0);
 		
@@ -302,7 +302,7 @@ public class Vector2Test {
 	 * Tests the multiply and product methods.
 	 */
 	@Test
-	public void multiply() {
+	void multiply() {
 		var v1 = new Vector2(2.0, 1.0);
 		
 		Vector2 r = v1.product(-1.5);
@@ -318,7 +318,7 @@ public class Vector2Test {
 	 * Tests the divide and quotient methods.
 	 */
 	@Test
-	public void divide() {
+	void divide() {
 		var v1 = new Vector2(2.0, 1.0);
 
 		Vector2 r = v1.quotient(-2.0);
@@ -334,7 +334,7 @@ public class Vector2Test {
 	 * Tests the dot method.
 	 */
 	@Test
-	public void dot() {
+	void dot() {
 		var v1 = new Vector2(1.0, 1.0);
 		var v2 = new Vector2(0.0, 1.0);
 		
@@ -353,7 +353,7 @@ public class Vector2Test {
 	 * Tests the cross product methods.
 	 */
 	@Test
-	public void cross() {
+	void cross() {
 		var v1 = new Vector2(1.0, 1.0);
 		var v2 = new Vector2(0.0, 1.0);
 		
@@ -375,7 +375,7 @@ public class Vector2Test {
 	 * Tests the isOrthoganal method.
 	 */
 	@Test
-	public void isOrthogonal() {
+	void isOrthogonal() {
 		var v1 = new Vector2(1.0, 1.0);
 		var v2 = new Vector2(0.0, 1.0);
 		
@@ -395,7 +395,7 @@ public class Vector2Test {
 	 * Tests the isZero method.
 	 */
 	@Test
-	public void isZero() {
+	void isZero() {
 		var v = new Vector2();
 		
 		Assertions.assertTrue(v.isZero());
@@ -414,7 +414,7 @@ public class Vector2Test {
 	 * Tests the negate method.
 	 */
 	@Test
-	public void negate() {
+	void negate() {
 		var v = new Vector2(1.0, -6.0);
 		
 		v.negate();
@@ -426,7 +426,7 @@ public class Vector2Test {
 	 * Tests the zero method.
 	 */
 	@Test
-	public void zero() {
+	void zero() {
 		var v = new Vector2(1.0, -2.0);
 		
 		v.zero();
@@ -438,7 +438,7 @@ public class Vector2Test {
 	 * Tests the rotate methods.
 	 */
 	@Test
-	public void rotate() {
+	void rotate() {
 		var v = new Vector2(2.0, 1.0);
 		
 		v.rotate(Math.toRadians(90));
@@ -488,7 +488,7 @@ public class Vector2Test {
 	 * Tests the project method.
 	 */
 	@Test
-	public void project() {
+	void project() {
 		var v1 = new Vector2(1.0, 1.0);
 		var v2 = new Vector2(0.5, 1.0);
 		
@@ -508,7 +508,7 @@ public class Vector2Test {
 	 * Tests the left method.
 	 */
 	@Test
-	public void left() {
+	void left() {
 		var v = new Vector2(11.0, 2.5);
 		v.left();
 		
@@ -520,7 +520,7 @@ public class Vector2Test {
 	 * Tests the right method.
 	 */
 	@Test
-	public void right() {
+	void right() {
 		var v = new Vector2(11.0, 2.5);
 		v.right();
 		
@@ -532,7 +532,7 @@ public class Vector2Test {
 	 * Tests the normalize method.
 	 */
 	@Test
-	public void normalize() {
+	void normalize() {
 		var v = new Vector2(3.0, 4.0);
 		v.normalize();
 		
@@ -545,7 +545,7 @@ public class Vector2Test {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void getAngleBetweenRange() {
+	void getAngleBetweenRange() {
 		var v1 = new Vector2(-1.0, 2.0);
 		var v2 = new Vector2(-2.0, -1.0);
 		
@@ -569,7 +569,7 @@ public class Vector2Test {
 	 * @since 5.0.2
 	 */
 	@Test
-	public void interpolate() {
+	void interpolate() {
 		var start = new Vector2(1, 1);
 		var end = new Vector2(2, 2);
 		
@@ -663,7 +663,7 @@ public class Vector2Test {
 	 * Tests the equals w/ epsilon method.
 	 */
 	@Test
-	public void equalsEpsilon() {
+	void equalsEpsilon() {
 		var v1 = new Vector2(1, 1);
 		var v2 = new Vector2(2, 2);
 		

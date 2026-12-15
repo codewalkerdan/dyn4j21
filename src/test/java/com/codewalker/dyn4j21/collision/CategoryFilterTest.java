@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Test;
  * @version 6.0.0
  * @since 1.0.0
  */
-public class CategoryFilterTest {
+class CategoryFilterTest {
 	/**
 	 * Tests the create method with no args.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var f = new CategoryFilter();
 		Assertions.assertEquals(1, f.category);
 		Assertions.assertEquals(Long.MAX_VALUE, f.mask);
@@ -52,7 +52,7 @@ public class CategoryFilterTest {
 	 * Tests the equals and hashCode methods.
 	 */
 	@Test
-	public void equalsAndHashCode() {
+	void equalsAndHashCode() {
 		var f1 = new CategoryFilter();
 		var f2 = new CategoryFilter();
 		
@@ -82,7 +82,7 @@ public class CategoryFilterTest {
 	 * Tests the {@link CategoryFilter}.
 	 */
 	@Test
-	public void filter() {
+	void filter() {
 		// category 1
 		// can collide with any category
 		var f1 = new CategoryFilter(1, Long.MAX_VALUE);
@@ -116,7 +116,7 @@ public class CategoryFilterTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		var f1 = new CategoryFilter();
 		Assertions.assertNotNull(f1.toString());
 	}
@@ -125,7 +125,7 @@ public class CategoryFilterTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var filter = new CategoryFilter(1, 5);
 		CategoryFilter copy = filter.copy();
 		

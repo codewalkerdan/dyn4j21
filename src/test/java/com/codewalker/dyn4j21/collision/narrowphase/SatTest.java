@@ -38,12 +38,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.1
  * @since 4.2.1
  */
-public class SatTest {
+class SatTest {
 	/**
 	 * Tests the containment of two polygons.
 	 */
 	@Test
-	public void containsPolygonCompletely() {
+	void containsPolygonCompletely() {
 		var sat = new Sat();
 		var c = new Containment();
 		
@@ -64,7 +64,7 @@ public class SatTest {
 	 * Tests the containment of two polygons that are only intersecting.
 	 */
 	@Test
-	public void doesNotContainPolygon() {
+	void doesNotContainPolygon() {
 		var sat = new Sat();
 		var c = new Containment();
 		
@@ -86,7 +86,7 @@ public class SatTest {
 	 * Tests the containment of two polygons, where an edge is overlapping
 	 */
 	@Test
-	public void containPolygonButNotInclusive() {
+	void containPolygonButNotInclusive() {
 		var sat = new Sat();
 		var c = new Containment();
 		
@@ -108,7 +108,7 @@ public class SatTest {
 	 * Tests the containment of two polygons that are exactly the same.
 	 */
 	@Test
-	public void samePolygon() {
+	void samePolygon() {
 		var sat = new Sat();
 		var c = new Containment();
 		
@@ -129,7 +129,7 @@ public class SatTest {
 	 * Tests the containment of two different polygon shapes.
 	 */
 	@Test
-	public void differentPolygons() {
+	void differentPolygons() {
 		var sat = new Sat();
 		var c = new Containment();
 		
@@ -150,7 +150,7 @@ public class SatTest {
 	 * Tests the containment of two different polygons that are intersecting.
 	 */
 	@Test
-	public void differentPolygonsNoContainment() {
+	void differentPolygonsNoContainment() {
 		var sat = new Sat();
 		var c = new Containment();
 		
@@ -172,7 +172,7 @@ public class SatTest {
 	 * Tests the containment of a polygon and a slice.
 	 */
 	@Test
-	public void slice() {
+	void slice() {
 		var sat = new Sat();
 		var c = new Containment();
 		
@@ -202,7 +202,7 @@ public class SatTest {
 	 * Tests the containment of a polygon and a slice.
 	 */
 	@Test
-	public void sliceNoContainment() {
+	void sliceNoContainment() {
 		var sat = new Sat();
 		var c = new Containment();
 		
@@ -223,7 +223,7 @@ public class SatTest {
 	 * Tests the containment of segment/segment - should always be false
 	 */
 	@Test
-	public void segmentSegment() {
+	void segmentSegment() {
 		var sat = new Sat();
 		var c = new Containment();
 		
@@ -254,7 +254,7 @@ public class SatTest {
 	 * Tests the containment of circle/circle.
 	 */
 	@Test
-	public void circleCircle() {
+	void circleCircle() {
 		var sat = new Sat();
 		var c = new Containment();
 		
@@ -300,7 +300,7 @@ public class SatTest {
 	 * Tests a segment.
 	 */
 	@Test
-	public void segmentCircle() {
+	void segmentCircle() {
 		var sat = new Sat();
 		var c = new Containment();
 		
@@ -335,7 +335,7 @@ public class SatTest {
 	 * Tests a capsule.
 	 */
 	@Test
-	public void capsuleCircle() {
+	void capsuleCircle() {
 		var sat = new Sat();
 		var c = new Containment();
 		

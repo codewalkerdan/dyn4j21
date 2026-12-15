@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class PenetrationTest {
+class PenetrationTest {
 	/**
 	 * Tests the constructor
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var pen = new Penetration();
 		
 		Assertions.assertEquals(0.0, pen.getDepth());
@@ -62,7 +62,7 @@ public class PenetrationTest {
 	 * Tests the getters/setters.
 	 */
 	@Test
-	public void getSet() {
+	void getSet() {
 		var pen = new Penetration();
 		
 		Assertions.assertEquals(0.0, pen.getDepth());
@@ -89,7 +89,7 @@ public class PenetrationTest {
 	 * Tests the clear method.
 	 */
 	@Test
-	public void clear() {
+	void clear() {
 		var n = new Vector2(1.0, 1.0);
 		var pen = new Penetration(n, 2.0);
 		
@@ -108,7 +108,7 @@ public class PenetrationTest {
 	 * Tests the copy methods.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var n = new Vector2(1.0, 1.0);
 		var pen1 = new Penetration(n, 2.0);
 		var pen2 = new Penetration();
@@ -132,7 +132,7 @@ public class PenetrationTest {
 	 * Tests the shift method.
 	 */
 	@Test
-	public void shift() {
+	void shift() {
 		var n = new Vector2(1.0, 1.0);
 		var pen = new Penetration(n, 2.0);
 		

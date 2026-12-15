@@ -39,12 +39,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 3.1.1
  * @since 3.1.1
  */
-public class VersionTest {
+class VersionTest {
 	/**
 	 * Tests the get version number methods.
 	 */
 	@Test
-	public void versions() {
+	void versions() {
 		// get the version array
 		int[] version = Version.getVersionNumbers();
 		Assertions.assertEquals(Version.getMajorNumber(), version[0]);
@@ -56,7 +56,7 @@ public class VersionTest {
 	 * Tests the get version method.
 	 */
 	@Test
-	public void getVersionString() {
+	void getVersionString() {
 		String version = Version.getVersion();
 		Assertions.assertNotNull(version);
 		Assertions.assertTrue(version.length() > 0);
@@ -67,7 +67,7 @@ public class VersionTest {
 	 * @throws UnsupportedEncodingException if an error occurs building the stream that redirects System.out for testing
 	 */
 	@Test
-	public void main() throws UnsupportedEncodingException {
+	void main() throws UnsupportedEncodingException {
 	    final PrintStream original = System.out;
 	    
 	    final ByteArrayOutputStream baos = new ByteArrayOutputStream();

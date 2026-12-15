@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Test;
  * @version 6.0.0
  * @since 1.0.0
  */
-public class RectangleTest {
+class RectangleTest {
 	/**
 	 * Tests the constructor with an invalid width.
 	 */
 	@Test
-	public void createInvalidWidth() {
+	void createInvalidWidth() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Rectangle(-1.0, 3.0));
 	}
 	
@@ -47,7 +47,7 @@ public class RectangleTest {
 	 * Tests the constructor with an invalid height.
 	 */
 	@Test
-	public void createInvalidHeight() {
+	void createInvalidHeight() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Rectangle(2.0, 0.0));
 	}
 	
@@ -55,7 +55,7 @@ public class RectangleTest {
 	 * Tests a successful creation.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var r = new Rectangle(2.0, 2.0);
 		// make sure the center is 0,0
 		Assertions.assertEquals(0.000, r.center.x, 1.0e-3);
@@ -81,7 +81,7 @@ public class RectangleTest {
 	 * Tests the getAxes method.
 	 */
 	@Test
-	public void getAxes() {
+	void getAxes() {
 		var r = new Rectangle(1.0, 1.0);
 		var t = new Transform();
 		Vector2[] axes = r.getAxes(null, t);
@@ -110,7 +110,7 @@ public class RectangleTest {
 	 * Test the contains method.
 	 */
 	@Test
-	public void contains() {
+	void contains() {
 		var r = new Rectangle(1.0, 2.0);
 		var t = new Transform();
 		
@@ -138,7 +138,7 @@ public class RectangleTest {
 	 * Tests the project method.
 	 */
 	@Test
-	public void project() {
+	void project() {
 		var r = new Rectangle(2.0, 1.0);
 		var t = new Transform();
 		
@@ -170,7 +170,7 @@ public class RectangleTest {
 	 * Tests the getRotation method.
 	 */
 	@Test
-	public void getRotation() {
+	void getRotation() {
 		Rectangle r = Geometry.createRectangle(1, 1);
 		r.translate(1, 1);
 		r.rotate(Math.toRadians(30));
@@ -185,7 +185,7 @@ public class RectangleTest {
 	 * Test case for the rectangle createMass method.
 	 */
 	@Test
-	public void createMass() {
+	void createMass() {
 		var r = new Rectangle(1.0, 1.0);
 		Mass m = r.createMass(1.5);
 		// the mass of a rectangle should be h * w * d
@@ -206,7 +206,7 @@ public class RectangleTest {
 	 * Test case for the rectangle getArea method.
 	 */
 	@Test
-	public void getArea() {
+	void getArea() {
 		var r = new Rectangle(1.0, 1.0);
 		Assertions.assertEquals(1.0, r.getArea(), 1.0e-3);
 		
@@ -218,7 +218,7 @@ public class RectangleTest {
 	 * Test case for the rectangle computeAABB method.
 	 */
 	@Test
-	public void computeAABB() {
+	void computeAABB() {
 		var r = new Rectangle(1.0, 1.0);
 		AABB aabb = r.createAABB();
 		Assertions.assertEquals(0.5, aabb.maxX, 1e-8);
@@ -238,7 +238,7 @@ public class RectangleTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var rect = new Rectangle(1.0, 1.0);
 		rect.setUserData(new Object());
 		Rectangle copy = rect.copy();

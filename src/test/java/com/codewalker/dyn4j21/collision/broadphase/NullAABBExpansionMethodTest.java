@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class NullAABBExpansionMethodTest {
+class NullAABBExpansionMethodTest {
 	/**
 	 * Tests valid input to the filter.
 	 */
 	@Test
-	public void expand() {
+	void expand() {
 		var method = new NullAABBExpansionMethod<Object>();
 		
 		var aabb = new AABB(0,0,0,0);

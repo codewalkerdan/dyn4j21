@@ -37,12 +37,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class CollisionBodyAABBProducerTest {
+class CollisionBodyAABBProducerTest {
 	/**
 	 * Tests null input to the producer.
 	 */
 	@Test
-	public void computeNull() {
+	void computeNull() {
 		var producer = new CollisionBodyAABBProducer<TestCollisionBody>();
 		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null));
 	}
@@ -51,7 +51,7 @@ public class CollisionBodyAABBProducerTest {
 	 * Tests null input to the producer.
 	 */
 	@Test
-	public void computeNullBody() {
+	void computeNullBody() {
 		var producer = new CollisionBodyAABBProducer<TestCollisionBody>();
 		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null, new AABB(0,0,0,0)));
 	}
@@ -60,7 +60,7 @@ public class CollisionBodyAABBProducerTest {
 	 * Tests null input to the producer.
 	 */
 	@Test
-	public void computeNullResult() {
+	void computeNullResult() {
 		var producer = new CollisionBodyAABBProducer<TestCollisionBody>();
 		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(new TestCollisionBody(), null));
 	}
@@ -69,7 +69,7 @@ public class CollisionBodyAABBProducerTest {
 	 * Tests null input to the producer.
 	 */
 	@Test
-	public void computeNullBoth() {
+	void computeNullBoth() {
 		var producer = new CollisionBodyAABBProducer<TestCollisionBody>();
 		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null, null));
 	}
@@ -78,7 +78,7 @@ public class CollisionBodyAABBProducerTest {
 	 * Tests valid input to the producer.
 	 */
 	@Test
-	public void computeSuccess() {
+	void computeSuccess() {
 		var producer = new CollisionBodyAABBProducer<TestCollisionBody>();
 		
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));

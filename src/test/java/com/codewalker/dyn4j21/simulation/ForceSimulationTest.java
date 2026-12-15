@@ -39,12 +39,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.0
  * @since 4.0.0
  */
-public class ForceSimulationTest {
+class ForceSimulationTest {
 	/**
 	 * Tests the apply method where the force is retained for two steps.
 	 */
 	@Test
-	public void applyTimed() {
+	void applyTimed() {
 		var w = new World<Body>();
 		var b = new Body();
 		b.addFixture(Geometry.createCircle(1.0));

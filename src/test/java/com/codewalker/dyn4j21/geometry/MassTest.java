@@ -37,14 +37,14 @@ import org.junit.jupiter.api.Test;
  * @version 4.2.2
  * @since 1.0.0
  */
-public class MassTest {
+class MassTest {
 	/**
 	 * Test the create method.
 	 * <p>
 	 * Should throw an exception because the mass must be > 0.
 	 */
 	@Test
-	public void createNegativeMass() {
+	void createNegativeMass() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Mass(new Vector2(), -1.0, 1.0));
 	}
 	
@@ -54,7 +54,7 @@ public class MassTest {
 	 * Should throw an exception because the inertia tensor must be > 0.
 	 */
 	@Test
-	public void createNegativeInertia() {
+	void createNegativeInertia() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Mass(new Vector2(), 1.0, -1.0));
 	}
 	
@@ -65,7 +65,7 @@ public class MassTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void createNullCenter() {
+	void createNullCenter() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Mass(null, 1.0, 1.0));
 	}
 	
@@ -73,7 +73,7 @@ public class MassTest {
 	 * Test the create method.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var m = new Mass(new Vector2(), 1.0, 1.0);
 		Assertions.assertTrue(m.getCenter().equals(new Vector2()));
 		Assertions.assertEquals(m.getMass(), 1.0);
@@ -85,7 +85,7 @@ public class MassTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void createInfinite() {
+	void createInfinite() {
 		var m = new Mass(new Vector2(), 0, 0);
 		Assertions.assertTrue(m.isInfinite());
 		Assertions.assertTrue(m.getCenter().equals(new Vector2()));
@@ -98,7 +98,7 @@ public class MassTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void createFixedLinearVelocity() {
+	void createFixedLinearVelocity() {
 		var m = new Mass(new Vector2(), 0, 1.0);
 		Assertions.assertFalse(m.isInfinite());
 		Assertions.assertEquals(MassType.FIXED_LINEAR_VELOCITY, m.getType());
@@ -112,7 +112,7 @@ public class MassTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void createFixedAngularVelocity() {
+	void createFixedAngularVelocity() {
 		var m = new Mass(new Vector2(), 1.0, 0.0);
 		Assertions.assertFalse(m.isInfinite());
 		Assertions.assertEquals(MassType.FIXED_ANGULAR_VELOCITY, m.getType());
@@ -128,7 +128,7 @@ public class MassTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void createCopyNull() {
+	void createCopyNull() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Mass(null));
 	}
 	
@@ -137,7 +137,7 @@ public class MassTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void createCopy() {
+	void createCopy() {
 		var m = new Mass(new Vector2(1.0, 0.0), 2.0, 1.0);
 		var m2 = new Mass(m);
 		
@@ -166,7 +166,7 @@ public class MassTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void createList() {
+	void createList() {
 		var m1 = new Mass(new Vector2( 1.0,  1.0), 3.00, 1.00);
 		var m2 = new Mass(new Vector2(-1.0,  0.0), 0.50, 0.02);
 		var m3 = new Mass(new Vector2( 1.0, -2.0), 2.00, 3.00);
@@ -188,7 +188,7 @@ public class MassTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void createListInfinite() {
+	void createListInfinite() {
 		var m1 = new Mass();
 		var m2 = new Mass();
 		var m3 = new Mass();
@@ -211,7 +211,7 @@ public class MassTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void createListOneElement() {
+	void createListOneElement() {
 		var m1 = new Mass(new Vector2(), 1.0, 2.0);
 		List<Mass> masses = new ArrayList<>();
 		masses.add(m1);
@@ -231,7 +231,7 @@ public class MassTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createListNull() {
+	void createListNull() {
 		Assertions.assertThrows(NullPointerException.class, () -> Mass.create(null));
 	}
 	
@@ -240,7 +240,7 @@ public class MassTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createListEmpty() {
+	void createListEmpty() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Mass.create(new ArrayList<>()));
 	}
 	
@@ -249,7 +249,7 @@ public class MassTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void createListOneNullElement() {
+	void createListOneNullElement() {
 		List<Mass> masses = new ArrayList<>();
 		masses.add(null);
 		Assertions.assertThrows(NullPointerException.class, () -> Mass.create(masses));
@@ -260,7 +260,7 @@ public class MassTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void createListNullElement() {
+	void createListNullElement() {
 		var m1 = new Mass(new Vector2(), 1.0, 2.0);
 		var m2 = new Mass(new Vector2(), 2.0, 7.0);
 		List<Mass> masses = new ArrayList<>();
@@ -275,7 +275,7 @@ public class MassTest {
 	 * @since 1.0.2
 	 */
 	@Test
-	public void setType() {
+	void setType() {
 		Circle c = Geometry.createCircle(2.0);
 		Mass mi = c.createMass(1.0);
 		
@@ -315,7 +315,7 @@ public class MassTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void setNullType() {
+	void setNullType() {
 		var m = new Mass();
 		Assertions.assertThrows(NullPointerException.class, () -> m.setType(null));
 	}
@@ -325,7 +325,7 @@ public class MassTest {
 	 * @since 4.2.2
 	 */
 	@Test
-	public void setTypeIgnored() {
+	void setTypeIgnored() {
 		var m = new Mass();
 		Assertions.assertEquals(MassType.INFINITE, m.getType());
 		
@@ -371,7 +371,7 @@ public class MassTest {
 	 * @since 3.1.4
 	 */
 	@Test
-	public void polygonInertiaAndCOM() {
+	void polygonInertiaAndCOM() {
 		// a polygon of a simple shape should match a simple shape's mass and inertia
 		Polygon p = Geometry.createUnitCirclePolygon(4, Math.hypot(0.5, 0.5));
 		Rectangle r = Geometry.createSquare(1.0);
@@ -388,7 +388,7 @@ public class MassTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void polygonInertiaAndMass() {
+	void polygonInertiaAndMass() {
 		// a polygon of a simple shape should match a simple shape's mass and inertia
 		Polygon p = Geometry.createUnitCirclePolygon(4, Math.hypot(0.5, 0.5));
 		Mass m1 = p.createMass(10.0);
@@ -405,7 +405,7 @@ public class MassTest {
 	 * @since 4.2.2
 	 */
 	@Test
-	public void equals() {
+	void equals() {
 		var m1 = new Mass();
 		var m2 = new Mass();
 		

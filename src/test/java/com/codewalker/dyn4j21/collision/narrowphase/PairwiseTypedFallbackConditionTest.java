@@ -38,12 +38,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class PairwiseTypedFallbackConditionTest {
+class PairwiseTypedFallbackConditionTest {
 	/**
 	 * Tests the constructor
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var cond = new PairwiseTypedFallbackCondition(Ellipse.class, Circle.class);
 		Assertions.assertEquals(Ellipse.class, cond.getType1());
 		Assertions.assertEquals(Circle.class, cond.getType2());
@@ -97,7 +97,7 @@ public class PairwiseTypedFallbackConditionTest {
 	 * Tests the isMatch method.
 	 */
 	@Test
-	public void isMatch() {
+	void isMatch() {
 		// NOTE: that order doesn't matter
 		
 		var cond1 = new PairwiseTypedFallbackCondition(Polygon.class, Polygon.class);

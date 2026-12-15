@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 6.0.0
  */
-public class AVLTreeTest {
+class AVLTreeTest {
 	private static final int[] VALUES = new int[] { 10, 3, -3, 4, 0, 1, 11, 19, 6, -1, 2, 9, -4, -8, 14, -5, 7, 31, 20, 8, -15, -11, -6, 16, -40 };
 	
 	private AVLTree<Integer> tree;
@@ -27,7 +27,7 @@ public class AVLTreeTest {
 	 * Setup with the same tree for all tests.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		this.tree = new AVLTree<>();
 		this.list = new ArrayList<>();
 		
@@ -41,7 +41,7 @@ public class AVLTreeTest {
 	 * Tests that the tree fails to insert a duplicate node.
 	 */
 	@Test
-	public void insertDuplicate() {
+	void insertDuplicate() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> tree.insert(3));
 	}
 	
@@ -50,7 +50,7 @@ public class AVLTreeTest {
 	 * array above in the order it's in the array.
 	 */
 	@Test
-	public void insertSequential() {
+	void insertSequential() {
 		var tree = new AVLTree<Integer>();
 
 		for (int i = 0; i < VALUES.length; i++) {
@@ -67,7 +67,7 @@ public class AVLTreeTest {
 	 * Tests the insert method at each stage.
 	 */
 	@Test
-	public void insertInOrder() {
+	void insertInOrder() {
 		var tree = new AVLTree<Integer>();
 		
 		Collections.sort(this.list);
@@ -86,7 +86,7 @@ public class AVLTreeTest {
 	 * Tests the insert method at each stage.
 	 */
 	@Test
-	public void insertReverseOrder() {
+	void insertReverseOrder() {
 		var tree = new AVLTree<Integer>();
 		
 		Collections.reverse(this.list);
@@ -105,7 +105,7 @@ public class AVLTreeTest {
 	 * Tests the insert method at each stage.
 	 */
 	@Test
-	public void insertReverseOrderSorted() {
+	void insertReverseOrderSorted() {
 		var tree = new AVLTree<Integer>();
 		
 		Collections.sort(this.list);
@@ -125,7 +125,7 @@ public class AVLTreeTest {
 	 * Tests the insert method at each stage.
 	 */
 	@Test
-	public void insertShuffled() {
+	void insertShuffled() {
 		var tree = new AVLTree<Integer>();
 		
 		Collections.shuffle(this.list, new Random(17));
@@ -144,7 +144,7 @@ public class AVLTreeTest {
 	 * Tests removing elements one after another.
 	 */
 	@Test
-	public void sequentialRemoval() {
+	void sequentialRemoval() {
 		tree.remove(4);
 		
 		Assertions.assertEquals(VALUES.length - 1, tree.size());
@@ -220,7 +220,7 @@ public class AVLTreeTest {
 	 * Tests a specific case of removing the root node.
 	 */
 	@Test
-	public void removeRoot() {
+	void removeRoot() {
 		tree.remove(19);
 		Assertions.assertEquals(VALUES.length - 1, tree.size());
 		Assertions.assertTrue(tree.isBalanced());
@@ -238,7 +238,7 @@ public class AVLTreeTest {
 	 * Tests the specific case of removing the root node and replacing it with it's right node.
 	 */
 	@Test
-	public void removeRootNodeAndReplaceWithRight() {
+	void removeRootNodeAndReplaceWithRight() {
 		tree.remove(3);
 		tree.remove(-8);
 		tree.remove(11);
@@ -289,7 +289,7 @@ public class AVLTreeTest {
 	 * Tests removal in random order 1000 times.
 	 */
 	@Test
-	public void random() {
+	void random() {
 		for (int n = 0; n < 1000; n++) {
 			var tree = new AVLTree<Integer>();
 			
@@ -322,7 +322,7 @@ public class AVLTreeTest {
 	 * Tests the remove method with a valid value.
 	 */
 	@Test
-	public void remove() {
+	void remove() {
 		Assertions.assertNotNull(tree.remove(-3));
 		// make sure it was removed
 		Assertions.assertFalse(tree.contains(-3));
@@ -366,7 +366,7 @@ public class AVLTreeTest {
 	 * Tests the remove methods with non-existing values.
 	 */
 	@Test
-	public void removeNotFound() {
+	void removeNotFound() {
 		Assertions.assertFalse(tree.remove(44));
 	}
 	
@@ -374,7 +374,7 @@ public class AVLTreeTest {
 	 * Tests the getDepth methods.
 	 */
 	@Test
-	public void getDepth() {
+	void getDepth() {
 		Assertions.assertEquals(5, tree.getHeight());
 		
 		BinarySearchTreeNode<Integer> node = tree.get(-3);
@@ -385,7 +385,7 @@ public class AVLTreeTest {
 	 * Tests the getMinimum methods.
 	 */
 	@Test
-	public void getMinimum() {
+	void getMinimum() {
 		Assertions.assertEquals(-40, (int) tree.getMinimum());
 		
 		BinarySearchTreeNode<Integer> node = tree.get(10);
@@ -399,7 +399,7 @@ public class AVLTreeTest {
 	 * Tests the getMaximum methods.
 	 */
 	@Test
-	public void getMaximum() {
+	void getMaximum() {
 		Assertions.assertEquals(31, (int) tree.getMaximum());
 		
 		BinarySearchTreeNode<Integer> node = tree.get(-3);
@@ -413,7 +413,7 @@ public class AVLTreeTest {
 	 * Tests the isEmpty method.
 	 */
 	@Test
-	public void isEmpty() {
+	void isEmpty() {
 		Assertions.assertFalse(tree.isEmpty());
 		
 		var test = new AVLTree<Integer>();
@@ -424,7 +424,7 @@ public class AVLTreeTest {
 	 * Tests the clear method.
 	 */
 	@Test
-	public void clear() {
+	void clear() {
 		Assertions.assertFalse(tree.isEmpty());
 		Assertions.assertEquals(VALUES.length, tree.size());
 		tree.clear();
@@ -438,7 +438,7 @@ public class AVLTreeTest {
 	 * Tests the contains method.
 	 */
 	@Test
-	public void contains() {
+	void contains() {
 		Assertions.assertTrue(tree.contains(9));
 		Assertions.assertFalse(tree.contains(-60));
 	}
@@ -447,7 +447,7 @@ public class AVLTreeTest {
 	 * Tests the get method.
 	 */
 	@Test
-	public void get() {
+	void get() {
 		Assertions.assertNotNull(tree.get(-3));
 		Assertions.assertNull(tree.get(45));
 	}
@@ -456,7 +456,7 @@ public class AVLTreeTest {
 	 * Tests the size methods.
 	 */
 	@Test
-	public void size() {
+	void size() {
 		Assertions.assertEquals(VALUES.length, tree.size());
 		
 		BinarySearchTreeNode<Integer> node = tree.get(-3);
@@ -467,7 +467,7 @@ public class AVLTreeTest {
 	 * Tests the iterators.
 	 */
 	@Test
-	public void iterator() {
+	void iterator() {
 		// test in order traversal
 		Iterator<Integer> it = tree.inOrderIterator();
 		int last = Integer.MIN_VALUE;
@@ -495,7 +495,7 @@ public class AVLTreeTest {
 	 * @since 3.2.3
 	 */
 	@Test
-	public void tailIterator() {
+	void tailIterator() {
 		Iterator<Integer> it = tree.tailIterator(0);
 		int last = Integer.MIN_VALUE;
 		int n = 0;
@@ -515,7 +515,7 @@ public class AVLTreeTest {
 	 * @since 3.2.3
 	 */
 	@Test
-	public void headIterator() {
+	void headIterator() {
 		Iterator<Integer> it = tree.headIterator(6);
 		int last = Integer.MIN_VALUE;
 		int n = 0;
@@ -535,7 +535,7 @@ public class AVLTreeTest {
 	 * @since 3.2.3
 	 */
 	@Test
-	public void subsetIterator() {
+	void subsetIterator() {
 		Iterator<Integer> it = tree.subsetIterator(1, 6);
 		int last = Integer.MIN_VALUE;
 		int n = 0;
@@ -555,7 +555,7 @@ public class AVLTreeTest {
 	 * @since 3.2.3
 	 */
 	@Test
-	public void tailIteratorMissing() {
+	void tailIteratorMissing() {
 		Iterator<Integer> it = tree.tailIterator(5);
 		int last = Integer.MIN_VALUE;
 		int n = 0;
@@ -575,7 +575,7 @@ public class AVLTreeTest {
 	 * @since 3.2.3
 	 */
 	@Test
-	public void headIteratorMissing() {
+	void headIteratorMissing() {
 		Iterator<Integer> it = tree.headIterator(5);
 		int last = Integer.MIN_VALUE;
 		int n = 0;
@@ -595,7 +595,7 @@ public class AVLTreeTest {
 	 * @since 3.2.3
 	 */
 	@Test
-	public void subsetIteratorMissing() {
+	void subsetIteratorMissing() {
 		Iterator<Integer> it = tree.subsetIterator(-2, 5);
 		int last = Integer.MIN_VALUE;
 		int n = 0;
@@ -614,7 +614,7 @@ public class AVLTreeTest {
 	 * A test of a failure case submitted by user Goncalo Marques.
 	 */
 	@Test
-	public void goncaloMarquesIssue() {
+	void goncaloMarquesIssue() {
 		var tree = new AVLTree<Integer>();
 		tree.insert(3);
 		tree.insert(1);
@@ -630,7 +630,7 @@ public class AVLTreeTest {
 	 * A simple insert test.
 	 */
 	@Test
-	public void insertSimple() {
+	void insertSimple() {
 		var tree = new AVLTree<Integer>();
 		tree.insert(5);
 		tree.insert(1);

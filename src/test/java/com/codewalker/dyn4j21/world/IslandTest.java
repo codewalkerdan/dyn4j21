@@ -42,12 +42,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.0
  * @since 3.1.1
  */
-public class IslandTest {
+class IslandTest {
 	/**
 	 * Tests the successful creation of an island.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var island = new Island<Body>();
 		Assertions.assertNotNull(island.bodies);
 		Assertions.assertNotNull(island.contactConstraints);
@@ -58,7 +58,7 @@ public class IslandTest {
 	 * Tests the invalid constructor counts.
 	 */
 	@Test
-	public void createInvalidInitialCapacity() {
+	void createInvalidInitialCapacity() {
 		var island = new Island<Body>(-1, 0);
 		Assertions.assertNotNull(island.bodies);
 		Assertions.assertNotNull(island.contactConstraints);
@@ -69,7 +69,7 @@ public class IslandTest {
 	 * Tests the add methods.
 	 */
 	@Test
-	public void add() {
+	void add() {
 		var i = new Island<Body>();
 		
 		var b1 = new Body();
@@ -109,7 +109,7 @@ public class IslandTest {
 	 * Tests the clear method.
 	 */
 	@Test
-	public void clear() {
+	void clear() {
 		var i = new Island<Body>();
 		
 		i.add(new Body());

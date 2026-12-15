@@ -44,7 +44,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 1.2.0
  */
-public class ConservativeAdvancementTest {
+class ConservativeAdvancementTest {
 	/** Identity Transform instance */
 	private static final Transform IDENTITY = new Transform();
 	
@@ -64,7 +64,7 @@ public class ConservativeAdvancementTest {
 	 * Sets up the test.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		this.detector = new ConservativeAdvancement();
 		
 		this.c1 = Geometry.createUnitCirclePolygon(5, 0.1);
@@ -76,7 +76,7 @@ public class ConservativeAdvancementTest {
 	 * intersect after the midpoint of the dynamic body's trajectory.
 	 */
 	@Test
-	public void afterMidPoint() {
+	void afterMidPoint() {
 		//               0
 		//               |
 		//               |
@@ -108,7 +108,7 @@ public class ConservativeAdvancementTest {
 	 * intersect before the midpoint of the dynamic body's trajectory.
 	 */
 	@Test
-	public void beforeMidPoint() {
+	void beforeMidPoint() {
 		//               0
 		//               |
 		//  -------------------------------- stationary
@@ -141,7 +141,7 @@ public class ConservativeAdvancementTest {
 	 * with the slower.
 	 */
 	@Test
-	public void sameDirection() {
+	void sameDirection() {
 		// S--------------------->E
 		//     S------>E
 		
@@ -173,7 +173,7 @@ public class ConservativeAdvancementTest {
 	 * moving in opposing directions.
 	 */
 	@Test
-	public void oppositeDirection() {
+	void oppositeDirection() {
 		// S--------------------->E
 		//                     E<----S
 		
@@ -208,7 +208,7 @@ public class ConservativeAdvancementTest {
 	 * are moving orthogonal to one another.
 	 */
 	@Test
-	public void orthogonalDirection() {
+	void orthogonalDirection() {
 		//          E
 		//          ^
 		//          |
@@ -248,7 +248,7 @@ public class ConservativeAdvancementTest {
 	 * but the bodies do not collide.
 	 */
 	@Test
-	public void sameDirectionNoCollision() {
+	void sameDirectionNoCollision() {
 		//                  S--------------------->E
 		// S----------->E
 		
@@ -273,7 +273,7 @@ public class ConservativeAdvancementTest {
 	 * but the bodies do not collide.
 	 */
 	@Test
-	public void sameDirectionNoCollision2() {
+	void sameDirectionNoCollision2() {
 		// S--------------------->E
 		//               S----------->E
 		
@@ -298,7 +298,7 @@ public class ConservativeAdvancementTest {
 	 * but do not collide.
 	 */
 	@Test
-	public void orthogonalDirectionNoCollision() {
+	void orthogonalDirectionNoCollision() {
 		//          E
 		//          ^
 		//          |
@@ -325,7 +325,7 @@ public class ConservativeAdvancementTest {
 	 * Tests the set distance detector method.
 	 */
 	@Test
-	public void setDistanceDetector() {
+	void setDistanceDetector() {
 		DistanceDetector dd = new Gjk();
 		this.detector.setDistanceDetector(dd);
 		
@@ -337,7 +337,7 @@ public class ConservativeAdvancementTest {
 	 * null value.
 	 */
 	@Test
-	public void setNullDistanceDetector() {
+	void setNullDistanceDetector() {
 		Assertions.assertThrows(NullPointerException.class, () -> this.detector.setDistanceDetector(null));
 	}
 	
@@ -345,7 +345,7 @@ public class ConservativeAdvancementTest {
 	 * Tests the creation of the class with a null detector.
 	 */
 	@Test
-	public void createWithNullDistanceDetector() {
+	void createWithNullDistanceDetector() {
 		Assertions.assertThrows(NullPointerException.class, () -> new ConservativeAdvancement(null));
 	}
 	
@@ -353,7 +353,7 @@ public class ConservativeAdvancementTest {
 	 * Tests the successful creation of the class.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		DistanceDetector dd = new Gjk();
 		var ca = new ConservativeAdvancement(dd);
 		
@@ -366,7 +366,7 @@ public class ConservativeAdvancementTest {
 	 * Tests the set tolerance method.
 	 */
 	@Test
-	public void setTolerance() {
+	void setTolerance() {
 		this.detector.setDistanceEpsilon(0.3);
 		Assertions.assertEquals(0.3, this.detector.getDistanceEpsilon());
 		
@@ -378,7 +378,7 @@ public class ConservativeAdvancementTest {
 	 * Tests the set tolerance method passing a zero value.
 	 */
 	@Test
-	public void setZeroTolerance() {
+	void setZeroTolerance() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> this.detector.setDistanceEpsilon(0));
 	}
 	
@@ -386,7 +386,7 @@ public class ConservativeAdvancementTest {
 	 * Tests the set tolerance method passing a negative value.
 	 */
 	@Test
-	public void setNegativeTolerance() {
+	void setNegativeTolerance() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> this.detector.setDistanceEpsilon(-0.00003));
 	}
 	
@@ -394,7 +394,7 @@ public class ConservativeAdvancementTest {
 	 * Tests the set max iterations method.
 	 */
 	@Test
-	public void setMaxIterations() {
+	void setMaxIterations() {
 		this.detector.setMaxIterations(23);
 		Assertions.assertEquals(23, this.detector.getMaxIterations());
 		
@@ -406,7 +406,7 @@ public class ConservativeAdvancementTest {
 	 * Tests the set max iterations method passing a zero value.
 	 */
 	@Test
-	public void setZeroMaxIterations() {
+	void setZeroMaxIterations() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> this.detector.setMaxIterations(0));
 	}
 	
@@ -414,7 +414,7 @@ public class ConservativeAdvancementTest {
 	 * Tests the set max iterations method passing a negative value.
 	 */
 	@Test
-	public void setNegativeMaxIterations() {
+	void setNegativeMaxIterations() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> this.detector.setMaxIterations(-2));
 	}
 	
@@ -422,7 +422,7 @@ public class ConservativeAdvancementTest {
 	 * Tests the set max iterations method passing a value less than 5.
 	 */
 	@Test
-	public void setLessThanTenMaxIterations() {
+	void setLessThanTenMaxIterations() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> this.detector.setMaxIterations(4));
 	}
 	
@@ -430,7 +430,7 @@ public class ConservativeAdvancementTest {
 	 * Tests a body rotating very fast against a static body.
 	 */
 	@Test
-	public void fastRotationAgainstStatic() {
+	void fastRotationAgainstStatic() {
 		Convex c1 = Geometry.createRectangle(2.0, 0.2);
 		var t1 = new Transform();
 		t1.translate(0.5, 0.0);
@@ -462,7 +462,7 @@ public class ConservativeAdvancementTest {
 	 * another body rotating very fast.
 	 */
 	@Test
-	public void fastRotationAgainstFastRotation() {
+	void fastRotationAgainstFastRotation() {
 		Convex c1 = Geometry.createRectangle(2.0, 0.2);
 		var t1 = new Transform();
 		t1.translate(0.5, 0.0);
@@ -499,7 +499,7 @@ public class ConservativeAdvancementTest {
 	 * occurs.
 	 */
 	@Test
-	public void fastRotationAgainstFastRotationNoCollision() {
+	void fastRotationAgainstFastRotationNoCollision() {
 		Convex c1 = Geometry.createRectangle(2.0, 0.2);
 		var t1 = new Transform();
 		t1.translate(0.5, 0.0);
@@ -525,7 +525,7 @@ public class ConservativeAdvancementTest {
 	 * in the same direction at the same speed.
 	 */
 	@Test
-	public void equidistantSameVelocityTest() {
+	void equidistantSameVelocityTest() {
 		Convex c1 = Geometry.createSquare(1.0);
 		var t1 = new Transform();
 		var dp1 = new Vector2(1.0, 0.0);
@@ -547,7 +547,7 @@ public class ConservativeAdvancementTest {
 	 * Tests two bodies that are not initially separated.
 	 */
 	@Test
-	public void separationTooSmall() {
+	void separationTooSmall() {
 		Convex c1 = Geometry.createSquare(1.0);
 		var t1 = new Transform();
 		var dp1 = new Vector2(1.0, 0.0);

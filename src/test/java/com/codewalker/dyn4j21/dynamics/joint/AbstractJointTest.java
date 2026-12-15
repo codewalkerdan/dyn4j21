@@ -41,7 +41,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 5.0.0
  * @since 5.0.0
  */
-public class AbstractJointTest {
+class AbstractJointTest {
 	/** The first body used for testing */
 	protected Body b1;
 	
@@ -55,7 +55,7 @@ public class AbstractJointTest {
 	 * Sets up the test.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		this.b1 = new Body();
 		this.b2 = new Body();
 		this.aj = new TestAbstractJoint(Arrays.asList(b1, b2));
@@ -65,7 +65,7 @@ public class AbstractJointTest {
 	 * Tests the state of the joint at create time.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		Assertions.assertEquals(2, aj.getBodyCount());
 		Assertions.assertNull(aj.owner);
 		Assertions.assertNull(aj.getOwner());
@@ -84,7 +84,7 @@ public class AbstractJointTest {
 	 * Tests receiving an NPE when passing a null list.
 	 */
 	@Test
-	public void createNullList() {
+	void createNullList() {
 		Assertions.assertThrows(NullPointerException.class, () -> new TestAbstractJoint(null));
 	}
 	
@@ -92,7 +92,7 @@ public class AbstractJointTest {
 	 * Tests receiving an NPE when passing a null list.
 	 */
 	@Test
-	public void createListWithNullElement() {
+	void createListWithNullElement() {
 		var list = new ArrayList<Body>();
 		list.add(new Body());
 		list.add(null);
@@ -103,7 +103,7 @@ public class AbstractJointTest {
 	 * Tests receiving an NPE when passing a null list.
 	 */
 	@Test
-	public void createEmptyList() {
+	void createEmptyList() {
 		var list = new ArrayList<Body>();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new TestAbstractJoint(list));
 	}
@@ -112,7 +112,7 @@ public class AbstractJointTest {
 	 * Tests the getBodies method.
 	 */
 	@Test
-	public void getBodies() {
+	void getBodies() {
 		List<Body> bodies = aj.getBodies();
 		
 		Assertions.assertNotNull(bodies);
@@ -125,7 +125,7 @@ public class AbstractJointTest {
 	 * Makes sure the returned list is unmodifiable.
 	 */
 	@Test
-	public void getBodiesAndAdd() {
+	void getBodiesAndAdd() {
 		AbstractJoint<Body> aj = new TestAbstractJoint(Arrays.asList(b1, b2));
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> aj.getBodies().add(new Body()));
 	}
@@ -134,7 +134,7 @@ public class AbstractJointTest {
 	 * Makes sure the returned list is unmodifiable.
 	 */
 	@Test
-	public void getBodiesAndRemove() {
+	void getBodiesAndRemove() {
 		AbstractJoint<Body> aj = new TestAbstractJoint(Arrays.asList(b1, b2));
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> aj.getBodies().remove(0));
 	}
@@ -143,7 +143,7 @@ public class AbstractJointTest {
 	 * Tests successfully getting the bodies by index.
 	 */
 	@Test
-	public void getBodyAtValidIndex() {
+	void getBodyAtValidIndex() {
 		Assertions.assertEquals(b1, aj.getBody(0));
 		Assertions.assertEquals(b2, aj.getBody(1));
 	}
@@ -152,7 +152,7 @@ public class AbstractJointTest {
 	 * Tests getting bodies at a negative index.
 	 */
 	@Test
-	public void getBodyAtNegativeIndex() {
+	void getBodyAtNegativeIndex() {
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> aj.getBody(-1));
 	}
 	
@@ -160,7 +160,7 @@ public class AbstractJointTest {
 	 * Tests getting bodies at an index over the size.
 	 */
 	@Test
-	public void getBodyAtTooHighIndex() {
+	void getBodyAtTooHighIndex() {
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> aj.getBody(2));
 	}
 	
@@ -168,7 +168,7 @@ public class AbstractJointTest {
 	 * Tests getting the body count.
 	 */
 	@Test
-	public void getBodyCount() {
+	void getBodyCount() {
 		Assertions.assertEquals(2, aj.getBodyCount());
 	}
 	
@@ -176,7 +176,7 @@ public class AbstractJointTest {
 	 * Tests getting the body iterator and iterating through the bodies.
 	 */
 	@Test
-	public void getBodyIterator() {
+	void getBodyIterator() {
 		Iterator<Body> it = aj.getBodyIterator();
 		Assertions.assertNotNull(it);
 		
@@ -200,7 +200,7 @@ public class AbstractJointTest {
 	 * Tests prevention of removal by the iterator.
 	 */
 	@Test
-	public void getBodyIteratorRemove() {
+	void getBodyIteratorRemove() {
 		Iterator<Body> it = aj.getBodyIterator();
 		it.next();
 		Assertions.assertThrows(UnsupportedOperationException.class, it::remove);
@@ -210,7 +210,7 @@ public class AbstractJointTest {
 	 * Tests the isMember method.
 	 */
 	@Test
-	public void isMember() {
+	void isMember() {
 		Assertions.assertTrue(aj.isMember(b1));
 		Assertions.assertTrue(aj.isMember(b2));
 		Assertions.assertFalse(aj.isMember(null));
@@ -221,7 +221,7 @@ public class AbstractJointTest {
 	 * Tests the isEnabled method.
 	 */
 	@Test
-	public void isEnabled() {
+	void isEnabled() {
 		Assertions.assertTrue(aj.isEnabled());
 		
 		b1.setEnabled(false);
@@ -242,7 +242,7 @@ public class AbstractJointTest {
 	 * Tests the get/set collision allowed methods.
 	 */
 	@Test
-	public void getSetCollisionAllowed() {
+	void getSetCollisionAllowed() {
 		aj.setCollisionAllowed(false);
 		Assertions.assertEquals(false, aj.isCollisionAllowed());
 		
@@ -257,7 +257,7 @@ public class AbstractJointTest {
 	 * Tests the get/set user data methods.
 	 */
 	@Test
-	public void getSetUserData() {
+	void getSetUserData() {
 		aj.setUserData(null);
 		Assertions.assertEquals(null, aj.getUserData());
 		
@@ -273,7 +273,7 @@ public class AbstractJointTest {
 	 * Tests the get/set owner methods.
 	 */
 	@Test
-	public void getSetOwner() {
+	void getSetOwner() {
 		aj.setOwner(null);
 		Assertions.assertEquals(null, aj.getOwner());
 		
@@ -289,7 +289,7 @@ public class AbstractJointTest {
 	 * Tests the getConstraintImpulseMixing method.
 	 */
 	@Test
-	public void getConstraintImpulseMixing() {
+	void getConstraintImpulseMixing() {
 		double v = TestAbstractJoint.getConstraintImpulseMixing(2, 3, 4);
 		Assertions.assertEquals(1.0 / 20.0, v);
 	}
@@ -298,7 +298,7 @@ public class AbstractJointTest {
 	 * Tests the getErrorReductionParameter method.
 	 */
 	@Test
-	public void getErrorReductionParameter() {
+	void getErrorReductionParameter() {
 		double v = TestAbstractJoint.getErrorReductionParameter(2, 3, 4);
 		Assertions.assertEquals(0.3, v);
 	}
@@ -307,7 +307,7 @@ public class AbstractJointTest {
 	 * Tests the getFrequency method.
 	 */
 	@Test
-	public void getFrequency() {
+	void getFrequency() {
 		double v = TestAbstractJoint.getFrequency(4);
 		Assertions.assertEquals(2.0 / Math.PI, v);
 	}
@@ -316,7 +316,7 @@ public class AbstractJointTest {
 	 * Tests the getSpringStiffness method.
 	 */
 	@Test
-	public void getSpringStiffness() {
+	void getSpringStiffness() {
 		double v = TestAbstractJoint.getSpringStiffness(2, 3);
 		Assertions.assertEquals(18.0, v);
 	}
@@ -325,7 +325,7 @@ public class AbstractJointTest {
 	 * Tests the getNaturalFrequency methods.
 	 */
 	@Test
-	public void getNaturalFrequency() {
+	void getNaturalFrequency() {
 		double v = TestAbstractJoint.getNaturalFrequency(3);
 		Assertions.assertEquals(6.0 * Math.PI, v);
 		
@@ -337,7 +337,7 @@ public class AbstractJointTest {
 	 * Tests the getSpringDampingCoefficient method.
 	 */
 	@Test
-	public void getSpringDampingCoefficient() {
+	void getSpringDampingCoefficient() {
 		double v = TestAbstractJoint.getSpringDampingCoefficient(2, 3, 4);
 		Assertions.assertEquals(48.0, v);
 	}

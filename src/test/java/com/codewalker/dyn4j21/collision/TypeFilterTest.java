@@ -43,7 +43,7 @@ import org.junit.jupiter.api.Test;
  * @version 6.0.0
  * @since 3.0.2
  */
-public class TypeFilterTest {
+class TypeFilterTest {
 	// the list of categories and their tree
 	
 	/** The root node of the categories (allowed with all) */
@@ -85,7 +85,7 @@ public class TypeFilterTest {
 	 * Tests the filter method of the TypeFilter class.
 	 */
 	@Test
-	public void filter() {
+	void filter() {
 		// all should let all of them work
 		Assertions.assertTrue(ALL.isAllowed(ALL));
 		Assertions.assertTrue(ALL.isAllowed(CATEGORY_1));
@@ -124,7 +124,7 @@ public class TypeFilterTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		TypeFilter copy = ALL.copy();
 		Assertions.assertSame(ALL, copy);
 		

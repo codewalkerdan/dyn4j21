@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class BasicCollisionPairCollisionBodyTest {
+class BasicCollisionPairCollisionBodyTest {
 	/**
 	 * Tests the create method.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var body1 = new TestCollisionBody();
 		var body2 = new TestCollisionBody();
 		
@@ -55,7 +55,7 @@ public class BasicCollisionPairCollisionBodyTest {
 	 * Tests the hashCode and equals methods.
 	 */
 	@Test
-	public void hashcodeEquals() {
+	void hashcodeEquals() {
 		var body1 = new TestCollisionBody();
 		var body2 = new TestCollisionBody();
 		
@@ -74,7 +74,7 @@ public class BasicCollisionPairCollisionBodyTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var body1 = new TestCollisionBody();
 		var body2 = new TestCollisionBody();
 		

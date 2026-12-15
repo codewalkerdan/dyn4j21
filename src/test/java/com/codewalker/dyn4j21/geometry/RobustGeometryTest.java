@@ -50,7 +50,7 @@ public class RobustGeometryTest {
 	 * complex paths in {@link RobustGeometry#getLocation(Vector2, Vector2, Vector2)}
 	 */
 	@Test
-	public void randomizedTest() {
+	void randomizedTest() {
 		// Constant seed so we always get the same sequence of randoms
 		var random = new Random(SEED);
 		
@@ -92,7 +92,7 @@ public class RobustGeometryTest {
 	 * This will mostly trigger the short path in {@link RobustGeometry#getLocation(Vector2, Vector2, Vector2)}
 	 */
 	@Test
-	public void randomizedTest2() {
+	void randomizedTest2() {
 		// Constant seed so we always get the same sequence of randoms
 		var random = new Random(SEED);
 		

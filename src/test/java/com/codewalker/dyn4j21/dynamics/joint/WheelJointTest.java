@@ -36,12 +36,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 3.0.0
  */
-public class WheelJointTest extends BaseJointTest {
+class WheelJointTest extends BaseJointTest {
 	/**
 	 * Tests the successful creation case.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var p = new Vector2(1.0, 1.0);
 		var a = new Vector2(0.0, 1.0);
 		
@@ -92,7 +92,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the create method passing a null body1.
 	 */
 	@Test
-	public void createWithNullBody1() {
+	void createWithNullBody1() {
 		Assertions.assertThrows(NullPointerException.class, () -> new WheelJoint<>(null, b2, new Vector2(), new Vector2(0.0, 1.0)));
 	}
 
@@ -100,7 +100,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the create method passing a null body2.
 	 */
 	@Test
-	public void createWithNullBody2() {
+	void createWithNullBody2() {
 		Assertions.assertThrows(NullPointerException.class, () -> new WheelJoint<>(b1, null, new Vector2(), new Vector2(0.0, 1.0)));
 	}
 
@@ -108,7 +108,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the create method passing a null anchor.
 	 */
 	@Test
-	public void createWithNullAnchor() {
+	void createWithNullAnchor() {
 		Assertions.assertThrows(NullPointerException.class, () -> new WheelJoint<>(b1, b2, null, new Vector2(0.0, 1.0)));
 	}
 
@@ -116,7 +116,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the create method passing a null axis.
 	 */
 	@Test
-	public void createWithNullAxis() {
+	void createWithNullAxis() {
 		Assertions.assertThrows(NullPointerException.class, () -> new WheelJoint<>(b1, b2, new Vector2(), null));
 	}
 	
@@ -124,7 +124,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the isSpringEnabled method.
 	 */
 	@Test
-	public void isSpringEnabled() {
+	void isSpringEnabled() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertTrue(wj.isSpringEnabled());
 		
@@ -148,7 +148,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the isSpringDamperEnabled method.
 	 */
 	@Test
-	public void isSpringDamperEnabled() {
+	void isSpringDamperEnabled() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertTrue(wj.isSpringDamperEnabled());
 		
@@ -181,7 +181,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests valid distance values.
 	 */
 	@Test
-	public void setSpringRestOffset() {
+	void setSpringRestOffset() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setSpringRestOffset(0.0);
@@ -198,7 +198,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests valid damping ratio values.
 	 */
 	@Test
-	public void setSpringDampingRatio() {
+	void setSpringDampingRatio() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setSpringDampingRatio(0.0);
@@ -248,7 +248,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests a negative damping ratio value.
 	 */
 	@Test
-	public void setNegativeDampingRatio() {
+	void setNegativeDampingRatio() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setSpringDampingRatio(-1.0));
 	}
@@ -257,7 +257,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests a greater than one damping ratio value.
 	 */
 	@Test
-	public void setDampingRatioGreaterThan1() {
+	void setDampingRatioGreaterThan1() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setSpringDampingRatio(2.0));
 	}
@@ -266,7 +266,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests valid frequency values.
 	 */
 	@Test
-	public void setSpringFrequency() {
+	void setSpringFrequency() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setSpringFrequency(0.0);
@@ -326,7 +326,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the spring mode changing.
 	 */
 	@Test
-	public void setSpringMode() {
+	void setSpringMode() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		// test mode swapping
 		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, wj.getSpringMode());
@@ -340,7 +340,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests a negative stiffness value.
 	 */
 	@Test
-	public void setSpringStiffnessNegative() {
+	void setSpringStiffnessNegative() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setSpringStiffness(-0.3));
 	}
@@ -349,7 +349,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests valid frequency values.
 	 */
 	@Test
-	public void setSpringStiffness() {
+	void setSpringStiffness() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setSpringStiffness(0.0);
@@ -407,7 +407,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests a negative frequency value.
 	 */
 	@Test
-	public void setSpringFrequencyNegative() {
+	void setSpringFrequencyNegative() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setSpringFrequency(-0.3));
 	}
@@ -416,7 +416,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests setting a negative maximum force.
 	 */
 	@Test
-	public void setSpringMaximumForceNegative() {
+	void setSpringMaximumForceNegative() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setMaximumSpringForce(-1.0));
 	}
@@ -425,7 +425,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests setting the maximum force.
 	 */
 	@Test
-	public void setSpringMaximumForce() {
+	void setSpringMaximumForce() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setMaximumSpringForce(0.0);
@@ -484,7 +484,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests spring stiffness/frequency calculations
 	 */
 	@Test
-	public void computeSpringStiffnessFrequency() {
+	void computeSpringStiffnessFrequency() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		wj.setSpringEnabled(true);
 		wj.setSpringDamperEnabled(true);
@@ -511,7 +511,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the body's sleep state when changing the distance.
 	 */
 	@Test
-	public void setSpringRestOffsetAtRest() {
+	void setSpringRestOffsetAtRest() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		double distance = wj.getSpringRestOffset();
@@ -541,7 +541,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests valid maximum torque values.
 	 */
 	@Test
-	public void setMotorMaximumTorque() {
+	void setMotorMaximumTorque() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setMaximumMotorTorque(0.0);
@@ -558,7 +558,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests a negative maximum torque value.
 	 */
 	@Test
-	public void setMaximumMotorTorqueNegative() {
+	void setMaximumMotorTorqueNegative() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setMaximumMotorTorque(-2.0));
 	}
@@ -567,7 +567,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the setting the maximum motor torque wrt. sleeping.
 	 */
 	@Test
-	public void setMaximumMotorTorqueSleep() {
+	void setMaximumMotorTorqueSleep() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		Assertions.assertFalse(wj.isMotorEnabled());
@@ -609,7 +609,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the setting the maximum motor torque wrt. sleeping.
 	 */
 	@Test
-	public void setMaximumMotorTorqueEnabledSleep() {
+	void setMaximumMotorTorqueEnabledSleep() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		Assertions.assertFalse(wj.isMotorEnabled());
@@ -653,7 +653,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the enabling of the motor.
 	 */
 	@Test
-	public void setMotorEnabled() {
+	void setMotorEnabled() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		Assertions.assertFalse(wj.isMotorEnabled());
@@ -669,7 +669,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the enabling of the motor wrt sleeping.
 	 */
 	@Test
-	public void setMotorEnabledSleep() {
+	void setMotorEnabledSleep() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		Assertions.assertFalse(wj.isMotorEnabled());
@@ -710,7 +710,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the setting the motor speed.
 	 */
 	@Test
-	public void setMotorSpeed() {
+	void setMotorSpeed() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		Assertions.assertEquals(0.0, wj.getMotorSpeed());
@@ -729,7 +729,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the setting the motor speed wrt. sleeping.
 	 */
 	@Test
-	public void setMotorSpeedSleep() {
+	void setMotorSpeedSleep() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		Assertions.assertFalse(wj.isMotorEnabled());
@@ -771,7 +771,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the successful setting of the upper limit.
 	 */
 	@Test
-	public void setUpperLimitSuccess() {
+	void setUpperLimitSuccess() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		wj.setLowerLimit(-5.0);
 		
@@ -791,7 +791,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the failed setting of the upper limit because it would be less than the lower.
 	 */
 	@Test
-	public void setUpperLimitInvalid() {
+	void setUpperLimitInvalid() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		Assertions.assertEquals(0.0, wj.getUpperLimit());
@@ -803,7 +803,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the successful setting of the lower limit.
 	 */
 	@Test
-	public void setLowerLimit() {
+	void setLowerLimit() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		wj.setUpperLimit(5.0);
 		
@@ -823,7 +823,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the failed setting of the lower limit because it would be higher than the upper.
 	 */
 	@Test
-	public void setLowerLimitInvalid() {
+	void setLowerLimitInvalid() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		Assertions.assertEquals(0.0, wj.getLowerLimit());
@@ -835,7 +835,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the successful setting of the lower and upper limits.
 	 */
 	@Test
-	public void setUpperAndLowerLimits() {
+	void setUpperAndLowerLimits() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		Assertions.assertEquals(0.0, wj.getLowerLimit());
@@ -866,7 +866,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the failed setting of the lower and upper limits.
 	 */
 	@Test
-	public void setUpperAndLowerLimitsInvalid1() {
+	void setUpperAndLowerLimitsInvalid1() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		Assertions.assertEquals(0.0, wj.getLowerLimit());
@@ -879,7 +879,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the failed setting of the lower and upper limits.
 	 */
 	@Test
-	public void setUpperAndLowerLimitsInvalid2() {
+	void setUpperAndLowerLimitsInvalid2() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		Assertions.assertEquals(0.0, wj.getLowerLimit());
@@ -892,7 +892,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the successful setting of the lower and upper limits.
 	 */
 	@Test
-	public void setSameLimitValid() {
+	void setSameLimitValid() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		Assertions.assertEquals(0.0, wj.getLowerLimit());
@@ -911,7 +911,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when enabling/disabling the limits.
 	 */
 	@Test
-	public void setLimitsEnabledSleep() {
+	void setLimitsEnabledSleep() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setLowerLimitEnabled(true);
@@ -970,7 +970,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits to the same value.
 	 */
 	@Test
-	public void setLimitsSameSleep() {
+	void setLimitsSameSleep() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setLowerLimitEnabled(true);
@@ -1059,7 +1059,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits to different values.
 	 */
 	@Test
-	public void setLimitsDifferentSleep() {
+	void setLimitsDifferentSleep() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setLowerLimitEnabled(true);
@@ -1148,7 +1148,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the lower limit.
 	 */
 	@Test
-	public void setLowerLimitSleep() {
+	void setLowerLimitSleep() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setLowerLimitEnabled(true);
@@ -1203,7 +1203,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the upper limit.
 	 */
 	@Test
-	public void setUpperLimitSleep() {
+	void setUpperLimitSleep() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setLowerLimitEnabled(true);
@@ -1258,7 +1258,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits and enabling them.
 	 */
 	@Test
-	public void setLimitsEnabledSameSleep() {
+	void setLimitsEnabledSameSleep() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setLowerLimitEnabled(true);
@@ -1320,7 +1320,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits to different values and enabling them.
 	 */
 	@Test
-	public void setLimitsEnabledDifferentSleep() {
+	void setLimitsEnabledDifferentSleep() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setLowerLimitEnabled(true);
@@ -1409,7 +1409,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the shift method.
 	 */
 	@Test
-	public void shift() {
+	void shift() {
 		var wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		Assertions.assertEquals(1.0, wj.getAnchor1().x);
@@ -1430,7 +1430,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var pj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		pj.setCollisionAllowed(true);
 		pj.setOwner(new Object());
@@ -1577,7 +1577,7 @@ public class WheelJointTest extends BaseJointTest {
 	 * Test the copy fail fast.
 	 */
 	@Test
-	public void copyFailed() {
+	void copyFailed() {
 		var b1 = new TestBody();
 		var b2 = new TestBody();
 		

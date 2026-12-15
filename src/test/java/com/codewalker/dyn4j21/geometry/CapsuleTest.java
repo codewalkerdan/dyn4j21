@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test;
  * @version 6.0.0
  * @since 3.1.5
  */
-public class CapsuleTest {
+class CapsuleTest {
 	/** Identity Transform instance */
 	private static final Transform IDENTITY = new Transform();
 	
@@ -42,7 +42,7 @@ public class CapsuleTest {
 	 * Tests a zero width.
 	 */
 	@Test
-	public void createZeroWidth() {
+	void createZeroWidth() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Capsule(0.0, 1.0));
 	}
 	
@@ -50,7 +50,7 @@ public class CapsuleTest {
 	 * Tests a negative width.
 	 */
 	@Test
-	public void createNegativeWidth() {
+	void createNegativeWidth() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Capsule(-1.0, 1.0));
 	}
 	
@@ -58,7 +58,7 @@ public class CapsuleTest {
 	 * Tests a zero height.
 	 */
 	@Test
-	public void createZeroHeight() {
+	void createZeroHeight() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Capsule(1.0, 0.0));
 	}
 	
@@ -66,7 +66,7 @@ public class CapsuleTest {
 	 * Tests a negative height.
 	 */
 	@Test
-	public void createNegativeHeight() {
+	void createNegativeHeight() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Capsule(1.0, -1.0));
 	}
 	
@@ -74,7 +74,7 @@ public class CapsuleTest {
 	 * Tests a capsule that should be a circle.
 	 */
 	@Test
-	public void createCircle() {
+	void createCircle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Capsule(1.0, 1.0));
 	}
 	
@@ -82,7 +82,7 @@ public class CapsuleTest {
 	 * Tests the constructor.
 	 */
 	@Test
-	public void createSuccessHorizontal() {
+	void createSuccessHorizontal() {
 		var cap = new Capsule(2.0, 1.0);
 		Vector2 x = cap.localXAxis;
 		Assertions.assertEquals(1.000, x.x, 1.0e-3);
@@ -98,7 +98,7 @@ public class CapsuleTest {
 	 * Tests the constructor.
 	 */
 	@Test
-	public void createSuccessVertical() {
+	void createSuccessVertical() {
 		var cap = new Capsule(1.0, 2.0);
 		Vector2 x = cap.localXAxis;
 		Assertions.assertEquals(0.000, x.x, 1.0e-3);
@@ -114,7 +114,7 @@ public class CapsuleTest {
 	 * Tests the contains method.
 	 */
 	@Test
-	public void contains() {
+	void contains() {
 		var e = new Capsule(2.0, 1.0);
 		var t = new Transform();
 		var p = new Vector2(0.8, -0.45);
@@ -144,7 +144,7 @@ public class CapsuleTest {
 	 * Tests the project method.
 	 */
 	@Test
-	public void project() {
+	void project() {
 		var e = new Capsule(2.0, 1.0);
 		var t = new Transform();
 		var x = new Vector2(1.0, 0.0);
@@ -183,7 +183,7 @@ public class CapsuleTest {
 	 * Tests the farthest methods.
 	 */
 	@Test
-	public void getFarthest() {
+	void getFarthest() {
 		var e = new Capsule(2.0, 1.0);
 		var t = new Transform();
 		var x = new Vector2(1.0, 0.0);
@@ -222,7 +222,7 @@ public class CapsuleTest {
 	 * Tests the getAxes method.
 	 */
 	@Test
-	public void getAxes() {
+	void getAxes() {
 		var e = new Capsule(1.0, 0.5);
 		// should be two axes + number of foci
 		Vector2[] foci = new Vector2[] {
@@ -244,7 +244,7 @@ public class CapsuleTest {
 	 * Tests the getFoci method.
 	 */
 	@Test
-	public void getFoci() {
+	void getFoci() {
 		var e = new Capsule(1.0, 0.5);
 		Vector2[] foci = e.getFoci(IDENTITY);
 		// should be two foci
@@ -260,7 +260,7 @@ public class CapsuleTest {
 	 * Tests the rotate methods.
 	 */
 	@Test
-	public void rotate() {
+	void rotate() {
 		var e = new Capsule(1.0, 0.5);
 		
 		// rotate about center
@@ -285,7 +285,7 @@ public class CapsuleTest {
 	 * Tests the translate methods.
 	 */
 	@Test
-	public void translate() {
+	void translate() {
 		var e = new Capsule(1.0, 0.5);
 		
 		e.translate(1.0, -0.5);
@@ -298,7 +298,7 @@ public class CapsuleTest {
 	 * Tests the generated AABB.
 	 */
 	@Test
-	public void createAABB() {
+	void createAABB() {
 		var e = new Capsule(1.0, 0.5);
 		
 		// using an identity transform
@@ -331,7 +331,7 @@ public class CapsuleTest {
 	 * Tests the mass calculation.
 	 */
 	@Test
-	public void createMass() {
+	void createMass() {
 		var e = new Capsule(1.0, 0.5);
 		Mass mass = e.createMass(1.0);
 		
@@ -368,7 +368,7 @@ public class CapsuleTest {
 	 * Tests the area calculation.
 	 */
 	@Test
-	public void getArea() {
+	void getArea() {
 		var e = new Capsule(1.0, 0.5);
 		Assertions.assertEquals(0.446, e.getArea(), 1e-3);
 
@@ -380,7 +380,7 @@ public class CapsuleTest {
 	 * Tests the get radius.
 	 */
 	@Test
-	public void getRadius() {
+	void getRadius() {
 		// the radius for a capsule is half the largest dimension
 		var e = new Capsule(1.0, 0.5);
 		Assertions.assertEquals(0.5, e.getRadius());
@@ -397,7 +397,7 @@ public class CapsuleTest {
 	 * Tests the get rotation.
 	 */
 	@Test
-	public void getRotation() {
+	void getRotation() {
 		// the rotation intially is zero
 		var e = new Capsule(1.0, 0.5);
 		Assertions.assertEquals(0.0, e.getRotationAngle());
@@ -425,7 +425,7 @@ public class CapsuleTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var cap = new Capsule(1.0, 0.5);
 		cap.setUserData(new Object());
 		Capsule copy = cap.copy();

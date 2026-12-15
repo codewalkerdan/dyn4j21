@@ -40,12 +40,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.0
  * @since 4.0.0
  */
-public class DetectResultTest {
+class DetectResultTest {
 	/**
 	 * Tests the empty constructors.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var dr = new DetectResult<Body, BodyFixture>();
 		var ccr = new ConvexCastResult<Body, BodyFixture>();
 		var cdr = new ConvexDetectResult<Body, BodyFixture>();
@@ -74,7 +74,7 @@ public class DetectResultTest {
 	 * Tests the set methods.
 	 */
 	@Test
-	public void set() {
+	void set() {
 		var body = new Body();
 		var bf = new BodyFixture(Geometry.createCircle(0.5));
 		
@@ -125,7 +125,7 @@ public class DetectResultTest {
 	 * Tests the copy methods.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var body = new Body();
 		var bf = new BodyFixture(Geometry.createCircle(0.5));
 		
@@ -226,7 +226,7 @@ public class DetectResultTest {
 	 * Tests the compareTo methods.
 	 */
 	@Test
-	public void compareTo() {
+	void compareTo() {
 		var body = new Body();
 		var bf = new BodyFixture(Geometry.createCircle(0.5));
 		

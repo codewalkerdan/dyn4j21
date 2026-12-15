@@ -40,14 +40,14 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.0
  * @since 1.0.2
  */
-public class PinJointSimulationTest {
+class PinJointSimulationTest {
 	/**
 	 * Tests the pin joint with a body who has FIXED_LINEAR_VELOCITY as its
 	 * mass type.  The pin joint applied at a point on the body should rotate
 	 * the body (before it wasn't doing anything).
 	 */
 	@Test
-	public void fixedLinearVelocity() {
+	void fixedLinearVelocity() {
 		var w = new World<Body>();
 		
 		var body = new Body();
@@ -73,7 +73,7 @@ public class PinJointSimulationTest {
 	 * Tests the pin joint with the spring-damper disabled.
 	 */
 	@Test
-	public void noSpringDamper() {
+	void noSpringDamper() {
 		var w = new World<Body>();
 		
 		var body = new Body();

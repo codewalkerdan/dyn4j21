@@ -36,12 +36,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 1.0.2
  */
-public class DistanceJointTest extends BaseJointTest {
+class DistanceJointTest extends BaseJointTest {
 	/**
 	 * Tests the successful creation case.
 	 */
 	@Test
-	public void createWithTwoDifferentBodies() {
+	void createWithTwoDifferentBodies() {
 		var p1 = new Vector2(1.0, 2.0);
 		var p2 = new Vector2(-2.0, 5.0);
 		double d = p1.distance(p2);
@@ -86,7 +86,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the failed creation passing null body1.
 	 */
 	@Test
-	public void createWithNullBody1() {
+	void createWithNullBody1() {
 		Assertions.assertThrows(NullPointerException.class, () -> new DistanceJoint<>(null, b2, new Vector2(), new Vector2()));
 	}
 
@@ -94,7 +94,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the failed creation passing null body2.
 	 */
 	@Test
-	public void createWithNullBody2() {
+	void createWithNullBody2() {
 		Assertions.assertThrows(NullPointerException.class, () -> new DistanceJoint<>(b1, null, new Vector2(), new Vector2()));
 	}
 	
@@ -102,7 +102,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the create method passing a null anchor1.
 	 */
 	@Test
-	public void createWithNullAnchor1Point() {
+	void createWithNullAnchor1Point() {
 		Assertions.assertThrows(NullPointerException.class, () -> new DistanceJoint<>(b1, b2, null, new Vector2()));
 	}
 	
@@ -110,7 +110,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the create method passing a null anchor2.
 	 */
 	@Test
-	public void createWithNullAnchor2Point() {
+	void createWithNullAnchor2Point() {
 		Assertions.assertThrows(NullPointerException.class, () -> new DistanceJoint<>(b1, b2, new Vector2(), null));
 	}
 	
@@ -118,7 +118,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the create method passing the same body.
 	 */
 	@Test
-	public void createWithSameBody() {
+	void createWithSameBody() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new DistanceJoint<>(b1, b1, new Vector2(), new Vector2()));
 	}
 	
@@ -126,7 +126,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the shift method.
 	 */
 	@Test
-	public void shift() {
+	void shift() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		Assertions.assertEquals(1.0, dj.getAnchor1().x);
@@ -147,7 +147,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the isSpringEnabled method.
 	 */
 	@Test
-	public void isSpringEnabled() {
+	void isSpringEnabled() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertFalse(dj.isSpringEnabled());
 		
@@ -168,7 +168,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the isSpringDamperEnabled method.
 	 */
 	@Test
-	public void isSpringDamperEnabled() {
+	void isSpringDamperEnabled() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertFalse(dj.isSpringDamperEnabled());
 		
@@ -201,7 +201,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests valid distance values.
 	 */
 	@Test
-	public void setPositiveRestDistance() {
+	void setPositiveRestDistance() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		dj.setRestDistance(0.0);
@@ -215,7 +215,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests a negative distance value.
 	 */
 	@Test
-	public void setNegativeRestDistance() {
+	void setNegativeRestDistance() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> dj.setRestDistance(-2.0));
 	}
@@ -224,7 +224,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests valid damping ratio values.
 	 */
 	@Test
-	public void setSpringDampingRatio() {
+	void setSpringDampingRatio() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		dj.setSpringDampingRatio(0.0);
@@ -272,7 +272,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests a negative damping ratio value.
 	 */
 	@Test
-	public void setNegativeDampingRatio() {
+	void setNegativeDampingRatio() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> dj.setSpringDampingRatio(-1.0));
 	}
@@ -281,7 +281,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests a greater than one damping ratio value.
 	 */
 	@Test
-	public void setDampingRatioGreaterThan1() {
+	void setDampingRatioGreaterThan1() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> dj.setSpringDampingRatio(2.0));
 	}
@@ -290,7 +290,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests valid frequency values.
 	 */
 	@Test
-	public void setSpringFrequency() {
+	void setSpringFrequency() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		dj.setSpringFrequency(0.0);
@@ -348,7 +348,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the spring mode changing.
 	 */
 	@Test
-	public void setSpringMode() {
+	void setSpringMode() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		// test mode swapping
 		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, dj.getSpringMode());
@@ -362,7 +362,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests a negative stiffness value.
 	 */
 	@Test
-	public void setSpringStiffnessNegative() {
+	void setSpringStiffnessNegative() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> dj.setSpringStiffness(-0.3));
 	}
@@ -371,7 +371,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests valid frequency values.
 	 */
 	@Test
-	public void setSpringStiffness() {
+	void setSpringStiffness() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		dj.setSpringStiffness(0.0);
@@ -428,7 +428,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests a negative frequency value.
 	 */
 	@Test
-	public void setSpringFrequencyNegative() {
+	void setSpringFrequencyNegative() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> dj.setSpringFrequency(-0.3));
 	}
@@ -437,7 +437,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests setting a negative maximum force.
 	 */
 	@Test
-	public void setSpringMaximumForceNegative() {
+	void setSpringMaximumForceNegative() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> dj.setMaximumSpringForce(-1.0));
 	}
@@ -446,7 +446,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests setting the maximum force.
 	 */
 	@Test
-	public void setSpringMaximumForce() {
+	void setSpringMaximumForce() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		dj.setMaximumSpringForce(0.0);
@@ -502,7 +502,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests spring stiffness/frequency calculations
 	 */
 	@Test
-	public void computeSpringStiffnessFrequency() {
+	void computeSpringStiffnessFrequency() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		dj.setSpringEnabled(true);
 		dj.setSpringDamperEnabled(true);
@@ -529,7 +529,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the body's sleep state when changing the distance.
 	 */
 	@Test
-	public void setDistanceAtRest() {
+	void setDistanceAtRest() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		double distance = dj.getRestDistance();
@@ -559,7 +559,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the successful setting of the upper limit.
 	 */
 	@Test
-	public void setUpperLimitSuccess() {
+	void setUpperLimitSuccess() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(1.0, dj.getUpperLimit());
@@ -573,7 +573,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the failed setting of the upper limit.
 	 */
 	@Test
-	public void setUpperLimitNegative() {
+	void setUpperLimitNegative() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(1.0, dj.getUpperLimit());
@@ -585,7 +585,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the failed setting of the upper limit.
 	 */
 	@Test
-	public void setUpperLimitInvalid() {
+	void setUpperLimitInvalid() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(1.0, dj.getUpperLimit());
@@ -597,7 +597,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the successful setting of the lower limit.
 	 */
 	@Test
-	public void setLowerLimit() {
+	void setLowerLimit() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(1.0, dj.getLowerLimit());
@@ -611,7 +611,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the failed setting of the lower limit.
 	 */
 	@Test
-	public void setLowerLimitNegative() {
+	void setLowerLimitNegative() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(1.0, dj.getLowerLimit());
@@ -623,7 +623,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the failed setting of the lower limit.
 	 */
 	@Test
-	public void setLowerLimitInvalid() {
+	void setLowerLimitInvalid() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(1.0, dj.getLowerLimit());
@@ -635,7 +635,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the successful setting of the lower and upper limits.
 	 */
 	@Test
-	public void setUpperAndLowerLimits() {
+	void setUpperAndLowerLimits() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(1.0, dj.getLowerLimit());
@@ -658,7 +658,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the failed setting of the lower and upper limits.
 	 */
 	@Test
-	public void setUpperAndLowerLimitsInvalid() {
+	void setUpperAndLowerLimitsInvalid() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(1.0, dj.getLowerLimit());
@@ -671,7 +671,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the failed setting of the lower and upper limits.
 	 */
 	@Test
-	public void setUpperAndLowerLimitsNegative() {
+	void setUpperAndLowerLimitsNegative() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(1.0, dj.getLowerLimit());
@@ -684,7 +684,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the failed setting of the lower and upper limits.
 	 */
 	@Test
-	public void setUpperAndLowerLimitsNegative2() {
+	void setUpperAndLowerLimitsNegative2() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(1.0, dj.getLowerLimit());
@@ -697,7 +697,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the failed setting of the lower and upper limits.
 	 */
 	@Test
-	public void setSameLimitNegative() {
+	void setSameLimitNegative() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(1.0, dj.getLowerLimit());
@@ -710,7 +710,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the successful setting of the lower and upper limits.
 	 */
 	@Test
-	public void setSameLimitValid() {
+	void setSameLimitValid() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(1.0, dj.getLowerLimit());
@@ -726,7 +726,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when enabling/disabling the limits.
 	 */
 	@Test
-	public void setLimitsEnabledSleep() {
+	void setLimitsEnabledSleep() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		dj.setLowerLimitEnabled(true);
@@ -785,7 +785,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits to the same value.
 	 */
 	@Test
-	public void setLimitsSameSleep() {
+	void setLimitsSameSleep() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		dj.setLowerLimitEnabled(true);
@@ -874,7 +874,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits to different values.
 	 */
 	@Test
-	public void setLimitsDifferentSleep() {
+	void setLimitsDifferentSleep() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		dj.setLowerLimitEnabled(true);
@@ -963,7 +963,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the lower limit.
 	 */
 	@Test
-	public void setLowerLimitSleep() {
+	void setLowerLimitSleep() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		dj.setLowerLimitEnabled(true);
@@ -1018,7 +1018,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the upper limit.
 	 */
 	@Test
-	public void setUpperLimitSleep() {
+	void setUpperLimitSleep() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		dj.setLowerLimitEnabled(true);
@@ -1073,7 +1073,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits and enabling them.
 	 */
 	@Test
-	public void setLimitsEnabledSameSleep() {
+	void setLimitsEnabledSameSleep() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		dj.setLowerLimitEnabled(true);
@@ -1135,7 +1135,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits to different values and enabling them.
 	 */
 	@Test
-	public void setLimitsEnabledDifferentSleep() {
+	void setLimitsEnabledDifferentSleep() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		dj.setLowerLimitEnabled(true);
@@ -1224,7 +1224,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		dj.setCollisionAllowed(true);
 		dj.setLimits(2, 5);
@@ -1333,7 +1333,7 @@ public class DistanceJointTest extends BaseJointTest {
 	 * Test the copy fail fast.
 	 */
 	@Test
-	public void copyFailed() {
+	void copyFailed() {
 		var b1 = new TestBody();
 		var b2 = new TestBody();
 		

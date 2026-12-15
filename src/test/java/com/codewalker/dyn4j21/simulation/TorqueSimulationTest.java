@@ -39,12 +39,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 3.1.1
  * @since 1.0.2
  */
-public class TorqueSimulationTest {
+class TorqueSimulationTest {
 	/**
 	 * Tests the apply method where the torque is retained for two steps.
 	 */
 	@Test
-	public void applyTimed() {
+	void applyTimed() {
 		var w = new World<Body>();
 		var b = new Body();
 		b.addFixture(Geometry.createCircle(1.0));

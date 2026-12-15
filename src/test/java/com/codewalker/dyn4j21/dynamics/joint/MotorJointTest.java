@@ -36,12 +36,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 4.0.0
  */
-public class MotorJointTest extends BaseJointTest {
+class MotorJointTest extends BaseJointTest {
 	/**
 	 * Tests the successful creation case.
 	 */
 	@Test
-	public void createWithTwoDifferentBodies() {
+	void createWithTwoDifferentBodies() {
 		var mj = new MotorJoint<Body>(b1, b2);
 
 		Assertions.assertEquals(0.0, mj.getAngularTarget());
@@ -68,7 +68,7 @@ public class MotorJointTest extends BaseJointTest {
 	 * Tests the create method passing a null body2.
 	 */
 	@Test
-	public void createWithNullBody2() {
+	void createWithNullBody2() {
 		Assertions.assertThrows(NullPointerException.class, () -> new MotorJoint<>(b1, null));
 	}
 	
@@ -76,7 +76,7 @@ public class MotorJointTest extends BaseJointTest {
 	 * Tests the create method passing a null body1.
 	 */
 	@Test
-	public void createWithNullBody1() {
+	void createWithNullBody1() {
 		Assertions.assertThrows(NullPointerException.class, () -> new MotorJoint<>(null, b2));
 	}
 	
@@ -84,7 +84,7 @@ public class MotorJointTest extends BaseJointTest {
 	 * Tests the create method passing the same body.
 	 */
 	@Test
-	public void createWithSameBody() {
+	void createWithSameBody() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new MotorJoint<>(b1, b1));
 	}
 	
@@ -92,7 +92,7 @@ public class MotorJointTest extends BaseJointTest {
 	 * Tests valid correction factor values.
 	 */
 	@Test
-	public void setValidCorrectionFactor() {
+	void setValidCorrectionFactor() {
 		var mj = new MotorJoint<Body>(b1, b2);
 		
 		mj.setCorrectionFactor(0.0);
@@ -109,7 +109,7 @@ public class MotorJointTest extends BaseJointTest {
 	 * Tests a negative correction factor value.
 	 */
 	@Test
-	public void setNegativeCorrectionFactor() {
+	void setNegativeCorrectionFactor() {
 		var mj = new MotorJoint<Body>(b1, b2);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> mj.setCorrectionFactor(-1.0));
 	}
@@ -118,7 +118,7 @@ public class MotorJointTest extends BaseJointTest {
 	 * Tests a correction factor value greater than 1.
 	 */
 	@Test
-	public void setCorrectionFactorGreaterThan1() {
+	void setCorrectionFactorGreaterThan1() {
 		var mj = new MotorJoint<Body>(b1, b2);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> mj.setCorrectionFactor(1.1));
 	}
@@ -127,7 +127,7 @@ public class MotorJointTest extends BaseJointTest {
 	 * Tests valid maximum torque values.
 	 */
 	@Test
-	public void setMaximumTorque() {
+	void setMaximumTorque() {
 		var mj = new MotorJoint<Body>(b1, b2);
 		
 		mj.setMaximumTorque(0.0);
@@ -144,7 +144,7 @@ public class MotorJointTest extends BaseJointTest {
 	 * Tests a negative maximum torque value.
 	 */
 	@Test
-	public void setNegativeMaximumTorque() {
+	void setNegativeMaximumTorque() {
 		var mj = new MotorJoint<Body>(b1, b2);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> mj.setMaximumTorque(-2.0));
 	}
@@ -153,7 +153,7 @@ public class MotorJointTest extends BaseJointTest {
 	 * Tests valid maximum force values.
 	 */
 	@Test
-	public void setMaximumForce() {
+	void setMaximumForce() {
 		var mj = new MotorJoint<Body>(b1, b2);
 		
 		mj.setMaximumForce(0.0);
@@ -170,7 +170,7 @@ public class MotorJointTest extends BaseJointTest {
 	 * Tests a negative maximum force value.
 	 */
 	@Test
-	public void setNegativeMaximumForce() {
+	void setNegativeMaximumForce() {
 		var mj = new MotorJoint<Body>(b1, b2);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> mj.setMaximumForce(-2.0));
 	}
@@ -179,7 +179,7 @@ public class MotorJointTest extends BaseJointTest {
 	 * Tests the body's sleep state when changing the linear target.
 	 */
 	@Test
-	public void setLinearTargetSleep() {
+	void setLinearTargetSleep() {
 		var mj = new MotorJoint<Body>(b1, b2);
 		
 		Vector2 defaultLinearTarget = mj.getLinearTarget();
@@ -218,7 +218,7 @@ public class MotorJointTest extends BaseJointTest {
 	 * Tests the body's sleep state when changing the angular target.
 	 */
 	@Test
-	public void setAngularTargetSleep() {
+	void setAngularTargetSleep() {
 		var mj = new MotorJoint<Body>(b1, b2);
 		
 		double defaultAngularTarget = mj.getAngularTarget();
@@ -256,7 +256,7 @@ public class MotorJointTest extends BaseJointTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var mj = new MotorJoint<Body>(b1, b2);
 		mj.setCollisionAllowed(true);
 		mj.setOwner(new Object());
@@ -352,7 +352,7 @@ public class MotorJointTest extends BaseJointTest {
 	 * Test the copy fail fast.
 	 */
 	@Test
-	public void copyFailed() {
+	void copyFailed() {
 		var b1 = new TestBody();
 		var b2 = new TestBody();
 		

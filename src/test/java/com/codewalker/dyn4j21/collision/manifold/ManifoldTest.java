@@ -38,12 +38,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 4.0.0
  */
-public class ManifoldTest {
+class ManifoldTest {
 	/**
 	 * Tests the constructors.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var m = new Manifold();
 		
 		Assertions.assertNotNull(m.normal);
@@ -70,7 +70,7 @@ public class ManifoldTest {
 	 * Tests the clear method.
 	 */
 	@Test
-	public void clear() {
+	void clear() {
 		var m = new Manifold();
 		m.getNormal().x = 1;
 		m.getNormal().y = 1;
@@ -91,7 +91,7 @@ public class ManifoldTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var m = new Manifold();
 		m.getNormal().x = 1.0;
 		m.getNormal().y = 1.0;
@@ -139,7 +139,7 @@ public class ManifoldTest {
 	 * Tests the get/set normal methods.
 	 */
 	@Test
-	public void getSetNormal() {
+	void getSetNormal() {
 		var m = new Manifold();
 		
 		Assertions.assertNotNull(m.getNormal());
@@ -159,7 +159,7 @@ public class ManifoldTest {
 	 * Tests the get/set points methods.
 	 */
 	@Test
-	public void getSetPoints() {
+	void getSetPoints() {
 		var m = new Manifold();
 		
 		Assertions.assertNotNull(m.getPoints());
@@ -185,7 +185,7 @@ public class ManifoldTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		var m = new Manifold();
 		
 		Assertions.assertNotNull(m.toString());
@@ -203,7 +203,7 @@ public class ManifoldTest {
 	 * Tests the shift method.
 	 */
 	@Test
-	public void shift() {
+	void shift() {
 		var m = new Manifold();
 		m.getNormal().x = 1.0;
 		m.getNormal().y = 1.0;

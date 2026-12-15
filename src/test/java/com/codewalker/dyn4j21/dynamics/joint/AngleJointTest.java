@@ -36,12 +36,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 2.2.2
  */
-public class AngleJointTest extends BaseJointTest {
+class AngleJointTest extends BaseJointTest {
 	/**
 	 * Tests the successful creation of an angle joint.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		
 		Assertions.assertEquals(0.0, aj.getAngularTranslation());
@@ -68,7 +68,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the successful setting of the maximum angle.
 	 */
 	@Test
-	public void setUpperLimitSuccess() {
+	void setUpperLimitSuccess() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		aj.setUpperLimit(Math.toRadians(10));
 		
@@ -79,7 +79,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the successful setting of the minimum angle.
 	 */
 	@Test
-	public void setLowerLimit() {
+	void setLowerLimit() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		aj.setLowerLimit(Math.toRadians(-10));
 		
@@ -90,7 +90,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the successful setting of the minimum and maximum angle.
 	 */
 	@Test
-	public void setUpperAndLowerLimits() {
+	void setUpperAndLowerLimits() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		aj.setLimits(Math.toRadians(-30), Math.toRadians(20));
 		
@@ -102,7 +102,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the successful setting of the minimum and maximum angle.
 	 */
 	@Test
-	public void setUpperAndLowerLimitsToSameValue() {
+	void setUpperAndLowerLimitsToSameValue() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		aj.setLimits(Math.toRadians(30));
 		
@@ -114,7 +114,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the get/set for the reference angle.
 	 */
 	@Test
-	public void setLimitsReferenceAngle() {
+	void setLimitsReferenceAngle() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		
 		Assertions.assertEquals(0.0, aj.getLimitsReferenceAngle());
@@ -128,7 +128,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the get/set for the ratio.
 	 */
 	@Test
-	public void setRatio() {
+	void setRatio() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		
 		Assertions.assertEquals(1.0, aj.getRatio());
@@ -146,7 +146,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the scenario where the ratio is zero.
 	 */
 	@Test
-	public void setRatioZero() {
+	void setRatioZero() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> aj.setRatio(0.0));
 	}
@@ -155,7 +155,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when enabling/disabling the limits.
 	 */
 	@Test
-	public void setLimitEnabledSleep() {
+	void setLimitEnabledSleep() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
@@ -203,7 +203,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits to the same value.
 	 */
 	@Test
-	public void setLimitsSameSleep() {
+	void setLimitsSameSleep() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
@@ -283,7 +283,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits to different values.
 	 */
 	@Test
-	public void setLimitsDifferentSleep() {
+	void setLimitsDifferentSleep() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
@@ -363,7 +363,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the lower limit.
 	 */
 	@Test
-	public void setLowerLimitSleep() {
+	void setLowerLimitSleep() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
@@ -415,7 +415,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the upper limit.
 	 */
 	@Test
-	public void setUpperLimitSleep() {
+	void setUpperLimitSleep() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
@@ -467,7 +467,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits and enabling them.
 	 */
 	@Test
-	public void setLimitsEnabledSameSleep() {
+	void setLimitsEnabledSameSleep() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
@@ -522,7 +522,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits to different values and enabling them.
 	 */
 	@Test
-	public void setLimitsEnabledDifferentSleep() {
+	void setLimitsEnabledDifferentSleep() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
@@ -602,7 +602,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the shift method (nothing should happen).
 	 */
 	@Test
-	public void shift() {
+	void shift() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		
 		Vector2 p1 = b1.getWorldCenter();
@@ -619,7 +619,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var aj = new AngleJoint<Body>(b1, b2);
 		aj.setCollisionAllowed(true);
 		aj.setLimits(2, 5);
@@ -692,7 +692,7 @@ public class AngleJointTest extends BaseJointTest {
 	 * Test the copy fail fast.
 	 */
 	@Test
-	public void copyFailed() {
+	void copyFailed() {
 		var b1 = new TestBody();
 		var b2 = new TestBody();
 		

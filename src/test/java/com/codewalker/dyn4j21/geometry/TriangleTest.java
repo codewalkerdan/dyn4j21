@@ -34,13 +34,13 @@ import org.junit.jupiter.api.Test;
  * @version 6.0.0
  * @since 1.0.0
  */
-public class TriangleTest {
+class TriangleTest {
 	/**
 	 * Tests the failed creation of a triangle with one point being null.
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createNullPoint1() {
+	void createNullPoint1() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Triangle(
 			null,
 			new Vector2(-0.5, -0.5),
@@ -53,7 +53,7 @@ public class TriangleTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createNullPoint2() {
+	void createNullPoint2() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Triangle(
 			new Vector2(-0.5, -0.5),
 			null,
@@ -66,7 +66,7 @@ public class TriangleTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createNullPoint3() {
+	void createNullPoint3() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Triangle(
 			new Vector2(-0.5, -0.5),
 			new Vector2( 0.5, -0.5),
@@ -78,7 +78,7 @@ public class TriangleTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		var t = new Triangle(
 			new Vector2( 0.0,  0.5),
 			new Vector2(-0.5, -0.5),
@@ -95,7 +95,7 @@ public class TriangleTest {
 	 * Tests the contains method.
 	 */
 	@Test
-	public void contains() {
+	void contains() {
 		var t = new Triangle(
 			new Vector2( 0.0,  0.5),
 			new Vector2(-0.5, -0.5),
@@ -137,7 +137,7 @@ public class TriangleTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var tri = new Triangle(
 				new Vector2( 0.0,  0.5),
 				new Vector2(-0.5, -0.5),

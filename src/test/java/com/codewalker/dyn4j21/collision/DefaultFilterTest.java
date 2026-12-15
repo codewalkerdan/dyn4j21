@@ -35,7 +35,7 @@ import org.junit.jupiter.api.Test;
  * @version 6.0.0
  * @since 3.1.0
  */
-public class DefaultFilterTest {
+class DefaultFilterTest {
 	/**
 	 * Tests the default filter (should always return true).
 	 * <p>
@@ -43,7 +43,7 @@ public class DefaultFilterTest {
 	 * return different results depending on the implementation of the filter.
 	 */
 	@Test
-	public void filter() {
+	void filter() {
 		var f1 = new Fixture(Geometry.createCircle(1.0));
 		var f2 = new Fixture(Geometry.createRectangle(1.0, 1.0));
 		f2.setFilter(new CategoryFilter());
@@ -56,7 +56,7 @@ public class DefaultFilterTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		Assertions.assertNotNull(Filter.DEFAULT_FILTER.toString());
 	}
 	
@@ -64,7 +64,7 @@ public class DefaultFilterTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		Filter filter = Filter.DEFAULT_FILTER.copy();
 		
 		Assertions.assertSame(filter, Filter.DEFAULT_FILTER);

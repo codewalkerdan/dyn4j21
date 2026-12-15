@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class EpaTest {
+class EpaTest {
 	/**
 	 * Tests a successful creation of Epa and the getter/setter methods.
 	 */
 	@Test
-	public void createGetSet() {
+	void createGetSet() {
 		var epa = new Epa();
 		
 		Assertions.assertEquals(Epa.DEFAULT_DISTANCE_EPSILON, epa.getDistanceEpsilon());
@@ -57,7 +57,7 @@ public class EpaTest {
 	 * Tests setting too small max iterations.
 	 */
 	@Test
-	public void setSmallMaxIterations() {
+	void setSmallMaxIterations() {
 		var epa = new Epa();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> epa.setMaxIterations(3));
 	}
@@ -66,7 +66,7 @@ public class EpaTest {
 	 * Tests setting zero max iterations.
 	 */
 	@Test
-	public void setZeroMaxIterations() {
+	void setZeroMaxIterations() {
 		var epa = new Epa();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> epa.setMaxIterations(0));
 	}
@@ -75,7 +75,7 @@ public class EpaTest {
 	 * Tests setting negative max iterations.
 	 */
 	@Test
-	public void setNegativeMaxIterations() {
+	void setNegativeMaxIterations() {
 		var epa = new Epa();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> epa.setMaxIterations(-3));
 	}
@@ -84,7 +84,7 @@ public class EpaTest {
 	 * Tests setting zero distance epsilon.
 	 */
 	@Test
-	public void setZeroDistanceEpsilon() {
+	void setZeroDistanceEpsilon() {
 		var epa = new Epa();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> epa.setDistanceEpsilon(0.0));
 	}
@@ -93,7 +93,7 @@ public class EpaTest {
 	 * Tests setting negative distance epsilon.
 	 */
 	@Test
-	public void setNegativeDistanceEpsilon() {
+	void setNegativeDistanceEpsilon() {
 		var epa = new Epa();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> epa.setDistanceEpsilon(-0.11));
 	}

@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.0
  * @since 4.0.0
  */
-public class ValueMixerTest {
+class ValueMixerTest {
 	/**
 	 * Tests the mixing of the friction.
 	 */
 	@Test
-	public void mixFriction() {
+	void mixFriction() {
 		double f1 = 0.5;
 		double f2 = 0.7;
 		double result = ValueMixer.DEFAULT_MIXER.mixFriction(f1, f2);
@@ -50,7 +50,7 @@ public class ValueMixerTest {
 	 * Tests the mixing of the restitution.
 	 */
 	@Test
-	public void mixRestitution() {
+	void mixRestitution() {
 		double r1 = 0.5;
 		double r2 = 0.7;
 		double result = ValueMixer.DEFAULT_MIXER.mixRestitution(r1, r2);
@@ -61,7 +61,7 @@ public class ValueMixerTest {
 	 * Tests the mixing of the restitution velocity.
 	 */
 	@Test
-	public void mixRestitutionVelocity() {
+	void mixRestitutionVelocity() {
 		double r1 = 0.5;
 		double r2 = 0.7;
 		double result = ValueMixer.DEFAULT_MIXER.mixRestitutionVelocity(r1, r2);

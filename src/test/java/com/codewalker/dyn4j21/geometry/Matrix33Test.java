@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Test;
  * @version 1.0.3
  * @since 1.0.0
  */
-public class Matrix33Test {
+class Matrix33Test {
 	/**
 	 * Test the creation method passing four doubles.
 	 */
 	@Test
-	public void createFull() {
+	void createFull() {
 		var m = new Matrix33(1.0, 2.0, 1.0,
 				                 -3.0, 8.0, 2.0,
 				                  1.0, 5.0, -1.0);
@@ -60,7 +60,7 @@ public class Matrix33Test {
 	 * Test the creation method passing a double array.
 	 */
 	@Test
-	public void createFullArray() {
+	void createFullArray() {
 		var m = new Matrix33(new double[] {1.0, 2.0, 1.0,
                                                -3.0, 8.0, 2.0,
                                                 1.0, 5.0, -1.0});
@@ -79,7 +79,7 @@ public class Matrix33Test {
 	 * Test the creation method passing a double array.
 	 */
 	@Test
-	public void createNullArray() {
+	void createNullArray() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Matrix33((double[])null));
 	}
 	
@@ -87,7 +87,7 @@ public class Matrix33Test {
 	 * Test the creation method passing a double array.
 	 */
 	@Test
-	public void createPartialArray() {
+	void createPartialArray() {
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> new Matrix33(new double[] {1.0, 2.0, 1.0,
                                    -3.0, 8.0, 2.0,
                                    1.0, 5.0}));
@@ -97,7 +97,7 @@ public class Matrix33Test {
 	 * Test the equals method.
 	 */
 	@Test
-	public void equalsHashcode() {
+	void equalsHashcode() {
 		var m = new Matrix33(1.0, 2.0, 1.0,
 				                 -3.0, 8.0, 2.0,
 				                  1.0, 5.0, -1.0);
@@ -125,7 +125,7 @@ public class Matrix33Test {
 	 * Tests the copy constructor.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var m1 = new Matrix33(0.0, 1.0, -1.0,
 				                   2.0, -1.0, 3.0,
 				                   3.0, 2.5, 0.5);
@@ -148,7 +148,7 @@ public class Matrix33Test {
 	 * Tests the add method.
 	 */
 	@Test
-	public void add() {
+	void add() {
 		var m1 = new Matrix33(0.0, 2.0, 0.0,
 				                   3.0, 1.0, 1.0,
 				                   2.0, 0.0, -1.0);
@@ -172,7 +172,7 @@ public class Matrix33Test {
 	 * Tests the sum method.
 	 */
 	@Test
-	public void sum() {
+	void sum() {
 		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
@@ -198,7 +198,7 @@ public class Matrix33Test {
 	 * Tests the subtract method.
 	 */
 	@Test
-	public void subtract() {
+	void subtract() {
 		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
@@ -222,7 +222,7 @@ public class Matrix33Test {
 	 * Tests the difference method.
 	 */
 	@Test
-	public void difference() {
+	void difference() {
 		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
@@ -248,7 +248,7 @@ public class Matrix33Test {
 	 * Tests the multiply matrix method.
 	 */
 	@Test
-	public void multiplyMatrix() {
+	void multiplyMatrix() {
 		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
@@ -271,7 +271,7 @@ public class Matrix33Test {
 	 * Tests the product matrix method.
 	 */
 	@Test
-	public void productMatrix() {
+	void productMatrix() {
 		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
@@ -296,7 +296,7 @@ public class Matrix33Test {
 	 * Tests the multiply vector method.
 	 */
 	@Test
-	public void multiplyVector() {
+	void multiplyVector() {
 		var m1 = new Matrix33(0.0, 2.0, 0.0,
 				                   3.0, 1.0, 1.0,
 				                   2.0, 0.0, -1.0);
@@ -312,7 +312,7 @@ public class Matrix33Test {
 	 * Tests the product vector method.
 	 */
 	@Test
-	public void productVector() {
+	void productVector() {
 		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
@@ -330,7 +330,7 @@ public class Matrix33Test {
 	 * Tests the multiply vector transpose method.
 	 */
 	@Test
-	public void multiplyVectorT() {
+	void multiplyVectorT() {
 		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
@@ -346,7 +346,7 @@ public class Matrix33Test {
 	 * Tests the product vector transpose method.
 	 */
 	@Test
-	public void productVectorT() {
+	void productVectorT() {
 		var m1 = new Matrix33(0.0, 2.0, 0.0,
                                    3.0, 1.0, 1.0,
                                    2.0, 0.0, -1.0);
@@ -364,7 +364,7 @@ public class Matrix33Test {
 	 * Tests the multiply by a scalar method.
 	 */
 	@Test
-	public void multiplyScalar() {
+	void multiplyScalar() {
 		var m1 = new Matrix33(0.0, 2.0, 0.0,
                                    3.0, 1.0, 1.0,
                                    2.0, 0.0, -1.0);
@@ -384,7 +384,7 @@ public class Matrix33Test {
 	 * Tests the product by a scalar method.
 	 */
 	@Test
-	public void productScalar() {
+	void productScalar() {
 		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
@@ -406,7 +406,7 @@ public class Matrix33Test {
 	 * Tests the identity method.
 	 */
 	@Test
-	public void identity() {
+	void identity() {
 		var m1 = new Matrix33(0.0, 2.0, 0.0,
                                    3.0, 1.0, 1.0,
                                    2.0, 0.0, -1.0);
@@ -426,7 +426,7 @@ public class Matrix33Test {
 	 * Tests the transpose method.
 	 */
 	@Test
-	public void transpose() {
+	void transpose() {
 		var m1 = new Matrix33(0.0, 2.0, 0.0,
                                    3.0, 1.0, 1.0,
                                    2.0, 0.0, -1.0);
@@ -446,7 +446,7 @@ public class Matrix33Test {
 	 * Tests the get transpose method.
 	 */
 	@Test
-	public void getTranspose() {
+	void getTranspose() {
 		var m1 = new Matrix33(0.0, 2.0, 0.0,
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
@@ -468,7 +468,7 @@ public class Matrix33Test {
 	 * Tests the determinant method.
 	 */
 	@Test
-	public void determinant() {
+	void determinant() {
 		var m1 = new Matrix33(1.0, 0.0, 5.0,
                                    2.0, 1.0, 6.0,
                                    3.0, 4.0, 0.0);
@@ -480,7 +480,7 @@ public class Matrix33Test {
 	 * Tests the invert method.
 	 */
 	@Test
-	public void invert() {
+	void invert() {
 		var m1 = new Matrix33(1.0, 0.0, 5.0,
                                    2.0, 1.0, 6.0,
                                    3.0, 4.0, 0.0);
@@ -501,7 +501,7 @@ public class Matrix33Test {
 	 * Tests the get inverse method.
 	 */
 	@Test
-	public void getInverse() {
+	void getInverse() {
 		var m1 = new Matrix33(1.0, 0.0, 5.0,
 		                           2.0, 1.0, 6.0,
 		                           3.0, 4.0, 0.0);
@@ -524,7 +524,7 @@ public class Matrix33Test {
 	 * Tests the solve method.
 	 */
 	@Test
-	public void solve22() {
+	void solve22() {
 		var A = new Matrix33(3.0, -1.0, 0.0,
                 			     -1.0, -1.0, 0.0,
                 			      0.0,  0.0, 0.0);
@@ -538,7 +538,7 @@ public class Matrix33Test {
 	 * Tests the solve method.
 	 */
 	@Test
-	public void solve33() {
+	void solve33() {
 		var A = new Matrix33(1.0, -3.0, 3.0,
                                   2.0, 3.0, -1.0,
                                   4.0, -3.0, -1.0);

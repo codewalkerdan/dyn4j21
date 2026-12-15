@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class SeparationTest {
+class SeparationTest {
 	/**
 	 * Tests the constructor
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var sep = new Separation();
 		
 		Assertions.assertEquals(0.0, sep.getDistance());
@@ -74,7 +74,7 @@ public class SeparationTest {
 	 * Tests the getters/setters.
 	 */
 	@Test
-	public void getSet() {
+	void getSet() {
 		var sep = new Separation();
 		
 		Assertions.assertEquals(0.0, sep.getDistance());
@@ -142,7 +142,7 @@ public class SeparationTest {
 	 * Tests the clear method.
 	 */
 	@Test
-	public void clear() {
+	void clear() {
 		var n = new Vector2(1.0, 1.0);
 		var p1 = new Vector2(2.0, 2.0);
 		var p2 = new Vector2(3.0, 3.0);
@@ -174,7 +174,7 @@ public class SeparationTest {
 	 * Tests the copy methods.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var n = new Vector2(1.0, 1.0);
 		var p1 = new Vector2(2.0, 2.0);
 		var p2 = new Vector2(3.0, 3.0);
@@ -227,7 +227,7 @@ public class SeparationTest {
 	 * Tests the shift method.
 	 */
 	@Test
-	public void shift() {
+	void shift() {
 		var n = new Vector2(1.0, 1.0);
 		var p1 = new Vector2(2.0, 2.0);
 		var p2 = new Vector2(3.0, 3.0);

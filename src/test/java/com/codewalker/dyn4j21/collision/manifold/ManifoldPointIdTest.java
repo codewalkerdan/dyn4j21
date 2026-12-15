@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 4.0.0
  */
-public class ManifoldPointIdTest {
+class ManifoldPointIdTest {
 	/**
 	 * Tests the constructors.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		ManifoldPointId id = ManifoldPointId.DISTANCE;
 		Assertions.assertNotNull(id.toString());
 	}
@@ -48,7 +48,7 @@ public class ManifoldPointIdTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		ManifoldPointId id = ManifoldPointId.DISTANCE;
 		ManifoldPointId copy = id.copy();
 		Assertions.assertSame(id, copy);

@@ -39,7 +39,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.1
  * @since 3.4.0
  */
-public class GiftWrapTest {
+class GiftWrapTest {
 	/**
 	 * Returns a random point cloud
 	 * @param seed the random seed
@@ -87,7 +87,7 @@ public class GiftWrapTest {
 	 * point cloud.
 	 */
 	@Test
-	public void giftWrapRandom1() {
+	void giftWrapRandom1() {
 		Vector2[] cloud = this.generate(0);
 		this.testCloud(cloud);
 	}
@@ -97,7 +97,7 @@ public class GiftWrapTest {
 	 * point cloud.
 	 */
 	@Test
-	public void giftWrapRandom2() {
+	void giftWrapRandom2() {
 		Vector2[] cloud = this.generate(5);
 		this.testCloud(cloud);
 	}
@@ -106,7 +106,7 @@ public class GiftWrapTest {
 	 * Tests the Gift Wrap class against a failure case.
 	 */
 	@Test
-	public void giftWrap2() {
+	void giftWrap2() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(23.854242711277, 1.0),
 			new Vector2(57.707453390935676, 1.0), 
@@ -121,7 +121,7 @@ public class GiftWrapTest {
 	 * Tests the Gift Wrap class against a prior failure case.
 	 */
 	@Test
-	public void giftWrap3() {
+	void giftWrap3() {
 		Vector2[] cloud = new Vector2[] {
 				new Vector2(1.5, 1.0),
 				new Vector2(2.0, 1.0),
@@ -138,7 +138,7 @@ public class GiftWrapTest {
 	 * Tests the Gift Wrap class against a prior failure case.
 	 */
 	@Test
-	public void giftWrap4() {
+	void giftWrap4() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(1.0, 1.0),
 			new Vector2(1.0, 1.0),
@@ -157,7 +157,7 @@ public class GiftWrapTest {
 	 * Tests the Gift Wrap class against a prior failure case.
 	 */
 	@Test
-	public void giftWrap6() {
+	void giftWrap6() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(9.67305424383519, 114.09907896473986),
 			new Vector2(1.0, 1161.9752606517477), 
@@ -179,7 +179,7 @@ public class GiftWrapTest {
 	 * Tests the Gift Wrap class against a prior failure case.
 	 */
 	@Test
-	public void giftWrap7() {
+	void giftWrap7() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(1.0, 1.5767304065549268E12), 
 			new Vector2(1.870841152451107, 6.534140012505794E23), 
@@ -203,7 +203,7 @@ public class GiftWrapTest {
 	 * Tests the Gift Wrap class against a prior failure case.
 	 */
 	@Test
-	public void giftWrap5() {
+	void giftWrap5() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(69464.96179292782, 0.05006981639456297), 
 			new Vector2(0.03735960666625501, 0.3783853688716485), 
@@ -218,7 +218,7 @@ public class GiftWrapTest {
 	 * Tests the Gift Wrap class against a prior failure case.
 	 */
 	@Test
-	public void giftWrap5Part2() {
+	void giftWrap5Part2() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(334.68865889609134, 3.955720227287777E-23),
 			new Vector2(5.758935896542613E22, 8.12199057379559E21),
@@ -233,7 +233,7 @@ public class GiftWrapTest {
 	 * Tests the Gift Wrap class against a prior failure case.
 	 */
 	@Test
-	public void giftWrap5Part3() {
+	void giftWrap5Part3() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(334.68865889609134, 3.955720227287777E-23),
 			new Vector2(5.758935896542613E22, 8.12199057379559E21),
@@ -249,7 +249,7 @@ public class GiftWrapTest {
 	 * Tests the Gift Wrap class against a prior failure case.
 	 */
 	@Test
-	public void giftWrap8() {
+	void giftWrap8() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(24.00000000000005, 24.000000000000053),
 			new Vector2(54.85, 6),
@@ -266,7 +266,7 @@ public class GiftWrapTest {
 	 * Tests the Gift Wrap class against a prior failure case.
 	 */
 	@Test
-	public void giftWrap9() {
+	void giftWrap9() {
 		Vector2[] cloud = new Vector2[] {
 				new Vector2(23, 1.0),
 				new Vector2(57, 1.0),
@@ -280,7 +280,7 @@ public class GiftWrapTest {
 	 * Tests the GiftWrap class against a prior failure case.
 	 */
 	@Test
-	public void giftWrap10() {
+	void giftWrap10() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(-7.725662343635252, 3.239314248048395), 
 			new Vector2(-7.725662343635252, 9.244107520658332), 
@@ -296,7 +296,7 @@ public class GiftWrapTest {
 	 * Tests the GiftWrap class against a prior failure case.
 	 */
 	@Test
-	public void giftWrap11() {
+	void giftWrap11() {
 		// coincident vertices
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(-5.214810023866061, -5.581528163221621),
@@ -313,7 +313,7 @@ public class GiftWrapTest {
 	 * Tests the GiftWrap class against a prior failure case.
 	 */
 	@Test
-	public void giftWrap12() {
+	void giftWrap12() {
 		// coincident vertices
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(-0.33826889474805055, 8.329321811558497),
@@ -330,7 +330,7 @@ public class GiftWrapTest {
 	 * Tests the GiftWrap class against a prior failure case.
 	 */
 	@Test
-	public void giftWrap13() {
+	void giftWrap13() {
 		// coincident vertices
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(-0.9025337983824699, 4.56709308364953),
@@ -346,7 +346,7 @@ public class GiftWrapTest {
 	 * Tests the GiftWrap class against a prior failure case.
 	 */
 	@Test
-	public void giftWrap14() {
+	void giftWrap14() {
 		// coincident vertices
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(5.916275853509346, -4.228267720344762),

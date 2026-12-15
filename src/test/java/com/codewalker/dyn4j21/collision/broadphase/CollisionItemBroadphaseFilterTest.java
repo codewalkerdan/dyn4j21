@@ -39,12 +39,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class CollisionItemBroadphaseFilterTest {
+class CollisionItemBroadphaseFilterTest {
 	/**
 	 * Tests valid input to the filter.
 	 */
 	@Test
-	public void isAllowed() {
+	void isAllowed() {
 		var filter = new CollisionItemBroadphaseFilter<TestCollisionBody, Fixture>();
 		
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));

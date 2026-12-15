@@ -41,12 +41,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 4.2.0
  */
-public class AngleJointSimulationTest {
+class AngleJointSimulationTest {
 	/**
 	 * Tests the AngleJoint without limits or ratio.
 	 */
 	@Test
-	public void simpleLinkage() {
+	void simpleLinkage() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
@@ -109,7 +109,7 @@ public class AngleJointSimulationTest {
 	 * Tests the AngleJoint with limits hitting the upper limit.
 	 */
 	@Test
-	public void withLimitsHitUpper() {
+	void withLimitsHitUpper() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
@@ -157,7 +157,7 @@ public class AngleJointSimulationTest {
 	 * Tests the AngleJoint with limits hitting the lower limit.
 	 */
 	@Test
-	public void withLimitsHitLower() {
+	void withLimitsHitLower() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);

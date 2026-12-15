@@ -35,7 +35,7 @@ import org.junit.jupiter.api.Test;
  * @version 6.0.0
  * @since 3.1.5
  */
-public class SliceTest {
+class SliceTest {
 	/** Identity Transform instance */
 	private static final Transform IDENTITY = new Transform();
 	
@@ -43,7 +43,7 @@ public class SliceTest {
 	 * Tests a zero radius.
 	 */
 	@Test
-	public void createZeroRadius() {
+	void createZeroRadius() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Slice(0.0, Math.toRadians(50)));
 	}
 	
@@ -51,7 +51,7 @@ public class SliceTest {
 	 * Tests a negative radius.
 	 */
 	@Test
-	public void createNegativeRadius() {
+	void createNegativeRadius() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Slice(-1.0, Math.toRadians(50)));
 	}
 	
@@ -59,7 +59,7 @@ public class SliceTest {
 	 * Tests a zero theta.
 	 */
 	@Test
-	public void createZeroTheta() {
+	void createZeroTheta() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Slice(1.0, 0));
 	}
 	
@@ -67,7 +67,7 @@ public class SliceTest {
 	 * Tests a negative theta.
 	 */
 	@Test
-	public void createNegativeTheta() {
+	void createNegativeTheta() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Slice(1.0, -Math.toRadians(50)));
 	}
 	
@@ -75,7 +75,7 @@ public class SliceTest {
 	 * Tests the constructor.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var slice = new Slice(1.0, Math.toRadians(50));
 		
 		// the circle center should be the origin
@@ -88,7 +88,7 @@ public class SliceTest {
 	 * Tests the contains method.
 	 */
 	@Test
-	public void contains() {
+	void contains() {
 		var e = new Slice(1.0, Math.toRadians(50));
 		var t = new Transform();
 		var p = new Vector2(0.5, -0.3);
@@ -114,7 +114,7 @@ public class SliceTest {
 	 * Tests the project method.
 	 */
 	@Test
-	public void project() {
+	void project() {
 		var e = new Slice(1.0, Math.toRadians(50));
 		var t = new Transform();
 		var x = new Vector2(1.0, 0.0);
@@ -153,7 +153,7 @@ public class SliceTest {
 	 * Tests the farthest methods.
 	 */
 	@Test
-	public void getFarthest() {
+	void getFarthest() {
 		var e = new Slice(1.0, Math.toRadians(50));
 		var t = new Transform();
 		var x = new Vector2(1.0, 0.0);
@@ -192,7 +192,7 @@ public class SliceTest {
 	 * Tests the getAxes method.
 	 */
 	@Test
-	public void getAxes() {
+	void getAxes() {
 		var e = new Slice(1.0, Math.toRadians(50));
 		// should be two axes + number of foci
 		Vector2[] foci = new Vector2[] {
@@ -214,7 +214,7 @@ public class SliceTest {
 	 * Tests the getFoci method.
 	 */
 	@Test
-	public void getFoci() {
+	void getFoci() {
 		var e = new Slice(1.0, Math.toRadians(50));
 		Vector2[] foci = e.getFoci(IDENTITY);
 		// should be two foci
@@ -228,7 +228,7 @@ public class SliceTest {
 	 * Tests the rotate methods.
 	 */
 	@Test
-	public void rotate() {
+	void rotate() {
 		var e = new Slice(1.0, Math.toRadians(50));
 		// note: the center is not at the origin
 		
@@ -254,7 +254,7 @@ public class SliceTest {
 	 * Tests the translate methods.
 	 */
 	@Test
-	public void translate() {
+	void translate() {
 		var e = new Slice(1.0, Math.toRadians(50));
 		
 		e.translate(1.0, -0.5);
@@ -267,7 +267,7 @@ public class SliceTest {
 	 * Tests the generated AABB.
 	 */
 	@Test
-	public void createAABB() {
+	void createAABB() {
 		var e = new Slice(1.0, Math.toRadians(50));
 		
 		// using an identity transform
@@ -300,7 +300,7 @@ public class SliceTest {
 	 * Verifies the output of the getRadius and getSliceRadius methods.
 	 */
 	@Test
-	public void sliceRadius() {
+	void sliceRadius() {
 		var e = new Slice(1.0, Math.toRadians(50));
 		Assertions.assertEquals(1.000, e.getSliceRadius(), 1.0e-3);
 		Assertions.assertFalse(Math.abs(1.0 - e.getRadius()) < Epsilon.E);
@@ -311,7 +311,7 @@ public class SliceTest {
 	 * Tests the createMass method.
 	 */
 	@Test
-	public void createMass() {
+	void createMass() {
 		var s = new Slice(0.5, Math.toRadians(30));
 		Mass mass = s.createMass(1.0);
 		Assertions.assertEquals(0.065, mass.getMass(), 1.0e-3);
@@ -345,7 +345,7 @@ public class SliceTest {
 	 * Tests the createMass method.
 	 */
 	@Test
-	public void getArea() {
+	void getArea() {
 		var s = new Slice(0.5, Math.toRadians(30));
 		Assertions.assertEquals(0.065, s.getArea(), 1.0e-3);
 	}
@@ -354,7 +354,7 @@ public class SliceTest {
 	 * Tests the getRadius(Vector2) method.
 	 */
 	@Test
-	public void getRadiusAtPoint() {
+	void getRadiusAtPoint() {
 		// NOTE: the center is NOT the circle center, it's the center of mass of the section
 		var s = new Slice(0.5, Math.toRadians(30));
 		Assertions.assertEquals(0.329, s.getRadius(s.getCenter()), 1e-3);
@@ -367,7 +367,7 @@ public class SliceTest {
 	 * Tests the getRadius(Vector2) method.
 	 */
 	@Test
-	public void getRotation() {
+	void getRotation() {
 		var s = new Slice(0.5, Math.toRadians(30));
 		Assertions.assertNotNull(s.getRotation());
 		Assertions.assertEquals(1.0, s.getRotation().cost, 1e-3);
@@ -386,7 +386,7 @@ public class SliceTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var slice = new Slice(1.0, Math.toRadians(45));
 		slice.setUserData(new Object());
 		Slice copy = slice.copy();

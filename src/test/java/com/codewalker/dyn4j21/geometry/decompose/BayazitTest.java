@@ -38,7 +38,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.1
  * @since 3.0.0
  */
-public class BayazitTest extends AbstractDecomposeTest {
+class BayazitTest extends AbstractDecomposeTest {
 	/** The bayazit algorithm */
 	private Bayazit algo = new Bayazit();
 	
@@ -46,7 +46,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * Tests passing a null array.
 	 */
 	@Test
-	public void nullArray() {
+	void nullArray() {
 		Assertions.assertThrows(NullPointerException.class, () -> this.algo.decompose((Vector2[])null));
 	}
 	
@@ -54,7 +54,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * Tests passing an array of vertices with less than 4 elements.
 	 */
 	@Test
-	public void lessThan4Vertices() {
+	void lessThan4Vertices() {
 		Vector2[] vertices = new Vector2[3];
 		Assertions.assertThrows(IllegalArgumentException.class, () -> this.algo.decompose(vertices));
 	}
@@ -63,7 +63,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * Tests passing an array of vertices that contains a null vertex.
 	 */
 	@Test
-	public void nullVertex() {
+	void nullVertex() {
 		Vector2[] vertices = new Vector2[5];
 		vertices[0] = new Vector2(1.0, 2.0);
 		vertices[1] = new Vector2(-1.0, 2.0);
@@ -78,7 +78,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * are coincident.
 	 */
 	@Test
-	public void coincidentVertex() {
+	void coincidentVertex() {
 		Vector2[] vertices = new Vector2[5];
 		vertices[0] = new Vector2(1.0, 2.0);
 		vertices[1] = new Vector2(-1.0, 2.0);
@@ -92,7 +92,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * Tests the implementation against a 10 vertex non-convex polygon.
 	 */
 	@Test
-	public void success1() {
+	void success1() {
 		Vector2[] vertices = new Vector2[10];
 		vertices[0] = new Vector2(2.0, 0.5);
 		vertices[1] = new Vector2(1.0, 1.0);
@@ -116,7 +116,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * Tests the implementation against the 1st polygon data file.
 	 */
 	@Test
-	public void success2() {
+	void success2() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/polygon1.dat"));
 		
 		// decompose the poly
@@ -130,7 +130,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * Tests the implementation against the 2nd polygon data file.
 	 */
 	@Test
-	public void success3() {
+	void success3() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/polygon2.dat"));
 		
 		// decompose the poly
@@ -144,7 +144,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * Tests the implementation against the 3rd polygon data file.
 	 */
 	@Test
-	public void success4() {
+	void success4() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/polygon3.dat"));
 		
 		// decompose the poly
@@ -158,7 +158,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * Tests the implementation against the 4th polygon data file.
 	 */
 	@Test
-	public void success5() {
+	void success5() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/polygon4.dat"));
 		
 		// decompose the poly
@@ -172,7 +172,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * Tests the ear clipping implementation against the bird data file.
 	 */
 	@Test
-	public void successBird() {
+	void successBird() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/bird.dat"));
 		
 		// decompose the poly
@@ -186,7 +186,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * Tests the ear clipping implementation against the tank data file.
 	 */
 	@Test
-	public void successTank() {
+	void successTank() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tank.dat"));
 		
 		// decompose the poly
@@ -200,7 +200,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * Tests the ear clipping implementation against the nazca_monkey data file.
 	 */
 	@Test
-	public void successNazcaMonkey() {
+	void successNazcaMonkey() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nazca_monkey.dat"));
 		
 		// decompose the poly
@@ -214,7 +214,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * Tests the ear clipping implementation against the nazca_heron data file.
 	 */
 	@Test
-	public void successNazcaHeron() {
+	void successNazcaHeron() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nazca_heron.dat"));
 		
 		// decompose the poly
@@ -229,7 +229,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.1.9
 	 */
 	@Test
-	public void successZoom1() {
+	void successZoom1() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom1.dat"));
 		
 		// decompose the poly
@@ -244,7 +244,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.1.9
 	 */
 	@Test
-	public void successZoom2() {
+	void successZoom2() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom2.dat"));
 		
 		// decompose the poly
@@ -259,7 +259,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.1.9
 	 */
 	@Test
-	public void successZoom3() {
+	void successZoom3() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom3.dat"));
 		
 		// decompose the poly
@@ -274,7 +274,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.1.9
 	 */
 	@Test
-	public void successZoom4() {
+	void successZoom4() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom4.dat"));
 		
 		// decompose the poly
@@ -289,7 +289,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.1.9
 	 */
 	@Test
-	public void successZoom5() {
+	void successZoom5() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom5.dat"));
 		
 		// decompose the poly
@@ -304,7 +304,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.1.9
 	 */
 	@Test
-	public void successZoom6() {
+	void successZoom6() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom6.dat"));
 		
 		// decompose the poly
@@ -319,7 +319,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.1.9
 	 */
 	@Test
-	public void successZoom7() {
+	void successZoom7() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom7.dat"));
 		
 		// decompose the poly
@@ -334,7 +334,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.1.10
 	 */
 	@Test
-	public void successTridol1() {
+	void successTridol1() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol1.dat"));
 		
 		// decompose the poly
@@ -349,7 +349,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.1.10
 	 */
 	@Test
-	public void successTridol2() {
+	void successTridol2() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol2.dat"));
 		
 		// decompose the poly
@@ -364,7 +364,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.1.10
 	 */
 	@Test
-	public void successTridol3() {
+	void successTridol3() {
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol3.dat"));
 		
 		// decompose the poly
@@ -379,7 +379,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.4.0
 	 */
 	@Test
-	public void decomposeFailSelfIntersection1() {
+	void decomposeFailSelfIntersection1() {
 		Vector2[] vertices = new Vector2[] {
 			new Vector2(-0.07792188619765694, 0.10364292899125216),
 			new Vector2(0.1, -0.2),
@@ -398,7 +398,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.4.0
 	 */
 	@Test
-	public void decomposeFailSelfIntersection2() {
+	void decomposeFailSelfIntersection2() {
 		Vector2[] vertices = new Vector2[] {
 			new Vector2(-0.07792188619765694, 0.10364292899125216),
 			new Vector2(0.2412466770151972, -0.3145214553981004),
@@ -415,7 +415,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.4.0
 	 */
 	@Test
-	public void decomposeFailSelfIntersection3() {
+	void decomposeFailSelfIntersection3() {
 		Vector2[] vertices = new Vector2[] {
 			new Vector2(-0.07792188619765694, 0.10364292899125216),
 			new Vector2(0.1, -0.2),
@@ -433,7 +433,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.4.0
 	 */
 	@Test
-	public void decomposeFailSelfIntersection4() {
+	void decomposeFailSelfIntersection4() {
 		Vector2[] vertices = new Vector2[] {
 			new Vector2(-0.22574647794211955, 0.3562272754868271),
 			new Vector2(-0.24724056392833493, -0.06552204150010887),
@@ -450,7 +450,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.4.0
 	 */
 	@Test
-	public void decomposeFailSelfIntersection5() {
+	void decomposeFailSelfIntersection5() {
 		Vector2[] vertices = new Vector2[] {
 			new Vector2(0.187521000630546, -0.2171227524343904),
 			new Vector2(-0.05418163781638374, -0.4552384293706746),
@@ -467,7 +467,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.4.0
 	 */
 	@Test
-	public void decomposeFailSelfIntersection6() {
+	void decomposeFailSelfIntersection6() {
 		Vector2[] vertices = new Vector2[] {
 			new Vector2(0.1595990921676319, 0.20158036631684495),
 			new Vector2(0.3627243978540108, -0.2125801642934565),
@@ -484,7 +484,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.4.0
 	 */
 	@Test
-	public void decomposeFailureDegenerateGusAsf() {
+	void decomposeFailureDegenerateGusAsf() {
 		// degenerate ploygon
 		Vector2[] vertices = new Vector2[] {
 				new Vector2(70.5, 360.0),
@@ -503,7 +503,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 	 * @since 3.4.0
 	 */
 	@Test
-	public void nsoftTriangulateFailure() {
+	void nsoftTriangulateFailure() {
 		// degenerate ploygon
 		Vector2[] vertices = this.load(BayazitTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nsoft1.dat"));
 		

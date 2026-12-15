@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class ExpandingSimplexEdgeTest {
+class ExpandingSimplexEdgeTest {
 	/**
 	 * Tests the creation of an simplex edge.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var a = new Vector2(-1.0, -1.0);
 		var b = new Vector2(2.0, -1.0);
 		var c = new Vector2(0.0, 2.0);
@@ -95,7 +95,7 @@ public class ExpandingSimplexEdgeTest {
 	 * Tests the compareTo method.
 	 */
 	@Test
-	public void compareTo() {
+	void compareTo() {
 		var a = new Vector2(-1.0, -1.0);
 		var b = new Vector2(2.0, -1.0);
 		var c = new Vector2(0.0, 2.0);
@@ -116,7 +116,7 @@ public class ExpandingSimplexEdgeTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		var a = new Vector2(-1.0, -1.0);
 		var b = new Vector2(2.0, -1.0);
 		

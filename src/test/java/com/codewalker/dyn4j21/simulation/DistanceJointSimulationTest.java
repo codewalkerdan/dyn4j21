@@ -41,12 +41,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.0
  * @since 4.0.0
  */
-public class DistanceJointSimulationTest {
+class DistanceJointSimulationTest {
 	/**
 	 * Tests the body separation as enforced by the distance joint.
 	 */
 	@Test
-	public void fixedDistance() {
+	void fixedDistance() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
@@ -105,7 +105,7 @@ public class DistanceJointSimulationTest {
 	 * Tests the body separation as enforced by the distance joint with limits
 	 */
 	@Test
-	public void limits() {
+	void limits() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
@@ -188,7 +188,7 @@ public class DistanceJointSimulationTest {
 	 * Tests the body separation as enforced by the distance joint with limits with a spring.
 	 */
 	@Test
-	public void upperLimitWithSpring() {
+	void upperLimitWithSpring() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
@@ -240,7 +240,7 @@ public class DistanceJointSimulationTest {
 	 * Tests the body separation as enforced by the distance joint with limits with a spring.
 	 */
 	@Test
-	public void lowerLimitWithSpring() {
+	void lowerLimitWithSpring() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
@@ -292,7 +292,7 @@ public class DistanceJointSimulationTest {
 	 * Tests the body separation as enforced by the distance joint with limits with a spring.
 	 */
 	@Test
-	public void limitsWithSpring() {
+	void limitsWithSpring() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
@@ -344,7 +344,7 @@ public class DistanceJointSimulationTest {
 	 * Tests the body separation as enforced by the distance joint with limits with a spring.
 	 */
 	@Test
-	public void springOnly() {
+	void springOnly() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
@@ -403,7 +403,7 @@ public class DistanceJointSimulationTest {
 	 * Tests the body with a spring and maximum force.
 	 */
 	@Test
-	public void springWithMaxForce() {
+	void springWithMaxForce() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);

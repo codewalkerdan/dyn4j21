@@ -39,7 +39,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 1.0.0
  */
-public class GeometryTest {
+class GeometryTest {
 	/**
 	 * Tests the getAverageCenter method.
 	 * <p>
@@ -47,7 +47,7 @@ public class GeometryTest {
 	 * center of mass when vertices are more dense at any place along the perimeter.
 	 */
 	@Test
-	public void getAverageCenterArray() {
+	void getAverageCenterArray() {
 		Vector2[] vertices = new Vector2[6];
 		vertices[0] = new Vector2(-2.0, 1.0);
 		vertices[1] = new Vector2(-1.0, 2.0);
@@ -75,7 +75,7 @@ public class GeometryTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void getAverageCenterList() {
+	void getAverageCenterList() {
 		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2(-2.0, 1.0));
 		vertices.add(new Vector2(-1.0, 2.0));
@@ -100,7 +100,7 @@ public class GeometryTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void getAverageCenterNullArray() {
+	void getAverageCenterNullArray() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.getAverageCenter((Vector2[]) null));
 	}
 	
@@ -109,7 +109,7 @@ public class GeometryTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void getAverageCenterEmptyArray() {
+	void getAverageCenterEmptyArray() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.getAverageCenter(new Vector2[] {}));
 	}
 	
@@ -118,7 +118,7 @@ public class GeometryTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void getAverageCenterArrayNullElements() {
+	void getAverageCenterArrayNullElements() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.getAverageCenter(new Vector2[] {
 			new Vector2(1.0, 0.0),
 			null,
@@ -133,7 +133,7 @@ public class GeometryTest {
 	 * @since 4.1.0
 	 */
 	@Test
-	public void getAverageCenterArrayNullOnlyElement() {
+	void getAverageCenterArrayNullOnlyElement() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.getAverageCenter(new Vector2[] {
 			null
 		}));
@@ -144,7 +144,7 @@ public class GeometryTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void getAverageCenterNullList() {
+	void getAverageCenterNullList() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.getAverageCenter((List<Vector2>) null));
 	}
 	
@@ -153,7 +153,7 @@ public class GeometryTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void getAverageCenterEmptyList() {
+	void getAverageCenterEmptyList() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.getAverageCenter(new ArrayList<>()));
 	}
 	
@@ -162,7 +162,7 @@ public class GeometryTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void getAverageCenterListNullElements() {
+	void getAverageCenterListNullElements() {
 		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2(0.0, -1.0));
 		vertices.add(null);
@@ -177,7 +177,7 @@ public class GeometryTest {
 	 * @since 4.1.0
 	 */
 	@Test
-	public void getAverageCenterListNullOnlyElement() {
+	void getAverageCenterListNullOnlyElement() {
 		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(null);
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.getAverageCenter(vertices));
@@ -187,7 +187,7 @@ public class GeometryTest {
 	 * Tests the getAreaWeightedCenter method.
 	 */
 	@Test
-	public void getAreaWeightedCenter() {
+	void getAreaWeightedCenter() {
 		Vector2[] vertices = new Vector2[6];
 		vertices[0] = new Vector2(-2.0, 1.0);
 		vertices[1] = new Vector2(-1.0, 2.0);
@@ -216,7 +216,7 @@ public class GeometryTest {
 	 * @since 3.1.4
 	 */
 	@Test
-	public void getAreaWeightedCenterOffset() {
+	void getAreaWeightedCenterOffset() {
 		Vector2[] vertices = new Vector2[6];
 		vertices[0] = new Vector2(-1.0, 2.0);
 		vertices[1] = new Vector2(0.0, 3.0);
@@ -244,7 +244,7 @@ public class GeometryTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void getAreaWeightedCenterNullArray() {
+	void getAreaWeightedCenterNullArray() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.getAreaWeightedCenter((Vector2[]) null));
 	}
 
@@ -253,7 +253,7 @@ public class GeometryTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void getAreaWeightedCenterEmptyArray() {
+	void getAreaWeightedCenterEmptyArray() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.getAreaWeightedCenter(new Vector2[] {}));
 	}
 
@@ -262,7 +262,7 @@ public class GeometryTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void getAreaWeightedCenterArrayNullElements() {
+	void getAreaWeightedCenterArrayNullElements() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.getAreaWeightedCenter(new Vector2[] {
 			new Vector2(1.0, 0.0),
 			null,
@@ -277,7 +277,7 @@ public class GeometryTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void getAreaWeightedCenterNullList() {
+	void getAreaWeightedCenterNullList() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.getAreaWeightedCenter((List<Vector2>) null));
 	}
 	
@@ -286,7 +286,7 @@ public class GeometryTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void getAreaWeightedCenterEmptyList() {
+	void getAreaWeightedCenterEmptyList() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.getAreaWeightedCenter(new ArrayList<>()));
 	}
 	
@@ -295,7 +295,7 @@ public class GeometryTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void getAreaWeightedCenterListNullElements() {
+	void getAreaWeightedCenterListNullElements() {
 		List<Vector2> vertices = new ArrayList<>();
 		vertices.add(new Vector2(0.0, -1.0));
 		vertices.add(null);
@@ -311,7 +311,7 @@ public class GeometryTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void getAreaWeightedCenterZeroAreaList() {
+	void getAreaWeightedCenterZeroAreaList() {
 		List<Vector2> points = new ArrayList<>();
 		points.add(new Vector2(2.0, 1.0));
 		points.add(new Vector2(2.0, 1.0));
@@ -330,7 +330,7 @@ public class GeometryTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void getAreaWeightedCenterZeroAreaArray() {
+	void getAreaWeightedCenterZeroAreaArray() {
 		Vector2[] points = new Vector2[4];
 		points[0] = new Vector2(2.0, 1.0);
 		points[1] = new Vector2(2.0, 1.0);
@@ -348,7 +348,7 @@ public class GeometryTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createUnitCirclePolygon() {
+	void createUnitCirclePolygon() {
 		Polygon p = Geometry.createUnitCirclePolygon(5, 0.5);
 		// no exception indicates the generated polygon is valid
 		// test that the correct vertices are created
@@ -391,7 +391,7 @@ public class GeometryTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createNegativeRadiusUnitCirclePolygon() {
+	void createNegativeRadiusUnitCirclePolygon() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createUnitCirclePolygon(5, -0.5));
 	}
 
@@ -400,7 +400,7 @@ public class GeometryTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createZeroRadiusUnitCirclePolygon() {
+	void createZeroRadiusUnitCirclePolygon() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createUnitCirclePolygon(5, 0.0));
 	}
 
@@ -409,7 +409,7 @@ public class GeometryTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createLessThan3PointsUnitCirclePolygon() {
+	void createLessThan3PointsUnitCirclePolygon() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createUnitCirclePolygon(2, 0.5));
 	}
 	
@@ -417,7 +417,7 @@ public class GeometryTest {
 	 * Tests the successful creation of a circle.
 	 */
 	@Test
-	public void createCircle() {
+	void createCircle() {
 		Geometry.createCircle(1.0);
 	}
 	
@@ -426,7 +426,7 @@ public class GeometryTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createNegativeRadiusCircle() {
+	void createNegativeRadiusCircle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createCircle(-1.0));
 	}
 
@@ -435,7 +435,7 @@ public class GeometryTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createZeroRadiusCircle() {
+	void createZeroRadiusCircle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createCircle(0.0));
 	}
 	
@@ -443,7 +443,7 @@ public class GeometryTest {
 	 * Tests the creation of a polygon with a null array.
 	 */
 	@Test
-	public void createPolygonNullArray() {
+	void createPolygonNullArray() {
 		Vector2[] vertices = null;
 		// should fail since the vertices list contains null items
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.createPolygon(vertices));
@@ -453,7 +453,7 @@ public class GeometryTest {
 	 * Tests the creation of a polygon with a null point.
 	 */
 	@Test
-	public void createPolygonNullPoint() {
+	void createPolygonNullPoint() {
 		Vector2[] vertices = new Vector2[5];
 		// should fail since the vertices list contains null items
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.createPolygon(vertices));
@@ -463,7 +463,7 @@ public class GeometryTest {
 	 * Tests the successful creation of a polygon using vertices.
 	 */
 	@Test
-	public void createPolygon() {
+	void createPolygon() {
 		Vector2[] vertices = new Vector2[5];
 		vertices[0] = new Vector2(1.0, 0.0);
 		vertices[1] = new Vector2(0.5, 1.0);
@@ -485,7 +485,7 @@ public class GeometryTest {
 	 * Tests the successful creation of a polygon using vertices.
 	 */
 	@Test
-	public void createPolygonAtOrigin() {
+	void createPolygonAtOrigin() {
 		Vector2[] vertices = new Vector2[5];
 		vertices[0] = new Vector2(1.0, 0.0);
 		vertices[1] = new Vector2(0.5, 1.0);
@@ -512,7 +512,7 @@ public class GeometryTest {
 	 * Tests the creation of a square with a zero size.
 	 */
 	@Test
-	public void createZeroSizeSquare() {
+	void createZeroSizeSquare() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createSquare(0.0));
 	}
 	
@@ -520,7 +520,7 @@ public class GeometryTest {
 	 * Tests the creation of a square with a negative size.
 	 */
 	@Test
-	public void createNegativeSizeSquare() {
+	void createNegativeSizeSquare() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createSquare(-1.0));
 	}
 	
@@ -528,7 +528,7 @@ public class GeometryTest {
 	 * Tests the successful creation of a square.
 	 */
 	@Test
-	public void createSquare() {
+	void createSquare() {
 		Rectangle r = Geometry.createSquare(1.0);
 		Assertions.assertEquals(1.000, r.getWidth(), 1.0e-3);
 		Assertions.assertEquals(1.000, r.getHeight(), 1.0e-3);
@@ -538,7 +538,7 @@ public class GeometryTest {
 	 * Tests the successful creation of a rectangle.
 	 */
 	@Test
-	public void createRectangle() {
+	void createRectangle() {
 		Geometry.createRectangle(1.0, 2.0);
 	}
 	
@@ -546,7 +546,7 @@ public class GeometryTest {
 	 * Tests the failed creation of a rectangle with a negative width.
 	 */
 	@Test
-	public void createNegativeWidthRectangle() {
+	void createNegativeWidthRectangle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createRectangle(-1.0, 2.0));
 	}
 	
@@ -554,7 +554,7 @@ public class GeometryTest {
 	 * Tests the failed creation of a rectangle with a negative height.
 	 */
 	@Test
-	public void createNegativeHeightRectangle() {
+	void createNegativeHeightRectangle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createRectangle(1.0, -2.0));
 	}
 
@@ -562,7 +562,7 @@ public class GeometryTest {
 	 * Tests the failed creation of a rectangle with a zero width.
 	 */
 	@Test
-	public void createZeroWidthRectangle() {
+	void createZeroWidthRectangle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createRectangle(0.0, 2.0));
 	}
 	
@@ -570,7 +570,7 @@ public class GeometryTest {
 	 * Tests the failed creation of a rectangle with a zero height.
 	 */
 	@Test
-	public void createZeroHeightRectangle() {
+	void createZeroHeightRectangle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createRectangle(1.0, 0.0));
 	}
 	
@@ -578,7 +578,7 @@ public class GeometryTest {
 	 * Tests the creation of a triangle using a null point.
 	 */
 	@Test
-	public void createTriangleNullPoint() {
+	void createTriangleNullPoint() {
 		var p1 = new Vector2(1.0, 0.0);
 		var p2 = new Vector2(0.5, 1.0);
 		// should fail since the vertices list contains null items
@@ -589,7 +589,7 @@ public class GeometryTest {
 	 * Tests the successful creation of a triangle using points.
 	 */
 	@Test
-	public void createTriangle() {
+	void createTriangle() {
 		var p1 = new Vector2(1.0, 0.0);
 		var p2 = new Vector2(0.5, 1.0);
 		var p3 = new Vector2(-0.5, 1.0);
@@ -605,7 +605,7 @@ public class GeometryTest {
 	 * Tests the successful creation of a triangle using points.
 	 */
 	@Test
-	public void createTriangleAtOrigin() {
+	void createTriangleAtOrigin() {
 		var p1 = new Vector2(1.0, 0.0);
 		var p2 = new Vector2(0.5, 1.0);
 		var p3 = new Vector2(-0.5, 1.0);
@@ -626,7 +626,7 @@ public class GeometryTest {
 	 * Tests the create right triangle method with a zero width.
 	 */
 	@Test
-	public void createZeroWidthRightTriangle() {
+	void createZeroWidthRightTriangle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createRightTriangle(0.0, 2.0));
 	}
 	
@@ -634,7 +634,7 @@ public class GeometryTest {
 	 * Tests the create right triangle method with a zero height.
 	 */
 	@Test
-	public void createZeroHeightRightTriangle() {
+	void createZeroHeightRightTriangle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createRightTriangle(1.0, 0.0));
 	}
 	
@@ -642,7 +642,7 @@ public class GeometryTest {
 	 * Tests the create right triangle method with a negative width.
 	 */
 	@Test
-	public void createNegativeWidthRightTriangle() {
+	void createNegativeWidthRightTriangle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createRightTriangle(-1.0, 2.0));
 	}
 	
@@ -650,7 +650,7 @@ public class GeometryTest {
 	 * Tests the create right triangle method with a negative height.
 	 */
 	@Test
-	public void createNegativeHeightRightTriangle() {
+	void createNegativeHeightRightTriangle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createRightTriangle(2.0, -2.0));
 	}
 	
@@ -658,7 +658,7 @@ public class GeometryTest {
 	 * Tests the successful creation of a right angle triangle.
 	 */
 	@Test
-	public void createRightTriangle() {
+	void createRightTriangle() {
 		Triangle t = Geometry.createRightTriangle(1.0, 2.0);
 		
 		// test that the center is the origin
@@ -701,7 +701,7 @@ public class GeometryTest {
 	 * Tests the successful creation of a right angle triangle.
 	 */
 	@Test
-	public void createRightTriangleMirror() {
+	void createRightTriangleMirror() {
 		Triangle t = Geometry.createRightTriangle(1.0, 2.0, true);
 		
 		// test that the center is the origin
@@ -744,7 +744,7 @@ public class GeometryTest {
 	 * Tests the create equilateral triangle method with a zero height.
 	 */
 	@Test
-	public void createZeroHeightEquilateralTriangle() {
+	void createZeroHeightEquilateralTriangle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createEquilateralTriangle(0.0));
 	}
 	
@@ -752,7 +752,7 @@ public class GeometryTest {
 	 * Tests the create equilateral triangle method with a negative height.
 	 */
 	@Test
-	public void createNegativeHeightEquilateralTriangle() {
+	void createNegativeHeightEquilateralTriangle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createEquilateralTriangle(-1.0));
 	}
 	
@@ -760,7 +760,7 @@ public class GeometryTest {
 	 * Tests the successful creation of an equilateral angle triangle.
 	 */
 	@Test
-	public void createEquilateralTriangle() {
+	void createEquilateralTriangle() {
 		Triangle t = Geometry.createEquilateralTriangle(2.0);
 		
 		// test that the center is the origin
@@ -801,7 +801,7 @@ public class GeometryTest {
 	 * Tests the create right triangle method with a zero width.
 	 */
 	@Test
-	public void createZeroWidthIsoscelesTriangle() {
+	void createZeroWidthIsoscelesTriangle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createIsoscelesTriangle(0.0, 1.0));
 	}
 	
@@ -809,7 +809,7 @@ public class GeometryTest {
 	 * Tests the create right triangle method with a zero height.
 	 */
 	@Test
-	public void createZeroHeightIsoscelesTriangle() {
+	void createZeroHeightIsoscelesTriangle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createIsoscelesTriangle(1.0, 0.0));
 	}
 	
@@ -817,7 +817,7 @@ public class GeometryTest {
 	 * Tests the create right triangle method with a negative width.
 	 */
 	@Test
-	public void createNegativeWidthIsoscelesTriangle() {
+	void createNegativeWidthIsoscelesTriangle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createIsoscelesTriangle(-1.0, 2.0));
 	}
 	
@@ -825,7 +825,7 @@ public class GeometryTest {
 	 * Tests the create right triangle method with a negative height.
 	 */
 	@Test
-	public void createNegativeHeightIsoscelesTriangle() {
+	void createNegativeHeightIsoscelesTriangle() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createIsoscelesTriangle(2.0, -2.0));
 	}
 	
@@ -833,7 +833,7 @@ public class GeometryTest {
 	 * Tests the successful creation of an isosceles triangle.
 	 */
 	@Test
-	public void createIsoscelesTriangle() {
+	void createIsoscelesTriangle() {
 		Triangle t = Geometry.createIsoscelesTriangle(2.0, 1.0);
 		
 		// test that the center is the origin
@@ -862,7 +862,7 @@ public class GeometryTest {
 	 * Tests the creation of a segment passing a null point.
 	 */
 	@Test
-	public void createSegmentNullPoint1() {
+	void createSegmentNullPoint1() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.createSegment(null, new Vector2()));
 	}
 
@@ -871,7 +871,7 @@ public class GeometryTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createSegmentNullPoint2() {
+	void createSegmentNullPoint2() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.createSegment(new Vector2(), null));
 	}
 	
@@ -879,7 +879,7 @@ public class GeometryTest {
 	 * Tests the successful creation of a segment given two points.
 	 */
 	@Test
-	public void createSegment() {
+	void createSegment() {
 		Geometry.createSegment(new Vector2(1.0, 1.0), new Vector2(2.0, -1.0));
 	}
 	
@@ -887,7 +887,7 @@ public class GeometryTest {
 	 * Tests the successful creation of a segment given two points at the origin.
 	 */
 	@Test
-	public void createSegmentAtOrigin() {
+	void createSegmentAtOrigin() {
 		Segment s = Geometry.createSegmentAtOrigin(new Vector2(1.0, 1.0), new Vector2(2.0, -1.0));
 		
 		// test that the center is the origin
@@ -900,7 +900,7 @@ public class GeometryTest {
 	 * Tests the successful creation of a segment given an end point.
 	 */
 	@Test
-	public void createSegmentEnd() {
+	void createSegmentEnd() {
 		Geometry.createSegment(new Vector2(1.0, 1.0));
 	}
 	
@@ -908,7 +908,7 @@ public class GeometryTest {
 	 * Tests the creation of a segment passing a zero length.
 	 */
 	@Test
-	public void createZeroLengthHorizontalSegment() {
+	void createZeroLengthHorizontalSegment() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createHorizontalSegment(0.0));
 	}
 
@@ -916,7 +916,7 @@ public class GeometryTest {
 	 * Tests the creation of a segment passing a negative length.
 	 */
 	@Test
-	public void createNegativeLengthHorizontalSegment() {
+	void createNegativeLengthHorizontalSegment() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createHorizontalSegment(-1.0));
 	}
 	
@@ -924,7 +924,7 @@ public class GeometryTest {
 	 * Tests the successful creation of a segment given a length.
 	 */
 	@Test
-	public void createHorizontalSegment() {
+	void createHorizontalSegment() {
 		Segment s = Geometry.createHorizontalSegment(5.0);
 		
 		// test that the center is the origin
@@ -938,7 +938,7 @@ public class GeometryTest {
 	 * @since 2.2.3
 	 */
 	@Test
-	public void createZeroLengthVerticalSegment() {
+	void createZeroLengthVerticalSegment() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createVerticalSegment(0.0));
 	}
 
@@ -947,7 +947,7 @@ public class GeometryTest {
 	 * @since 2.2.3
 	 */
 	@Test
-	public void createNegativeLengthVerticalSegment() {
+	void createNegativeLengthVerticalSegment() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createVerticalSegment(-1.0));
 	}
 	
@@ -956,7 +956,7 @@ public class GeometryTest {
 	 * @since 2.2.3
 	 */
 	@Test
-	public void createVerticalSegment() {
+	void createVerticalSegment() {
 		Segment s = Geometry.createVerticalSegment(5.0);
 		
 		// test that the center is the origin
@@ -969,7 +969,7 @@ public class GeometryTest {
 	 * Tests the getWinding method passing a list.
 	 */
 	@Test
-	public void getWindingList() {
+	void getWindingList() {
 		List<Vector2> points = new ArrayList<>();
 		points.add(new Vector2(-1.0, -1.0));
 		points.add(new Vector2(1.0, -1.0));
@@ -985,7 +985,7 @@ public class GeometryTest {
 	 * Tests the getWinding method passing a null list.
 	 */
 	@Test
-	public void getWindingNullList() {
+	void getWindingNullList() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.getWinding((List<Vector2>)null));
 	}
 	
@@ -993,7 +993,7 @@ public class GeometryTest {
 	 * Tests the getWinding method passing a list with 1 point.
 	 */
 	@Test
-	public void getWindingListLessThan2Points() {
+	void getWindingListLessThan2Points() {
 		List<Vector2> points = new ArrayList<>();
 		points.add(new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.getWinding(points));
@@ -1003,7 +1003,7 @@ public class GeometryTest {
 	 * Tests the getWinding method passing a list that contains a null point.
 	 */
 	@Test
-	public void getWindingListNullPoint() {
+	void getWindingListNullPoint() {
 		List<Vector2> points = new ArrayList<>();
 		points.add(new Vector2());
 		points.add(null);
@@ -1015,7 +1015,7 @@ public class GeometryTest {
 	 * Tests the getWinding method passing a valid array.
 	 */
 	@Test
-	public void getWindingArray() {
+	void getWindingArray() {
 		Vector2[] points = new Vector2[4];
 		points[0] = new Vector2(-1.0, -1.0);
 		points[1] = new Vector2(1.0, -1.0);
@@ -1038,7 +1038,7 @@ public class GeometryTest {
 	 * Tests the getWinding method passing a null array.
 	 */
 	@Test
-	public void getWindingNullArray() {
+	void getWindingNullArray() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.getWinding((Vector2[])null));
 	}
 	
@@ -1046,7 +1046,7 @@ public class GeometryTest {
 	 * Tests the getWinding method passing an array with less than two points.
 	 */
 	@Test
-	public void getWindingArrayLessThan2Points() {
+	void getWindingArrayLessThan2Points() {
 		Vector2[] points = new Vector2[1];
 		points[0] = new Vector2(-1.0, -1.0);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.getWinding(points));
@@ -1056,7 +1056,7 @@ public class GeometryTest {
 	 * Tests the getWinding method passing an array containing null points.
 	 */
 	@Test
-	public void getWindingArrayNullPoint() {
+	void getWindingArrayNullPoint() {
 		Vector2[] points = new Vector2[4];
 		points[0] = new Vector2(-1.0, -1.0);
 		points[1] = null;
@@ -1069,7 +1069,7 @@ public class GeometryTest {
 	 * Tests the reverse winding method passing a null list.
 	 */
 	@Test
-	public void reverseWindingNullList() {
+	void reverseWindingNullList() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.reverseWinding((List<Vector2>) null));
 	}
 	
@@ -1077,7 +1077,7 @@ public class GeometryTest {
 	 * Tests the reverse winding method passing a null array.
 	 */
 	@Test
-	public void reverseWindingNullArray() {
+	void reverseWindingNullArray() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.reverseWinding((Vector2[]) null));
 	}
 
@@ -1085,7 +1085,7 @@ public class GeometryTest {
 	 * Tests the reverse winding method passing an empty array or one element array.
 	 */
 	@Test
-	public void reverseWindingEmptyOrOneElement() {
+	void reverseWindingEmptyOrOneElement() {
 		Vector2[] array = new Vector2[] {};
 		Geometry.reverseWinding(array);
 		
@@ -1106,7 +1106,7 @@ public class GeometryTest {
 	 * @since 2.2.3
 	 */
 	@Test
-	public void cleanseNullList() {
+	void cleanseNullList() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.cleanse((List<Vector2>)null));
 	}
 	
@@ -1115,7 +1115,7 @@ public class GeometryTest {
 	 * @since 2.2.3
 	 */
 	@Test
-	public void cleanseNullArray() {
+	void cleanseNullArray() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.cleanse((Vector2[])null));
 	}
 	
@@ -1124,7 +1124,7 @@ public class GeometryTest {
 	 * @since 2.2.3
 	 */
 	@Test
-	public void cleanseListWithNullElements() {
+	void cleanseListWithNullElements() {
 		List<Vector2> list = new ArrayList<>();
 		list.add(new Vector2());
 		list.add(null);
@@ -1138,7 +1138,7 @@ public class GeometryTest {
 	 * @since 2.2.3
 	 */
 	@Test
-	public void cleanseArrayWithNullElements() {
+	void cleanseArrayWithNullElements() {
 		Vector2[] array = new Vector2[5];
 		array[0] = new Vector2();
 		array[3] = new Vector2();
@@ -1150,7 +1150,7 @@ public class GeometryTest {
 	 * Tests the cleanse empty.
 	 */
 	@Test
-	public void cleanseEmpty() {
+	void cleanseEmpty() {
 		List<Vector2> points = new ArrayList<>();
 		List<Vector2> result1 = Geometry.cleanse(points);
 		
@@ -1164,7 +1164,7 @@ public class GeometryTest {
 	 * Tests the cleanse list method.
 	 */
 	@Test
-	public void cleanseList() {
+	void cleanseList() {
 		List<Vector2> points = new ArrayList<>();
 		points.add(new Vector2(1.0, 0.0));
 		points.add(new Vector2(1.0, 0.0));
@@ -1193,7 +1193,7 @@ public class GeometryTest {
 	 * Tests the cleanse array method.
 	 */
 	@Test
-	public void cleanseArray() {
+	void cleanseArray() {
 		Vector2[] points = new Vector2[8];
 		points[0] = new Vector2(1.0, 0.0);
 		points[1] = new Vector2(1.0, 0.0);
@@ -1224,7 +1224,7 @@ public class GeometryTest {
 	 * @since 4.1.0
 	 */
 	@Test
-	public void createEllipse() {
+	void createEllipse() {
 		Ellipse e = Geometry.createEllipse(1.0, 0.5);
 		
 		Assertions.assertEquals(1.0, e.getWidth());
@@ -1238,7 +1238,7 @@ public class GeometryTest {
 	 * @since 4.1.0
 	 */
 	@Test
-	public void createHalfEllipse() {
+	void createHalfEllipse() {
 		HalfEllipse e = Geometry.createHalfEllipse(1.0, 0.5);
 		
 		Assertions.assertEquals(1.0, e.getWidth());
@@ -1252,7 +1252,7 @@ public class GeometryTest {
 	 * @since 4.1.0
 	 */
 	@Test
-	public void createHalfEllipseAtOrigin() {
+	void createHalfEllipseAtOrigin() {
 		HalfEllipse e = Geometry.createHalfEllipseAtOrigin(1.0, 0.5);
 		
 		Assertions.assertEquals(1.0, e.getWidth());
@@ -1266,7 +1266,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalEllipse() {
+	void createPolygonalEllipse() {
 		// this method should succeed
 		Polygon p = Geometry.createPolygonalEllipse(10, 2, 1);
 		// and the center should be the origin
@@ -1279,7 +1279,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalEllipseOddCount() {
+	void createPolygonalEllipseOddCount() {
 		// this method should succeed
 		Polygon p = Geometry.createPolygonalEllipse(5, 2, 1);
 		// and the center should be the origin
@@ -1296,7 +1296,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalEllipseLessCount() {
+	void createPolygonalEllipseLessCount() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalEllipse(3, 2, 1));
 	}
 	
@@ -1305,7 +1305,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalEllipseZeroWidth() {
+	void createPolygonalEllipseZeroWidth() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalEllipse(10, 0, 1));
 	}
 	
@@ -1314,7 +1314,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalEllipseZeroHeight() {
+	void createPolygonalEllipseZeroHeight() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalEllipse(10, 2, 0));
 	}
 	
@@ -1323,7 +1323,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalEllipseNegativeWidth() {
+	void createPolygonalEllipseNegativeWidth() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalEllipse(10, -1, 1));
 	}
 	
@@ -1332,7 +1332,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalEllipseNegativeHeight() {
+	void createPolygonalEllipseNegativeHeight() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalEllipse(10, 2, -1));
 	}
 	
@@ -1341,7 +1341,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalSlice() {
+	void createPolygonalSlice() {
 		// this method should succeed
 		Polygon p = Geometry.createPolygonalSlice(5, 1.0, Math.toRadians(30));
 		// the center should not be at the origin
@@ -1354,7 +1354,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalSliceAtOrigin() {
+	void createPolygonalSliceAtOrigin() {
 		// this method should succeed
 		Polygon p = Geometry.createPolygonalSliceAtOrigin(5, 1.0, Math.toRadians(30));
 		// and the center should be the origin
@@ -1367,7 +1367,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalSliceInvalidCount() {
+	void createPolygonalSliceInvalidCount() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalSlice(0, 1.0, Math.toRadians(30)));
 	}
 	
@@ -1376,7 +1376,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalSliceNegativeRadius() {
+	void createPolygonalSliceNegativeRadius() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalSlice(5, -1, Math.toRadians(30)));
 	}
 
@@ -1385,7 +1385,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalSliceZeroRadius() {
+	void createPolygonalSliceZeroRadius() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalSlice(5, 0, Math.toRadians(30)));
 	}
 	
@@ -1394,7 +1394,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalSliceThetaLessThanZero() {
+	void createPolygonalSliceThetaLessThanZero() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalSlice(5, 1.0, -Math.toRadians(30)));
 	}
 	
@@ -1403,7 +1403,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalSliceThetaLessZero() {
+	void createPolygonalSliceThetaLessZero() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalSlice(5, 1.0, 0));
 	}
 	
@@ -1412,7 +1412,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalSliceThetaGreaterThan180() {
+	void createPolygonalSliceThetaGreaterThan180() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalSlice(5, 1.0, Math.toRadians(190)));
 	}
 
@@ -1421,7 +1421,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalHalfEllipse() {
+	void createPolygonalHalfEllipse() {
 		// this method should succeed
 		Polygon p = Geometry.createPolygonalHalfEllipse(5, 1.0, 0.5);
 		// the center should not be at the origin
@@ -1434,7 +1434,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalHalfEllipseAtOrigin() {
+	void createPolygonalHalfEllipseAtOrigin() {
 		// this method should succeed
 		Polygon p = Geometry.createPolygonalHalfEllipseAtOrigin(5, 1.0, 0.5);
 		// the center should be at the origin
@@ -1447,7 +1447,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalHalfEllipseInvalidCount() {
+	void createPolygonalHalfEllipseInvalidCount() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalHalfEllipse(0, 1.0, 0.5));
 	}
 
@@ -1456,7 +1456,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalHalfEllipseZeroWidth() {
+	void createPolygonalHalfEllipseZeroWidth() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalHalfEllipse(5, 0, 0.5));
 	}
 
@@ -1465,7 +1465,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalHalfEllipseNegativeWidth() {
+	void createPolygonalHalfEllipseNegativeWidth() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalHalfEllipse(5, -1, 0.5));
 	}
 
@@ -1474,7 +1474,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalHalfEllipseNegativeHeight() {
+	void createPolygonalHalfEllipseNegativeHeight() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalHalfEllipse(5, 1.0, -0.5));
 	}
 
@@ -1483,7 +1483,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalHalfEllipseZeroHeight() {
+	void createPolygonalHalfEllipseZeroHeight() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalHalfEllipse(5, 1.0, 0));
 	}
 
@@ -1492,7 +1492,7 @@ public class GeometryTest {
 	 * @since 4.1.0
 	 */
 	@Test
-	public void createPolygonalCircle() {
+	void createPolygonalCircle() {
 		// this method should succeed
 		Polygon p = Geometry.createPolygonalCircle(5, 1.0);
 		// the center should be at the origin
@@ -1516,7 +1516,7 @@ public class GeometryTest {
 	 * @since 4.1.0
 	 */
 	@Test
-	public void createPolygonalCircleInvalidCount() {
+	void createPolygonalCircleInvalidCount() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalCircle(2, 1.0));
 	}
 	
@@ -1525,7 +1525,7 @@ public class GeometryTest {
 	 * @since 4.1.0
 	 */
 	@Test
-	public void createPolygonalCircleZeroCount() {
+	void createPolygonalCircleZeroCount() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalCircle(0, 1.0));
 	}
 	
@@ -1534,7 +1534,7 @@ public class GeometryTest {
 	 * @since 4.1.0
 	 */
 	@Test
-	public void createPolygonalCircleNegativeCount() {
+	void createPolygonalCircleNegativeCount() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalCircle(-1, 1.0));
 	}
 
@@ -1543,7 +1543,7 @@ public class GeometryTest {
 	 * @since 4.1.0
 	 */
 	@Test
-	public void createPolygonalCircleZeroRadius() {
+	void createPolygonalCircleZeroRadius() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalCircle(6, 0));
 	}
 	
@@ -1552,7 +1552,7 @@ public class GeometryTest {
 	 * @since 4.1.0
 	 */
 	@Test
-	public void createPolygonalCircleNegativeRadius() {
+	void createPolygonalCircleNegativeRadius() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalCircle(6, -1.0));
 	}
 	
@@ -1561,7 +1561,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalCapsule() {
+	void createPolygonalCapsule() {
 		// this method should succeed
 		Polygon p = Geometry.createPolygonalCapsule(5, 1.0, 0.5);
 		// the center should be at the origin
@@ -1584,7 +1584,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalCapsuleInvalidCount() {
+	void createPolygonalCapsuleInvalidCount() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalCapsule(0, 1.0, 0.5));
 	}
 	
@@ -1593,7 +1593,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalCapsuleZeroWidth() {
+	void createPolygonalCapsuleZeroWidth() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalCapsule(5, 0, 0.5));
 	}
 
@@ -1602,7 +1602,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalCapsuleNegativeWidth() {
+	void createPolygonalCapsuleNegativeWidth() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalCapsule(5, -1, 0.5));
 	}
 
@@ -1611,7 +1611,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalCapsuleZeroHeight() {
+	void createPolygonalCapsuleZeroHeight() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalCapsule(5, 1.0, 0));
 	}
 
@@ -1620,7 +1620,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createPolygonalCapsuleNegativeHeight() {
+	void createPolygonalCapsuleNegativeHeight() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createPolygonalCapsule(5, 1.0, -0.5));
 	}
 	
@@ -1629,7 +1629,7 @@ public class GeometryTest {
 	 * @since 3.1.4
 	 */
 	@Test
-	public void flip() {
+	void flip() {
 		Polygon p = Geometry.createUnitCirclePolygon(5, 1.0);
 		
 		// flip about an arbitrary vector and point (line)
@@ -1723,7 +1723,7 @@ public class GeometryTest {
 	 * @since 3.1.4
 	 */
 	@Test
-	public void flipNullPolygon() {
+	void flipNullPolygon() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.flip(null, new Vector2(1.0, 1.0),  null));
 	}
 	
@@ -1732,7 +1732,7 @@ public class GeometryTest {
 	 * @since 3.1.4
 	 */
 	@Test
-	public void flipNullAxis() {
+	void flipNullAxis() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.flip(Geometry.createSquare(1.0), null,  null));
 	}
 
@@ -1741,7 +1741,7 @@ public class GeometryTest {
 	 * @since 3.1.4
 	 */
 	@Test
-	public void flipZeroAxis() {
+	void flipZeroAxis() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.flip(Geometry.createSquare(1.0), new Vector2(),  null));
 	}
 	
@@ -1750,7 +1750,7 @@ public class GeometryTest {
 	 * @since 3.1.4
 	 */
 	@Test
-	public void flipNullPoint() {
+	void flipNullPoint() {
 		// it should use the center
 		Geometry.flip(Geometry.createSquare(1.0), new Vector2(1.0, 1.0),  null);
 	}
@@ -1760,7 +1760,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void minkowskiSum() {
+	void minkowskiSum() {
 		// verify the generation of the polygon works
 		Polygon p = Geometry.minkowskiSum(Geometry.createUnitCirclePolygon(5, 0.5), Geometry.createCircle(0.2), 3);
 		// verify the new vertex count
@@ -1802,7 +1802,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void minkowskiSumInvalidSegments() {
+	void minkowskiSumInvalidSegments() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.minkowskiSum(Geometry.createSegment(new Vector2(1.0, 0.0)), Geometry.createSegment(new Vector2(-0.5, 0.0))));
 	}
 	
@@ -1811,7 +1811,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void minkowskiSumNullWound1() {
+	void minkowskiSumNullWound1() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.minkowskiSum(null, Geometry.createUnitCirclePolygon(5, 0.5)));
 	}
 	
@@ -1820,7 +1820,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void minkowskiSumNullWound2() {
+	void minkowskiSumNullWound2() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.minkowskiSum(Geometry.createUnitCirclePolygon(5, 0.5), null));
 	}
 	
@@ -1829,7 +1829,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void minkowskiSumNullShape1() {
+	void minkowskiSumNullShape1() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.minkowskiSum(null, Geometry.createCircle(0.2), 3));
 	}
 	
@@ -1838,7 +1838,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void minkowskiSumNullShape2() {
+	void minkowskiSumNullShape2() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.minkowskiSum(Geometry.createUnitCirclePolygon(5, 0.5), null, 3));
 	}
 	
@@ -1847,7 +1847,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void minkowskiSumNullShape3() {
+	void minkowskiSumNullShape3() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.minkowskiSum(null, 0.2, 3));
 	}
 	
@@ -1856,7 +1856,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void minkowskiSumInvalidCount1() {
+	void minkowskiSumInvalidCount1() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.minkowskiSum(Geometry.createUnitCirclePolygon(5, 0.5), 0.2, 0));
 	}
 	
@@ -1865,7 +1865,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void minkowskiSumInvalidCount2() {
+	void minkowskiSumInvalidCount2() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.minkowskiSum(Geometry.createUnitCirclePolygon(5, 0.5), 0.2, -2));
 	}
 	
@@ -1874,7 +1874,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void minkowskiSumInvalidCount3() {
+	void minkowskiSumInvalidCount3() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.minkowskiSum(Geometry.createUnitCirclePolygon(5, 0.5), Geometry.createCircle(0.5), 0));
 	}
 	
@@ -1883,7 +1883,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void minkowskiSumInvalidCount4() {
+	void minkowskiSumInvalidCount4() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.minkowskiSum(Geometry.createUnitCirclePolygon(5, 0.5), Geometry.createCircle(0.5), -2));
 	}
 	
@@ -1892,7 +1892,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void minkowskiSumInvalidRadius1() {
+	void minkowskiSumInvalidRadius1() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.minkowskiSum(Geometry.createUnitCirclePolygon(5, 0.5), 0, 3));
 	}
 	
@@ -1901,7 +1901,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void minkowskiSumInvalidRadius2() {
+	void minkowskiSumInvalidRadius2() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.minkowskiSum(Geometry.createUnitCirclePolygon(5, 0.5), -2.0, 3));
 	}
 	
@@ -1910,7 +1910,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void scale() {
+	void scale() {
 		Circle s1 = Geometry.scale(Geometry.createCircle(0.5), 2);
 		Capsule s2 = Geometry.scale(Geometry.createCapsule(1.0, 0.5), 2);
 		Ellipse s3 = Geometry.scale(Geometry.createEllipse(1.0, 0.5), 2);
@@ -1955,7 +1955,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void scaleNullCircle() {
+	void scaleNullCircle() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.scale((Circle)null, 1.2));
 	}
 	
@@ -1964,7 +1964,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void scaleNullCapsule() {
+	void scaleNullCapsule() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.scale((Capsule)null, 1.2));
 	}
 	
@@ -1973,7 +1973,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void scaleNullEllipse() {
+	void scaleNullEllipse() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.scale((Ellipse)null, 1.2));
 	}
 	
@@ -1982,7 +1982,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void scaleNullHalfEllipse() {
+	void scaleNullHalfEllipse() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.scale((HalfEllipse)null, 1.2));
 	}
 	
@@ -1991,7 +1991,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void scaleNullSlice() {
+	void scaleNullSlice() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.scale((Slice)null, 1.2));
 	}
 	
@@ -2000,7 +2000,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void scaleNullPolygon() {
+	void scaleNullPolygon() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.scale((Polygon)null, 1.2));
 	}
 	
@@ -2009,7 +2009,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void scaleNullSegment() {
+	void scaleNullSegment() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.scale((Segment)null, 1.2));
 	}
 	
@@ -2018,7 +2018,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void scaleCircleInvalid() {
+	void scaleCircleInvalid() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.scale(Geometry.createCircle(0.5), 0));
 	}
 	
@@ -2027,7 +2027,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void scaleCapsuleInvalid() {
+	void scaleCapsuleInvalid() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.scale(Geometry.createCapsule(1.0, 0.5), 0));
 	}
 	
@@ -2036,7 +2036,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void scaleEllipseInvalid() {
+	void scaleEllipseInvalid() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.scale(Geometry.createEllipse(1.0, 0.5), 0));
 	}
 	
@@ -2045,7 +2045,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void scaleHalfEllipseInvalid() {
+	void scaleHalfEllipseInvalid() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.scale(Geometry.createHalfEllipse(1.0, 0.25), 0));
 	}
 	
@@ -2054,7 +2054,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void scaleSliceInvalid() {
+	void scaleSliceInvalid() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.scale(Geometry.createSlice(0.5, Math.toRadians(30)), 0));
 	}
 	
@@ -2063,7 +2063,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void scalePolygonInvalid() {
+	void scalePolygonInvalid() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.scale(Geometry.createUnitCirclePolygon(5, 0.5), 0));
 	}
 	
@@ -2072,7 +2072,7 @@ public class GeometryTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void scaleSegmentInvalid() {
+	void scaleSegmentInvalid() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.scale(Geometry.createSegment(new Vector2(1.0, 1.0)), 0));
 	}
 
@@ -2081,7 +2081,7 @@ public class GeometryTest {
 	 * @since 4.0.1
 	 */
 	@Test
-	public void createLinksWrap() {
+	void createLinksWrap() {
 		var a = new Vector2(0.0, 0.0);
 		var b = new Vector2(2.4, 0.0);
 		var c = new Vector2(2.4, 1.6);
@@ -2103,7 +2103,7 @@ public class GeometryTest {
 	 * Tests the creation of a link chain.
 	 */
 	@Test
-	public void createLinks() {
+	void createLinks() {
 		List<Vector2> verts = new ArrayList<>();
 		verts.add(new Vector2(2.0, 1.5));
 		verts.add(new Vector2(1.0, 1.0));
@@ -2191,7 +2191,7 @@ public class GeometryTest {
 	 * Tests the creation of a link chain.
 	 */
 	@Test
-	public void createLinksNull() {
+	void createLinksNull() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.createLinks((Vector2[])null, false));
 	}
 
@@ -2199,7 +2199,7 @@ public class GeometryTest {
 	 * Tests the creation of a link chain.
 	 */
 	@Test
-	public void createLinksOneVertex() {
+	void createLinksOneVertex() {
 		List<Vector2> verts = new ArrayList<>();
 		verts.add(new Vector2(2.0, 1.5));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> Geometry.createLinks(verts, false));
@@ -2209,7 +2209,7 @@ public class GeometryTest {
 	 * Tests the creation of a link chain.
 	 */
 	@Test
-	public void createLinksNullVertex() {
+	void createLinksNullVertex() {
 		List<Vector2> verts = new ArrayList<>();
 		verts.add(new Vector2(2.0, 1.5));
 		verts.add(new Vector2(1.0, 1.0));
@@ -2223,7 +2223,7 @@ public class GeometryTest {
 	 * @since 4.1.0
 	 */
 	@Test
-	public void createSlice() {
+	void createSlice() {
 		Slice s = Geometry.createSlice(1.0, Math.toRadians(30));
 		
 		Assertions.assertEquals(1.0, s.getSliceRadius());
@@ -2237,7 +2237,7 @@ public class GeometryTest {
 	 * @since 4.1.0
 	 */
 	@Test
-	public void createSliceAtOrigin() {
+	void createSliceAtOrigin() {
 		Slice s = Geometry.createSliceAtOrigin(1.0, Math.toRadians(30));
 		
 		Assertions.assertEquals(1.0, s.getSliceRadius());
@@ -2251,7 +2251,7 @@ public class GeometryTest {
 	 * @since 4.2.1
 	 */
 	@Test
-	public void polygonIntersection() {
+	void polygonIntersection() {
 		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
@@ -2306,7 +2306,7 @@ public class GeometryTest {
 	 * @since 4.2.1
 	 */
 	@Test
-	public void polygonIntersectionVertexOnEdgeA() {
+	void polygonIntersectionVertexOnEdgeA() {
 		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
@@ -2359,7 +2359,7 @@ public class GeometryTest {
 	 * @since 4.2.1
 	 */
 	@Test
-	public void polygonIntersectionVertexOnEdgeB() {
+	void polygonIntersectionVertexOnEdgeB() {
 		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
@@ -2412,7 +2412,7 @@ public class GeometryTest {
 	 * @since 4.2.1
 	 */
 	@Test
-	public void polygonIntersectionCoincidentVertexA() {
+	void polygonIntersectionCoincidentVertexA() {
 		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
@@ -2465,7 +2465,7 @@ public class GeometryTest {
 	 * @since 4.2.1
 	 */
 	@Test
-	public void polygonIntersectionCoincidentVertexB() {
+	void polygonIntersectionCoincidentVertexB() {
 		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
@@ -2518,7 +2518,7 @@ public class GeometryTest {
 	 * @since 4.2.1
 	 */
 	@Test
-	public void polygonIntersectionColinearEdgeB() {
+	void polygonIntersectionColinearEdgeB() {
 		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
@@ -2574,7 +2574,7 @@ public class GeometryTest {
 	 * @since 4.2.1
 	 */
 	@Test
-	public void polygonIntersectionEdgeTouching() {
+	void polygonIntersectionEdgeTouching() {
 		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
@@ -2602,7 +2602,7 @@ public class GeometryTest {
 	 * @since 4.2.1
 	 */
 	@Test
-	public void polygonIntersectionVertexTouching() {
+	void polygonIntersectionVertexTouching() {
 		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
@@ -2630,7 +2630,7 @@ public class GeometryTest {
 	 * @since 4.2.1
 	 */
 	@Test
-	public void polygonIntersectionVertexTouchingCoincident() {
+	void polygonIntersectionVertexTouchingCoincident() {
 		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
@@ -2657,7 +2657,7 @@ public class GeometryTest {
 	 * @since 4.2.1
 	 */
 	@Test
-	public void polygonIntersectionNoIntersection() {
+	void polygonIntersectionNoIntersection() {
 		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
@@ -2684,7 +2684,7 @@ public class GeometryTest {
 	 * @since 4.2.1
 	 */
 	@Test
-	public void polygonIntersectionContainment() {
+	void polygonIntersectionContainment() {
 		var p1 = new Polygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(2.0, 1.0),
@@ -2712,7 +2712,7 @@ public class GeometryTest {
 	 * @since 4.2.2
 	 */
 	@Test
-	public void getRotationRadius() {
+	void getRotationRadius() {
 		Polygon p1 = Geometry.createUnitCirclePolygon(5, 0.5);
 		
 		double r = Geometry.getRotationRadius(p1.vertices);
@@ -2742,7 +2742,7 @@ public class GeometryTest {
 	 * @since 4.2.2
 	 */
 	@Test
-	public void getCounterClockwiseEdgeNormals() {
+	void getCounterClockwiseEdgeNormals() {
 		Polygon p1 = Geometry.createUnitCirclePolygon(4, 0.5);
 		
 		Vector2[] normals = Geometry.getCounterClockwiseEdgeNormals(p1.vertices);
@@ -2768,7 +2768,7 @@ public class GeometryTest {
 	 * @since 4.2.2
 	 */
 	@Test
-	public void getCounterClockwiseEdgeNormalsWithNullVertex() {
+	void getCounterClockwiseEdgeNormalsWithNullVertex() {
 		Assertions.assertThrows(NullPointerException.class, () -> Geometry.getCounterClockwiseEdgeNormals(new Vector2[] {
 			new Vector2(1.0, 1.0),
 			new Vector2(2.0, 3.0),

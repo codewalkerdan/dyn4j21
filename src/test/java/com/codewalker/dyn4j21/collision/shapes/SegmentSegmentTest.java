@@ -42,7 +42,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.1
  * @since 1.0.0
  */
-public class SegmentSegmentTest extends AbstractNarrowphaseShapeTest {
+class SegmentSegmentTest extends AbstractNarrowphaseShapeTest {
 	/** The first test {@link Segment} */
 	private Segment seg1;
 	
@@ -53,7 +53,7 @@ public class SegmentSegmentTest extends AbstractNarrowphaseShapeTest {
 	 * Sets up the test.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		this.seg1 = new Segment(new Vector2(-0.3, -0.3), new Vector2(0.2, 0.3));
 		this.seg2 = new Segment(new Vector2(-0.5, 0.0), new Vector2(0.5, 0.0));
 	}
@@ -62,7 +62,7 @@ public class SegmentSegmentTest extends AbstractNarrowphaseShapeTest {
 	 * Tests {@link Sat}.
 	 */
 	@Test
-	public void detectSat() {
+	void detectSat() {
 		var p = new Penetration();
 		var t1 = new Transform();
 		var t2 = new Transform();
@@ -103,7 +103,7 @@ public class SegmentSegmentTest extends AbstractNarrowphaseShapeTest {
 	 * Tests {@link Gjk}.
 	 */
 	@Test
-	public void detectGjk() {
+	void detectGjk() {
 		var p = new Penetration();
 		var t1 = new Transform();
 		var t2 = new Transform();
@@ -144,7 +144,7 @@ public class SegmentSegmentTest extends AbstractNarrowphaseShapeTest {
 	 * Tests the {@link Gjk} distance method.
 	 */
 	@Test
-	public void gjkDistance() {
+	void gjkDistance() {
 		var s = new Separation();
 		
 		var t1 = new Transform();

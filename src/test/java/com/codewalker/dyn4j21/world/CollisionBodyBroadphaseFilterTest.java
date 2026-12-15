@@ -39,12 +39,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.0
  * @since 4.0.0
  */
-public class CollisionBodyBroadphaseFilterTest {
+class CollisionBodyBroadphaseFilterTest {
 	/**
 	 * Tests the enabled/disable part of the filter.
 	 */
 	@Test
-	public void enabled() {
+	void enabled() {
 		var filter = new CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture>();
 		
 		var b1 = new Body();
@@ -69,7 +69,7 @@ public class CollisionBodyBroadphaseFilterTest {
 	 * Tests the filters part of the filter.
 	 */
 	@Test
-	public void filters() {
+	void filters() {
 		var filter = new CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture>();
 		
 		var b1 = new Body();

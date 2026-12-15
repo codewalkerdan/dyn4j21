@@ -39,7 +39,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.1
  * @since 3.4.0
  */
-public class GrahamScanTest {
+class GrahamScanTest {
 	/**
 	 * Returns a random point cloud
 	 * @param seed the random seed
@@ -87,7 +87,7 @@ public class GrahamScanTest {
 	 * point cloud.
 	 */
 	@Test
-	public void gsRandom1() {
+	void gsRandom1() {
 		Vector2[] cloud = this.generate(0);
 		this.testCloud(cloud);
 	}
@@ -97,7 +97,7 @@ public class GrahamScanTest {
 	 * point cloud.
 	 */
 	@Test
-	public void gsRandom2() {
+	void gsRandom2() {
 		Vector2[] cloud = this.generate(5);
 		this.testCloud(cloud);
 	}
@@ -106,7 +106,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a prior failure case.
 	 */
 	@Test
-	public void gs22() {
+	void gs22() {
 		Vector2[] cloud = new Vector2[] {
 				new Vector2(-0.9726201659613243, -0.061797000490076304),
 				new Vector2(-0.49116488082909115, 0.7678687827639961),
@@ -134,7 +134,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a failure case.
 	 */
 	@Test
-	public void gs2() {
+	void gs2() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(23.854242711277, 1.0),
 			new Vector2(57.707453390935676, 1.0), 
@@ -149,7 +149,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a prior failure case.
 	 */
 	@Test
-	public void gs3() {
+	void gs3() {
 		Vector2[] cloud = new Vector2[] {
 				new Vector2(1.5, 1.0),
 				new Vector2(2.0, 1.0),
@@ -166,7 +166,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a prior failure case.
 	 */
 	@Test
-	public void gs4() {
+	void gs4() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(1.0, 1.0),
 			new Vector2(1.0, 1.0),
@@ -185,7 +185,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a prior failure case.
 	 */
 	@Test
-	public void gs6() {
+	void gs6() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(9.67305424383519, 114.09907896473986),
 			new Vector2(1.0, 1161.9752606517477), 
@@ -207,7 +207,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a prior failure case.
 	 */
 	@Test
-	public void gs7() {
+	void gs7() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(1.0, 1.5767304065549268E12), 
 			new Vector2(1.870841152451107, 6.534140012505794E23), 
@@ -231,7 +231,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a prior failure case.
 	 */
 	@Test
-	public void gs5() {
+	void gs5() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(69464.96179292782, 0.05006981639456297), 
 			new Vector2(0.03735960666625501, 0.3783853688716485), 
@@ -246,7 +246,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a prior failure case.
 	 */
 	@Test
-	public void gs5Part2() {
+	void gs5Part2() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(334.68865889609134, 3.955720227287777E-23),
 			new Vector2(5.758935896542613E22, 8.12199057379559E21),
@@ -261,7 +261,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a prior failure case.
 	 */
 	@Test
-	public void gs5Part3() {
+	void gs5Part3() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(334.68865889609134, 3.955720227287777E-23),
 			new Vector2(5.758935896542613E22, 8.12199057379559E21),
@@ -277,7 +277,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a prior failure case.
 	 */
 	@Test
-	public void gs8() {
+	void gs8() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(24.00000000000005, 24.000000000000053),
 			new Vector2(54.85, 6),
@@ -294,7 +294,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a prior failure case.
 	 */
 	@Test
-	public void gs9() {
+	void gs9() {
 		Vector2[] cloud = new Vector2[] {
 				new Vector2(23, 1.0),
 				new Vector2(57, 1.0),
@@ -308,7 +308,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a prior failure case.
 	 */
 	@Test
-	public void gs10() {
+	void gs10() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(-7.725662343635252, 3.239314248048395), 
 			new Vector2(-7.725662343635252, 9.244107520658332), 
@@ -324,7 +324,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a prior failure case.
 	 */
 	@Test
-	public void gs11() {
+	void gs11() {
 		// coincident vertices
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(-5.214810023866061, -5.581528163221621),
@@ -341,7 +341,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a prior failure case.
 	 */
 	@Test
-	public void gs12() {
+	void gs12() {
 		// coincident vertices
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(-0.33826889474805055, 8.329321811558497),
@@ -358,7 +358,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a prior failure case.
 	 */
 	@Test
-	public void gs13() {
+	void gs13() {
 		// coincident vertices
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(-0.9025337983824699, 4.56709308364953),
@@ -374,7 +374,7 @@ public class GrahamScanTest {
 	 * Tests the Graham Scan class against a prior failure case.
 	 */
 	@Test
-	public void gs14() {
+	void gs14() {
 		// coincident vertices
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(5.916275853509346, -4.228267720344762),

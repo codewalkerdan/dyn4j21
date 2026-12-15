@@ -78,7 +78,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.0
  * @since 4.0.0
  */
-public class AbstractCollisionWorldTest {
+class AbstractCollisionWorldTest {
 	private class TestWorld extends AbstractCollisionWorld<Body, BodyFixture, WorldCollisionData<Body>> {
 
 		public TestWorld() {
@@ -114,7 +114,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the successful creation of a world object.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var w = new TestWorld();
 		Assertions.assertNotNull(w.bodies);
 		Assertions.assertNotNull(w.bodiesUnmodifiable);
@@ -141,7 +141,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the add body method.
 	 */
 	@Test
-	public void addBody() {
+	void addBody() {
 		var w = new TestWorld();
 		
 		var b = new Body();
@@ -168,7 +168,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the add body method passing a null value.
 	 */
 	@Test
-	public void addNullBody() {
+	void addNullBody() {
 		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.addBody((Body) null));
 	}
@@ -178,7 +178,7 @@ public class AbstractCollisionWorldTest {
 	 * same body more than once.
 	 */
 	@Test
-	public void addSameBodyToSameWorld() {
+	void addSameBodyToSameWorld() {
 		var w = new TestWorld();
 		var b1 = new Body();
 		w.addBody(b1);
@@ -190,7 +190,7 @@ public class AbstractCollisionWorldTest {
 	 * same body more than once.
 	 */
 	@Test
-	public void addBodyFromOtherWorld() {
+	void addBodyFromOtherWorld() {
 		var w1 = new TestWorld();
 		var w2 = new TestWorld();
 		var b1 = new Body();
@@ -202,7 +202,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the removeAllBodies method.
 	 */
 	@Test
-	public void removeAllBodies() {
+	void removeAllBodies() {
 		var w = new TestWorld();
 		
 		// setup the bodies
@@ -256,7 +256,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the containsBody method.
 	 */
 	@Test
-	public void containsBody() {
+	void containsBody() {
 		var w = new TestWorld();
 		
 		var b1 = new Body();
@@ -276,7 +276,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the removeBody method w/ a negative index.
 	 */
 	@Test
-	public void removeBodyNegativeIndex() {
+	void removeBodyNegativeIndex() {
 		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.removeBody(-1));
 	}
@@ -285,7 +285,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the removeBody method w/ a non-existent index.
 	 */
 	@Test
-	public void removeBodyBadIndex() {
+	void removeBodyBadIndex() {
 		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.removeBody(2));
 	}
@@ -294,7 +294,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the removeBody method.
 	 */
 	@Test
-	public void removeBody() {
+	void removeBody() {
 		var w = new TestWorld();
 		
 		// setup the bodies
@@ -349,7 +349,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the getBodies method.
 	 */
 	@Test
-	public void getBodies() {
+	void getBodies() {
 		var w = new TestWorld();
 		
 		// setup the bodies
@@ -369,7 +369,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the getBodies method when trying to remove an item.
 	 */
 	@Test
-	public void getBodiesAndRemove() {
+	void getBodiesAndRemove() {
 		var w = new TestWorld();
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> w.getBodies().remove(0));
 	}
@@ -378,7 +378,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the getBodies method when trying to remove an item.
 	 */
 	@Test
-	public void getBodiesAndAdd() {
+	void getBodiesAndAdd() {
 		var w = new TestWorld();
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> w.getBodies().add(new Body()));
 	}
@@ -387,7 +387,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the getBody w/ index method.
 	 */
 	@Test
-	public void getBodyAtIndex() {
+	void getBodyAtIndex() {
 		var w = new TestWorld();
 		
 		var b1 = new Body();
@@ -405,7 +405,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the getBody method w/ a negative index.
 	 */
 	@Test
-	public void getBodyAtNegativeIndex() {
+	void getBodyAtNegativeIndex() {
 		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.getBody(-1));
 	}
@@ -414,7 +414,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the getBody method w/ a non-existent index.
 	 */
 	@Test
-	public void getBodyAtBadIndex() {
+	void getBodyAtBadIndex() {
 		var w = new TestWorld();
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.getBody(2));
 	}
@@ -423,7 +423,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the getBodies method.
 	 */
 	@Test
-	public void getBodyCount() {
+	void getBodyCount() {
 		var w = new TestWorld();
 		
 		// setup the bodies
@@ -441,7 +441,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the isEmpty method.
 	 */
 	@Test
-	public void isEmpty() {
+	void isEmpty() {
 		var w = new TestWorld();
 		
 		Assertions.assertTrue(w.isEmpty());
@@ -461,7 +461,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the getBodyIterator method.
 	 */
 	@Test
-	public void getBodyIterator() {
+	void getBodyIterator() {
 		var w = new TestWorld();
 		
 		Assertions.assertNotNull(w.getBodyIterator());
@@ -499,7 +499,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the getBodyIterator method.
 	 */
 	@Test
-	public void getBodyIteratorFailure() {
+	void getBodyIteratorFailure() {
 		var w = new TestWorld();
 		
 		// setup the bodies
@@ -561,7 +561,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the getBounds and setBounds methods.
 	 */
 	@Test
-	public void getAndSetBounds() {
+	void getAndSetBounds() {
 		var w = new TestWorld();
 		Assertions.assertNull(w.getBounds());
 		
@@ -578,7 +578,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the set broadphase detector method.
 	 */
 	@Test
-	public void getAndSetBroadphaseDetector() {
+	void getAndSetBroadphaseDetector() {
 		var w = new TestWorld();
 		
 		var b = new Body();
@@ -611,7 +611,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the set broadphase detector method passing a null value.
 	 */
 	@Test
-	public void setNullBroadphaseDetector() {
+	void setNullBroadphaseDetector() {
 		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setBroadphaseDetector(null));
 	}
@@ -620,7 +620,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the get/set broadphase filter methods.
 	 */
 	@Test
-	public void getAndSetBroadphaseFilter() {
+	void getAndSetBroadphaseFilter() {
 		var w = new TestWorld();
 		
 		BroadphaseCollisionDataFilter<Body, BodyFixture> original = w.getBroadphaseCollisionDataFilter();
@@ -637,7 +637,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the set broadphase filter method passing a null value.
 	 */
 	@Test
-	public void setNullBroadphaseFilter() {
+	void setNullBroadphaseFilter() {
 		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setBroadphaseCollisionDataFilter(null));
 	}
@@ -646,7 +646,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the set narrowphase detector method.
 	 */
 	@Test
-	public void getAndSetNarrowphaseDetector() {
+	void getAndSetNarrowphaseDetector() {
 		var w = new TestWorld();
 		
 		NarrowphaseDetector original = w.getNarrowphaseDetector();
@@ -663,7 +663,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the set narrowphase detector method passing a null value.
 	 */
 	@Test
-	public void setNullNarrowphaseDetector() {
+	void setNullNarrowphaseDetector() {
 		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setNarrowphaseDetector(null));
 	}
@@ -672,7 +672,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the get/set narrowphase post processor methods.
 	 */
 	@Test
-	public void getAndSetNarrowphasePostProcessor() {
+	void getAndSetNarrowphasePostProcessor() {
 		var w = new TestWorld();
 		
 		NarrowphasePostProcessor original = w.getNarrowphasePostProcessor();
@@ -689,7 +689,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the set narrowphase post processor method passing a null value.
 	 */
 	@Test
-	public void setNullNarrowphasePostProcessor() {
+	void setNullNarrowphasePostProcessor() {
 		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setNarrowphasePostProcessor(null));
 	}
@@ -698,7 +698,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the set manifold solver method.
 	 */
 	@Test
-	public void setManifoldSolver() {
+	void setManifoldSolver() {
 		var w = new TestWorld();
 		
 		ManifoldSolver original = w.getManifoldSolver();
@@ -715,7 +715,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the set manifold solver method passing a null value.
 	 */
 	@Test
-	public void setNullManifoldSolver() {
+	void setNullManifoldSolver() {
 		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setManifoldSolver(null));
 	}
@@ -725,7 +725,7 @@ public class AbstractCollisionWorldTest {
 	 * @since 1.2.0
 	 */
 	@Test
-	public void setTimeOfImpactDetector() {
+	void setTimeOfImpactDetector() {
 		var w = new TestWorld();
 		
 		TimeOfImpactDetector original = w.getTimeOfImpactDetector();
@@ -743,7 +743,7 @@ public class AbstractCollisionWorldTest {
 	 * @since 1.2.0
 	 */
 	@Test
-	public void setNullTimeOfImpactDetector() {
+	void setNullTimeOfImpactDetector() {
 		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setTimeOfImpactDetector(null));
 	}
@@ -753,7 +753,7 @@ public class AbstractCollisionWorldTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void setRaycastDetector() {
+	void setRaycastDetector() {
 		var w = new TestWorld();
 		w.setRaycastDetector(new Gjk());
 		
@@ -772,7 +772,7 @@ public class AbstractCollisionWorldTest {
 	 * @since 2.0.0
 	 */
 	@Test
-	public void setNullRaycastDetector() {
+	void setNullRaycastDetector() {
 		var w = new TestWorld();
 		Assertions.assertThrows(NullPointerException.class, () -> w.setRaycastDetector(null));
 	}
@@ -781,7 +781,7 @@ public class AbstractCollisionWorldTest {
 	 * Test the shift method.
 	 */
 	@Test
-	public void shift() {
+	void shift() {
 		var w = new TestWorld();
 		var bounds = new AxisAlignedBounds(20, 20);
 		w.setBounds(bounds);
@@ -836,7 +836,7 @@ public class AbstractCollisionWorldTest {
 	 * Test the getCollisionData method.
 	 */
 	@Test
-	public void getCollisionData() {
+	void getCollisionData() {
 		var w = new TestWorld();
 		
 		// setup the bodies
@@ -898,7 +898,7 @@ public class AbstractCollisionWorldTest {
 	 * Test the getCollisionDataIterator method.
 	 */
 	@Test
-	public void getCollisionDataIterator() {
+	void getCollisionDataIterator() {
 		var w = new TestWorld();
 
 		// setup the bodies
@@ -1009,7 +1009,7 @@ public class AbstractCollisionWorldTest {
 	 * Test the getCollisionDataIterator remove method.
 	 */
 	@Test
-	public void getCollisionDataIteratorFailure() {
+	void getCollisionDataIteratorFailure() {
 		var w = new TestWorld();
 		
 		// setup the bodies
@@ -1051,7 +1051,7 @@ public class AbstractCollisionWorldTest {
 	 * Test the fixture modification handler.
 	 */
 	@Test
-	public void fixtureModification() {
+	void fixtureModification() {
 		var w = new TestWorld();
 		
 		// setup the bodies
@@ -1130,7 +1130,7 @@ public class AbstractCollisionWorldTest {
 	 * Test the various listener methods (add, remove, remove all, get).
 	 */
 	@Test
-	public void listeners() {
+	void listeners() {
 		var w = new TestWorld();
 		
 		BoundsListener<Body, BodyFixture> bl = new BoundsListenerAdapter<>();
@@ -1199,7 +1199,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the get/set of user data;
 	 */
 	@Test
-	public void getSetUserData() {
+	void getSetUserData() {
 		var w = new TestWorld();
 		
 		Assertions.assertNull(w.userData);
@@ -1219,7 +1219,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the detect method.
 	 */
 	@Test
-	public void detectBroadphaseFilterNotAllowed() {
+	void detectBroadphaseFilterNotAllowed() {
 		var w = new TestWorld();
 		w.setBroadphaseCollisionDataFilter(new CollisionBodyBroadphaseCollisionDataFilter<>() {
 			@Override
@@ -1256,7 +1256,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the detect method.
 	 */
 	@Test
-	public void detectNoLongerColliding() {
+	void detectNoLongerColliding() {
 		var w = new TestWorld();
 		
 		// setup the bodies
@@ -1288,7 +1288,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the detect iterator remove method.
 	 */
 	@Test
-	public void detectIteratorRemove() {
+	void detectIteratorRemove() {
 		TestWorld w = new TestWorld() {
 			@Override
 			protected void processCollisions(Iterator<WorldCollisionData<Body>> iterator) {
@@ -1317,7 +1317,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the detect method wrt. listeners.
 	 */
 	@Test
-	public void detectWithListeners() {
+	void detectWithListeners() {
 		var w = new TestWorld();
 		
 		// setup the bodies
@@ -1392,7 +1392,7 @@ public class AbstractCollisionWorldTest {
 	 * Test the fixture modification handler with fixture removal and detection.
 	 */
 	@Test
-	public void detectWithFixtureModification() {
+	void detectWithFixtureModification() {
 		var w = new TestWorld();
 
 		// setup the bodies
@@ -1453,7 +1453,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the detect method wrt. bounds.
 	 */
 	@Test
-	public void detectWithBounds() {
+	void detectWithBounds() {
 		var w = new TestWorld();
 		var bl = new BoundsListenerCounter();
 		
@@ -1498,7 +1498,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the detect method wrt. disabled bodies.
 	 */
 	@Test
-	public void detectWithDisabled() {
+	void detectWithDisabled() {
 		var w = new TestWorld();
 		
 		// setup the bodies
@@ -1537,7 +1537,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the detect AABB methods.
 	 */
 	@Test
-	public void detectAABB() {
+	void detectAABB() {
 		var w = new TestWorld();
 
 		// setup the bodies
@@ -1604,7 +1604,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the detect AABB (against a body) methods.
 	 */
 	@Test
-	public void detectAABBAgainstSingleBody() {
+	void detectAABBAgainstSingleBody() {
 		var w = new TestWorld();
 
 		// setup the bodies
@@ -1687,7 +1687,7 @@ public class AbstractCollisionWorldTest {
 	 * only way to advance the iteration.
 	 */
 	@Test
-	public void detectAABBIterator() {
+	void detectAABBIterator() {
 		var w = new TestWorld();
 		var aabb = new AABB(-2.0, -2.0, 2.0, 2.0);
 		
@@ -1733,7 +1733,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the detect AABB iterator method.
 	 */
 	@Test
-	public void detectAABBIteratorFailures() {
+	void detectAABBIteratorFailures() {
 		var w = new TestWorld();
 
 		// setup the bodies
@@ -1809,7 +1809,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the detect convex methods.
 	 */
 	@Test
-	public void detectConvex() {
+	void detectConvex() {
 		var w = new TestWorld();
 
 		// setup the bodies
@@ -1884,7 +1884,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the detect convex (against a body) methods.
 	 */
 	@Test
-	public void detectConvexAgainstSingleBody() {
+	void detectConvexAgainstSingleBody() {
 		var w = new TestWorld();
 
 		// setup the bodies
@@ -1969,7 +1969,7 @@ public class AbstractCollisionWorldTest {
 	 * only way to advance the iteration.
 	 */
 	@Test
-	public void detectContexIterator() {
+	void detectContexIterator() {
 		var w = new TestWorld();
 		
 		Convex convex = Geometry.createCircle(0.5);
@@ -2018,7 +2018,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the detect Convex iterator method.
 	 */
 	@Test
-	public void detectConvexIteratorFailures() {
+	void detectConvexIteratorFailures() {
 		var w = new TestWorld();
 
 		// setup the bodies
@@ -2097,7 +2097,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the raycast methods.
 	 */
 	@Test
-	public void raycast() {
+	void raycast() {
 		var w = new TestWorld();
 
 		// setup the bodies
@@ -2206,7 +2206,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the raycast (against a body) methods.
 	 */
 	@Test
-	public void raycastAgainstSingleBody() {
+	void raycastAgainstSingleBody() {
 		var w = new TestWorld();
 
 		// setup the bodies
@@ -2320,7 +2320,7 @@ public class AbstractCollisionWorldTest {
 	 * only way to advance the iteration.
 	 */
 	@Test
-	public void raycastIterator() {
+	void raycastIterator() {
 		var w = new TestWorld();
 		
 		var ray = new Ray(new Vector2(-1, -1),  new Vector2(1, 1));
@@ -2367,7 +2367,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the detect Convex iterator method.
 	 */
 	@Test
-	public void raycastIteratorFailures() {
+	void raycastIteratorFailures() {
 		var w = new TestWorld();
 
 		// setup the bodies
@@ -2444,7 +2444,7 @@ public class AbstractCollisionWorldTest {
 	 * Test the convex cast methods.
 	 */
 	@Test
-	public void convexCast() {
+	void convexCast() {
 		var w = new TestWorld();
 
 		// setup the bodies
@@ -2562,7 +2562,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the convex cast (against a body) methods.
 	 */
 	@Test
-	public void convexCastAgainstSingleBody() {
+	void convexCastAgainstSingleBody() {
 		var w = new TestWorld();
 
 		// setup the bodies
@@ -2668,7 +2668,7 @@ public class AbstractCollisionWorldTest {
 	 * only way to advance the iteration.
 	 */
 	@Test
-	public void convexCastIterator() {
+	void convexCastIterator() {
 		var w = new TestWorld();
 		
 		Convex convex = Geometry.createRectangle(0.5, 0.5);
@@ -2709,7 +2709,7 @@ public class AbstractCollisionWorldTest {
 	 * Tests the convex cast iterator method.
 	 */
 	@Test
-	public void convexCastIteratorFailures() {
+	void convexCastIteratorFailures() {
 		var w = new TestWorld();
 
 		// setup the bodies

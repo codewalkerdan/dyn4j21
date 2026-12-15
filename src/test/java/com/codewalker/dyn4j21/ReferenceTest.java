@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.0
  * @since 4.0.0
  */
-public class ReferenceTest {
+class ReferenceTest {
 	/**
 	 * Tests the constructors.
 	 */
 	@Test
-	public void testCreate() {
+	void testCreate() {
 		// neither should throw an exception
 		new Reference<>();
 		new Reference<>(5);
@@ -49,7 +49,7 @@ public class ReferenceTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void testToString() {
+	void testToString() {
 		Assertions.assertEquals("null", new Reference<>().toString());
 		Assertions.assertEquals(Integer.valueOf(5).toString(), new Reference<>(5).toString());
 	}
@@ -58,7 +58,7 @@ public class ReferenceTest {
 	 * Tests the equals method.
 	 */
 	@Test
-	public void testEquals() {
+	void testEquals() {
 		var test = new Reference<Integer>(5);
 		Assertions.assertEquals(new Reference<>(), new Reference<>());
 		Assertions.assertEquals(new Reference<>(5), new Reference<>(5));
@@ -83,7 +83,7 @@ public class ReferenceTest {
 	 * Tests the hashcode method.
 	 */
 	@Test
-	public void testHashcode() {
+	void testHashcode() {
 		var test = new Reference<Integer>(5);
 		Assertions.assertEquals(new Reference<>().hashCode(), new Reference<>().hashCode());
 		Assertions.assertEquals(new Reference<>(5).hashCode(), new Reference<>(5).hashCode());

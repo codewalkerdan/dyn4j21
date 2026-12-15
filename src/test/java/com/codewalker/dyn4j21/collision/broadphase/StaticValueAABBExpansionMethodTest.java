@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class StaticValueAABBExpansionMethodTest {
+class StaticValueAABBExpansionMethodTest {
 	/**
 	 * Tests valid input to the filter.
 	 */
 	@Test
-	public void expand() {
+	void expand() {
 		var method = new StaticValueAABBExpansionMethod<Object>(4);
 		
 		Assertions.assertEquals(4.0, method.getExpansion());

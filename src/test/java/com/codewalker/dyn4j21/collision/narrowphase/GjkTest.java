@@ -51,12 +51,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 2.0.0
  */
-public class GjkTest {
+class GjkTest {
 	/**
 	 * Tests creating the class and setting/getting values.
 	 */
 	@Test
-	public void createGetSet() {
+	void createGetSet() {
 		var gjk = new Gjk();
 		
 		Assertions.assertEquals(Epa.class, gjk.getMinkowskiPenetrationSolver().getClass());
@@ -94,7 +94,7 @@ public class GjkTest {
 	 * Tests the creation of Gjk with a null penetration solver.
 	 */
 	@Test
-	public void createWithNullMinkowskiPenetrationSolver() {
+	void createWithNullMinkowskiPenetrationSolver() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Gjk(null));
 	}
 	
@@ -102,7 +102,7 @@ public class GjkTest {
 	 * Tests the creation of Gjk and setting a null penetration solver.
 	 */
 	@Test
-	public void nullMinkowskiPenetrationSolver() {
+	void nullMinkowskiPenetrationSolver() {
 		var gjk = new Gjk();
 		Assertions.assertThrows(NullPointerException.class, () -> gjk.setMinkowskiPenetrationSolver(null));
 	}
@@ -111,7 +111,7 @@ public class GjkTest {
 	 * Tests setting the detect epsilon to zero.
 	 */
 	@Test
-	public void setZeroDetectEpsilon() {
+	void setZeroDetectEpsilon() {
 		var gjk = new Gjk();
 		gjk.setDetectEpsilon(0.0);
 	}
@@ -120,7 +120,7 @@ public class GjkTest {
 	 * Tests setting the detect epsilon to a negative value.
 	 */
 	@Test
-	public void setNegativeDetectEpsilon() {
+	void setNegativeDetectEpsilon() {
 		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setDetectEpsilon(-0.1));
 	}
@@ -129,7 +129,7 @@ public class GjkTest {
 	 * Tests setting the distance epsilon to zero.
 	 */
 	@Test
-	public void setZeroDistanceEpsilon() {
+	void setZeroDistanceEpsilon() {
 		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setDistanceEpsilon(0.0));
 	}
@@ -138,7 +138,7 @@ public class GjkTest {
 	 * Tests setting the distance epsilon to a negative value.
 	 */
 	@Test
-	public void setNegativeDistanceEpsilon() {
+	void setNegativeDistanceEpsilon() {
 		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setDistanceEpsilon(-0.1));
 	}
@@ -147,7 +147,7 @@ public class GjkTest {
 	 * Tests setting the raycast epsilon to zero.
 	 */
 	@Test
-	public void setZeroRaycastEpsilon() {
+	void setZeroRaycastEpsilon() {
 		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setRaycastEpsilon(0.0));
 	}
@@ -156,7 +156,7 @@ public class GjkTest {
 	 * Tests setting the raycast epsilon to a negative value.
 	 */
 	@Test
-	public void setNegativeRaycastEpsilon() {
+	void setNegativeRaycastEpsilon() {
 		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setRaycastEpsilon(-0.1));
 	}
@@ -165,7 +165,7 @@ public class GjkTest {
 	 * Tests setting the detect max iterations to a too low value.
 	 */
 	@Test
-	public void setTooLowDetectMaxIterations() {
+	void setTooLowDetectMaxIterations() {
 		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDetectIterations(4));
 	}
@@ -174,7 +174,7 @@ public class GjkTest {
 	 * Tests setting the detect max iterations to zero.
 	 */
 	@Test
-	public void setZeroDetectMaxIterations() {
+	void setZeroDetectMaxIterations() {
 		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDetectIterations(0));
 	}
@@ -183,7 +183,7 @@ public class GjkTest {
 	 * Tests setting the detect max iterations to a negative value.
 	 */
 	@Test
-	public void setNegativeDetectMaxIterations() {
+	void setNegativeDetectMaxIterations() {
 		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDetectIterations(-5));
 	}
@@ -192,7 +192,7 @@ public class GjkTest {
 	 * Tests setting the distance max iterations to a too low value.
 	 */
 	@Test
-	public void setTooLowDistanceMaxIterations() {
+	void setTooLowDistanceMaxIterations() {
 		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDistanceIterations(4));
 	}
@@ -201,7 +201,7 @@ public class GjkTest {
 	 * Tests setting the distance max iterations to zero.
 	 */
 	@Test
-	public void setZeroDistanceMaxIterations() {
+	void setZeroDistanceMaxIterations() {
 		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDistanceIterations(0));
 	}
@@ -210,7 +210,7 @@ public class GjkTest {
 	 * Tests setting the distance max iterations to a negative value.
 	 */
 	@Test
-	public void setNegativeDistanceMaxIterations() {
+	void setNegativeDistanceMaxIterations() {
 		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDistanceIterations(-5));
 	}
@@ -219,7 +219,7 @@ public class GjkTest {
 	 * Tests setting the raycast max iterations to a too low value.
 	 */
 	@Test
-	public void setTooLowRaycastMaxIterations() {
+	void setTooLowRaycastMaxIterations() {
 		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxRaycastIterations(4));
 	}
@@ -228,7 +228,7 @@ public class GjkTest {
 	 * Tests setting the raycast max iterations to zero.
 	 */
 	@Test
-	public void setZeroRaycastMaxIterations() {
+	void setZeroRaycastMaxIterations() {
 		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxRaycastIterations(0));
 	}
@@ -237,7 +237,7 @@ public class GjkTest {
 	 * Tests setting the raycast max iterations to a negative value.
 	 */
 	@Test
-	public void setNegativeRaycastMaxIterations() {
+	void setNegativeRaycastMaxIterations() {
 		var gjk = new Gjk();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxRaycastIterations(-5));
 	}
@@ -246,7 +246,7 @@ public class GjkTest {
 	 * Tests a successful raycast against a {@link Rectangle}.
 	 */
 	@Test
-	public void raycastRectangle() {
+	void raycastRectangle() {
 		var ray = new Ray(new Vector2(), new Vector2(1.0, 0.0));
 		var gjk = new Gjk();
 		Rectangle r = Geometry.createRectangle(1.0, 1.0);
@@ -290,7 +290,7 @@ public class GjkTest {
 	 * Tests a successful raycast against a {@link Polygon}.
 	 */
 	@Test
-	public void raycastPolygon() {
+	void raycastPolygon() {
 		var d = new Vector2(1.0, 1.0);
 		d.normalize();
 		var ray = new Ray(d);
@@ -336,7 +336,7 @@ public class GjkTest {
 	 * Tests a successful raycast against a {@link Triangle}.
 	 */
 	@Test
-	public void raycastTriangle() {
+	void raycastTriangle() {
 		var d = new Vector2(2.0, 1.0);
 		d.normalize();
 		var ray = new Ray(d);
@@ -382,7 +382,7 @@ public class GjkTest {
 	 * Tests a successful raycast against a {@link Circle}.
 	 */
 	@Test
-	public void raycastCircle() {
+	void raycastCircle() {
 		var d = new Vector2(2.0, 1.0);
 		var ray = new Ray(d);
 		var gjk = new Gjk();
@@ -448,7 +448,7 @@ public class GjkTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void raycastEllipse() {
+	void raycastEllipse() {
 		var d = new Vector2(2.0, 1.0);
 		d.normalize();
 		var ray = new Ray(d);
@@ -495,7 +495,7 @@ public class GjkTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void raycastHalfEllipse() {
+	void raycastHalfEllipse() {
 		var ray = new Ray(new Vector2(Math.toRadians(130)));
 		var gjk = new Gjk();
 		Convex c = new HalfEllipse(0.8, 0.25);
@@ -540,7 +540,7 @@ public class GjkTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void raycastSlice() {
+	void raycastSlice() {
 		var ray = new Ray(new Vector2(Math.toRadians(-30)));
 		var gjk = new Gjk();
 		Convex c = new Slice(0.5, Math.toRadians(60));
@@ -585,7 +585,7 @@ public class GjkTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void raycastCapsule() {
+	void raycastCapsule() {
 		var ray = new Ray(new Vector2(Math.toRadians(-130)));
 		var gjk = new Gjk();
 		Convex c = new Capsule(1.0, 0.5);
@@ -629,7 +629,7 @@ public class GjkTest {
 	 * Tests a successful raycast against a {@link Segment}.
 	 */
 	@Test
-	public void raycastSegment() {
+	void raycastSegment() {
 		var d = new Vector2(2.0, 1.0);
 		d.normalize();
 		var ray = new Ray(d);
@@ -675,7 +675,7 @@ public class GjkTest {
 	 * Tests the raycast method using a parallel segment.
 	 */
 	@Test
-	public void raycastParallelSegment() {
+	void raycastParallelSegment() {
 		var d = new Vector2(1.0, 0.0); d.normalize();
 		var ray = new Ray(d);
 		var gjk = new Gjk();

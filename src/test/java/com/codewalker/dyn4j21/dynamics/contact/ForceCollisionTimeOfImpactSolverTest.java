@@ -41,12 +41,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class ForceCollisionTimeOfImpactSolverTest {
+class ForceCollisionTimeOfImpactSolverTest {
 	/**
 	 * Tests resolution for one normal body and one infinite and the maximum translation clamping.
 	 */
 	@Test
-	public void simpleScenario1() {
+	void simpleScenario1() {
 		var solver = new ForceCollisionTimeOfImpactSolver<Body>();
 		
 		var settings = new Settings();
@@ -82,7 +82,7 @@ public class ForceCollisionTimeOfImpactSolverTest {
 	 * Test moving of two non-infinite bodies.
 	 */
 	@Test
-	public void simpleScenario2() {
+	void simpleScenario2() {
 		var solver = new ForceCollisionTimeOfImpactSolver<Body>();
 		
 		var settings = new Settings();

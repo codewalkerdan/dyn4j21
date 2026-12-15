@@ -38,12 +38,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 3.4.0
  */
-public class SegmentDetectorTest {	
+class SegmentDetectorTest {
 	/**
 	 * Tests the non-intersection case of raycasting a hoizontal segment.
 	 */
 	@Test
-	public void raycastHorizontalSegmentNoIntersection() {
+	void raycastHorizontalSegmentNoIntersection() {
 		var ray = new Ray(new Vector2(-0.85, 0.48), Math.PI * 0.25);
 		var c = new Segment(new Vector2(-0.59, 0.68), new Vector2(-0.40, 0.68));
 		var t = new Transform();
@@ -65,7 +65,7 @@ public class SegmentDetectorTest {
 	 * Tests the intersection case of raycasting a hoizontal segment.
 	 */
 	@Test
-	public void raycastHorizontalSegmentWithIntersection() {
+	void raycastHorizontalSegmentWithIntersection() {
 		var ray = new Ray(new Vector2(-0.85, 0.48), Math.PI * 0.25);
 		var c = new Segment(new Vector2(-0.68, 0.68), new Vector2(-0.53, 0.68));
 		var t = new Transform();
@@ -91,7 +91,7 @@ public class SegmentDetectorTest {
 	 * Tests the non-intersection case of raycasting a vertical segment.
 	 */
 	@Test
-	public void raycastVerticalSegmentNoIntersection() {
+	void raycastVerticalSegmentNoIntersection() {
 		var ray = new Ray(new Vector2(-0.85, 0.48), Math.PI * 0.25);
 		var c = new Segment(new Vector2(-0.58, 0.68), new Vector2(-0.58, 0.41));
 		var t = new Transform();
@@ -113,7 +113,7 @@ public class SegmentDetectorTest {
 	 * Tests the intersection case of raycasting a vertical segment.
 	 */
 	@Test
-	public void raycastVerticalSegmentWithIntersection() {
+	void raycastVerticalSegmentWithIntersection() {
 		var ray = new Ray(new Vector2(-0.85, 0.48), Math.PI * 0.25);
 		var c = new Segment(new Vector2(-0.58, 1.2), new Vector2(-0.58, 0.41));
 		var t = new Transform();
@@ -139,7 +139,7 @@ public class SegmentDetectorTest {
 	 * Tests the non-intersection case where ray is in front of the segment.
 	 */
 	@Test
-	public void raycastParallelSegmentBehindRay() {
+	void raycastParallelSegmentBehindRay() {
 		var ray = new Ray(new Vector2(3.0, 0.0), new Vector2(1.0, 0.0));
 		var c = new Segment(new Vector2(0.0, 0.0), new Vector2(2.0, 0.0));
 		var t = new Transform();
@@ -166,7 +166,7 @@ public class SegmentDetectorTest {
 	 * Tests the intersection case where ray is in front of (and parallel to) the segment.
 	 */
 	@Test
-	public void raycastParallelSegmentInFrontOfRay() {
+	void raycastParallelSegmentInFrontOfRay() {
 		var ray = new Ray(new Vector2(-1.0, 0.0), new Vector2(1.0, 0.0));
 		var c = new Segment(new Vector2(0.0, 0.0), new Vector2(2.0, 0.0));
 		var t = new Transform();
@@ -217,7 +217,7 @@ public class SegmentDetectorTest {
 	 * Tests the non-intersection case where ray is starting in the middle of the segment.
 	 */
 	@Test
-	public void raycastWithRayStartingInsideParallelSegment() {
+	void raycastWithRayStartingInsideParallelSegment() {
 		var ray = new Ray(new Vector2(1.0, 0.0), new Vector2(1.0, 0.0));
 		var c = new Segment(new Vector2(0.0, 0.0), new Vector2(2.0, 0.0));
 		var t = new Transform();
@@ -263,7 +263,7 @@ public class SegmentDetectorTest {
 	 * Tests a degenerate line segment.
 	 */
 	@Test
-	public void raycastDegenerateSegment() {
+	void raycastDegenerateSegment() {
 		var ray = new Ray(new Vector2(1.0, 0.0), new Vector2(1.0, 0.0));
 		var c = new Segment(new Vector2(1.0, 0.0), new Vector2(0.0, 0.0));
 		// NOTE: shouldn't be possible to create a degenerate line segement

@@ -41,12 +41,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.0
  * @since 4.0.0
  */
-public class FrictionJointSimulationTest {
+class FrictionJointSimulationTest {
 	/**
 	 * Tests the friction joint to ensure that the attached body is slowed.
 	 */
 	@Test
-	public void simulationWithLargeForceTorqueMaximums() {
+	void simulationWithLargeForceTorqueMaximums() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);
@@ -103,7 +103,7 @@ public class FrictionJointSimulationTest {
 	 * Tests the friction joint to ensure that the attached body is slowed.
 	 */
 	@Test
-	public void simulationWithLowForceTorqueMaximums() {
+	void simulationWithLowForceTorqueMaximums() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);

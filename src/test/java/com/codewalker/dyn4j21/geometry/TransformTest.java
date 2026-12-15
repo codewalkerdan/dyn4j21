@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Test;
  * @version 4.2.2
  * @since 1.0.0
  */
-public class TransformTest {
+class TransformTest {
 	/**
 	 * Tests the identity method.
 	 */
 	@Test
-	public void identity() {
+	void identity() {
 		var t = new Transform();
 		t.translate(5, 2);
 		
@@ -53,7 +53,7 @@ public class TransformTest {
 	 * Test the translate method.
 	 */
 	@Test
-	public void translate() {
+	void translate() {
 		var t = new Transform();
 		t.translate(2, -1);
 		
@@ -67,7 +67,7 @@ public class TransformTest {
 	 * Tests the rotate method.
 	 */
 	@Test
-	public void rotate() {
+	void rotate() {
 		var t = new Transform();
 
 		t.rotate(Math.toRadians(30));
@@ -106,7 +106,7 @@ public class TransformTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var t = new Transform();
 		t.translate(2.0, -1.0);
 		t.rotate(Math.toRadians(20), -2.0, 6.0);
@@ -125,7 +125,7 @@ public class TransformTest {
 	 * Tests the getTransformed methods.
 	 */
 	@Test
-	public void getTransformed() {
+	void getTransformed() {
 		var t = new Transform();
 		t.translate(2.0, 1.0);
 		t.rotate(Math.toRadians(25), 1.0, -1.0);
@@ -181,7 +181,7 @@ public class TransformTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void transform() {
+	void transform() {
 		var t = new Transform();
 		t.translate(2.0, 1.0);
 		t.rotate(Math.toRadians(25), 1.0, -1.0);
@@ -223,7 +223,7 @@ public class TransformTest {
 	 * Tests the setTransform method.
 	 */
 	@Test
-	public void setTransform() {
+	void setTransform() {
 		var tx = new Transform();
 		tx.rotate(Math.toRadians(30));
 		tx.translate(2.0, 0.5);
@@ -246,7 +246,7 @@ public class TransformTest {
 	 * Tests the setTranslation methods.
 	 */
 	@Test
-	public void setTranslation() {
+	void setTranslation() {
 		var tx = new Transform();
 		tx.translate(1.0, 2.0);
 		tx.rotate(Math.toRadians(45));
@@ -276,7 +276,7 @@ public class TransformTest {
 	 * Tests the setRotation method.
 	 */
 	@Test
-	public void setRotation() {
+	void setRotation() {
 		var tx = new Transform();
 		tx.rotate(Math.toRadians(45.0));
 		tx.translate(1.0, 0.0);
@@ -296,7 +296,7 @@ public class TransformTest {
 	 * Tests the linear interpolation methods.
 	 */
 	@Test
-	public void lerp() {
+	void lerp() {
 		var p = new Vector2();
 		
 		var start = new Transform();
@@ -362,7 +362,7 @@ public class TransformTest {
 	 * @since 3.0.1
 	 */
 	@Test
-	public void values() {
+	void values() {
 		var t = new Transform();
 		t.translate(2.0, -1.0);
 		
@@ -380,7 +380,7 @@ public class TransformTest {
 	 * @since 4.2.2
 	 */
 	@Test
-	public void getTranslationRotationTransform() {
+	void getTranslationRotationTransform() {
 		var t = new Transform();
 		t.rotate(Math.toRadians(30));
 		t.translate(2.0, -1.0);

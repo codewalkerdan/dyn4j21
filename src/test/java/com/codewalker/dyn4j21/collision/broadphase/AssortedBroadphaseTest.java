@@ -66,7 +66,7 @@ public class AssortedBroadphaseTest {
 	 * Tests methods specific to the DynamicAABBTree detector.
 	 */
 	@Test
-	public void dynamicAABBSpecial() {
+	void dynamicAABBSpecial() {
 		BroadphaseFilter<CollisionItem<TestCollisionBody, Fixture>> broadphaseFilter = new CollisionItemBroadphaseFilter<>();
     	AABBProducer<CollisionItem<TestCollisionBody, Fixture>> aabbProducer = new CollisionItemAABBProducer<>();
     	AABBExpansionMethod<CollisionItem<TestCollisionBody, Fixture>> aabbExpansionMethod = new StaticValueAABBExpansionMethod<>(0.2);
@@ -119,7 +119,7 @@ public class AssortedBroadphaseTest {
 	 * Tests behavior specific to the brute force detector.
 	 */
 	@Test
-	public void bruteForceSpecial() {
+	void bruteForceSpecial() {
 		BroadphaseFilter<CollisionItem<TestCollisionBody, Fixture>> bf = new CollisionItemBroadphaseFilter<>();
     	AABBProducer<CollisionItem<TestCollisionBody, Fixture>> p = new CollisionItemAABBProducer<>();
     	
@@ -145,7 +145,7 @@ public class AssortedBroadphaseTest {
 	 * Tests the helper classes.
 	 */
 	@Test
-	public void helpers() {
+	void helpers() {
 		var leaf = new DynamicAABBTreeLeaf<TestCollisionBody>(new TestCollisionBody());
 		Assertions.assertTrue(leaf.isLeaf());
 		Assertions.assertNotNull(leaf.toString());

@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.0
  * @since 4.0.0
  */
-public class CollisionsTest {
+class CollisionsTest {
 	/**
 	 * Tests the estimate methods.
 	 */
 	@Test
-	public void estimates() {
+	void estimates() {
 		Assertions.assertEquals(0, Collisions.getEstimatedCollisionPairs(0));
 		Assertions.assertTrue(Collisions.getEstimatedCollisionPairs(2) > 0);
 		Assertions.assertTrue(Collisions.getEstimatedCollisionsPerObject() > 0);

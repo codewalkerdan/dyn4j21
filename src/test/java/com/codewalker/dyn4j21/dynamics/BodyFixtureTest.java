@@ -42,7 +42,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 3.1.1
  */
-public class BodyFixtureTest {
+class BodyFixtureTest {
 	/** The {@link BodyFixture} object to test */
 	private BodyFixture fixture;
 	
@@ -50,7 +50,7 @@ public class BodyFixtureTest {
 	 * Sets up the test.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		fixture = new BodyFixture(Geometry.createUnitCirclePolygon(5, 0.5));
 	}
 	
@@ -58,7 +58,7 @@ public class BodyFixtureTest {
 	 * Tests the creation of a fixture with a null shape.
 	 */
 	@Test
-	public void createNullShape() {
+	void createNullShape() {
 		Assertions.assertThrows(NullPointerException.class, () -> new BodyFixture((Convex)null));
 	}
 	
@@ -66,7 +66,7 @@ public class BodyFixtureTest {
 	 * Tests a successful creation.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		Convex convex = Geometry.createUnitCirclePolygon(5, 0.5);
 		new BodyFixture(convex);
 	}
@@ -75,7 +75,7 @@ public class BodyFixtureTest {
 	 * Tests the get/set density methods.
 	 */
 	@Test
-	public void getSetDensity() {
+	void getSetDensity() {
 		Assertions.assertEquals(BodyFixture.DEFAULT_DENSITY, fixture.getDensity());
 		
 		fixture.setDensity(1.0);
@@ -92,7 +92,7 @@ public class BodyFixtureTest {
 	 * Tests setting the density to a negative value.
 	 */
 	@Test
-	public void setNegativeDensity() {
+	void setNegativeDensity() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> fixture.setDensity(-1.0));
 	}
 	
@@ -100,7 +100,7 @@ public class BodyFixtureTest {
 	 * Tests setting the density to a zero value.
 	 */
 	@Test
-	public void setZeroDensity() {
+	void setZeroDensity() {
 		fixture.setDensity(0.0);
 	}
 	
@@ -108,7 +108,7 @@ public class BodyFixtureTest {
 	 * Tests the get/set friction methods.
 	 */
 	@Test
-	public void getSetFriction() {
+	void getSetFriction() {
 		Assertions.assertEquals(BodyFixture.DEFAULT_FRICTION, fixture.getFriction());
 		
 		fixture.setFriction(1.0);
@@ -128,7 +128,7 @@ public class BodyFixtureTest {
 	 * Tests setting friction to a negative value.
 	 */
 	@Test
-	public void setNegativeFriction() {
+	void setNegativeFriction() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> fixture.setFriction(-2.0));
 	}
 	
@@ -136,7 +136,7 @@ public class BodyFixtureTest {
 	 * Tests the get/set restitution methods.
 	 */
 	@Test
-	public void getSetRestitution() {
+	void getSetRestitution() {
 		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION, fixture.getRestitution());
 		
 		fixture.setRestitution(1.0);
@@ -156,7 +156,7 @@ public class BodyFixtureTest {
 	 * Tests setting the restitution to a negative value.
 	 */
 	@Test
-	public void setNegativeRestitution() {
+	void setNegativeRestitution() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> fixture.setRestitution(-1.0));
 	}
 	
@@ -164,7 +164,7 @@ public class BodyFixtureTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		Assertions.assertNotNull(fixture.toString());
 	}
 	
@@ -172,7 +172,7 @@ public class BodyFixtureTest {
 	 * Tests the createMass method.
 	 */
 	@Test
-	public void createMass() {
+	void createMass() {
 		Mass mass = fixture.createMass();
 		Assertions.assertNotNull(mass);
 		Assertions.assertEquals(MassType.NORMAL, mass.getType());
@@ -191,7 +191,7 @@ public class BodyFixtureTest {
 	 * Tests the get/set restitution velocity methods.
 	 */
 	@Test
-	public void getSetRestitutionVelocity() {
+	void getSetRestitutionVelocity() {
 		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, fixture.getRestitutionVelocity());
 		
 		fixture.setRestitutionVelocity(0.0001);

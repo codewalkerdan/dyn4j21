@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 1.0.2
  */
-public class ForceTest {
+class ForceTest {
 	/**
 	 * Tests successful creation.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var f = new Force();
 		f = new Force(0.3, 2.0);
 		Assertions.assertEquals(0.3, f.force.x);
@@ -67,7 +67,7 @@ public class ForceTest {
 	 * Tests the set methods successfully.
 	 */
 	@Test
-	public void setSuccess() {
+	void setSuccess() {
 		var f = new Force();
 		f.set(3.0, -2.0);
 		Assertions.assertEquals(3.0, f.force.x);
@@ -88,7 +88,7 @@ public class ForceTest {
 	 * Tests creation using a null force.
 	 */
 	@Test
-	public void createNullForce() {
+	void createNullForce() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Force((Force) null));
 	}
 	
@@ -96,7 +96,7 @@ public class ForceTest {
 	 * Tests creation using a null force vector.
 	 */
 	@Test
-	public void createNullVector() {
+	void createNullVector() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Force((Vector2) null));
 	}
 	
@@ -104,7 +104,7 @@ public class ForceTest {
 	 * Tests setting the force using a null force.
 	 */
 	@Test
-	public void setNullForce() {
+	void setNullForce() {
 		var f = new Force();
 		Assertions.assertThrows(NullPointerException.class, () -> f.set((Force) null));
 	}
@@ -113,7 +113,7 @@ public class ForceTest {
 	 * Tests setting the force using a null force vector.
 	 */
 	@Test
-	public void setNullVector() {
+	void setNullVector() {
 		var f = new Force();
 		Assertions.assertThrows(NullPointerException.class, () -> f.set((Vector2) null));
 	}
@@ -122,7 +122,7 @@ public class ForceTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		var f = new Force();
 		
 		Assertions.assertNotNull(f.toString());
@@ -135,7 +135,7 @@ public class ForceTest {
 	 * Tests the default isComplete method.
 	 */
 	@Test
-	public void isComplete() {
+	void isComplete() {
 		var f = new Force();
 		
 		// by default it should be true
@@ -146,7 +146,7 @@ public class ForceTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var fo = new Force(new Vector2(1, 1));
 		Force fc = fo.copy();
 		

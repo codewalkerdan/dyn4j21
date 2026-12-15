@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test;
  * @version 6.0.0
  * @since 3.1.5
  */
-public class HalfEllipseTest {
+class HalfEllipseTest {
 	/** Identity Transform instance */
 	private static final Transform IDENTITY = new Transform();
 	
@@ -42,7 +42,7 @@ public class HalfEllipseTest {
 	 * Tests a zero width.
 	 */
 	@Test
-	public void createZeroWidth() {
+	void createZeroWidth() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new HalfEllipse(0.0, 1.0));
 	}
 	
@@ -50,7 +50,7 @@ public class HalfEllipseTest {
 	 * Tests a negative width.
 	 */
 	@Test
-	public void createNegativeWidth() {
+	void createNegativeWidth() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new HalfEllipse(-1.0, 1.0));
 	}
 	
@@ -58,7 +58,7 @@ public class HalfEllipseTest {
 	 * Tests a zero height.
 	 */
 	@Test
-	public void createZeroHeight() {
+	void createZeroHeight() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new HalfEllipse(1.0, 0.0));
 	}
 	
@@ -66,7 +66,7 @@ public class HalfEllipseTest {
 	 * Tests a negative height.
 	 */
 	@Test
-	public void createNegativeHeight() {
+	void createNegativeHeight() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new HalfEllipse(1.0, -1.0));
 	}
 	
@@ -74,7 +74,7 @@ public class HalfEllipseTest {
 	 * Tests the constructor.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var he = new HalfEllipse(1.0, 2.0);
 		
 		Assertions.assertEquals(2.0, he.getHeight());
@@ -88,7 +88,7 @@ public class HalfEllipseTest {
 	 * Tests the contains method.
 	 */
 	@Test
-	public void contains() {
+	void contains() {
 		var e = new HalfEllipse(2.0, 0.5);
 		var t = new Transform();
 		var p = new Vector2(0.75, 0.35);
@@ -138,7 +138,7 @@ public class HalfEllipseTest {
 	 * Tests the project method.
 	 */
 	@Test
-	public void project() {
+	void project() {
 		var e = new HalfEllipse(2.0, 0.5);
 		var t = new Transform();
 		var x = new Vector2(1.0, 0.0);
@@ -181,7 +181,7 @@ public class HalfEllipseTest {
 	 * Tests the farthest methods.
 	 */
 	@Test
-	public void getFarthest() {
+	void getFarthest() {
 		var e = new HalfEllipse(2.0, 0.5);
 		var t = new Transform();
 		var x = new Vector2(1.0, 0.0);
@@ -220,7 +220,7 @@ public class HalfEllipseTest {
 	 * Tests the getAxes method.
 	 */
 	@Test
-	public void getAxes() {
+	void getAxes() {
 		var e = new HalfEllipse(1.0, 0.5);
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> e.getAxes(new Vector2[] { new Vector2() }, IDENTITY));
 	}
@@ -229,7 +229,7 @@ public class HalfEllipseTest {
 	 * Tests the getFoci method.
 	 */
 	@Test
-	public void getFoci() {
+	void getFoci() {
 		var e = new HalfEllipse(1.0, 0.5);
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> e.getFoci(IDENTITY));
 	}
@@ -238,7 +238,7 @@ public class HalfEllipseTest {
 	 * Tests the rotate methods.
 	 */
 	@Test
-	public void rotate() {
+	void rotate() {
 		var e = new HalfEllipse(1.0, 0.25);
 		
 		// rotate about center
@@ -270,7 +270,7 @@ public class HalfEllipseTest {
 	 * Tests the translate methods.
 	 */
 	@Test
-	public void translate() {
+	void translate() {
 		var e = new HalfEllipse(1.0, 0.25);
 		
 		e.translate(1.0, -0.5);
@@ -283,7 +283,7 @@ public class HalfEllipseTest {
 	 * Tests the generated AABB.
 	 */
 	@Test
-	public void createAABB() {
+	void createAABB() {
 		var e = new HalfEllipse(1.0, 0.25);
 		
 		// using an identity transform
@@ -352,7 +352,7 @@ public class HalfEllipseTest {
 	 * Tests creating mass.
 	 */
 	@Test
-	public void createMass() {
+	void createMass() {
 		var he = new HalfEllipse(1.0, 0.5);
 		Mass mass = he.createMass(1.0);
 		
@@ -378,7 +378,7 @@ public class HalfEllipseTest {
 	 * Tests the getArea method.
 	 */
 	@Test
-	public void getArea() {
+	void getArea() {
 		var he = new HalfEllipse(1.0, 0.5);
 		Assertions.assertEquals(0.392, he.getArea(), 1e-3);
 	}
@@ -387,7 +387,7 @@ public class HalfEllipseTest {
 	 * Tests getting the radius.
 	 */
 	@Test
-	public void getRadius() {
+	void getRadius() {
 		var he = new HalfEllipse(1.0, 0.5);
 		
 		Assertions.assertEquals(0.543, he.getRadius(), 1e-3);
@@ -421,7 +421,7 @@ public class HalfEllipseTest {
 	 * @since 3.4.0
 	 */
 	@Test
-	public void getRadiusAboveXAxisBelowEvolute() {
+	void getRadiusAboveXAxisBelowEvolute() {
 		var he = new HalfEllipse(4.0, 4.0);
 		double x = 1;
 		double y = 0.25;
@@ -434,7 +434,7 @@ public class HalfEllipseTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var he = new HalfEllipse(1.0, 1.0);
 		he.setUserData(new Object());
 		HalfEllipse copy = he.copy();

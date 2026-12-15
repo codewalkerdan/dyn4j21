@@ -37,12 +37,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.0
  * @since 4.0.0
  */
-public class BroadphaseFilterAdapterTest {
+class BroadphaseFilterAdapterTest {
 	/**
 	 * Tests the default behavior of the adapter.
 	 */
 	@Test
-	public void alwaysAllowed() {
+	void alwaysAllowed() {
 		var filter = new BroadphaseCollisionDataFilterAdapter<Body, BodyFixture>();
 		
 		var b1 = new Body();

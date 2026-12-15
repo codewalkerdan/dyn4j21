@@ -41,12 +41,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.0
  * @since 4.2.0
  */
-public class WheelJointSimulationTest {
+class WheelJointSimulationTest {
 	/**
 	 * Tests with no motor/limits.
 	 */
 	@Test
-	public void noLimitsNoMotor() {
+	void noLimitsNoMotor() {
 		var w = new World<Body>();
 		
 		// take friction and damping out of the picture
@@ -117,7 +117,7 @@ public class WheelJointSimulationTest {
 	 * Tests the bodies not exceeding the limits
 	 */
 	@Test
-	public void limitsOnly() {
+	void limitsOnly() {
 		var w = new World<Body>();
 		
 		// take friction and damping out of the picture
@@ -195,7 +195,7 @@ public class WheelJointSimulationTest {
 	 * Tests the bodies not exceeding the limits
 	 */
 	@Test
-	public void springDamperWithLimits() {
+	void springDamperWithLimits() {
 		var w = new World<Body>();
 		
 		// take friction and damping out of the picture
@@ -273,7 +273,7 @@ public class WheelJointSimulationTest {
 	 * Tests the bodies with a motor
 	 */
 	@Test
-	public void motorOnly() {
+	void motorOnly() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);

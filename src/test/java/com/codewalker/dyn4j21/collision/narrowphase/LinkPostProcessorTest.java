@@ -47,7 +47,7 @@ public class LinkPostProcessorTest {
 	 * Tests the constructor
 	 */
 	@Test
-	public void create() {
+	void create() {
 		new LinkPostProcessor();
 	}
 	
@@ -55,7 +55,7 @@ public class LinkPostProcessorTest {
 	 * Tests the type detection when the pair should be ignored.
 	 */
 	@Test
-	public void typeDetectionIgnore() {
+	void typeDetectionIgnore() {
 		var lpp = new LinkPostProcessor();
 		
 		Convex c1 = Geometry.createCircle(1.0);
@@ -184,7 +184,7 @@ public class LinkPostProcessorTest {
 	 * one-way.
 	 */
 	@Test
-	public void failureWidthTwoWayLinksInVersionsPriorTo_4_2_0() {
+	void failureWidthTwoWayLinksInVersionsPriorTo_4_2_0() {
 		var gjk = new Gjk();
 		var lpp = new LinkPostProcessor();
 		
@@ -230,7 +230,7 @@ public class LinkPostProcessorTest {
 	 * Collision with middle segment convex-convex.
 	 */
 	@Test
-	public void caseMiddleConvexConvex() {
+	void caseMiddleConvexConvex() {
 		var gjk = new Gjk();
 		var lpp = new LinkPostProcessor();
 
@@ -341,7 +341,7 @@ public class LinkPostProcessorTest {
 	 * Collision with middle segment concave-concave.
 	 */
 	@Test
-	public void caseMiddleConcaveConcave() {
+	void caseMiddleConcaveConcave() {
 		var gjk = new Gjk();
 		var lpp = new LinkPostProcessor();
 		
@@ -483,7 +483,7 @@ public class LinkPostProcessorTest {
 	 * Collision with middle segment convex-concave.
 	 */
 	@Test
-	public void caseMiddleConvexConcave() {
+	void caseMiddleConvexConcave() {
 		var gjk = new Gjk();
 		var lpp = new LinkPostProcessor();
 		
@@ -597,7 +597,7 @@ public class LinkPostProcessorTest {
 	 * Collision with middle segment concave-convex.
 	 */
 	@Test
-	public void caseMiddleConcaveConvex() {
+	void caseMiddleConcaveConvex() {
 		var gjk = new Gjk();
 		var lpp = new LinkPostProcessor();
 		
@@ -711,7 +711,7 @@ public class LinkPostProcessorTest {
 	 * Collision with right concave.
 	 */
 	@Test
-	public void caseRightConcave() {
+	void caseRightConcave() {
 		var gjk = new Gjk();
 		var lpp = new LinkPostProcessor();
 		
@@ -794,7 +794,7 @@ public class LinkPostProcessorTest {
 	 * Collision with left concave.
 	 */
 	@Test
-	public void caseLeftConcave() {
+	void caseLeftConcave() {
 		var gjk = new Gjk();
 		var lpp = new LinkPostProcessor();
 		
@@ -877,7 +877,7 @@ public class LinkPostProcessorTest {
 	 * Collision with right convex.
 	 */
 	@Test
-	public void caseRightConvex() {
+	void caseRightConvex() {
 		var gjk = new Gjk();
 		var lpp = new LinkPostProcessor();
 
@@ -988,7 +988,7 @@ public class LinkPostProcessorTest {
 	 * Collision with left convex.
 	 */
 	@Test
-	public void caseLeftConvex() {
+	void caseLeftConvex() {
 		var gjk = new Gjk();
 		var lpp = new LinkPostProcessor();
 
@@ -1099,7 +1099,7 @@ public class LinkPostProcessorTest {
 	 * Tests with a link with no previous or next segments.
 	 */
 	@Test
-	public void noPreviousOrNext() {
+	void noPreviousOrNext() {
 		var gjk = new Gjk();
 		var lpp = new LinkPostProcessor();
 

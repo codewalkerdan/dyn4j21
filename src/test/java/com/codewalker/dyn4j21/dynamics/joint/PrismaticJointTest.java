@@ -36,12 +36,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 1.0.2
  */
-public class PrismaticJointTest extends BaseJointTest {
+class PrismaticJointTest extends BaseJointTest {
 	/**
 	 * Tests the successful creation case.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var anchor = new Vector2();
 		var axis = new Vector2(0.0, 1.0);
 		
@@ -82,7 +82,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the create method passing a null body1.
 	 */
 	@Test
-	public void createWithNullBody1() {
+	void createWithNullBody1() {
 		Assertions.assertThrows(NullPointerException.class, () -> new PrismaticJoint<>(null, b2, new Vector2(), new Vector2(0.0, 1.0)));
 	}
 	
@@ -90,7 +90,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the create method passing a null body2.
 	 */
 	@Test
-	public void createWithNullBody2() {
+	void createWithNullBody2() {
 		Assertions.assertThrows(NullPointerException.class, () -> new PrismaticJoint<>(b1, null, new Vector2(), new Vector2(0.0, 1.0)));
 	}
 	
@@ -98,7 +98,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the create method passing a null anchor.
 	 */
 	@Test
-	public void createWithNullAnchor() {
+	void createWithNullAnchor() {
 		Assertions.assertThrows(NullPointerException.class, () -> new PrismaticJoint<>(b1, b2, null, new Vector2(0.0, 1.0)));
 	}
 
@@ -106,7 +106,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the create method passing a null axis.
 	 */
 	@Test
-	public void createWithNullAxis() {
+	void createWithNullAxis() {
 		Assertions.assertThrows(NullPointerException.class, () -> new PrismaticJoint<>(b1, b2, new Vector2(), null));
 	}
 	
@@ -114,7 +114,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests valid maximum force values.
 	 */
 	@Test
-	public void setMotorMaximumForce() {
+	void setMotorMaximumForce() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		pj.setMaximumMotorForce(0.0);
@@ -131,7 +131,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests a negative maximum force value.
 	 */
 	@Test
-	public void setNegativeMaximumMotorForce() {
+	void setNegativeMaximumMotorForce() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setMaximumMotorForce(-2.0));
 	}
@@ -140,7 +140,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the setting the maximum motor force wrt. sleeping.
 	 */
 	@Test
-	public void setMotorMaximumForceSleep() {
+	void setMotorMaximumForceSleep() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertFalse(pj.isMotorEnabled());
@@ -200,7 +200,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the enabling of the motor.
 	 */
 	@Test
-	public void setMotorEnabled() {
+	void setMotorEnabled() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertFalse(pj.isMotorEnabled());
@@ -216,7 +216,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the enabling of the motor wrt sleeping.
 	 */
 	@Test
-	public void setMotorEnabledSleep() {
+	void setMotorEnabledSleep() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertFalse(pj.isMotorEnabled());
@@ -257,7 +257,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the setting the motor speed.
 	 */
 	@Test
-	public void setMotorSpeed() {
+	void setMotorSpeed() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(0.0, pj.getMotorSpeed());
@@ -276,7 +276,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the setting the motor speed wrt. sleeping.
 	 */
 	@Test
-	public void setMotorSpeedSleep() {
+	void setMotorSpeedSleep() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertFalse(pj.isMotorEnabled());
@@ -318,7 +318,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the successful setting of the reference angle.
 	 */
 	@Test
-	public void setReferenceAngle() {
+	void setReferenceAngle() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(0.0, pj.getReferenceAngle());
@@ -332,7 +332,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the shift method.
 	 */
 	@Test
-	public void shift() {
+	void shift() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(1.0, 1.0), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(1.0, pj.getAnchor1().x);
@@ -353,7 +353,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the successful setting of the upper limit.
 	 */
 	@Test
-	public void setUpperLimitSuccess() {
+	void setUpperLimitSuccess() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		pj.setLowerLimit(-5.0);
 		
@@ -373,7 +373,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the failed setting of the upper limit because it would be less than the lower.
 	 */
 	@Test
-	public void setUpperLimitInvalid() {
+	void setUpperLimitInvalid() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(0.0, pj.getUpperLimit());
@@ -385,7 +385,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the successful setting of the lower limit.
 	 */
 	@Test
-	public void setLowerLimit() {
+	void setLowerLimit() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		pj.setUpperLimit(5.0);
 		
@@ -405,7 +405,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the failed setting of the lower limit because it would be higher than the upper.
 	 */
 	@Test
-	public void setLowerLimitInvalid() {
+	void setLowerLimitInvalid() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(0.0, pj.getLowerLimit());
@@ -417,7 +417,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the successful setting of the lower and upper limits.
 	 */
 	@Test
-	public void setUpperAndLowerLimits() {
+	void setUpperAndLowerLimits() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(0.0, pj.getLowerLimit());
@@ -448,7 +448,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the failed setting of the lower and upper limits.
 	 */
 	@Test
-	public void setUpperAndLowerLimitsInvalid1() {
+	void setUpperAndLowerLimitsInvalid1() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(0.0, pj.getLowerLimit());
@@ -461,7 +461,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the failed setting of the lower and upper limits.
 	 */
 	@Test
-	public void setUpperAndLowerLimitsInvalid2() {
+	void setUpperAndLowerLimitsInvalid2() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(0.0, pj.getLowerLimit());
@@ -474,7 +474,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the successful setting of the lower and upper limits.
 	 */
 	@Test
-	public void setSameLimitValid() {
+	void setSameLimitValid() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		Assertions.assertEquals(0.0, pj.getLowerLimit());
@@ -493,7 +493,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when enabling/disabling the limits.
 	 */
 	@Test
-	public void setLimitsEnabledSleep() {
+	void setLimitsEnabledSleep() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		pj.setLowerLimitEnabled(true);
@@ -552,7 +552,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits to the same value.
 	 */
 	@Test
-	public void setLimitsSameSleep() {
+	void setLimitsSameSleep() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		pj.setLowerLimitEnabled(true);
@@ -641,7 +641,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits to different values.
 	 */
 	@Test
-	public void setLimitsDifferentSleep() {
+	void setLimitsDifferentSleep() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		pj.setLowerLimitEnabled(true);
@@ -730,7 +730,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the lower limit.
 	 */
 	@Test
-	public void setLowerLimitSleep() {
+	void setLowerLimitSleep() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		pj.setLowerLimitEnabled(true);
@@ -785,7 +785,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the upper limit.
 	 */
 	@Test
-	public void setUpperLimitSleep() {
+	void setUpperLimitSleep() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		pj.setLowerLimitEnabled(true);
@@ -840,7 +840,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits and enabling them.
 	 */
 	@Test
-	public void setLimitsEnabledSameSleep() {
+	void setLimitsEnabledSameSleep() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		pj.setLowerLimitEnabled(true);
@@ -902,7 +902,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits to different values and enabling them.
 	 */
 	@Test
-	public void setLimitsEnabledDifferentSleep() {
+	void setLimitsEnabledDifferentSleep() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		pj.setLowerLimitEnabled(true);
@@ -992,7 +992,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the isSpringEnabled method.
 	 */
 	@Test
-	public void isSpringEnabled() {
+	void isSpringEnabled() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		Assertions.assertFalse(pj.isSpringEnabled());
 		
@@ -1016,7 +1016,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the isSpringDamperEnabled method.
 	 */
 	@Test
-	public void isSpringDamperEnabled() {
+	void isSpringDamperEnabled() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		Assertions.assertFalse(pj.isSpringDamperEnabled());
 		
@@ -1047,7 +1047,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests valid distance values.
 	 */
 	@Test
-	public void setSpringRestOffset() {
+	void setSpringRestOffset() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		pj.setSpringRestOffset(0.0);
@@ -1064,7 +1064,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests valid damping ratio values.
 	 */
 	@Test
-	public void setSpringDampingRatio() {
+	void setSpringDampingRatio() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		pj.setSpringDampingRatio(0.0);
@@ -1114,7 +1114,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests a negative damping ratio value.
 	 */
 	@Test
-	public void setNegativeDampingRatio() {
+	void setNegativeDampingRatio() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setSpringDampingRatio(-1.0));
 	}
@@ -1123,7 +1123,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests a greater than one damping ratio value.
 	 */
 	@Test
-	public void setDampingRatioGreaterThan1() {
+	void setDampingRatioGreaterThan1() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setSpringDampingRatio(2.0));
 	}
@@ -1132,7 +1132,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests valid frequency values.
 	 */
 	@Test
-	public void setSpringFrequency() {
+	void setSpringFrequency() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		pj.setSpringFrequency(0.0);
@@ -1192,7 +1192,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the spring mode changing.
 	 */
 	@Test
-	public void setSpringMode() {
+	void setSpringMode() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		// test mode swapping
 		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
@@ -1206,7 +1206,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests a negative stiffness value.
 	 */
 	@Test
-	public void setSpringStiffnessNegative() {
+	void setSpringStiffnessNegative() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setSpringStiffness(-0.3));
 	}
@@ -1215,7 +1215,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests valid frequency values.
 	 */
 	@Test
-	public void setSpringStiffness() {
+	void setSpringStiffness() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		pj.setSpringStiffness(0.0);
@@ -1273,7 +1273,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests a negative frequency value.
 	 */
 	@Test
-	public void setSpringFrequencyNegative() {
+	void setSpringFrequencyNegative() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setSpringFrequency(-0.3));
 	}
@@ -1282,7 +1282,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests setting a negative maximum force.
 	 */
 	@Test
-	public void setSpringMaximumForceNegative() {
+	void setSpringMaximumForceNegative() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setMaximumSpringForce(-1.0));
 	}
@@ -1291,7 +1291,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests setting the maximum force.
 	 */
 	@Test
-	public void setSpringMaximumForce() {
+	void setSpringMaximumForce() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		pj.setMaximumSpringForce(0.0);
@@ -1353,7 +1353,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests spring stiffness/frequency calculations
 	 */
 	@Test
-	public void computeSpringStiffnessFrequency() {
+	void computeSpringStiffnessFrequency() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		pj.setSpringEnabled(true);
 		pj.setSpringDamperEnabled(true);
@@ -1380,7 +1380,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the body's sleep state when changing the distance.
 	 */
 	@Test
-	public void setSpringRestOffsetAtRest() {
+	void setSpringRestOffsetAtRest() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
 		double distance = pj.getSpringRestOffset();
@@ -1412,7 +1412,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var pj = new PrismaticJoint<Body>(b1, b2, new Vector2(1, 1), new Vector2(4.0, 1.0));
 		pj.setCollisionAllowed(true);
 		pj.setOwner(new Object());
@@ -1568,7 +1568,7 @@ public class PrismaticJointTest extends BaseJointTest {
 	 * Test the copy fail fast.
 	 */
 	@Test
-	public void copyFailed() {
+	void copyFailed() {
 		var b1 = new TestBody();
 		var b2 = new TestBody();
 		

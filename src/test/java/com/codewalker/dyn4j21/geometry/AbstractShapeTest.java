@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test;
  * @version 6.0.0
  * @since 3.1.1
  */
-public class AbstractShapeTest {
+class AbstractShapeTest {
 	/**
 	 * Test shape class.
 	 * @author William Bittle
@@ -69,7 +69,7 @@ public class AbstractShapeTest {
 	 * Tests the create and radius/center getters.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var c = new Vector2(1.0, 2.0);
 		double r = 2.0;
 		Shape s = new TestShape(c, r);
@@ -83,7 +83,7 @@ public class AbstractShapeTest {
 	 * Make sure storage of user data is working.
 	 */
 	@Test
-	public void setUserData() {
+	void setUserData() {
 		Shape s = new TestShape(null, 0.0);
 		// should be initial null
 		Assertions.assertNull(s.getUserData());

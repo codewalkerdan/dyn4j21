@@ -36,12 +36,12 @@ import org.junit.jupiter.api.Test;
  * @version 6.0.0
  * @since 3.1.1
  */
-public class FixtureTest {
+class FixtureTest {
 	/**
 	 * Tests the successful creation of a fixture.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		new Fixture(Geometry.createCircle(1.0));
 	}
 	
@@ -50,7 +50,7 @@ public class FixtureTest {
 	 * shape.
 	 */
 	@Test
-	public void createNullFixture() {
+	void createNullFixture() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Fixture((Convex)null));
 	}
 	
@@ -58,7 +58,7 @@ public class FixtureTest {
 	 * Tests the getShape method.
 	 */
 	@Test
-	public void getShape() {
+	void getShape() {
 		Convex c = Geometry.createCircle(1.0);
 		var f = new Fixture(c);
 		
@@ -70,7 +70,7 @@ public class FixtureTest {
 	 * Tests the getShape method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		Convex c = Geometry.createCircle(1.0);
 		var f = new Fixture(c);
 		
@@ -81,7 +81,7 @@ public class FixtureTest {
 	 * Tests setting the filter.
 	 */
 	@Test
-	public void getSetFilter() {
+	void getSetFilter() {
 		var fixture = new Fixture(Geometry.createCircle(1.0));
 		Filter f = new CategoryFilter();
 		fixture.setFilter(f);
@@ -92,7 +92,7 @@ public class FixtureTest {
 	 * Tests setting a null filter.
 	 */
 	@Test
-	public void setNullFilter() {
+	void setNullFilter() {
 		var fixture = new Fixture(Geometry.createCircle(1.0));
 		Assertions.assertThrows(NullPointerException.class, () -> fixture.setFilter(null));
 	}
@@ -101,7 +101,7 @@ public class FixtureTest {
 	 * Tests the set/get sensor methods.
 	 */
 	@Test
-	public void getSetSensor() {
+	void getSetSensor() {
 		var fixture = new Fixture(Geometry.createCircle(1.0));
 		// by default it should be false
 		Assertions.assertFalse(fixture.isSensor());
@@ -117,7 +117,7 @@ public class FixtureTest {
 	 * Make sure storage of user data is working.
 	 */
 	@Test
-	public void getSetUserData() {
+	void getSetUserData() {
 		var fixture = new Fixture(Geometry.createCircle(1.0));
 		// should be initial null
 		Assertions.assertNull(fixture.getUserData());
@@ -135,7 +135,7 @@ public class FixtureTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var fixture = new Fixture(Geometry.createCircle(1.0));
 		fixture.setFilter(new CategoryFilter(2, 6));
 		fixture.setSensor(true);

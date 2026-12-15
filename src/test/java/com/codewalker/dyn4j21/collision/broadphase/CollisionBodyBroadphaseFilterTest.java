@@ -36,12 +36,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class CollisionBodyBroadphaseFilterTest {
+class CollisionBodyBroadphaseFilterTest {
 	/**
 	 * Tests valid input to the filter.
 	 */
 	@Test
-	public void isAllowed() {
+	void isAllowed() {
 		var filter = new CollisionBodyBroadphaseFilter<TestCollisionBody>();
 		
 		Assertions.assertFalse(filter.isAllowed(null, null));

@@ -37,13 +37,13 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 4.2.2
  */
-public class LinkTest {
+class LinkTest {
 	/**
 	 * Tests a failed create using one null point.
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createNullPoint1() {
+	void createNullPoint1() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Link(null, null, new Vector2(), null));
 	}
 	
@@ -52,7 +52,7 @@ public class LinkTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createNullPoint2() {
+	void createNullPoint2() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Link(null, new Vector2(), null, null));
 	}
 	
@@ -60,7 +60,7 @@ public class LinkTest {
 	 * Tests coincident points.
 	 */
 	@Test
-	public void createCoincident() {
+	void createCoincident() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Link(null, new Vector2(), new Vector2(), null));
 	}
 	
@@ -68,7 +68,7 @@ public class LinkTest {
 	 * Tests a successful creation.
 	 */
 	@Test
-	public void creatSuccess() {
+	void creatSuccess() {
 		var l = new Link(
 			null,
 			new Vector2(0.0, 1.0),
@@ -95,7 +95,7 @@ public class LinkTest {
 	 * Tests the rotate method.
 	 */
 	@Test
-	public void rotate() {
+	void rotate() {
 		List<Link> links = Geometry.createLinks(new Vector2[] {
 			new Vector2(0.0, 0.0), 
 			new Vector2(1.0, 0.0), 
@@ -120,7 +120,7 @@ public class LinkTest {
 	 * Tests the translate method.
 	 */
 	@Test
-	public void translate() {
+	void translate() {
 		List<Link> links = Geometry.createLinks(new Vector2[] {
 			new Vector2(0.0, 0.0), 
 			new Vector2(1.0, 0.0), 
@@ -140,7 +140,7 @@ public class LinkTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var link = new Link(
 				new Vector2(0, 0), 
 				new Vector2(1, 1), 
@@ -184,7 +184,7 @@ public class LinkTest {
 	 * Tests the copy method with a non-loop to verify copy works when point0 or point3 are null.
 	 */
 	@Test
-	public void copyNonLoop() {
+	void copyNonLoop() {
 		List<Vector2> points = new ArrayList<>();
 		points.add(new Vector2(0, 0));
 		points.add(new Vector2(1, 0));

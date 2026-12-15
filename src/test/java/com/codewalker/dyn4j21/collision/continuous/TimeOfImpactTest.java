@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class TimeOfImpactTest {
+class TimeOfImpactTest {
 	/**
 	 * Tests the constructor.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var sep = new Separation();
 		var toi = new TimeOfImpact(0.0, sep);
 		
@@ -53,7 +53,7 @@ public class TimeOfImpactTest {
 	 * Tests the getter/setters.
 	 */
 	@Test
-	public void getSet() {
+	void getSet() {
 		var sep = new Separation();
 		var toi = new TimeOfImpact();
 		
@@ -69,7 +69,7 @@ public class TimeOfImpactTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var sep = new Separation();
 		var toi = new TimeOfImpact();
 		
@@ -86,7 +86,7 @@ public class TimeOfImpactTest {
 	 * Tests the toString method
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		var sep = new Separation();
 		var toi = new TimeOfImpact();
 		

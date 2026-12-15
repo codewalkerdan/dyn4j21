@@ -36,13 +36,13 @@ import org.junit.jupiter.api.Assertions;
  * @version 3.4.0
  * @since 3.4.0
  */
-public class AdaptiveDecimalTest {
+class AdaptiveDecimalTest {
 	
 	/**
 	 * Test the various ways to create new {@link AdaptiveDecimal} instances
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var ed = new AdaptiveDecimal(2);
 		Assertions.assertEquals(0, ed.size());
 		Assertions.assertEquals(2, ed.capacity());
@@ -77,7 +77,7 @@ public class AdaptiveDecimalTest {
 	 * Tests for methods that check the logical/physical size of a {@link AdaptiveDecimal}
 	 */
 	@Test
-	public void size() {
+	void size() {
 		var ed = new AdaptiveDecimal(2);
 		Assertions.assertEquals(0, ed.size());
 		Assertions.assertEquals(2, ed.capacity());
@@ -91,7 +91,7 @@ public class AdaptiveDecimalTest {
 	 * Tests for appending new components to a {@link AdaptiveDecimal}
 	 */
 	@Test
-	public void append() {
+	void append() {
 		var ed = new AdaptiveDecimal(5);
 		
 		ed.append(1.0);
@@ -114,7 +114,7 @@ public class AdaptiveDecimalTest {
 	 * Tests the various ways to copy {@link AdaptiveDecimal}s
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var ed = new AdaptiveDecimal(2);
 		ed.append(0.1).append(15.0);
 		
@@ -147,7 +147,7 @@ public class AdaptiveDecimalTest {
 	 * Test the clear method
 	 */
 	@Test
-	public void clear() {
+	void clear() {
 		var ed = new AdaptiveDecimal(2);
 		ed.append(0.1).append(15.0);
 		
@@ -162,7 +162,7 @@ public class AdaptiveDecimalTest {
 	 * Test the method that removes unnecessary zeros from a {@link AdaptiveDecimal}
 	 */
 	@Test
-	public void removeZeros() {
+	void removeZeros() {
 		var ed = new AdaptiveDecimal(6);
 		
 		ed.removeZeros();
@@ -181,7 +181,7 @@ public class AdaptiveDecimalTest {
 	 * Test the method that negates the value of a {@link AdaptiveDecimal}
 	 */
 	@Test
-	public void negate() {
+	void negate() {
 		var ed = new AdaptiveDecimal(5);
 		
 		ed.negate();
@@ -209,7 +209,7 @@ public class AdaptiveDecimalTest {
 	 * Test the method that estimates a {@link AdaptiveDecimal}'s value with a double
 	 */
 	@Test
-	public void getEstimation() {
+	void getEstimation() {
 		var ed = new AdaptiveDecimal(5);
 		
 		Assertions.assertEquals(0.0, ed.getEstimation());
@@ -234,7 +234,7 @@ public class AdaptiveDecimalTest {
 	 * Test the normalize method that ensures a {@link AdaptiveDecimal} has at least one component
 	 */
 	@Test
-	public void normalize() {
+	void normalize() {
 		var ed = new AdaptiveDecimal(2);
 		Assertions.assertEquals(0, ed.size());
 		ed.normalize();
@@ -254,7 +254,7 @@ public class AdaptiveDecimalTest {
 	 * Test the addition method. The sum method is also throughly tested below with more randomized tests.
 	 */
 	@Test
-	public void sum() {
+	void sum() {
 		AdaptiveDecimal ed1 = AdaptiveDecimal.valueOf(10.0);
 		AdaptiveDecimal ed2 = AdaptiveDecimal.valueOf(3.0);
 		
@@ -276,7 +276,7 @@ public class AdaptiveDecimalTest {
 	 * Also checks that the result of various operations continues to satisfy those invariants (as they should). 
 	 */
 	@Test
-	public void checkInvariants() {
+	void checkInvariants() {
 		var ed1 = new AdaptiveDecimal(3);
 		ed1.append(1.0).append(0.0).append(0.2);
 		Assertions.assertFalse(ed1.checkInvariants());
@@ -343,7 +343,7 @@ public class AdaptiveDecimalTest {
 	 * Check {@link IndexOutOfBoundsException} for negative index.
 	 */
 	@Test
-	public void testIndex1() {
+	void testIndex1() {
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> new AdaptiveDecimal(1).get(-1));
 	}
 	
@@ -351,7 +351,7 @@ public class AdaptiveDecimalTest {
 	 * Check {@link IndexOutOfBoundsException} for index bigger than capacity.
 	 */
 	@Test
-	public void testIndex2() {
+	void testIndex2() {
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> new AdaptiveDecimal(2).get(2));
 	}
 	
@@ -359,7 +359,7 @@ public class AdaptiveDecimalTest {
 	 * Check {@link IndexOutOfBoundsException} for adding more components than the capacity.
 	 */
 	@Test
-	public void testIndex3() {
+	void testIndex3() {
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> new AdaptiveDecimal(2).append(0.0).append(0.0).append(0.0));
 	}
 	
@@ -367,7 +367,7 @@ public class AdaptiveDecimalTest {
 	 * Check {@link IllegalArgumentException} for creating a {@link AdaptiveDecimal} with negative capacity.
 	 */
 	@Test
-	public void testArgument1() {
+	void testArgument1() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new AdaptiveDecimal(-5));
 	}
 	
@@ -375,7 +375,7 @@ public class AdaptiveDecimalTest {
 	 * Check {@link IllegalArgumentException} for creating a {@link AdaptiveDecimal} with zero capacity.
 	 */
 	@Test
-	public void testArgument2() {
+	void testArgument2() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new AdaptiveDecimal(0));
 	}
 	
@@ -384,7 +384,7 @@ public class AdaptiveDecimalTest {
 	 * the invariants do not hold.
 	 */
 	@Test
-	public void testState() {
+	void testState() {
 		var ed = new AdaptiveDecimal(2);
 		ed.append(1.0).append(0.5);
 		Assertions.assertThrows(IllegalStateException.class, () -> ed.ensureInvariants());

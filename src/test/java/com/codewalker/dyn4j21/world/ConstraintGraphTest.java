@@ -61,12 +61,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 4.0.0
  */
-public class ConstraintGraphTest {
+class ConstraintGraphTest {
 	/**
 	 * Tests the constructors with various parameters.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		new ConstraintGraph<>();
 		new ConstraintGraph<>(10, 5);
 		new ConstraintGraph<>(-1, 5);
@@ -79,7 +79,7 @@ public class ConstraintGraphTest {
 	 * Tests the addBody method.
 	 */
 	@Test
-	public void addBody() {
+	void addBody() {
 		var g = new ConstraintGraph<Body>();
 		var b1 = new Body();
 		
@@ -121,7 +121,7 @@ public class ConstraintGraphTest {
 	 * Tests the addContactConstraint method.
 	 */
 	@Test
-	public void addContactConstraint() {
+	void addContactConstraint() {
 		var g = new ConstraintGraph<Body>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
@@ -162,7 +162,7 @@ public class ConstraintGraphTest {
 	 * Tests the addContactConstraint method when the bodies haven't been added.
 	 */
 	@Test
-	public void addContactConstraintBodiesNotAdded() {
+	void addContactConstraintBodiesNotAdded() {
 		var g = new ConstraintGraph<Body>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
@@ -194,7 +194,7 @@ public class ConstraintGraphTest {
 	 * Tests the addJoint method.
 	 */
 	@Test
-	public void addJoint() {
+	void addJoint() {
 		var g = new ConstraintGraph<Body>();
 		
 		var b1 = new Body();
@@ -228,7 +228,7 @@ public class ConstraintGraphTest {
 	 * Tests the addJoint method when the bodies haven't been added.
 	 */
 	@Test
-	public void addJointBodiesNotAdded() {
+	void addJointBodiesNotAdded() {
 		var g = new ConstraintGraph<Body>();
 		
 		var b1 = new Body();
@@ -259,7 +259,7 @@ public class ConstraintGraphTest {
 	 * Tests the removeAllContactConstraints method.
 	 */
 	@Test
-	public void removeAllContactConstraints() {
+	void removeAllContactConstraints() {
 		var g = new ConstraintGraph<Body>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
@@ -316,7 +316,7 @@ public class ConstraintGraphTest {
 	 * Tests the removeAllJoints method.
 	 */
 	@Test
-	public void removeAllJoints() {
+	void removeAllJoints() {
 		var g = new ConstraintGraph<Body>();
 		
 		var b1 = new Body();
@@ -364,7 +364,7 @@ public class ConstraintGraphTest {
 	 * Tests the removeBody method.
 	 */
 	@Test
-	public void removeBody() {
+	void removeBody() {
 		var g = new ConstraintGraph<Body>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
@@ -476,7 +476,7 @@ public class ConstraintGraphTest {
 	 * Tests the clear method.
 	 */
 	@Test
-	public void clear() {
+	void clear() {
 		var g = new ConstraintGraph<Body>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
@@ -553,7 +553,7 @@ public class ConstraintGraphTest {
 	 * Test the removeJoint method.
 	 */
 	@Test
-	public void removeJoint() {
+	void removeJoint() {
 		var g = new ConstraintGraph<Body>();
 		
 		var b1 = new Body();
@@ -593,7 +593,7 @@ public class ConstraintGraphTest {
 	 * Test the removeContactConstraint method.
 	 */
 	@Test
-	public void removeContactConstraint() {
+	void removeContactConstraint() {
 		var g = new ConstraintGraph<Body>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
@@ -653,7 +653,7 @@ public class ConstraintGraphTest {
 	 * Tests the size method.
 	 */
 	@Test
-	public void size() {
+	void size() {
 		var g = new ConstraintGraph<Body>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
@@ -716,7 +716,7 @@ public class ConstraintGraphTest {
 	 * Tests the isJoined method.
 	 */
 	@Test
-	public void isJoined() {
+	void isJoined() {
 		var g = new ConstraintGraph<Body>();
 		
 		var b1 = new Body();
@@ -751,7 +751,7 @@ public class ConstraintGraphTest {
 	 * @since 2.2.2
 	 */
 	@Test
-	public void isJointCollisionAllowed() {
+	void isJointCollisionAllowed() {
 		var g = new ConstraintGraph<Body>();
 		
 		var b1 = new Body();
@@ -790,7 +790,7 @@ public class ConstraintGraphTest {
 	 * Tests the getJoinedBodies method.
 	 */
 	@Test
-	public void getJoinedBodies() {
+	void getJoinedBodies() {
 		var g = new ConstraintGraph<Body>();
 		
 		var b1 = new Body();
@@ -817,7 +817,7 @@ public class ConstraintGraphTest {
 	 * Tests the getJoints method.
 	 */
 	@Test
-	public void getJointsForBody() {
+	void getJointsForBody() {
 		var g = new ConstraintGraph<Body>();
 		
 		var b1 = new Body();
@@ -848,7 +848,7 @@ public class ConstraintGraphTest {
 	 * Test the getInContactBodies method.
 	 */
 	@Test
-	public void getInContactBodies() {
+	void getInContactBodies() {
 		var g = new ConstraintGraph<Body>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
@@ -913,7 +913,7 @@ public class ConstraintGraphTest {
 	 * Test the getContacts method.
 	 */
 	@Test
-	public void getContacts() {
+	void getContacts() {
 		var g = new ConstraintGraph<Body>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
@@ -952,7 +952,7 @@ public class ConstraintGraphTest {
 	 * Test the isInContact method.
 	 */
 	@Test
-	public void isInContact() {
+	void isInContact() {
 		var g = new ConstraintGraph<Body>();
 		
 		Convex c1 = Geometry.createCircle(1.0);
@@ -985,7 +985,7 @@ public class ConstraintGraphTest {
 	 * body.
 	 */
 	@Test
-	public void getJoinedBodiesMulti() {
+	void getJoinedBodiesMulti() {
 		var g = new ConstraintGraph<Body>();
 		
 		var b1 = new Body();
@@ -1010,7 +1010,7 @@ public class ConstraintGraphTest {
 	 * body.
 	 */
 	@Test
-	public void getInContactBodiesMulti() {
+	void getInContactBodiesMulti() {
 		var g = new ConstraintGraph<Body>();
 		
 		var b1 = new Body();
@@ -1058,7 +1058,7 @@ public class ConstraintGraphTest {
 	 * per frame)
 	 */
 	@Test
-	public void multiCollision() {
+	void multiCollision() {
 		var g = new ConstraintGraph<Body>();
 		
 		Body b1 = new TestBody();
@@ -1127,7 +1127,7 @@ public class ConstraintGraphTest {
 	 * @since 4.1.3
 	 */
 	@Test
-	public void testRemoveBodyWithUnaryJoint() {
+	void testRemoveBodyWithUnaryJoint() {
 		var g = new ConstraintGraph<Body>();
 		
 		var b1 = new Body();
@@ -1172,7 +1172,7 @@ public class ConstraintGraphTest {
 	 * Tests the adding and removal of bodies/joints with multi-body joints.
 	 */
 	@Test
-	public void removeBodyWithQuadrupleJoint() {
+	void removeBodyWithQuadrupleJoint() {
 		var b1 = new Body();
 		var b2 = new Body();
 		var b3 = new Body();

@@ -38,7 +38,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.0.0
  */
-public class AbstractCollisionPairCollisionItemTest {
+class AbstractCollisionPairCollisionItemTest {
 	private TestCollisionBody cb1;
 	private TestCollisionBody cb2;
 	private TestCollisionBody cb3;
@@ -59,7 +59,7 @@ public class AbstractCollisionPairCollisionItemTest {
 	 * Sets up the test.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		this.f1a = new Fixture(Geometry.createCircle(1.0));
 		this.f1b = new Fixture(Geometry.createCircle(1.0));
 		this.f2 = new Fixture(Geometry.createCircle(2.0));
@@ -93,7 +93,7 @@ public class AbstractCollisionPairCollisionItemTest {
 	 * Tests the hashcode method.
 	 */
 	@Test
-	public void hashCodeTest() {
+	void hashCodeTest() {
 		// HashCode must be the same for the same input, but could be the same for different input
 		// in this particular case, the hashcode for re-ordered body/fixtures should be the same
 		int h1 = AbstractCollisionPair.getHashCode(this.cb1, this.f1a, this.cb2, this.f2);
@@ -114,7 +114,7 @@ public class AbstractCollisionPairCollisionItemTest {
 	 * Tests the equals method.
 	 */
 	@Test
-	public void equalsTest() {
+	void equalsTest() {
 		Assertions.assertTrue(AbstractCollisionPair.equals(this.pair_1a_to_2, this.pair_1a_to_2));
 		Assertions.assertTrue(AbstractCollisionPair.equals(this.pair_1a_to_2, this.pair_2_to_1a));
 		
@@ -140,7 +140,7 @@ public class AbstractCollisionPairCollisionItemTest {
 	 * Tests the hashcode/equals method in a standard Map implementation.
 	 */
 	@Test
-	public void mapTest() {
+	void mapTest() {
 		var map = new HashMap<CollisionPair<CollisionItem<TestCollisionBody, Fixture>>, Object>();
 		
 		var o1 = new Object();

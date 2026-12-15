@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 3.4.0
  */
-public class RotationTest {
+class RotationTest {
 	/**
 	 * Tests the create methods.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var r1 = new Rotation();
 		// should default to zero angle
 		Assertions.assertEquals(1.0, r1.cost, 1.0e-6);
@@ -124,7 +124,7 @@ public class RotationTest {
 	 * Tests the unit length property of rotations.
 	 */
 	@Test
-	public void testIsUnit() {
+	void testIsUnit() {
 		// For any angle, the corresponding {@link Rotation} is always a unit vector
 		for (int i=0;i<1000;i++) {
 			var r = new Rotation(Math.toRadians(i));
@@ -136,7 +136,7 @@ public class RotationTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var r = new Rotation(1.0, 3.0);
 		Rotation rc = r.copy();
 		
@@ -149,7 +149,7 @@ public class RotationTest {
 	 * Tests the equals method.
 	 */
 	@Test
-	public void equals() {
+	void equals() {
 		var r = new Rotation(2.0);
 		
 		Assertions.assertTrue(r.equals(r));
@@ -180,7 +180,7 @@ public class RotationTest {
 	 * Tests the set methods.
 	 */
 	@Test
-	public void set() {
+	void set() {
 		var r = new Rotation(2.0);
 		
 		var r2 = new Rotation(3.0);
@@ -205,7 +205,7 @@ public class RotationTest {
 	 * Tests the get methods.
 	 */
 	@Test
-	public void get() {
+	void get() {
 		var r = new Rotation(1.5);
 		
 		Assertions.assertEquals(Math.cos(1.5), r.getCost());
@@ -216,7 +216,7 @@ public class RotationTest {
 	 * Tests radians/degrees conversion methods.
 	 */
 	@Test
-	public void toAngle() {
+	void toAngle() {
 		var r = new Rotation(0.0, -1.0);
 		
 		Assertions.assertEquals(-Math.PI / 2, r.toRadians(), 1.0e-6);
@@ -232,7 +232,7 @@ public class RotationTest {
 	 * Tests vector conversion methods.
 	 */
 	@Test
-	public void toVector() {
+	void toVector() {
 		var r = new Rotation(Math.toRadians(30));
 		Vector2 v1 = r.toVector();
 		Vector2 v2 = r.toVector(2.5);
@@ -248,7 +248,7 @@ public class RotationTest {
 	 * Tests the dot method.
 	 */
 	@Test
-	public void dot() {
+	void dot() {
 		var r1 = new Rotation(1.0, 0.0);
 		var r2 = new Rotation(0.0, 1.0);
 		var v = new Vector2(0.0, -5.0);
@@ -266,7 +266,7 @@ public class RotationTest {
 	 * Tests the cross product methods.
 	 */
 	@Test
-	public void cross() {
+	void cross() {
 		var r1 = new Rotation(1.0, 0.0);
 		var r2 = new Rotation(0.0, 1.0);
 		var v = new Vector2(-5.0, 0.0);
@@ -283,7 +283,7 @@ public class RotationTest {
 	 * Tests the isIdentity method.
 	 */
 	@Test
-	public void isIdentity() {
+	void isIdentity() {
 		var r = new Rotation();
 		
 		Assertions.assertTrue(r.isIdentity());
@@ -302,7 +302,7 @@ public class RotationTest {
 	 * Tests the inverse method.
 	 */
 	@Test
-	public void inverse() {
+	void inverse() {
 		var r1 = new Rotation(0.0);
 
 		r1.inverse();
@@ -330,7 +330,7 @@ public class RotationTest {
 	 * Tests the rotate methods.
 	 */
 	@Test
-	public void rotate() {
+	void rotate() {
 		var r1 = new Rotation(Math.toRadians(0));
 		
 		r1.rotate(Math.toRadians(90));
@@ -397,7 +397,7 @@ public class RotationTest {
 	 * Tests the getRotated methods.
 	 */
 	@Test
-	public void getRotated() {
+	void getRotated() {
 		Rotation temp;
 		var r1 = new Rotation(Math.toRadians(0));
 		
@@ -457,7 +457,7 @@ public class RotationTest {
 	 * Tests the compare methods.
 	 */
 	@Test
-	public void compare() {
+	void compare() {
 		var r1 = new Rotation(Math.toRadians(10));
 		var r2 = new Rotation(Math.toRadians(100));
 		var r3 = new Rotation(Math.toRadians(100));
@@ -489,7 +489,7 @@ public class RotationTest {
 	 * Tests the getRotationBetween methods.
 	 */
 	@Test
-	public void getRotationBetween() {
+	void getRotationBetween() {
 		var r1 = new Rotation(Math.toRadians(10));
 		var r2 = new Rotation(Math.toRadians(100));
 		var r3 = new Rotation(Math.toRadians(100));
@@ -515,7 +515,7 @@ public class RotationTest {
 	 * Tests the getNormalizedAngle method.
 	 */
 	@Test
-	public void getNormalizedAngle() {
+	void getNormalizedAngle() {
         double[][] data = {
             // values already in [-pi, pi] range
             {0.0, 0.0},
@@ -550,7 +550,7 @@ public class RotationTest {
 	 * Tests the getShortestDistance method.
 	 */
     @Test
-    public void getShortestDistance() {
+	void getShortestDistance() {
         double[][] testCases = {
             // zero distance
             {0.0, 0.0, 0.0},
@@ -590,7 +590,7 @@ public class RotationTest {
 	 * Tests the isAngleBetween method.
 	 */
 	@Test
-	public void isAngleBetween() {
+	void isAngleBetween() {
 		double[][] data = new double[][] {
 			    {-30.0, 30.0, 10.0},
 			    {0.0, 30.0, 10.0},

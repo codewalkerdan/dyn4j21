@@ -45,7 +45,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.1
  * @since 3.1.5
  */
-public class TriangleEllipseTest extends AbstractNarrowphaseShapeTest {
+class TriangleEllipseTest extends AbstractNarrowphaseShapeTest {
 	/** The {@link Triangle} */
 	private Triangle t;
 	
@@ -56,7 +56,7 @@ public class TriangleEllipseTest extends AbstractNarrowphaseShapeTest {
 	 * Sets up the test.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		this.t = new Triangle(
 						new Vector2(1.29, 0.25),
 						new Vector2(-0.71, 0.65),
@@ -68,7 +68,7 @@ public class TriangleEllipseTest extends AbstractNarrowphaseShapeTest {
 	 * Tests that SAT is not supported.
 	 */
 	@Test
-	public void detectSat() {
+	void detectSat() {
 		var p = new Penetration();
 		var t1 = new Transform();
 		var t2 = new Transform();
@@ -80,7 +80,7 @@ public class TriangleEllipseTest extends AbstractNarrowphaseShapeTest {
 	 * Tests {@link Gjk}.
 	 */
 	@Test
-	public void detectGjk() {
+	void detectGjk() {
 		var p = new Penetration();
 		var t1 = new Transform();
 		var t2 = new Transform();
@@ -150,7 +150,7 @@ public class TriangleEllipseTest extends AbstractNarrowphaseShapeTest {
 	 * Tests the {@link Gjk} distance method.
 	 */
 	@Test
-	public void gjkDistance() {
+	void gjkDistance() {
 		var s = new Separation();
 		
 		var t1 = new Transform();
@@ -237,7 +237,7 @@ public class TriangleEllipseTest extends AbstractNarrowphaseShapeTest {
 	 * Test the {@link ClippingManifoldSolver}.
 	 */
 	@Test
-	public void getClipManifold() {
+	void getClipManifold() {
 		var m = new Manifold();
 		var p = new Penetration();
 		

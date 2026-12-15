@@ -44,7 +44,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.1
  * @since 3.1.5
  */
-public class SliceSliceTest extends AbstractNarrowphaseShapeTest {
+class SliceSliceTest extends AbstractNarrowphaseShapeTest {
 	/** The first test {@link Slice} */
 	private Slice slice1;
 	
@@ -55,7 +55,7 @@ public class SliceSliceTest extends AbstractNarrowphaseShapeTest {
 	 * Sets up the test.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		this.slice1 = new Slice(0.5, Math.toRadians(120));
 		this.slice2 = new Slice(0.5, Math.toRadians(50));
 	}
@@ -64,7 +64,7 @@ public class SliceSliceTest extends AbstractNarrowphaseShapeTest {
 	 * Tests that sat is unsupported.
 	 */
 	@Test
-	public void detectSat() {
+	void detectSat() {
 		var p = new Penetration();
 		var t1 = new Transform();
 		var t2 = new Transform();
@@ -133,7 +133,7 @@ public class SliceSliceTest extends AbstractNarrowphaseShapeTest {
 	 * Tests {@link Gjk}.
 	 */
 	@Test
-	public void detectGjk() {
+	void detectGjk() {
 		var p = new Penetration();
 		var t1 = new Transform();
 		var t2 = new Transform();
@@ -202,7 +202,7 @@ public class SliceSliceTest extends AbstractNarrowphaseShapeTest {
 	 * Tests the {@link Gjk} distance method.
 	 */
 	@Test
-	public void gjkDistance() {
+	void gjkDistance() {
 		var s = new Separation();
 		
 		var t1 = new Transform();
@@ -291,7 +291,7 @@ public class SliceSliceTest extends AbstractNarrowphaseShapeTest {
 	 * Test the {@link ClippingManifoldSolver}.
 	 */
 	@Test
-	public void getClipManifold() {
+	void getClipManifold() {
 		var m = new Manifold();
 		var p = new Penetration();
 		

@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 3.0.2
  */
-public class RayTest {
+class RayTest {
 	/**
 	 * Tests the null start.
 	 */
 	@Test
-	public void createNullStart() {
+	void createNullStart() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Ray(null, Math.toRadians(10)));
 	}
 	
@@ -47,7 +47,7 @@ public class RayTest {
 	 * Tests the null direction.
 	 */
 	@Test
-	public void createNullDirection() {
+	void createNullDirection() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Ray(new Vector2(), null));
 	}
 	
@@ -55,7 +55,7 @@ public class RayTest {
 	 * Tests the zero direction.
 	 */
 	@Test
-	public void createZeroDirection() {
+	void createZeroDirection() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Ray(new Vector2(), new Vector2()));
 	}
 	
@@ -63,7 +63,7 @@ public class RayTest {
 	 * Tests the constructor.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var s = new Vector2(1.0, 2.0);
 		var r = new Ray(s, Math.toRadians(10));
 		
@@ -80,7 +80,7 @@ public class RayTest {
 	 * Tests the constructor.
 	 */
 	@Test
-	public void createFromOrigin() {
+	void createFromOrigin() {
 		var r = new Ray(Math.toRadians(10));
 		
 		Assertions.assertEquals(0.0, r.getStart().x, 1e-3);
@@ -95,7 +95,7 @@ public class RayTest {
 	 * Tests setting a null start.
 	 */
 	@Test
-	public void setStartNull() {
+	void setStartNull() {
 		var r = new Ray(Math.toRadians(30));
 		Assertions.assertThrows(NullPointerException.class, () -> r.setStart(null));
 	}
@@ -104,7 +104,7 @@ public class RayTest {
 	 * Tests setting a null direction.
 	 */
 	@Test
-	public void setDirectionNull() {
+	void setDirectionNull() {
 		var r = new Ray(Math.toRadians(30));
 		Assertions.assertThrows(NullPointerException.class, () -> r.setDirection(null));
 	}
@@ -113,7 +113,7 @@ public class RayTest {
 	 * Tests setting a zero direction.
 	 */
 	@Test
-	public void setDirectionZero() {
+	void setDirectionZero() {
 		var r = new Ray(Math.toRadians(30));
 		Assertions.assertThrows(IllegalArgumentException.class, () -> r.setDirection(new Vector2()));
 	}
@@ -122,7 +122,7 @@ public class RayTest {
 	 * Tests setting the direction vector of the ray.
 	 */
 	@Test
-	public void setDirection() {
+	void setDirection() {
 		var s = new Vector2(1.0, 2.0);
 		var r = new Ray(s, Math.toRadians(10));
 		
@@ -156,7 +156,7 @@ public class RayTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var ray = new Ray(new Vector2(1, 1), Math.toRadians(30));
 		Ray copy = ray.copy();
 		

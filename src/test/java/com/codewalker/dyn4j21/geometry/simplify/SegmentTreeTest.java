@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.1
  * @since 4.2.1
  */
-public class SegmentTreeTest {
+class SegmentTreeTest {
 	/**
 	 * Tests create of a segment tree leaf node.
 	 */
 	@Test
-	public void createLeaf() {
+	void createLeaf() {
 		var p1 = new Vector2(1.0, 2.0);
 		var p2 = new Vector2(3.0, 4.0);
 		var leaf = new SegmentTreeLeaf(p1, p2, 6, 8);
@@ -62,7 +62,7 @@ public class SegmentTreeTest {
 	 * Tests create of a segment tree leaf node.
 	 */
 	@Test
-	public void createNode() {
+	void createNode() {
 		var node = new SegmentTreeNode();
 		
 		Assertions.assertNotNull(node.aabb);

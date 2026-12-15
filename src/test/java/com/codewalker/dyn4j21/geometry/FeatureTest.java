@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 1.0.0
  */
-public class FeatureTest {
+class FeatureTest {
 	/**
 	 * Tests standard creation of features.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var pf1 = new PointFeature(new Vector2(1.0, 1.0), 1);
 		var pf2 = new PointFeature(new Vector2(1.0, 2.0), 0);
 		var ef = new EdgeFeature(pf1, pf2, pf1, pf1.point.to(pf2.point), 2);
@@ -67,7 +67,7 @@ public class FeatureTest {
 	 * Tests the creation with a non-indexed feature (for curved shapes)
 	 */
 	@Test
-	public void createNonIndexed() {
+	void createNonIndexed() {
 		var pf1 = new PointFeature(new Vector2(1.0, 1.0), Feature.NOT_INDEXED);
 		
 		Assertions.assertEquals(1.0, pf1.getPoint().x);
@@ -80,7 +80,7 @@ public class FeatureTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var pf = new PointFeature(new Vector2(5, -4), 1);
 		PointFeature cpf = pf.copy();
 		

@@ -36,12 +36,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 2.1.0
  */
-public class PulleyJointTest extends BaseJointTest {
+class PulleyJointTest extends BaseJointTest {
 	/**
 	 * Tests the successful creation case.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var pa1 = new Vector2(-1.0, 1.0);
 		var pa2 = new Vector2(1.0, 1.0);
 		var a1 = new Vector2(-1.0, 0.0);
@@ -82,7 +82,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the create method passing a null body1.
 	 */
 	@Test
-	public void createWithNullBody1() {
+	void createWithNullBody1() {
 		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<>(null, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2()));
 	}
 
@@ -90,7 +90,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the create method passing a null body2.
 	 */
 	@Test
-	public void createWithNullBody2() {
+	void createWithNullBody2() {
 		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<>(b1, null, new Vector2(), new Vector2(), new Vector2(), new Vector2()));
 	}
 	
@@ -98,7 +98,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the create method passing a null anchor.
 	 */
 	@Test
-	public void createWithNullAnchor1() {
+	void createWithNullAnchor1() {
 		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<>(b1, b2, null, new Vector2(), new Vector2(), new Vector2()));
 	}
 	
@@ -106,7 +106,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the create method passing a null anchor.
 	 */
 	@Test
-	public void createWithNullAnchor2() {
+	void createWithNullAnchor2() {
 		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<>(b1, b2, new Vector2(), null, new Vector2(), new Vector2()));
 	}
 	
@@ -114,7 +114,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the create method passing a null anchor.
 	 */
 	@Test
-	public void createWithNullAnchor3() {
+	void createWithNullAnchor3() {
 		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<>(b1, b2, new Vector2(), new Vector2(), null, new Vector2()));
 	}
 	
@@ -122,7 +122,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the create method passing a null anchor.
 	 */
 	@Test
-	public void createWithNullAnchor4() {
+	void createWithNullAnchor4() {
 		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<>(b1, b2, new Vector2(), new Vector2(), new Vector2(), null));
 	}
 	
@@ -130,7 +130,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the create method passing the same body.
 	 */
 	@Test
-	public void createWithSameBody() {
+	void createWithSameBody() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new PulleyJoint<>(b1, b1, new Vector2(), new Vector2(), new Vector2(), new Vector2()));
 	}
 	
@@ -138,7 +138,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the setRatio method.
 	 */
 	@Test
-	public void setRatio() {
+	void setRatio() {
 		var pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		pj.setRatio(2.0);
@@ -149,7 +149,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the setRatio method passing a negative value.
 	 */
 	@Test
-	public void setRatioNegative() {
+	void setRatioNegative() {
 		var pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setRatio(-1.0));
@@ -159,7 +159,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the setRatio method passing a zero value.
 	 */
 	@Test
-	public void setRatioZero() {
+	void setRatioZero() {
 		var pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setRatio(0.0));
@@ -169,7 +169,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the setRatio method wrt. sleeping.
 	 */
 	@Test
-	public void setRatioSleep() {
+	void setRatioSleep() {
 		var pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		double ratio = pj.getRatio();
@@ -195,7 +195,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the setSlackEnabled method.
 	 */
 	@Test
-	public void setSlackEnabled() {
+	void setSlackEnabled() {
 		var pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		Assertions.assertFalse(pj.isSlackEnabled());
@@ -211,7 +211,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the setLength method.
 	 */
 	@Test
-	public void setLength() {
+	void setLength() {
 		var pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		pj.setLength(2.0);
@@ -222,7 +222,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the setLength method passing a negative value.
 	 */
 	@Test
-	public void setLengthNegative() {
+	void setLengthNegative() {
 		var pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setLength(-1.0));
@@ -232,7 +232,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the setRatio method wrt. sleeping.
 	 */
 	@Test
-	public void setLengthSleep() {
+	void setLengthSleep() {
 		var pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		double length = pj.getLength();
@@ -259,7 +259,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void shiftCoordinates() {
+	void shiftCoordinates() {
 		var pj = new PulleyJoint<Body>(b1, b2, new Vector2(1.0, 0.0), new Vector2(-1.0, 1.0), new Vector2(), new Vector2());
 		
 		pj.shift(new Vector2(-1.0, 2.0));
@@ -274,7 +274,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var pj = new PulleyJoint<Body>(b1, b2, new Vector2(1.0, 0.0), new Vector2(-1.0, 0.0), new Vector2(1.0, -1.0), new Vector2(-1.0, -1.0));
 		pj.setCollisionAllowed(true);
 		pj.setLength(5);
@@ -363,7 +363,7 @@ public class PulleyJointTest extends BaseJointTest {
 	 * Test the copy fail fast.
 	 */
 	@Test
-	public void copyFailed() {
+	void copyFailed() {
 		var b1 = new TestBody();
 		var b2 = new TestBody();
 		

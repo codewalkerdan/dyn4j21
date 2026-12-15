@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test;
  * @version 6.0.0
  * @since 1.0.0
  */
-public class CircleTest {
+class CircleTest {
 	/** Identity Transform instance */
 	private static final Transform IDENTITY = new Transform();
 	
@@ -42,7 +42,7 @@ public class CircleTest {
 	 * Tests a zero radius.
 	 */
 	@Test
-	public void createZeroRadius() {
+	void createZeroRadius() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Circle(0.0));
 	}
 	
@@ -50,7 +50,7 @@ public class CircleTest {
 	 * Tests a negative radius.
 	 */
 	@Test
-	public void createNegativeRadius() {
+	void createNegativeRadius() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Circle(-1.0));
 	}
 	
@@ -58,7 +58,7 @@ public class CircleTest {
 	 * Tests the constructor.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var c = new Circle(1.0);
 		Assertions.assertNotNull(c.toString());
 	}
@@ -67,7 +67,7 @@ public class CircleTest {
 	 * Tests the contains method.
 	 */
 	@Test
-	public void contains() {
+	void contains() {
 		var c = new Circle(2.0);
 		var t = new Transform();
 		var p = new Vector2(2.0, 4.0);
@@ -94,7 +94,7 @@ public class CircleTest {
 	 * Tests the project method.
 	 */
 	@Test
-	public void project() {
+	void project() {
 		var c = new Circle(1.5);
 		var t = new Transform();
 		var x = new Vector2(1.0, 0.0);
@@ -120,7 +120,7 @@ public class CircleTest {
 	 * Tests the farthest methods.
 	 */
 	@Test
-	public void getFarthest() {
+	void getFarthest() {
 		var c = new Circle(1.5);
 		var t = new Transform();
 		var y = new Vector2(0.0, -1.0);
@@ -149,7 +149,7 @@ public class CircleTest {
 	 * Tests the getAxes method.
 	 */
 	@Test
-	public void getAxes() {
+	void getAxes() {
 		var c = new Circle(1.5);
 		var t = new Transform();
 		// a cicle has infinite axes so it should be null
@@ -161,7 +161,7 @@ public class CircleTest {
 	 * Tests the getFoci method.
 	 */
 	@Test
-	public void getFoci() {
+	void getFoci() {
 		var c = new Circle(1.5);
 		var t = new Transform();
 		// should only return one
@@ -173,7 +173,7 @@ public class CircleTest {
 	 * Tests the rotate methods.
 	 */
 	@Test
-	public void rotate() {
+	void rotate() {
 		// center is at 0,0
 		var c = new Circle(1.0);
 		
@@ -199,7 +199,7 @@ public class CircleTest {
 	 * Tests the translate methods.
 	 */
 	@Test
-	public void translate() {
+	void translate() {
 		// center is at 0,0
 		var c = new Circle(1.0);
 		
@@ -214,7 +214,7 @@ public class CircleTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createAABB() {
+	void createAABB() {
 		var c = new Circle(1.2);
 		
 		// using an identity transform
@@ -247,7 +247,7 @@ public class CircleTest {
 	 * Tests the getRadius method.
 	 */
 	@Test
-	public void getRadius() {
+	void getRadius() {
 		var c = new Circle(3.0);
 		Assertions.assertEquals(3.0, c.getRadius());
 		Assertions.assertEquals(4.0, c.getRadius(new Vector2(-1.0, 0.0)));
@@ -258,7 +258,7 @@ public class CircleTest {
 	 * Tests the createMass method.
 	 */
 	@Test
-	public void createMass() {
+	void createMass() {
 		var c = new Circle(3.0);
 		Mass mass = c.createMass(2.0);
 		
@@ -284,7 +284,7 @@ public class CircleTest {
 	 * Tests the area method.
 	 */
 	@Test
-	public void getArea() {
+	void getArea() {
 		var c = new Circle(3.0);
 		Assertions.assertEquals(28.274, c.getArea(), 1e-3);
 	}
@@ -293,7 +293,7 @@ public class CircleTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var circ = new Circle(3.0);
 		circ.setUserData(new Object());
 		Circle copy = circ.copy();

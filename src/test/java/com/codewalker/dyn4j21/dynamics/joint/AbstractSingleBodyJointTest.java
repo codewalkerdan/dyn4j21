@@ -39,7 +39,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 5.0.0
  * @since 5.0.0
  */
-public class AbstractSingleBodyJointTest {
+class AbstractSingleBodyJointTest {
 	/** The first body used for testing */
 	protected Body b1;
 	
@@ -50,7 +50,7 @@ public class AbstractSingleBodyJointTest {
 	 * Sets up the test.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		this.b1 = new Body();
 		this.aj = new TestAbstractSingleBodyJoint(this.b1);
 	}
@@ -59,7 +59,7 @@ public class AbstractSingleBodyJointTest {
 	 * Tests the state of the joint at create time.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		Assertions.assertEquals(1, aj.getBodyCount());
 		Assertions.assertNull(aj.owner);
 		Assertions.assertNull(aj.getOwner());
@@ -78,7 +78,7 @@ public class AbstractSingleBodyJointTest {
 	 * Tests receiving an NPE when passing a null list.
 	 */
 	@Test
-	public void createNullBody() {
+	void createNullBody() {
 		Assertions.assertThrows(NullPointerException.class, () -> new TestAbstractSingleBodyJoint(null));
 	}
 	
@@ -86,7 +86,7 @@ public class AbstractSingleBodyJointTest {
 	 * Tests the getBodies method.
 	 */
 	@Test
-	public void getBodies() {
+	void getBodies() {
 		List<Body> bodies = aj.getBodies();
 		
 		Assertions.assertNotNull(bodies);
@@ -98,7 +98,7 @@ public class AbstractSingleBodyJointTest {
 	 * Makes sure the returned list is unmodifiable.
 	 */
 	@Test
-	public void getBodiesAndAdd() {
+	void getBodiesAndAdd() {
 		AbstractSingleBodyJoint<Body> aj = new TestAbstractSingleBodyJoint(b1);
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> aj.getBodies().add(new Body()));
 	}
@@ -107,7 +107,7 @@ public class AbstractSingleBodyJointTest {
 	 * Makes sure the returned list is unmodifiable.
 	 */
 	@Test
-	public void getBodiesAndRemove() {
+	void getBodiesAndRemove() {
 		AbstractSingleBodyJoint<Body> aj = new TestAbstractSingleBodyJoint(b1);
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> aj.getBodies().remove(0));
 	}
@@ -116,7 +116,7 @@ public class AbstractSingleBodyJointTest {
 	 * Tests successfully getting the bodies by index.
 	 */
 	@Test
-	public void getBodyAtValidIndex() {
+	void getBodyAtValidIndex() {
 		Assertions.assertEquals(b1, aj.getBody(0));
 	}
 	
@@ -124,7 +124,7 @@ public class AbstractSingleBodyJointTest {
 	 * Tests getting bodies at a negative index.
 	 */
 	@Test
-	public void getBodyAtNegativeIndex() {
+	void getBodyAtNegativeIndex() {
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> aj.getBody(-1));
 	}
 	
@@ -132,7 +132,7 @@ public class AbstractSingleBodyJointTest {
 	 * Tests getting bodies at an index over the size.
 	 */
 	@Test
-	public void getBodyAtTooHighIndex() {
+	void getBodyAtTooHighIndex() {
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> aj.getBody(1));
 	}
 	
@@ -140,7 +140,7 @@ public class AbstractSingleBodyJointTest {
 	 * Tests getting the body count.
 	 */
 	@Test
-	public void getBodyCount() {
+	void getBodyCount() {
 		Assertions.assertEquals(1, aj.getBodyCount());
 	}
 	
@@ -148,7 +148,7 @@ public class AbstractSingleBodyJointTest {
 	 * Tests getting the body iterator and iterating through the bodies.
 	 */
 	@Test
-	public void getBodyIterator() {
+	void getBodyIterator() {
 		Iterator<Body> it = aj.getBodyIterator();
 		Assertions.assertNotNull(it);
 		
@@ -168,7 +168,7 @@ public class AbstractSingleBodyJointTest {
 	 * Tests prevention of removal by the iterator.
 	 */
 	@Test
-	public void getBodyIteratorRemove() {
+	void getBodyIteratorRemove() {
 		Iterator<Body> it = aj.getBodyIterator();
 		it.next();
 		Assertions.assertThrows(UnsupportedOperationException.class, it::remove);
@@ -178,7 +178,7 @@ public class AbstractSingleBodyJointTest {
 	 * Tests the isMember method.
 	 */
 	@Test
-	public void isMember() {
+	void isMember() {
 		Assertions.assertTrue(aj.isMember(b1));
 		Assertions.assertFalse(aj.isMember(null));
 		Assertions.assertFalse(aj.isMember(new Body()));
@@ -188,7 +188,7 @@ public class AbstractSingleBodyJointTest {
 	 * Tests the isEnabled method.
 	 */
 	@Test
-	public void isEnabled() {
+	void isEnabled() {
 		Assertions.assertTrue(aj.isEnabled());
 		
 		b1.setEnabled(false);

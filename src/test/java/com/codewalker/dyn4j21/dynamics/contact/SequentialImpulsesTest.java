@@ -54,7 +54,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 5.0.1
  * @since 4.2.0
  */
-public class SequentialImpulsesTest {
+class SequentialImpulsesTest {
 	private class CustomContactUpdateHandler implements ContactUpdateHandler {
 		private final ValueMixer cm = ValueMixer.DEFAULT_MIXER;
 		
@@ -76,7 +76,7 @@ public class SequentialImpulsesTest {
 	 * Tests the restitution velocity using/not using the restitution.
 	 */
 	@Test
-	public void restitutionVelocity() {
+	void restitutionVelocity() {
 		var b1 = new Body();
 		var b2 = new Body();
 		BodyFixture bf1 = b1.addFixture(Geometry.createSquare(0.5));
@@ -131,7 +131,7 @@ public class SequentialImpulsesTest {
 	 * Tests when the contact points are ill-conditioned.
 	 */
 	@Test
-	public void illConditioned() {
+	void illConditioned() {
 		var b1 = new Body();
 		var b2 = new Body();
 		BodyFixture bf1 = b1.addFixture(Geometry.createSquare(0.5));

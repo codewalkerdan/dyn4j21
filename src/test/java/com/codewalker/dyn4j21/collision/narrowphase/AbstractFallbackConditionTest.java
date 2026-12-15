@@ -35,7 +35,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class AbstractFallbackConditionTest {
+class AbstractFallbackConditionTest {
 	private class TestCondition extends AbstractFallbackCondition {
 		public TestCondition(int index) {
 			super(index);
@@ -55,7 +55,7 @@ public class AbstractFallbackConditionTest {
 	 * Tests the constructor
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var tc1 = new TestCondition(1);
 		
 		Assertions.assertEquals(1, tc1.getSortIndex());
@@ -69,7 +69,7 @@ public class AbstractFallbackConditionTest {
 	 * Tests the sortIndex getter
 	 */
 	@Test
-	public void getSortIndex() {
+	void getSortIndex() {
 		var tc1 = new TestCondition(1);
 		var tc2 = new TestCondition(2);
 		var tc3 = new TestCondition(5);
@@ -87,7 +87,7 @@ public class AbstractFallbackConditionTest {
 	 * Tests the compareTo method
 	 */
 	@Test
-	public void compareTo() {
+	void compareTo() {
 		var tc1 = new TestCondition(1);
 		var tc2 = new TestCondition(2);
 		var tc3 = new TestCondition(5);

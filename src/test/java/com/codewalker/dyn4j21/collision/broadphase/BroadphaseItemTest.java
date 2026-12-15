@@ -37,12 +37,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.0
  * @since 4.0.0
  */
-public class BroadphaseItemTest {
+class BroadphaseItemTest {
 	/**
 	 * Tests the create method.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var body = new TestCollisionBody();
 		var fixture = new Fixture(Geometry.createCircle(0.5));
 		var item = new BroadphaseItem<TestCollisionBody, Fixture>(body, fixture);
@@ -57,7 +57,7 @@ public class BroadphaseItemTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var body = new TestCollisionBody();
 		var fixture = new Fixture(Geometry.createCircle(0.5));
 		var item = new BroadphaseItem<TestCollisionBody, Fixture>(body, fixture);
@@ -75,7 +75,7 @@ public class BroadphaseItemTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		var body = new TestCollisionBody();
 		var fixture = new Fixture(Geometry.createCircle(0.5));
 		var item = new BroadphaseItem<TestCollisionBody, Fixture>(body, fixture);

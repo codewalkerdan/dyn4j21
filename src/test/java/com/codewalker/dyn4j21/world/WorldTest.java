@@ -40,12 +40,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.0
  * @since 4.0.0
  */
-public class WorldTest {
+class WorldTest {
 	/**
 	 * Tests the creation of world collision data when given a valid pair.
 	 */
 	@Test
-	public void createCollisionData() {
+	void createCollisionData() {
 		var b1 = new Body();
 		var b2 = new Body();
 		BodyFixture f1 = b1.addFixture(Geometry.createCircle(0.5));

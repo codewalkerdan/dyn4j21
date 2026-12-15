@@ -41,12 +41,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 4.2.0
  */
-public class WeldJointSimulationTest {
+class WeldJointSimulationTest {
 	/**
 	 * Tests the body separation as enforced by the distance joint.
 	 */
 	@Test
-	public void standard() {
+	void standard() {
 		var w = new World<Body>();
 		
 		// take friction and damping out of the picture
@@ -122,7 +122,7 @@ public class WeldJointSimulationTest {
 	 * Tests the bodies with an angular spring
 	 */
 	@Test
-	public void softConstraint() {
+	void softConstraint() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		
@@ -196,7 +196,7 @@ public class WeldJointSimulationTest {
 	 * Tests the bodies not exceeding the limits
 	 */
 	@Test
-	public void softConstraintWithLimitsLower() {
+	void softConstraintWithLimitsLower() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		
@@ -255,7 +255,7 @@ public class WeldJointSimulationTest {
 	 * Tests the bodies not exceeding the limits
 	 */
 	@Test
-	public void softConstraintWithLimitsUpper() {
+	void softConstraintWithLimitsUpper() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		

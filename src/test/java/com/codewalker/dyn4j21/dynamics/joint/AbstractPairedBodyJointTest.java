@@ -42,7 +42,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 5.0.0
  * @since 5.0.0
  */
-public class AbstractPairedBodyJointTest {
+class AbstractPairedBodyJointTest {
 	/** The first body used for testing */
 	protected Body b1;
 
@@ -56,7 +56,7 @@ public class AbstractPairedBodyJointTest {
 	 * Sets up the test.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		this.b1 = new Body();
 		this.b2 = new Body();
 		this.aj = new TestAbstractPairedBodyJoint(this.b1, this.b2);
@@ -66,7 +66,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests the state of the joint at create time.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		Assertions.assertEquals(2, aj.getBodyCount());
 		Assertions.assertNull(aj.owner);
 		Assertions.assertNull(aj.getOwner());
@@ -87,7 +87,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests receiving an NPE when passing a null first argument.
 	 */
 	@Test
-	public void createNullBody1() {
+	void createNullBody1() {
 		Assertions.assertThrows(NullPointerException.class, () -> new TestAbstractPairedBodyJoint(null, this.b2));
 	}
 	
@@ -95,7 +95,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests receiving an NPE when passing a null second argument.
 	 */
 	@Test
-	public void createNullBody2() {
+	void createNullBody2() {
 		Assertions.assertThrows(NullPointerException.class, () -> new TestAbstractPairedBodyJoint(this.b1, null));
 	}
 	
@@ -103,7 +103,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests receiving an NPE when passing a null second argument.
 	 */
 	@Test
-	public void createNullBoth() {
+	void createNullBoth() {
 		Assertions.assertThrows(NullPointerException.class, () -> new TestAbstractPairedBodyJoint(null, null));
 	}
 	
@@ -111,7 +111,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests receiving an exception when body1 and body2 are the same instance.
 	 */
 	@Test
-	public void createSame() {
+	void createSame() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new TestAbstractPairedBodyJoint(this.b1, this.b1));
 	}
 	
@@ -119,7 +119,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests the getBodies method.
 	 */
 	@Test
-	public void getBodies() {
+	void getBodies() {
 		List<Body> bodies = aj.getBodies();
 		
 		Assertions.assertNotNull(bodies);
@@ -134,7 +134,7 @@ public class AbstractPairedBodyJointTest {
 	 * Makes sure the returned list is unmodifiable.
 	 */
 	@Test
-	public void getBodiesAndAdd() {
+	void getBodiesAndAdd() {
 		AbstractPairedBodyJoint<Body> aj = new TestAbstractPairedBodyJoint(this.b1, this.b2);
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> aj.getBodies().add(new Body()));
 	}
@@ -143,7 +143,7 @@ public class AbstractPairedBodyJointTest {
 	 * Makes sure the returned list is unmodifiable.
 	 */
 	@Test
-	public void getBodiesAndRemove() {
+	void getBodiesAndRemove() {
 		AbstractPairedBodyJoint<Body> aj = new TestAbstractPairedBodyJoint(this.b1, this.b2);
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> aj.getBodies().remove(0));
 	}
@@ -152,7 +152,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests successfully getting the bodies by index.
 	 */
 	@Test
-	public void getBodyAtValidIndex() {
+	void getBodyAtValidIndex() {
 		Assertions.assertEquals(b1, aj.getBody(0));
 	}
 	
@@ -160,7 +160,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests getting bodies at a negative index.
 	 */
 	@Test
-	public void getBodyAtNegativeIndex() {
+	void getBodyAtNegativeIndex() {
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> aj.getBody(-1));
 	}
 	
@@ -168,7 +168,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests getting bodies at an index over the size.
 	 */
 	@Test
-	public void getBodyAtTooHighIndex() {
+	void getBodyAtTooHighIndex() {
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> aj.getBody(2));
 	}
 	
@@ -176,7 +176,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests getting the body count.
 	 */
 	@Test
-	public void getBodyCount() {
+	void getBodyCount() {
 		Assertions.assertEquals(2, aj.getBodyCount());
 	}
 	
@@ -184,7 +184,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests getting the body iterator and iterating through the bodies.
 	 */
 	@Test
-	public void getBodyIterator() {
+	void getBodyIterator() {
 		Iterator<Body> it = aj.getBodyIterator();
 		Assertions.assertNotNull(it);
 		
@@ -208,7 +208,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests prevention of removal by the iterator.
 	 */
 	@Test
-	public void getBodyIteratorRemove() {
+	void getBodyIteratorRemove() {
 		Iterator<Body> it = aj.getBodyIterator();
 		it.next();
 		Assertions.assertThrows(UnsupportedOperationException.class, it::remove);
@@ -218,7 +218,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests the isMember method.
 	 */
 	@Test
-	public void isMember() {
+	void isMember() {
 		Assertions.assertTrue(aj.isMember(b1));
 		Assertions.assertTrue(aj.isMember(b2));
 		Assertions.assertFalse(aj.isMember(null));
@@ -229,7 +229,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests the isEnabled method.
 	 */
 	@Test
-	public void isEnabled() {
+	void isEnabled() {
 		Assertions.assertTrue(aj.isEnabled());
 		
 		b1.setEnabled(false);
@@ -250,7 +250,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests the get other body method.
 	 */
 	@Test
-	public void getOtherBody() {
+	void getOtherBody() {
 		Assertions.assertEquals(b2, aj.getOtherBody(b1));
 		Assertions.assertEquals(b1, aj.getOtherBody(b2));
 		Assertions.assertEquals(null, aj.getOtherBody(null));
@@ -261,7 +261,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests the getReducedInertia method.
 	 */
 	@Test
-	public void getReducedInertia() {
+	void getReducedInertia() {
 		b1.setMass(new Mass(new Vector2(), 1.0, 2.0));
 		b2.setMass(new Mass(new Vector2(), 1.0, 2.0));
 		
@@ -287,7 +287,7 @@ public class AbstractPairedBodyJointTest {
 	 * Tests the getReducedMass method.
 	 */
 	@Test
-	public void getReducedMass() {
+	void getReducedMass() {
 		b1.setMass(new Mass(new Vector2(), 1.0, 2.0));
 		b2.setMass(new Mass(new Vector2(), 1.0, 2.0));
 		

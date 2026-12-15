@@ -39,12 +39,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.0
  * @since 4.0.0
  */
-public class DetectFilterTest {
+class DetectFilterTest {
 	/**
 	 * Tests creation of a filter
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var filter = new DetectFilter<Body, BodyFixture>(
 				false,
 				false,
@@ -87,7 +87,7 @@ public class DetectFilterTest {
 	 * Tests filtering by sensor.
 	 */
 	@Test
-	public void sensor() {
+	void sensor() {
 		var body = new Body(); 
 		BodyFixture fixture = body.addFixture(Geometry.createCircle(0.5));
 
@@ -120,7 +120,7 @@ public class DetectFilterTest {
 	 * Tests filtering by disabled.
 	 */
 	@Test
-	public void disabled() {
+	void disabled() {
 		var body = new Body(); 
 		BodyFixture fixture = body.addFixture(Geometry.createCircle(0.5));
 
@@ -153,7 +153,7 @@ public class DetectFilterTest {
 	 * Tests filtering by a filter.
 	 */
 	@Test
-	public void filter() {
+	void filter() {
 		var body = new Body(); 
 		BodyFixture fixture = body.addFixture(Geometry.createCircle(0.5));
 		

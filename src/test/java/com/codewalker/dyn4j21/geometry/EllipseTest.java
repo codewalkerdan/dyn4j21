@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test;
  * @version 6.0.0
  * @since 3.1.5
  */
-public class EllipseTest {
+class EllipseTest {
 	/** Identity Transform instance */
 	private static final Transform IDENTITY = new Transform();
 	
@@ -42,7 +42,7 @@ public class EllipseTest {
 	 * Tests a zero width.
 	 */
 	@Test
-	public void createZeroWidth() {
+	void createZeroWidth() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Ellipse(0.0, 1.0));
 	}
 	
@@ -50,7 +50,7 @@ public class EllipseTest {
 	 * Tests a negative width.
 	 */
 	@Test
-	public void createNegativeWidth() {
+	void createNegativeWidth() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Ellipse(-1.0, 1.0));
 	}
 	
@@ -58,7 +58,7 @@ public class EllipseTest {
 	 * Tests a zero height.
 	 */
 	@Test
-	public void createZeroHeight() {
+	void createZeroHeight() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Ellipse(1.0, 0.0));
 	}
 	
@@ -66,7 +66,7 @@ public class EllipseTest {
 	 * Tests a negative height.
 	 */
 	@Test
-	public void createNegativeHeight() {
+	void createNegativeHeight() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Ellipse(1.0, -1.0));
 	}
 	
@@ -74,7 +74,7 @@ public class EllipseTest {
 	 * Tests the constructor.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var e = new Ellipse(1.0, 2.0);
 		Assertions.assertEquals(1.0, e.getHalfHeight());
 		Assertions.assertEquals(0.5, e.getHalfWidth());
@@ -87,7 +87,7 @@ public class EllipseTest {
 	 * Tests the contains method.
 	 */
 	@Test
-	public void contains() {
+	void contains() {
 		var e = new Ellipse(2.0, 1.0);
 		var t = new Transform();
 		var p = new Vector2(0.75, 0.35);
@@ -128,7 +128,7 @@ public class EllipseTest {
 	 * Tests the project method.
 	 */
 	@Test
-	public void project() {
+	void project() {
 		var e = new Ellipse(2.0, 1.0);
 		var t = new Transform();
 		var x = new Vector2(1.0, 0.0);
@@ -167,7 +167,7 @@ public class EllipseTest {
 	 * Tests the farthest methods.
 	 */
 	@Test
-	public void getFarthest() {
+	void getFarthest() {
 		var e = new Ellipse(2.0, 1.0);
 		var t = new Transform();
 		var x = new Vector2(1.0, 0.0);
@@ -206,7 +206,7 @@ public class EllipseTest {
 	 * Tests the getFarthestPointOnEllipse method.
 	 */
 	@Test
-	public void getFarthestPointOnEllipse() {
+	void getFarthestPointOnEllipse() {
 		// the assumptions are that a is the semi-major axis
 		// and b is the semi-minor axis and that the ellipse
 		// is centered at the origin and the semi-major axis
@@ -247,7 +247,7 @@ public class EllipseTest {
 	 * Tests the getAxes method.
 	 */
 	@Test
-	public void getAxes() {
+	void getAxes() {
 		var e = new Ellipse(1.0, 0.5);
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> e.getAxes(new Vector2[] { new Vector2() }, IDENTITY));
 	}
@@ -256,7 +256,7 @@ public class EllipseTest {
 	 * Tests the getFoci method.
 	 */
 	@Test
-	public void getFoci() {
+	void getFoci() {
 		var e = new Ellipse(1.0, 0.5);
 		Assertions.assertThrows(UnsupportedOperationException.class, () -> e.getFoci(IDENTITY));
 	}
@@ -265,7 +265,7 @@ public class EllipseTest {
 	 * Tests the rotate methods.
 	 */
 	@Test
-	public void rotate() {
+	void rotate() {
 		var e = new Ellipse(1.0, 0.5);
 		
 		// rotate about center
@@ -290,7 +290,7 @@ public class EllipseTest {
 	 * Tests the translate methods.
 	 */
 	@Test
-	public void translate() {
+	void translate() {
 		var e = new Ellipse(1.0, 0.5);
 		
 		e.translate(1.0, -0.5);
@@ -303,7 +303,7 @@ public class EllipseTest {
 	 * Tests the generated AABB.
 	 */
 	@Test
-	public void createAABB() {
+	void createAABB() {
 		var e = new Ellipse(1.0, 0.5);
 		
 		// using an identity transform
@@ -336,7 +336,7 @@ public class EllipseTest {
 	 * Tests the radius method
 	 */
 	@Test
-	public void getRadius() {
+	void getRadius() {
 		var e = new Ellipse(1.0, 0.5);
 		
 		// using an identity transform
@@ -355,7 +355,7 @@ public class EllipseTest {
 	 * Tests the createMass method
 	 */
 	@Test
-	public void createMass() {
+	void createMass() {
 		var e = new Ellipse(1.0, 0.5);
 		Mass mass = e.createMass(1.0);
 		
@@ -392,7 +392,7 @@ public class EllipseTest {
 	 * Tests the getArea method
 	 */
 	@Test
-	public void getArea() {
+	void getArea() {
 		var e = new Ellipse(1.0, 0.5);
 		Assertions.assertEquals(0.392, e.getArea(), 1e-3);
 		
@@ -404,7 +404,7 @@ public class EllipseTest {
 	 * Tests the get rotation.
 	 */
 	@Test
-	public void getRotation() {
+	void getRotation() {
 		// the rotation intially is zero
 		var e = new Ellipse(1.0, 0.5);
 		Assertions.assertEquals(0.0, e.getRotationAngle());
@@ -431,7 +431,7 @@ public class EllipseTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var ellipse = new Ellipse(1.0, 0.5);
 		ellipse.setUserData(new Object());
 		Ellipse copy = ellipse.copy();

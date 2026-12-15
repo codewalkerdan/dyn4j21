@@ -45,7 +45,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.1
  * @since 3.1.5
  */
-public class RectangleHalfEllipseTest extends AbstractNarrowphaseShapeTest {
+class RectangleHalfEllipseTest extends AbstractNarrowphaseShapeTest {
 	/** The test {@link Rectangle} */
 	private Rectangle r;
 	
@@ -56,7 +56,7 @@ public class RectangleHalfEllipseTest extends AbstractNarrowphaseShapeTest {
 	 * Sets up the test.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		this.r = new Rectangle(1.0, 1.5);
 		this.e = new HalfEllipse(2.0, 0.5);
 	}
@@ -65,7 +65,7 @@ public class RectangleHalfEllipseTest extends AbstractNarrowphaseShapeTest {
 	 * Tests that SAT is unsupported.
 	 */
 	@Test
-	public void detectSat() {
+	void detectSat() {
 		var p = new Penetration();
 		var t1 = new Transform();
 		var t2 = new Transform();
@@ -77,7 +77,7 @@ public class RectangleHalfEllipseTest extends AbstractNarrowphaseShapeTest {
 	 * Tests {@link Gjk}.
 	 */
 	@Test
-	public void detectGjk() {
+	void detectGjk() {
 		var p = new Penetration();
 		var t1 = new Transform();
 		var t2 = new Transform();
@@ -147,7 +147,7 @@ public class RectangleHalfEllipseTest extends AbstractNarrowphaseShapeTest {
 	 * Tests the {@link Gjk} distance method.
 	 */
 	@Test
-	public void gjkDistance() {
+	void gjkDistance() {
 		var s = new Separation();
 		
 		var t1 = new Transform();
@@ -234,7 +234,7 @@ public class RectangleHalfEllipseTest extends AbstractNarrowphaseShapeTest {
 	 * Test the {@link ClippingManifoldSolver}.
 	 */
 	@Test
-	public void getClipManifold() {
+	void getClipManifold() {
 		var m = new Manifold();
 		var p = new Penetration();
 		

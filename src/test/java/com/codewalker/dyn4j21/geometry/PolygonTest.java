@@ -36,7 +36,7 @@ import org.junit.jupiter.api.Test;
  * @version 6.0.0
  * @since 1.0.0
  */
-public class PolygonTest {
+class PolygonTest {
 	/** Identity Transform instance */
 	private static final Transform IDENTITY = new Transform();
 	
@@ -44,7 +44,7 @@ public class PolygonTest {
 	 * Tests not enough points.
 	 */
 	@Test
-	public void createNotEnoughPoints() {
+	void createNotEnoughPoints() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Polygon(new Vector2[] {
 			new Vector2(), 
 			new Vector2()
@@ -55,7 +55,7 @@ public class PolygonTest {
 	 * Tests not CCW.
 	 */
 	@Test
-	public void createNotCCW() {
+	void createNotCCW() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Polygon(new Vector2[] {
 			new Vector2(), 
 			new Vector2(2.0, 2.0), 
@@ -67,7 +67,7 @@ public class PolygonTest {
 	 * Tests that the triangle is CCW.
 	 */
 	@Test
-	public void createCCW() {
+	void createCCW() {
 		new Polygon(new Vector2[] {
 			new Vector2(0.5, 0.5),
 			new Vector2(-0.3, -0.5),
@@ -79,7 +79,7 @@ public class PolygonTest {
 	 * Tests coincident points
 	 */
 	@Test
-	public void createCoincident() {
+	void createCoincident() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Polygon(new Vector2[] {
 			new Vector2(),
 			new Vector2(2.0, 2.0),
@@ -92,7 +92,7 @@ public class PolygonTest {
 	 * Tests non convex.
 	 */
 	@Test
-	public void createNonConvex() {
+	void createNonConvex() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Polygon(new Vector2[] {
 			new Vector2(1.0, 1.0),
 			new Vector2(-1.0, 1.0),
@@ -106,7 +106,7 @@ public class PolygonTest {
 	 * Tests degenerate poly.
 	 */
 	@Test
-	public void createDegenerate() {
+	void createDegenerate() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Polygon(new Vector2[] {
 			new Vector2(1.0, 0.0),
 			new Vector2(2.0, 0.0),
@@ -118,7 +118,7 @@ public class PolygonTest {
 	 * Tests null point array.
 	 */
 	@Test
-	public void createNullPoints() {
+	void createNullPoints() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Polygon((Vector2[])null));
 	}
 	
@@ -126,7 +126,7 @@ public class PolygonTest {
 	 * Tests an array with null points
 	 */
 	@Test
-	public void createNullPoint() {
+	void createNullPoint() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Polygon(new Vector2[] {
 			new Vector2(),
 			null,
@@ -138,7 +138,7 @@ public class PolygonTest {
 	 * Tests the constructor.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		new Polygon(new Vector2[] {
 			new Vector2(0.0, 1.0),
 			new Vector2(-2.0, -2.0),
@@ -150,7 +150,7 @@ public class PolygonTest {
 	 * Tests the contains method.
 	 */
 	@Test
-	public void contains() {
+	void contains() {
 		Vector2[] vertices = new Vector2[] {
 			new Vector2(0.0, 1.0),
 			new Vector2(-1.0, 0.0),
@@ -195,7 +195,7 @@ public class PolygonTest {
 	 * Tests the project method.
 	 */
 	@Test
-	public void project() {
+	void project() {
 		Vector2[] vertices = new Vector2[] {
 				new Vector2(0.0, 1.0),
 				new Vector2(-1.0, 0.0),
@@ -226,7 +226,7 @@ public class PolygonTest {
 	 * Tests the farthest methods.
 	 */
 	@Test
-	public void getFarthest() {
+	void getFarthest() {
 		Vector2[] vertices = new Vector2[] {
 				new Vector2(0.0, 1.0),
 				new Vector2(-1.0, -1.0),
@@ -263,7 +263,7 @@ public class PolygonTest {
 	 * Tests the getAxes method.
 	 */
 	@Test
-	public void getAxes() {
+	void getAxes() {
 		Vector2[] vertices = new Vector2[] {
 				new Vector2(0.0, 1.0),
 				new Vector2(-1.0, -1.0),
@@ -298,7 +298,7 @@ public class PolygonTest {
 	 * Tests the getFoci method.
 	 */
 	@Test
-	public void getFoci() {
+	void getFoci() {
 		Vector2[] vertices = new Vector2[] {
 				new Vector2(0.0, 1.0),
 				new Vector2(-1.0, -1.0),
@@ -315,7 +315,7 @@ public class PolygonTest {
 	 * Tests the rotate methods.
 	 */
 	@Test
-	public void rotate() {
+	void rotate() {
 		Vector2[] vertices = new Vector2[] {
 				new Vector2(0.0, 1.0),
 				new Vector2(-1.0, -1.0),
@@ -340,7 +340,7 @@ public class PolygonTest {
 	 * Tests the translate methods.
 	 */
 	@Test
-	public void translate() {
+	void translate() {
 		Vector2[] vertices = new Vector2[] {
 				new Vector2(0.0, 1.0),
 				new Vector2(-1.0, -1.0),
@@ -365,7 +365,7 @@ public class PolygonTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createAABB() {
+	void createAABB() {
 		Vector2[] vertices = new Vector2[] {
 				new Vector2(0.0, 1.0),
 				new Vector2(-1.0, -1.0),
@@ -401,7 +401,7 @@ public class PolygonTest {
 	 * the starting edge of the polygon.
 	 */
 	@Test
-	public void containsPointCoIncidentStart() {
+	void containsPointCoIncidentStart() {
 		Vector2[] vertices = new Vector2[] {
 				new Vector2(2.0, 0.0), 
 				new Vector2(4.0, 0.0), 
@@ -422,7 +422,7 @@ public class PolygonTest {
 	 * the starting edge of the polygon.
 	 */
 	@Test
-	public void containsPointCoIncidentMid() {
+	void containsPointCoIncidentMid() {
 		Vector2[] vertices = new Vector2[] {
 				new Vector2(0.0, 4.0),
 				new Vector2(0.0, 2.0),
@@ -443,7 +443,7 @@ public class PolygonTest {
 	 * the starting edge of a polygon that has two coincident edges.
 	 */
 	@Test
-	public void containsPointCoIncidentWithCoincidentEdges() {
+	void containsPointCoIncidentWithCoincidentEdges() {
 		Vector2[] vertices = new Vector2[] {
 				new Vector2(2.0, 0.0), 
 				new Vector2(4.0, 0.0), 
@@ -465,7 +465,7 @@ public class PolygonTest {
 	 * the starting edge of a polygon that has two coincident edges.
 	 */
 	@Test
-	public void containsPointCoIncidentWithCoincidentEdges2() {
+	void containsPointCoIncidentWithCoincidentEdges2() {
 		Vector2[] vertices = new Vector2[] {
 				new Vector2(2.0, 0.0), 
 				new Vector2(4.0, 0.0), 
@@ -486,7 +486,7 @@ public class PolygonTest {
 	 * Tests the getNormals and getNormalIterator methods.
 	 */
 	@Test
-	public void getNormals() {
+	void getNormals() {
 		Vector2[] vertices = new Vector2[] {
 			new Vector2(0.0, 1.0),
 			new Vector2(-1.0, 0.0),
@@ -518,7 +518,7 @@ public class PolygonTest {
 	 * Test case for the polygon createMass method.
 	 */
 	@Test
-	public void createMass() {
+	void createMass() {
 		Polygon p = Geometry.createUnitCirclePolygon(5, 0.5);
 		Mass m = p.createMass(1.0);
 		// the polygon mass should be the area * d
@@ -539,7 +539,7 @@ public class PolygonTest {
 	 * Test case for the polygon getArea method.
 	 */
 	@Test
-	public void getArea() {
+	void getArea() {
 		Polygon p = Geometry.createUnitCirclePolygon(5, 0.5);
 		Assertions.assertEquals(0.594, p.getArea(), 1.0e-3);
 	}
@@ -548,7 +548,7 @@ public class PolygonTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		Polygon poly = Geometry.createUnitCirclePolygon(5, 0.5);
 		poly.setUserData(new Object());
 		Polygon copy = poly.copy();

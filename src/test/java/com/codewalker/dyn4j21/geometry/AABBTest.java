@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Test;
  * @version 4.1.0
  * @since 3.0.0
  */
-public class AABBTest {
+class AABBTest {
 	/**
 	 * Tests the successful creation of an AABB.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		new AABB(0.0, 0.0, 1.0, 1.0);
 		new AABB(-2.0, 2.0, -1.0, 5.0);
 		new AABB(new Vector2(-3.0, 0.0), new Vector2(-2.0, 2.0));
@@ -51,7 +51,7 @@ public class AABBTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void createRadius() {
+	void createRadius() {
 		var aabb = new AABB(0.5);
 		Assertions.assertEquals(-0.500, aabb.getMinX(), 1.0e-3);
 		Assertions.assertEquals(-0.500, aabb.getMinY(), 1.0e-3);
@@ -70,7 +70,7 @@ public class AABBTest {
 	 * @since 4.0.0
 	 */
 	@Test
-	public void createRadiusNegative() {
+	void createRadiusNegative() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new AABB(new Vector2(-1.0, 1.0), -1.0));
 	}
 	
@@ -78,7 +78,7 @@ public class AABBTest {
 	 * Tests the successful copy of an AABB.
 	 */
 	@Test
-	public void createCopy() {
+	void createCopy() {
 		var aabb1 = new AABB(new Vector2(-3.0, 0.0), new Vector2(-2.0, 2.0));
 		var aabb2 = new AABB(aabb1);
 		Assertions.assertNotSame(aabb1, aabb2);
@@ -92,7 +92,7 @@ public class AABBTest {
 	 * Tests the failed creation of an AABB.
 	 */
 	@Test
-	public void createFailure1() {
+	void createFailure1() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new AABB(0.0, 0.0, -1.0, 2.0));
 	}
 	
@@ -100,7 +100,7 @@ public class AABBTest {
 	 * Tests the failed creation of an AABB.
 	 */
 	@Test
-	public void createFailure2() {
+	void createFailure2() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new AABB(new Vector2(0.0, 0.0), new Vector2(-1.0, 2.0)));
 	}
 	
@@ -108,7 +108,7 @@ public class AABBTest {
 	 * Tests the perimeter method.
 	 */
 	@Test
-	public void perimeter() {
+	void perimeter() {
 		var aabb = new AABB(-2.0, 0.0, 2.0, 1.0);
 		// 4 + 1 = 5 * 2 = 10
 		Assertions.assertEquals(10.0, aabb.getPerimeter(), 1.0E-4);
@@ -118,7 +118,7 @@ public class AABBTest {
 	 * Tests the area method.
 	 */
 	@Test
-	public void area() {
+	void area() {
 		var aabb = new AABB(-2.0, 0.0, 2.0, 1.0);
 		// 4 * 1 = 4
 		Assertions.assertEquals(4.0, aabb.getArea(), 1.0E-4);
@@ -128,7 +128,7 @@ public class AABBTest {
 	 * Tests the union methods.
 	 */
 	@Test
-	public void union() {
+	void union() {
 		// overlapping AABBs
 		var aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
 		var aabb2 = new AABB(-1.0, -2.0, 5.0, 0.5);
@@ -165,7 +165,7 @@ public class AABBTest {
 	 * Tests the expand method.
 	 */
 	@Test
-	public void expand() {
+	void expand() {
 		var aabb = new AABB(-2.0, 0.0, 4.0, 4.0);
 		AABB aabb2 = aabb.getExpanded(2.0);
 		
@@ -212,7 +212,7 @@ public class AABBTest {
 	 * Tests the overlaps method.
 	 */
 	@Test
-	public void overlaps() {
+	void overlaps() {
 		// test overlap
 		var aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
 		var aabb2 = new AABB(-1.0, -2.0, 5.0, 2.0);
@@ -234,7 +234,7 @@ public class AABBTest {
 	 * Test the contains method.
 	 */
 	@Test
-	public void contains() {
+	void contains() {
 		// test overlap
 		var aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
 		var aabb2 = new AABB(-1.0, -2.0, 5.0, 2.0);
@@ -257,7 +257,7 @@ public class AABBTest {
 	 * @since 3.0.2
 	 */
 	@Test
-	public void getWidth() {
+	void getWidth() {
 		var aabb = new AABB(-2.0, 0.0, 1.0, 1.0);
 		
 		Assertions.assertEquals(3.0, aabb.getWidth());
@@ -268,7 +268,7 @@ public class AABBTest {
 	 * @since 3.0.2
 	 */
 	@Test
-	public void getHeight() {
+	void getHeight() {
 		var aabb = new AABB(-2.0, 0.0, 1.0, 1.0);
 		
 		Assertions.assertEquals(1.0, aabb.getHeight());
@@ -279,7 +279,7 @@ public class AABBTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void translate() {
+	void translate() {
 		var aabb = new AABB(-2.0, 0.0, 1.0, 1.0);
 		
 		AABB aabb2 = aabb.getTranslated(new Vector2(-1.0, 2.0));
@@ -308,7 +308,7 @@ public class AABBTest {
 	 * @since 3.1.1
 	 */
 	@Test
-	public void containsPoint() {
+	void containsPoint() {
 		var aabb = new AABB(-2.0, 0.0, 2.0, 1.0);
 		
 		// test containment
@@ -329,7 +329,7 @@ public class AABBTest {
 	 * @since 3.1.1
 	 */
 	@Test
-	public void intersection() {
+	void intersection() {
 		var aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
 		var aabb2 = new AABB(-1.0, -2.0, 5.0, 0.5);
 		
@@ -370,7 +370,7 @@ public class AABBTest {
 	 * Tests the isDegenerate methods.
 	 */
 	@Test
-	public void degenerate() {
+	void degenerate() {
 		var aabb = new AABB(0.0, 0.0, 0.0, 0.0);
 		Assertions.assertTrue(aabb.isDegenerate());
 		
@@ -390,7 +390,7 @@ public class AABBTest {
 	 * Tests the equals method.
 	 */
 	@Test
-	public void testEquals() {
+	void testEquals() {
 		var aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
 		var aabb2 = new AABB(-1.0, -2.0, 5.0, 2.0);
 		var aabb3 = new AABB(-1.0, -2.0, 5.0, 2.0);
@@ -407,7 +407,7 @@ public class AABBTest {
 	 * Tests the hashcode method.
 	 */
 	@Test
-	public void testHashcode() {
+	void testHashcode() {
 		var aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
 		var aabb2 = new AABB(-1.0, -2.0, 5.0, 2.0);
 		var aabb3 = new AABB(-1.0, -2.0, 5.0, 2.0);
@@ -421,7 +421,7 @@ public class AABBTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void testToString() {
+	void testToString() {
 		var aabb1 = new AABB(-2.0, 0.0, 2.0, 1.0);
 		Assertions.assertNotNull(aabb1.toString());
 	}
@@ -430,7 +430,7 @@ public class AABBTest {
 	 * Tests the createFromPoints methods.
 	 */
 	@Test
-	public void createFromPoints() {
+	void createFromPoints() {
 		var p1 = new Vector2(1, 1);
 		var p2 = new Vector2(3, 3);
 		
@@ -453,7 +453,7 @@ public class AABBTest {
 	 * Tests the setFromPoints methods.
 	 */
 	@Test
-	public void setFromPoints() {
+	void setFromPoints() {
 		var p1 = new Vector2(1, 1);
 		var p2 = new Vector2(3, 3);
 		
@@ -477,7 +477,7 @@ public class AABBTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var aabb = new AABB(1,1,3,3);
 		
 		AABB copy = aabb.copy();
@@ -492,7 +492,7 @@ public class AABBTest {
 	 * Tests the center point.
 	 */
 	@Test
-	public void getCenter() {
+	void getCenter() {
 		var aabb = new AABB(1,1,3,3);
 		Vector2 c = aabb.getCenter();
 		
@@ -504,7 +504,7 @@ public class AABBTest {
 	 * Tests the zero method.
 	 */
 	@Test
-	public void zero() {
+	void zero() {
 		var aabb = new AABB(1,1,3,3);
 		
 		Assertions.assertEquals(1.0, aabb.getMinX());

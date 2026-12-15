@@ -53,12 +53,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 5.0.1
  * @since 4.0.0
  */
-public class ListenerAdaptersTest {
+class ListenerAdaptersTest {
 	/**
 	 * Tests the {@link BoundsListenerAdapter} class.
 	 */
 	@Test
-	public void boundsListenerAdapter() {
+	void boundsListenerAdapter() {
 		// test that nothing happens, even with null
 		// there's nothing to assert except for successful operation
 		var bla = new BoundsListenerAdapter<Body, BodyFixture>();
@@ -70,7 +70,7 @@ public class ListenerAdaptersTest {
 	 * Tests the {@link CollisionListenerAdapter} class.
 	 */
 	@Test
-	public void collisionListenerAdapter() {
+	void collisionListenerAdapter() {
 		// test that nothing happens, even with null
 		var cla = new CollisionListenerAdapter<Body, BodyFixture>();
 		var data = new WorldCollisionData<Body>(
@@ -92,7 +92,7 @@ public class ListenerAdaptersTest {
 	 * Tests the {@link ContactListenerAdapter} class.
 	 */
 	@Test
-	public void contactListenerAdapter() {
+	void contactListenerAdapter() {
 		// test that nothing happens, even with null
 		var cla = new ContactListenerAdapter<Body>();
 		var data = new WorldCollisionData<Body>(
@@ -144,7 +144,7 @@ public class ListenerAdaptersTest {
 	 * Tests the {@link DestructionListenerAdapter} class.
 	 */
 	@Test
-	public void destructionListenerAdapter() {
+	void destructionListenerAdapter() {
 		// test that nothing happens, even with null
 		var dla = new DestructionListenerAdapter<Body>();
 		var cc = new ContactConstraint<Body>(new BasicCollisionPair<>(null, null));
@@ -165,7 +165,7 @@ public class ListenerAdaptersTest {
 	 * Tests the {@link StepListenerAdapter} class.
 	 */
 	@Test
-	public void stepListenerAdapter() {
+	void stepListenerAdapter() {
 		// test that nothing happens, even with null
 		var sla = new StepListenerAdapter<Body>();
 		var ts = new TimeStep(0.3);
@@ -197,7 +197,7 @@ public class ListenerAdaptersTest {
 	 * Tests the {@link TimeOfImpactListenerAdapter} class.
 	 */
 	@Test
-	public void timeOfImpactListenerAdapter() {
+	void timeOfImpactListenerAdapter() {
 		// test that nothing happens, even with null
 		var sla = new TimeOfImpactListenerAdapter<Body>();
 		var b = new Body();

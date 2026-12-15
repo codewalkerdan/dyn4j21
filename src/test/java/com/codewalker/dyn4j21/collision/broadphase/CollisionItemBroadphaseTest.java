@@ -122,7 +122,7 @@ public class CollisionItemBroadphaseTest {
 	 * Sets up for each test method.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		this.broadphase.clear();
 	}
 	
@@ -130,7 +130,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the add and contains methods.
 	 */
 	@Test
-	public void addContainsBody() {
+	void addContainsBody() {
 		var ct = new TestCollisionBody(Geometry.createCircle(1.0));
 		var item1 = new BasicCollisionItem<TestCollisionBody, Fixture>(ct, ct.getFixture(0));
 		
@@ -170,7 +170,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the add and contains methods.
 	 */
 	@Test
-	public void addContainsCollisionItem() {
+	void addContainsCollisionItem() {
 		var ct = new TestCollisionBody(Geometry.createCircle(1.0));
 		var item1 = new BasicCollisionItem<TestCollisionBody, Fixture>(ct, ct.getFixture(0));
 		
@@ -210,7 +210,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the add method with fixtures.
 	 */
 	@Test
-	public void addContainsFixture() {
+	void addContainsFixture() {
 		var ct = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct.addFixture(Geometry.createCircle(0.5));
 		
@@ -233,7 +233,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the clear method.
 	 */
 	@Test
-	public void clear() {
+	void clear() {
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		var ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		
@@ -258,7 +258,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the update, isUpdated, and clearUpdates methods.
 	 */
 	@Test
-	public void updateTargeted() {
+	void updateTargeted() {
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct1.addFixture(Geometry.createCircle(0.5));
 		var ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
@@ -413,7 +413,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the update, isUpdated, and clearUpdates methods.
 	 */
 	@Test
-	public void update() {
+	void update() {
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct1.addFixture(Geometry.createCircle(0.5));
 		var ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
@@ -548,7 +548,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the remove and contains methods.
 	 */
 	@Test
-	public void removeContainsBody() {
+	void removeContainsBody() {
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct1.addFixture(Geometry.createCircle(3.0));
 		var ct2 = new TestCollisionBody(Geometry.createCircle(2.0));
@@ -603,7 +603,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the add method with fixtures.
 	 */
 	@Test
-	public void removeContainsFixture() {
+	void removeContainsFixture() {
 		var ct = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct.addFixture(Geometry.createCircle(0.5));
 		ct.addFixture(Geometry.createCircle(0.25));
@@ -650,7 +650,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the getAABB method.
 	 */
 	@Test
-	public void getAABB() {
+	void getAABB() {
 		AABBProducer<CollisionItem<TestCollisionBody, Fixture>> aabbProducer = this.broadphase.getAABBProducer();
 		AABBExpansionMethod<CollisionItem<TestCollisionBody, Fixture>> aabbExpansionMethod = this.broadphase.getAABBExpansionMethod();
 		
@@ -719,7 +719,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the getAABBProducer method.
 	 */
 	@Test
-	public void getAABBProducer() {
+	void getAABBProducer() {
 		AABBProducer<CollisionItem<TestCollisionBody, Fixture>> producer = this.broadphase.getAABBProducer();
 		Assertions.assertNotNull(producer);
 		Assertions.assertEquals(AABB_PRODUCER, producer);
@@ -729,7 +729,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the getBroadphaseFilter method.
 	 */
 	@Test
-	public void getBroadphaseFilter() {
+	void getBroadphaseFilter() {
 		BroadphaseFilter<CollisionItem<TestCollisionBody, Fixture>> filter = this.broadphase.getBroadphaseFilter();
 		Assertions.assertNotNull(filter);
 		Assertions.assertEquals(BROADPHASE_FILTER, filter);
@@ -739,7 +739,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the get expansion methods.
 	 */
 	@Test
-	public void getAABBExpansionMethod() {
+	void getAABBExpansionMethod() {
 		AABBExpansionMethod<CollisionItem<TestCollisionBody, Fixture>> method = this.broadphase.getAABBExpansionMethod();
 		Assertions.assertNotNull(method);
 		
@@ -754,7 +754,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the update method where the collidable moves very little.
 	 */
 	@Test
-	public void updateSmall() {
+	void updateSmall() {
 		AABBExpansionMethod<?> method = this.broadphase.getAABBExpansionMethod();
 		if (!(method instanceof NullAABBExpansionMethod)) {
 			var ct = new TestCollisionBody(Geometry.createCircle(1.0));
@@ -793,7 +793,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the update method where the collidable moves enough to update the AABB.
 	 */
 	@Test
-	public void updateLarge() {
+	void updateLarge() {
 		var ct = new TestCollisionBody(Geometry.createCircle(1.0));
 		Fixture f = ct.getFixture(0);
 		
@@ -827,7 +827,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests setting the update tracking flag.
 	 */
 	@Test
-	public void getSetUpdateTrackingEnabled() {
+	void getSetUpdateTrackingEnabled() {
 		if (this.broadphase.isUpdateTrackingSupported()) {
 			this.broadphase.setUpdateTrackingEnabled(true);
 			this.broadphase.setUpdateTrackingEnabled(false);
@@ -845,7 +845,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the isUpdateTrackingSupported method.
 	 */
 	@Test
-	public void isUpdateTrackingSupported() {
+	void isUpdateTrackingSupported() {
 		BroadphaseDetector<CollisionItem<TestCollisionBody, Fixture>> detector = this.broadphase.getDecoratedBroadphaseDetector();
 		if (detector instanceof DynamicAABBTree ||
 			detector instanceof Sap) {
@@ -859,7 +859,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests that the optimize method doesn't throw.
 	 */
 	@Test
-	public void optimize() {
+	void optimize() {
 		// optimizing an empty broadphase should work
 		this.broadphase.optimize();
 		
@@ -878,7 +878,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the setUpdated methods.
 	 */
 	@Test
-	public void setUpdated() {
+	void setUpdated() {
 		if (this.broadphase.isUpdateTrackingSupported() && this.broadphase.isUpdateTrackingEnabled()) {
 			var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 			ct1.addFixture(Geometry.createCircle(0.5));
@@ -989,7 +989,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the size method.
 	 */
 	@Test
-	public void size() {
+	void size() {
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct1.addFixture(Geometry.createCircle(0.5));
 		var ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
@@ -1017,7 +1017,7 @@ public class CollisionItemBroadphaseTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void detectConvexAndTransform() {
+	void detectConvexAndTransform() {
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
 		ct1.translate(-2.0, 0.0);
@@ -1038,7 +1038,7 @@ public class CollisionItemBroadphaseTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void detectIteratorFailure() {
+	void detectIteratorFailure() {
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
 		var ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
@@ -1081,7 +1081,7 @@ public class CollisionItemBroadphaseTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void raycastIteratorFailure() {
+	void raycastIteratorFailure() {
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
 		var ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
@@ -1124,7 +1124,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the detectAABBIterator method with failure cases.
 	 */
 	@Test
-	public void detectAABBIteratorFailure() {
+	void detectAABBIteratorFailure() {
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
 		var ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
@@ -1172,7 +1172,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the iterator methods with empty results.
 	 */
 	@Test
-	public void detectEmptyIterator() {
+	void detectEmptyIterator() {
 		// normal detection
 		Iterator<CollisionPair<CollisionItem<TestCollisionBody, Fixture>>> itPairs = this.broadphase.detectIterator(true);
 		Assertions.assertNotNull(itPairs);
@@ -1196,7 +1196,7 @@ public class CollisionItemBroadphaseTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void detect() {
+	void detect() {
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
 		var ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
@@ -1233,7 +1233,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the detect method using an AABB.
 	 */
 	@Test
-	public void detectAABB() {
+	void detectAABB() {
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
 		var ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
@@ -1272,7 +1272,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the raycast method.
 	 */
 	@Test
-	public void detectRay() {
+	void detectRay() {
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
 		var ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
@@ -1331,7 +1331,7 @@ public class CollisionItemBroadphaseTest {
 	 * Tests the shiftCoordinates method.
 	 */
 	@Test
-	public void shiftCoordinates() {
+	void shiftCoordinates() {
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		var ct2 = new TestCollisionBody(Geometry.createUnitCirclePolygon(5, 0.5));
 		var ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
@@ -1382,7 +1382,7 @@ public class CollisionItemBroadphaseTest {
 	 * The {@link BruteForceBroadphase} implements only simple brute force algorithms so we can consider it's implementation bug free.
 	 */
 	@Test
-	public void randomizedTest() {
+	void randomizedTest() {
 		// The reference broad-phase is bruteforce
 		CollisionItemBroadphaseDetector<TestCollisionBody, Fixture> reference = new CollisionItemBroadphaseDetectorAdapter<>(
 				new BruteForceBroadphase<>(

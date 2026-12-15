@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class RaycastTest {
+class RaycastTest {
 	/**
 	 * Tests the constructor
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var raycast = new Raycast();
 		
 		Assertions.assertEquals(0.0, raycast.getDistance());
@@ -68,7 +68,7 @@ public class RaycastTest {
 	 * Tests the getters/setters.
 	 */
 	@Test
-	public void getSet() {
+	void getSet() {
 		var raycast = new Raycast();
 		
 		Assertions.assertEquals(0.0, raycast.getDistance());
@@ -113,7 +113,7 @@ public class RaycastTest {
 	 * Tests the clear method.
 	 */
 	@Test
-	public void clear() {
+	void clear() {
 		var p = new Vector2(2.0, 2.0);
 		var n = new Vector2(1.0, 1.0);
 		var raycast = new Raycast(p, n, 2.0);
@@ -139,7 +139,7 @@ public class RaycastTest {
 	 * Tests the copy methods.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var p = new Vector2(2.0, 2.0);
 		var n = new Vector2(1.0, 1.0);
 		var raycast1 = new Raycast(p, n, 2.0);
@@ -180,7 +180,7 @@ public class RaycastTest {
 	 * Tests the shift method.
 	 */
 	@Test
-	public void shift() {
+	void shift() {
 		var p = new Vector2(2.0, 2.0);
 		var n = new Vector2(1.0, 1.0);
 		var raycast = new Raycast(p, n, 2.0);

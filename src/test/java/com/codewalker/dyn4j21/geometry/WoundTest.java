@@ -36,12 +36,12 @@ import org.junit.jupiter.api.Test;
  * @version 4.2.1
  * @since 3.1.0
  */
-public class WoundTest {
+class WoundTest {
 	/**
 	 * Tests the getRadius method.
 	 */
 	@Test
-	public void getRadius() {
+	void getRadius() {
 		Polygon p = Geometry.createUnitCirclePolygon(5, 0.5);
 		Assertions.assertEquals(0.500, p.getRadius(), 1.0e-3);
 		
@@ -59,7 +59,7 @@ public class WoundTest {
 	 * Tests the getRadius(Vector2) method.
 	 */
 	@Test
-	public void getRadiusCenter() {
+	void getRadiusCenter() {
 		var c = new Vector2(1.0, 0.0);
 		
 		Polygon p = Geometry.createUnitCirclePolygon(5, 0.5);
@@ -79,7 +79,7 @@ public class WoundTest {
 	 * Test to ensure that the first element returned is the first vertex.
 	 */
 	@Test
-	public void woundIteratorStartIndex() {
+	void woundIteratorStartIndex() {
 		Wound w = Geometry.createPolygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(1.0, 0.0),
@@ -97,7 +97,7 @@ public class WoundTest {
 	 * Test to ensure that the entire set of vertices are returned.
 	 */
 	@Test
-	public void woundIteratorCount() {
+	void woundIteratorCount() {
 		Wound w = Geometry.createPolygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(1.0, 0.0),
@@ -116,7 +116,7 @@ public class WoundTest {
 	 * You should NOT be able to remove points of a wound shape.
 	 */
 	@Test
-	public void woundIteratorFail() {
+	void woundIteratorFail() {
 		Wound w = Geometry.createPolygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(1.0, 0.0),
@@ -132,7 +132,7 @@ public class WoundTest {
 	 * You should NOT be able to remove points of a wound shape.
 	 */
 	@Test
-	public void woundIteratorRemove() {
+	void woundIteratorRemove() {
 		Wound w = Geometry.createPolygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(1.0, 0.0),

@@ -49,7 +49,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 5.0.1
  * @since 4.0.0
  */
-public class ContactConstraintTest {
+class ContactConstraintTest {
 	private Body b1;
 	private Body b2;
 	private BodyFixture f1;
@@ -82,7 +82,7 @@ public class ContactConstraintTest {
 	 * Sets up the test data.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		this.b1 = new Body();
 		this.b2 = new Body();
 		this.f1 = b1.addFixture(Geometry.createCircle(0.5));
@@ -98,7 +98,7 @@ public class ContactConstraintTest {
 	 * Tests the creation.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var cc = new ContactConstraint<Body>(this.cp);
 		
 		// test initialization state
@@ -158,7 +158,7 @@ public class ContactConstraintTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void update() {
+	void update() {
 		var cc = new ContactConstraint<Body>(this.cp);
 		var s = new Settings();
 		
@@ -371,7 +371,7 @@ public class ContactConstraintTest {
 	 * Tests the get/set sensor methods.
 	 */
 	@Test
-	public void getSetEnabled() {
+	void getSetEnabled() {
 		var cc = new ContactConstraint<Body>(this.cp);
 		
 		cc.setEnabled(true);
@@ -388,7 +388,7 @@ public class ContactConstraintTest {
 	 * Tests the get/set tanget speed methods.
 	 */
 	@Test
-	public void getSetTangentSpeed() {
+	void getSetTangentSpeed() {
 		var cc = new ContactConstraint<Body>(this.cp);
 		
 		cc.setTangentSpeed(0.5);
@@ -408,7 +408,7 @@ public class ContactConstraintTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		var cc = new ContactConstraint<Body>(this.cp);
 		var s = new Settings();
 		
@@ -434,7 +434,7 @@ public class ContactConstraintTest {
 	 * Tests the shift method.
 	 */
 	@Test
-	public void shift() {
+	void shift() {
 		var cc = new ContactConstraint<Body>(this.cp);
 		var s = new Settings();
 		

@@ -38,12 +38,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class PhysicsBodySweptAABBProducerTest {
+class PhysicsBodySweptAABBProducerTest {
 	/**
 	 * Tests sweep into new AABB
 	 */
 	@Test
-	public void sweepIntoNewAABB() {
+	void sweepIntoNewAABB() {
 		var aabbProducer = new PhysicsBodySweptAABBProducer<Body>();
 		
 		var b1 = new Body();
@@ -82,7 +82,7 @@ public class PhysicsBodySweptAABBProducerTest {
 	 * Tests sweep into existing AABB
 	 */
 	@Test
-	public void sweepIntoExistingAABB() {
+	void sweepIntoExistingAABB() {
 		var aabbProducer = new PhysicsBodySweptAABBProducer<Body>();
 		
 		var b1 = new Body();
@@ -120,7 +120,7 @@ public class PhysicsBodySweptAABBProducerTest {
 	 * Tests no sweep
 	 */
 	@Test
-	public void noSweep() {
+	void noSweep() {
 		var aabbProducer = new PhysicsBodySweptAABBProducer<Body>();
 		
 		var b1 = new Body();
@@ -140,7 +140,7 @@ public class PhysicsBodySweptAABBProducerTest {
 	 * Tests no fixtures.
 	 */
 	@Test
-	public void zero() {
+	void zero() {
 		var aabbProducer = new PhysicsBodySweptAABBProducer<Body>();
 		
 		var b1 = new Body();

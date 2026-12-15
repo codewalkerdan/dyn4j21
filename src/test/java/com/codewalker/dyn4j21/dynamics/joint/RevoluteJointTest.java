@@ -36,12 +36,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 1.0.2
  */
-public class RevoluteJointTest extends BaseJointTest {
+class RevoluteJointTest extends BaseJointTest {
 	/**
 	 * Tests the successful creation case.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var p = new Vector2(1.0, 2.0);
 		
 		var rj = new RevoluteJoint<Body>(b1, b2, p);
@@ -78,7 +78,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the create with a null body1.
 	 */
 	@Test
-	public void createWithNullBody1() {
+	void createWithNullBody1() {
 		Assertions.assertThrows(NullPointerException.class, () -> new RevoluteJoint<>(null, b2, new Vector2()));
 	}
 	
@@ -86,7 +86,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the create with a null body2.
 	 */
 	@Test
-	public void createWithNullBody2() {
+	void createWithNullBody2() {
 		Assertions.assertThrows(NullPointerException.class, () -> new RevoluteJoint<>(b1, null, new Vector2()));
 	}
 	
@@ -94,7 +94,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the create method passing a null anchor.
 	 */
 	@Test
-	public void createWithNullAnchor() {
+	void createWithNullAnchor() {
 		Assertions.assertThrows(NullPointerException.class, () -> new RevoluteJoint<>(b1, b2, null));
 	}
 	
@@ -102,7 +102,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the create method passing the same body.
 	 */
 	@Test
-	public void createWithSameBody() {
+	void createWithSameBody() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new RevoluteJoint<>(b1, b1, new Vector2()));
 	}
 	
@@ -110,7 +110,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests valid maximum torque values.
 	 */
 	@Test
-	public void setMaximumMotorTorque() {
+	void setMaximumMotorTorque() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		rj.setMaximumMotorTorque(0.0);
@@ -127,7 +127,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests a negative maximum torque value.
 	 */
 	@Test
-	public void setMaximumMotorTorqueNegative() {
+	void setMaximumMotorTorqueNegative() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> rj.setMaximumMotorTorque(-2.0));
 	}
@@ -136,7 +136,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the setting the maximum motor torque wrt. sleeping.
 	 */
 	@Test
-	public void setMaximumMotorTorqueSleep() {
+	void setMaximumMotorTorqueSleep() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		Assertions.assertFalse(rj.isMotorEnabled());
@@ -178,7 +178,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the setting the maximum motor torque wrt. sleeping.
 	 */
 	@Test
-	public void setMaximumMotorTorqueEnabledSleep() {
+	void setMaximumMotorTorqueEnabledSleep() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		Assertions.assertFalse(rj.isMotorEnabled());
@@ -222,7 +222,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the enabling of the motor.
 	 */
 	@Test
-	public void setMotorEnabled() {
+	void setMotorEnabled() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		Assertions.assertFalse(rj.isMotorEnabled());
@@ -238,7 +238,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the enabling of the motor wrt sleeping.
 	 */
 	@Test
-	public void setMotorEnabledSleep() {
+	void setMotorEnabledSleep() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		Assertions.assertFalse(rj.isMotorEnabled());
@@ -279,7 +279,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the setting the motor speed.
 	 */
 	@Test
-	public void setMotorSpeed() {
+	void setMotorSpeed() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		Assertions.assertEquals(0.0, rj.getMotorSpeed());
@@ -298,7 +298,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the setting the motor speed wrt. sleeping.
 	 */
 	@Test
-	public void setMotorSpeedSleep() {
+	void setMotorSpeedSleep() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		Assertions.assertFalse(rj.isMotorEnabled());
@@ -340,7 +340,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the successful setting of the maximum angle.
 	 */
 	@Test
-	public void setUpperLimitSuccess() {
+	void setUpperLimitSuccess() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		rj.setUpperLimit(Math.toRadians(10));
 		
@@ -351,7 +351,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the successful setting of the minimum angle.
 	 */
 	@Test
-	public void setLowerLimit() {
+	void setLowerLimit() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		rj.setLowerLimit(Math.toRadians(-10));
 		
@@ -362,7 +362,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the successful setting of the minimum and maximum angle.
 	 */
 	@Test
-	public void setUpperAndLowerLimits() {
+	void setUpperAndLowerLimits() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		rj.setLimits(Math.toRadians(-30), Math.toRadians(20));
 		
@@ -374,7 +374,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the successful setting of the minimum and maximum angle.
 	 */
 	@Test
-	public void setUpperAndLowerLimitsToSameValue() {
+	void setUpperAndLowerLimitsToSameValue() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		rj.setLimits(Math.toRadians(30));
 		
@@ -386,7 +386,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the get/set for the reference angle.
 	 */
 	@Test
-	public void setLimitsReferenceAngle() {
+	void setLimitsReferenceAngle() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		Assertions.assertEquals(0.0, rj.getLimitsReferenceAngle());
@@ -400,7 +400,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests setting the reference angle.
 	 */
 	@Test
-	public void setLimitsReferenceAngleSleep() {
+	void setLimitsReferenceAngleSleep() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
@@ -433,7 +433,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when enabling/disabling the limits.
 	 */
 	@Test
-	public void setLimitEnabledSleep() {
+	void setLimitEnabledSleep() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
@@ -481,7 +481,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits to the same value.
 	 */
 	@Test
-	public void setLimitsSameSleep() {
+	void setLimitsSameSleep() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
@@ -562,7 +562,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits to different values.
 	 */
 	@Test
-	public void setLimitsDifferentSleep() {
+	void setLimitsDifferentSleep() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
@@ -643,7 +643,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the lower limit.
 	 */
 	@Test
-	public void setLowerLimitSleep() {
+	void setLowerLimitSleep() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
@@ -696,7 +696,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the upper limit.
 	 */
 	@Test
-	public void setUpperLimitSleep() {
+	void setUpperLimitSleep() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
@@ -749,7 +749,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits and enabling them.
 	 */
 	@Test
-	public void setLimitsEnabledSameSleep() {
+	void setLimitsEnabledSameSleep() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
@@ -805,7 +805,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when changing the limits to different values and enabling them.
 	 */
 	@Test
-	public void setLimitsEnabledDifferentSleep() {
+	void setLimitsEnabledDifferentSleep() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is enabled
@@ -886,7 +886,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the sleep interaction when enabling/disabling the limits.
 	 */
 	@Test
-	public void setLimitsEnabledSleep() {
+	void setLimitsEnabledSleep() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2());
 		
 		// by default the limit is disabled
@@ -936,7 +936,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the shift method.
 	 */
 	@Test
-	public void shift() {
+	void shift() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2(-3.0, 0.5));
 		
 		Assertions.assertEquals(-3.0, rj.getAnchor1().x);
@@ -957,7 +957,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var rj = new RevoluteJoint<Body>(b1, b2, new Vector2(-3.0, 0.5));
 		rj.setCollisionAllowed(true);
 		rj.setLimits(2, 5);
@@ -1071,7 +1071,7 @@ public class RevoluteJointTest extends BaseJointTest {
 	 * Test the copy fail fast.
 	 */
 	@Test
-	public void copyFailed() {
+	void copyFailed() {
 		var b1 = new TestBody();
 		var b2 = new TestBody();
 		

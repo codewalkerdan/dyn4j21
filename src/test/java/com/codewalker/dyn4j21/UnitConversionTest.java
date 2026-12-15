@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Test;
  * @version 1.0.3
  * @since 1.0.1
  */
-public class UnitConversionTest {
+class UnitConversionTest {
 	/**
 	 * Tests the foot to meter and meter to foot conversions.
 	 */
 	@Test
-	public void footMeter() {
+	void footMeter() {
 		// test the static values
 		Assertions.assertEquals(1.000, UnitConversion.FOOT_TO_METER * UnitConversion.METER_TO_FOOT);
 		
@@ -55,7 +55,7 @@ public class UnitConversionTest {
 	 * Tests the slug to kilogram and kilogram to slug conversions.
 	 */
 	@Test
-	public void slugKilogram() {
+	void slugKilogram() {
 		// test the static values
 		Assertions.assertEquals(1.000, UnitConversion.SLUG_TO_KILOGRAM * UnitConversion.KILOGRAM_TO_SLUG);
 		
@@ -71,7 +71,7 @@ public class UnitConversionTest {
 	 * Tests the pound to kilogram and kilogram to pound conversions.
 	 */
 	@Test
-	public void poundKilogram() {
+	void poundKilogram() {
 		// test the static values
 		Assertions.assertEquals(1.000, UnitConversion.POUND_TO_KILOGRAM * UnitConversion.KILOGRAM_TO_POUND);
 		
@@ -87,7 +87,7 @@ public class UnitConversionTest {
 	 * Tests the meters per second to feet per second (and reverse) conversions.
 	 */
 	@Test
-	public void mpsToFps() {
+	void mpsToFps() {
 		// test a normal value
 		double fps = 2.5;
 		double mps = UnitConversion.metersPerSecondToFeetPerSecond(fps);
@@ -100,7 +100,7 @@ public class UnitConversionTest {
 	 * Tests the pound to newton and newton to pound conversions.
 	 */
 	@Test
-	public void poundNewton() {
+	void poundNewton() {
 		// test the static values
 		Assertions.assertEquals(1.000, UnitConversion.POUND_TO_NEWTON * UnitConversion.NEWTON_TO_POUND);
 		
@@ -116,7 +116,7 @@ public class UnitConversionTest {
 	 * Tests the foot-pound to newton-meter and newton-meter to foot-pound conversions.
 	 */
 	@Test
-	public void footPoundNewtonMeter() {
+	void footPoundNewtonMeter() {
 		// test the static values
 		Assertions.assertEquals(1.000, UnitConversion.FOOT_POUND_TO_NEWTON_METER * UnitConversion.NEWTON_METER_TO_FOOT_POUND);
 		

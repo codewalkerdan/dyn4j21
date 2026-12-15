@@ -46,7 +46,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 3.1.5
  */
-public class FallbackNarrowphaseDetectorTest {
+class FallbackNarrowphaseDetectorTest {
 	/** A listing of shape types */
 	private static final Convex[] TYPES = new Convex[] {
 		// Capsule
@@ -73,7 +73,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 * Tests the successful creation of the detector.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		NarrowphaseDetector np1 = new Sat();
 		NarrowphaseDetector np2 = new Gjk();
 		List<FallbackCondition> conditions = new ArrayList<>();
@@ -88,7 +88,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 * Tests the creation of the detector with a null primary.
 	 */
 	@Test
-	public void createNullPrimary() {
+	void createNullPrimary() {
 		Assertions.assertThrows(NullPointerException.class, () -> new FallbackNarrowphaseDetector(null, new Gjk()));
 	}
 	
@@ -96,7 +96,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 * Tests the creation of the detector with a null secondary.
 	 */
 	@Test
-	public void createNullSecondary() {
+	void createNullSecondary() {
 		Assertions.assertThrows(NullPointerException.class, () -> new FallbackNarrowphaseDetector(new Sat(), null));
 	}
 	
@@ -104,7 +104,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 * Test that no fallback is done if no conditions are added.
 	 */
 	@Test
-	public void noConditions() {
+	void noConditions() {
 		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		// try all combos
 		for (int i = 0; i < TYPES.length; i++) {
@@ -120,7 +120,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 * Tests adding and removing a fallback condition.
 	 */
 	@Test
-	public void addRemoveCondition() {
+	void addRemoveCondition() {
 		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		FallbackCondition condition = new SingleTypedFallbackCondition(Capsule.class);
 		detector.addCondition(condition);
@@ -142,7 +142,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 * Test that fallback occurs for a type.
 	 */
 	@Test
-	public void singleTypedCondition() {
+	void singleTypedCondition() {
 		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		detector.addCondition(new SingleTypedFallbackCondition(Ellipse.class));
 		// try all combos
@@ -164,7 +164,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 * Test that fallback occurs for a type using strict mode.
 	 */
 	@Test
-	public void singleTypedConditionStrict() {
+	void singleTypedConditionStrict() {
 		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		// try strict mode
 		detector.addCondition(new SingleTypedFallbackCondition(Polygon.class, true));
@@ -188,7 +188,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 * Test that fallback checking based on order.
 	 */
 	@Test
-	public void singleTypedConditionOrder() {
+	void singleTypedConditionOrder() {
 		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		// try strict mode
 		FallbackCondition c1 = new SingleTypedFallbackCondition(Polygon.class, 1, true);
@@ -220,7 +220,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 * Test that fallback occurs for a type pair.
 	 */
 	@Test
-	public void pairwiseTypedCondition() {
+	void pairwiseTypedCondition() {
 		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		detector.addCondition(new PairwiseTypedFallbackCondition(Ellipse.class, Ellipse.class));
 		// try all combos
@@ -242,7 +242,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 * Test that fallback occurs for a type pair.
 	 */
 	@Test
-	public void pairwiseTypedConditionStrict() {
+	void pairwiseTypedConditionStrict() {
 		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		detector.addCondition(new PairwiseTypedFallbackCondition(Polygon.class, Ellipse.class, true));
 		// try all combos
@@ -265,7 +265,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 * Test that fallback occurs for a type pair with one type strict and the other not.
 	 */
 	@Test
-	public void pairwiseTypedConditionStrictOne() {
+	void pairwiseTypedConditionStrictOne() {
 		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		// must be Polygon vs Polygon or subclass or Polygon or subclass vs Polygon
 		detector.addCondition(new PairwiseTypedFallbackCondition(Polygon.class, true, Polygon.class, false));
@@ -289,7 +289,7 @@ public class FallbackNarrowphaseDetectorTest {
 	 * Test the detect method with conditions.
 	 */
 	@Test
-	public void detect() {
+	void detect() {
 		var detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		detector.addCondition(new SingleTypedFallbackCondition(Ellipse.class));
 		detector.addCondition(new SingleTypedFallbackCondition(HalfEllipse.class));

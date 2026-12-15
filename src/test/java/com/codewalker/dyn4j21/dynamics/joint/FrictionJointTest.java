@@ -36,12 +36,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 1.0.2
  */
-public class FrictionJointTest extends BaseJointTest {
+class FrictionJointTest extends BaseJointTest {
 	/**
 	 * Tests the successful creation case.
 	 */
 	@Test
-	public void createWithTwoDifferentBodies() {
+	void createWithTwoDifferentBodies() {
 		var p = new Vector2(1.0, 2.0);
 		
 		var fj = new FrictionJoint<Body>(b1, b2, p);
@@ -70,7 +70,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 * Tests the failed creation with a null body1.
 	 */
 	@Test
-	public void createWithNullBody1() {
+	void createWithNullBody1() {
 		Assertions.assertThrows(NullPointerException.class, () -> new FrictionJoint<>(null, b2, new Vector2()));
 	}
 
@@ -78,7 +78,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 * Tests the failed creation with a null body2.
 	 */
 	@Test
-	public void createWithNullBody2() {
+	void createWithNullBody2() {
 		Assertions.assertThrows(NullPointerException.class, () -> new FrictionJoint<>(b1, null, new Vector2()));
 	}
 	
@@ -86,7 +86,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 * Tests the create method passing a null anchor.
 	 */
 	@Test
-	public void createWithNullAnchor() {
+	void createWithNullAnchor() {
 		Assertions.assertThrows(NullPointerException.class, () -> new FrictionJoint<>(b1, b2, null));
 	}
 	
@@ -94,7 +94,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 * Tests the create method passing the same body.
 	 */
 	@Test
-	public void createWithSameBody() {
+	void createWithSameBody() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new FrictionJoint<>(b1, b1, new Vector2()));
 	}
 	
@@ -102,7 +102,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 * Tests valid maximum torque values.
 	 */
 	@Test
-	public void setMaximumTorque() {
+	void setMaximumTorque() {
 		var fj = new FrictionJoint<Body>(b1, b2, new Vector2());
 		
 		fj.setMaximumTorque(0.0);
@@ -119,7 +119,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 * Tests a negative maximum torque value.
 	 */
 	@Test
-	public void setNegativeMaximumTorque() {
+	void setNegativeMaximumTorque() {
 		var fj = new FrictionJoint<Body>(b1, b2, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> fj.setMaximumTorque(-2.0));
 	}
@@ -128,7 +128,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 * Tests valid maximum force values.
 	 */
 	@Test
-	public void setMaximumForce() {
+	void setMaximumForce() {
 		var fj = new FrictionJoint<Body>(b1, b2, new Vector2());
 		
 		fj.setMaximumForce(0.0);
@@ -145,7 +145,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 * Tests a negative maximum force value.
 	 */
 	@Test
-	public void setNegativeMaximumForce() {
+	void setNegativeMaximumForce() {
 		var fj = new FrictionJoint<Body>(b1, b2, new Vector2());
 		Assertions.assertThrows(IllegalArgumentException.class, () -> fj.setMaximumForce(-2.0));
 	}
@@ -154,7 +154,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 * Tests the shift method.
 	 */
 	@Test
-	public void shift() {
+	void shift() {
 		var fj = new FrictionJoint<Body>(b1, b2, new Vector2(1.0, 2.0));
 		
 		Assertions.assertEquals(1.0, fj.getAnchor1().x);
@@ -175,7 +175,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var fj = new FrictionJoint<Body>(b1, b2, new Vector2(1, 1));
 		fj.setCollisionAllowed(true);
 		fj.setOwner(new Object());
@@ -260,7 +260,7 @@ public class FrictionJointTest extends BaseJointTest {
 	 * Test the copy fail fast.
 	 */
 	@Test
-	public void copyFailed() {
+	void copyFailed() {
 		var b1 = new TestBody();
 		var b2 = new TestBody();
 		

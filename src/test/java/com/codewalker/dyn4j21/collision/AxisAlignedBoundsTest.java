@@ -43,12 +43,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 3.1.1
  */
-public class AxisAlignedBoundsTest {
+class AxisAlignedBoundsTest {
 	/**
 	 * Tests the constructor and the width and height getters.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var ab = new AxisAlignedBounds(10.0, 7.0);
 		Assertions.assertEquals(10.0, ab.getWidth());
 		Assertions.assertEquals(7.0, ab.getHeight());
@@ -58,7 +58,7 @@ public class AxisAlignedBoundsTest {
 	 * Tests creating one with zero width.
 	 */
 	@Test
-	public void createZeroWidth() {
+	void createZeroWidth() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new AxisAlignedBounds(0.0, 7.0));
 	}
 
@@ -66,7 +66,7 @@ public class AxisAlignedBoundsTest {
 	 * Tests creating one with zero height.
 	 */
 	@Test
-	public void createZeroHeight() {
+	void createZeroHeight() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new AxisAlignedBounds(10.0, 0.0));
 	}
 	
@@ -74,7 +74,7 @@ public class AxisAlignedBoundsTest {
 	 * Tests creating one with negative width.
 	 */
 	@Test
-	public void createNegativeWidth() {
+	void createNegativeWidth() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new AxisAlignedBounds(-10.0, 7.0));
 	}
 	
@@ -82,7 +82,7 @@ public class AxisAlignedBoundsTest {
 	 * Tests creating one with negative height.
 	 */
 	@Test
-	public void createNegativeHeight() {
+	void createNegativeHeight() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new AxisAlignedBounds(10.0, -40.0));
 	}
 	
@@ -90,7 +90,7 @@ public class AxisAlignedBoundsTest {
 	 * Tests the getBounds method.
 	 */
 	@Test
-	public void getBounds() {
+	void getBounds() {
 		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		AABB aabb = bounds.getBounds();
@@ -113,7 +113,7 @@ public class AxisAlignedBoundsTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void print() {
+	void print() {
 		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		String str = bounds.toString();
@@ -125,7 +125,7 @@ public class AxisAlignedBoundsTest {
 	 * Tests the isOutside method on a {@link Circle}.
 	 */
 	@Test
-	public void isOutsideCircle() {
+	void isOutsideCircle() {
 		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		// create some shapes
@@ -167,7 +167,7 @@ public class AxisAlignedBoundsTest {
 	 * Tests the isOutside method on a {@link Ellipse}.
 	 */
 	@Test
-	public void isOutsideEllipse() {
+	void isOutsideEllipse() {
 		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		// create some shapes
@@ -209,7 +209,7 @@ public class AxisAlignedBoundsTest {
 	 * Tests the isOutside method on a {@link Rectangle}.
 	 */
 	@Test
-	public void isOutsideRectangle() {
+	void isOutsideRectangle() {
 		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		// create some shapes
@@ -251,7 +251,7 @@ public class AxisAlignedBoundsTest {
 	 * Tests the isOutside method on a {@link Polygon}.
 	 */
 	@Test
-	public void isOutsidePolygon() {
+	void isOutsidePolygon() {
 		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		// create some shapes
@@ -293,7 +293,7 @@ public class AxisAlignedBoundsTest {
 	 * Tests the isOutside method on a {@link Triangle}.
 	 */
 	@Test
-	public void isOutsideTriangle() {
+	void isOutsideTriangle() {
 		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		// create some shapes
@@ -339,7 +339,7 @@ public class AxisAlignedBoundsTest {
 	 * Tests the isOutside method on a {@link Segment}.
 	 */
 	@Test
-	public void isOutsideSegment() {
+	void isOutsideSegment() {
 		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		// create some shapes
@@ -382,7 +382,7 @@ public class AxisAlignedBoundsTest {
 	 * @since 4.0.0
 	 */
 	@Test
-	public void isOutsideAABB() {
+	void isOutsideAABB() {
 		var bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		// create some shapes
@@ -430,7 +430,7 @@ public class AxisAlignedBoundsTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var aab = new AxisAlignedBounds(1, 1);
 		AxisAlignedBounds copy = aab.copy();
 		

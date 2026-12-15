@@ -38,7 +38,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 4.0.0
  */
-public class CollisionItemAdapterTest {
+class CollisionItemAdapterTest {
 	/** the item to test */
 	private CollisionItemAdapter<Body, BodyFixture> item;
 	
@@ -46,7 +46,7 @@ public class CollisionItemAdapterTest {
 	 * Setup of the tests.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		this.item = new CollisionItemAdapter<>();
 	}
 	
@@ -54,7 +54,7 @@ public class CollisionItemAdapterTest {
 	 * Tests the enabled/disable part of the filter.
 	 */
 	@Test
-	public void getAndSet() {
+	void getAndSet() {
 		var b1 = new Body();
 		var b2 = new Body();
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
@@ -76,7 +76,7 @@ public class CollisionItemAdapterTest {
 	 * Tests the enabled/disable part of the filter.
 	 */
 	@Test
-	public void equalsAndHashcode() {
+	void equalsAndHashcode() {
 		var item1 = new CollisionItemAdapter<Body, BodyFixture>();
 		var item2 = new CollisionItemAdapter<Body, BodyFixture>();
 		
@@ -102,7 +102,7 @@ public class CollisionItemAdapterTest {
 	 * Tests the enabled/disable part of the filter.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var b1 = new Body();
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
 		
@@ -127,7 +127,7 @@ public class CollisionItemAdapterTest {
 	 * Tests the constructors.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var b1 = new Body();
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
 		
@@ -144,7 +144,7 @@ public class CollisionItemAdapterTest {
 	 * Tests the set method.
 	 */
 	@Test
-	public void set() {
+	void set() {
 		var b1 = new Body();
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
 		

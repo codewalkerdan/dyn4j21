@@ -42,7 +42,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class AbstractBroadphaseDetectorTest {
+class AbstractBroadphaseDetectorTest {
 	private final class BP extends AbstractBroadphaseDetector<TestCollisionBody> {
 		public BP(
 				BroadphaseFilter<TestCollisionBody> broadphaseFilter, 
@@ -95,7 +95,7 @@ public class AbstractBroadphaseDetectorTest {
 	 * Tests the constructor with a null filter.
 	 */
 	@Test
-	public void createNullFilter() {
+	void createNullFilter() {
 		Assertions.assertThrows(NullPointerException.class, () -> new BP(null, this.aabbProducer, this.aabbExpansionMethod));
 	}
 
@@ -103,7 +103,7 @@ public class AbstractBroadphaseDetectorTest {
 	 * Tests the constructor with a null AABB producer.
 	 */
 	@Test
-	public void createNullAABBProducer() {
+	void createNullAABBProducer() {
 		Assertions.assertThrows(NullPointerException.class, () -> new BP(this.broadphaseFilter, null, this.aabbExpansionMethod));
 	}
 
@@ -111,7 +111,7 @@ public class AbstractBroadphaseDetectorTest {
 	 * Tests the constructor with a null AABB expansion method.
 	 */
 	@Test
-	public void createNullAABBExpansionMethod() {
+	void createNullAABBExpansionMethod() {
 		Assertions.assertThrows(NullPointerException.class, () -> new BP(this.broadphaseFilter, this.aabbProducer, null));
 	}
 	
@@ -119,7 +119,7 @@ public class AbstractBroadphaseDetectorTest {
 	 * Tests the constructor.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var bp = new BP(this.broadphaseFilter, this.aabbProducer, this.aabbExpansionMethod);
 		
 		Assertions.assertFalse(bp.isUpdateTrackingEnabled());
@@ -132,7 +132,7 @@ public class AbstractBroadphaseDetectorTest {
 	 * Tests the toggling of update tracking.
 	 */
 	@Test
-	public void updateTracking() {
+	void updateTracking() {
 		var bp = new BP(this.broadphaseFilter, this.aabbProducer, this.aabbExpansionMethod);
 		
 		Assertions.assertFalse(bp.isUpdateTrackingEnabled());
@@ -148,7 +148,7 @@ public class AbstractBroadphaseDetectorTest {
 	 * Tests the {@link AbstractBroadphaseDetector} detect methods.
 	 */
 	@Test
-	public void detectConvexAndTransform() {
+	void detectConvexAndTransform() {
 		var bp = new BP(this.broadphaseFilter, this.aabbProducer, this.aabbExpansionMethod);
 		
 		var ct1 = new TestCollisionBody(Geometry.createCircle(1.0));

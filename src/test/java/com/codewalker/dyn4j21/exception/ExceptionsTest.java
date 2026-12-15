@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 5.0.0
  */
-public class ExceptionsTest {
+class ExceptionsTest {
 	/**
 	 * Tests the newCannotBeEqualException method.
 	 */
 	@Test
-	public void newCannotBeEqualException() {
+	void newCannotBeEqualException() {
 		Exception ex = new ValueOutOfRangeException("test", 0.0);
 		Assertions.assertNotNull(ex);
 		Assertions.assertEquals("test cannot be 0.000000", ex.getMessage());
@@ -49,7 +49,7 @@ public class ExceptionsTest {
 	 * Tests the newCannotBeEqualException method.
 	 */
 	@Test
-	public void newCannotBeEqualException2() {
+	void newCannotBeEqualException2() {
 		Exception ex = new ValueOutOfRangeException("test", 2);
 		Assertions.assertNotNull(ex);
 		Assertions.assertEquals("test cannot be 2", ex.getMessage());
@@ -59,7 +59,7 @@ public class ExceptionsTest {
 	 * Tests the newEmptyCollectionException method.
 	 */
 	@Test
-	public void newEmptyCollectionException() {
+	void newEmptyCollectionException() {
 		Exception ex = new EmptyCollectionException("test");
 		Assertions.assertNotNull(ex);
 		Assertions.assertEquals("test cannot be empty", ex.getMessage());
@@ -69,7 +69,7 @@ public class ExceptionsTest {
 	 * Tests the newGreaterThanException method.
 	 */
 	@Test
-	public void newGreaterThanException() {
+	void newGreaterThanException() {
 		Exception ex = new ValueOutOfRangeException("test", -1.0, ValueOutOfRangeException.MUST_BE_GREATER_THAN, 0.0);
 		Assertions.assertNotNull(ex);
 		Assertions.assertEquals("-1.000000 was supplied for test: test must be greater than 0.000000", ex.getMessage());
@@ -79,7 +79,7 @@ public class ExceptionsTest {
 	 * Tests the newGreaterThanOrEqualException method.
 	 */
 	@Test
-	public void newGreaterThanOrEqualException() {
+	void newGreaterThanOrEqualException() {
 		Exception ex = new ValueOutOfRangeException("test", -1.0, ValueOutOfRangeException.MUST_BE_GREATER_THAN_OR_EQUAL_TO, 0.0);
 		Assertions.assertNotNull(ex);
 		Assertions.assertEquals("-1.000000 was supplied for test: test must be greater than or equal to 0.000000", ex.getMessage());
@@ -89,7 +89,7 @@ public class ExceptionsTest {
 	 * Tests the newIndexOutOfBoundsException method.
 	 */
 	@Test
-	public void newIndexOutOfBoundsException() {
+	void newIndexOutOfBoundsException() {
 		Exception ex = new InvalidIndexException(5);
 		Assertions.assertNotNull(ex);
 		Assertions.assertEquals("The index 5 is out of bounds", ex.getMessage());
@@ -99,7 +99,7 @@ public class ExceptionsTest {
 	 * Tests the newLessThanException method.
 	 */
 	@Test
-	public void newLessThanException() {
+	void newLessThanException() {
 		Exception ex = new ValueOutOfRangeException("test", 5.0, ValueOutOfRangeException.MUST_BE_LESS_THAN, 3.0);
 		Assertions.assertNotNull(ex);
 		Assertions.assertEquals("5.000000 was supplied for test: test must be less than 3.000000", ex.getMessage());
@@ -109,7 +109,7 @@ public class ExceptionsTest {
 	 * Tests the newLessThanOrEqualException method.
 	 */
 	@Test
-	public void newLessThanOrEqualException() {
+	void newLessThanOrEqualException() {
 		Exception ex = new ValueOutOfRangeException("test", 5.0, ValueOutOfRangeException.MUST_BE_LESS_THAN_OR_EQUAL_TO, 0.0);
 		Assertions.assertNotNull(ex);
 		Assertions.assertEquals("5.000000 was supplied for test: test must be less than or equal to 0.000000", ex.getMessage());
@@ -119,7 +119,7 @@ public class ExceptionsTest {
 	 * Tests the newNullElementException method.
 	 */
 	@Test
-	public void newNullElementException() {
+	void newNullElementException() {
 		Exception ex = new NullElementException("test");
 		Assertions.assertNotNull(ex);
 		Assertions.assertEquals("test contains a null element", ex.getMessage());
@@ -129,7 +129,7 @@ public class ExceptionsTest {
 	 * Tests the newNullElementException method.
 	 */
 	@Test
-	public void newNullElementExceptionWithIndex() {
+	void newNullElementExceptionWithIndex() {
 		Exception ex = new NullElementException("test", 2);
 		Assertions.assertNotNull(ex);
 		Assertions.assertEquals("test contains a null element at index 2", ex.getMessage());
@@ -139,7 +139,7 @@ public class ExceptionsTest {
 	 * Tests the newNullPointerException method.
 	 */
 	@Test
-	public void newNullPointerException() {
+	void newNullPointerException() {
 		Exception ex = new ArgumentNullException("test");
 		Assertions.assertNotNull(ex);
 		Assertions.assertEquals("test cannot be null", ex.getMessage());
@@ -149,7 +149,7 @@ public class ExceptionsTest {
 	 * Tests the newObjectsEqualException method.
 	 */
 	@Test
-	public void newObjectsEqualException() {
+	void newObjectsEqualException() {
 		Exception ex = new SameObjectException("test1", "test2", "hello");
 		Assertions.assertNotNull(ex);
 		Assertions.assertEquals("test1 and test2 cannot be the same object. Both were: hello", ex.getMessage());
@@ -159,7 +159,7 @@ public class ExceptionsTest {
 	 * Tests the newValueGreaterThanValueException method.
 	 */
 	@Test
-	public void newValueLessThanValueException() {
+	void newValueLessThanValueException() {
 		Exception ex = new ValueOutOfRangeException("test1", 5.0, ValueOutOfRangeException.MUST_BE_LESS_THAN, "test2", 3.0);
 		Assertions.assertNotNull(ex);
 		Assertions.assertEquals("test1 must be less than test2: test1 was 5.000000 and test2 was 3.000000", ex.getMessage());
@@ -169,7 +169,7 @@ public class ExceptionsTest {
 	 * Tests the newValueLessThanValueException method.
 	 */
 	@Test
-	public void newValueGreaterThanValueException() {
+	void newValueGreaterThanValueException() {
 		Exception ex = new ValueOutOfRangeException("test1", 5, ValueOutOfRangeException.MUST_BE_GREATER_THAN, "test2", 3);
 		Assertions.assertNotNull(ex);
 		Assertions.assertEquals("test1 must be greater than test2: test1 was 5 and test2 was 3", ex.getMessage());

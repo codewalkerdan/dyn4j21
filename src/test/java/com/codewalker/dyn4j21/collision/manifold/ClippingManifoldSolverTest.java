@@ -40,12 +40,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.0
  * @since 4.0.0
  */
-public class ClippingManifoldSolverTest {
+class ClippingManifoldSolverTest {
 	/**
 	 * Rectangle/Circle - single point manifold
 	 */
 	@Test
-	public void scenario1() {
+	void scenario1() {
 		NarrowphaseDetector detector = new Gjk();
 		var solver = new ClippingManifoldSolver();
 		
@@ -91,7 +91,7 @@ public class ClippingManifoldSolverTest {
 	 * Rectangle/Square - two point manifold
 	 */
 	@Test
-	public void scenario2() {
+	void scenario2() {
 		NarrowphaseDetector detector = new Gjk();
 		var solver = new ClippingManifoldSolver();
 		
@@ -143,7 +143,7 @@ public class ClippingManifoldSolverTest {
 	 * Rectangle/Square - two point manifold - part 2 (slightly rotated)
 	 */
 	@Test
-	public void scenario3() {
+	void scenario3() {
 		NarrowphaseDetector detector = new Gjk();
 		var solver = new ClippingManifoldSolver();
 		
@@ -196,7 +196,7 @@ public class ClippingManifoldSolverTest {
 	 * Rectangle/Square - two point manifold - part 3 (significantly rotated)
 	 */
 	@Test
-	public void scenario4() {
+	void scenario4() {
 		NarrowphaseDetector detector = new Gjk();
 		var solver = new ClippingManifoldSolver();
 		
@@ -243,7 +243,7 @@ public class ClippingManifoldSolverTest {
 	 * Rectangle/Square - two point manifold
 	 */
 	@Test
-	public void scenario5() {
+	void scenario5() {
 		NarrowphaseDetector detector = new Gjk();
 		var solver = new ClippingManifoldSolver();
 		

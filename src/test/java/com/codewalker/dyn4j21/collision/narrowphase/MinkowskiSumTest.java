@@ -38,12 +38,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.1.0
  * @since 4.1.0
  */
-public class MinkowskiSumTest {
+class MinkowskiSumTest {
 	/**
 	 * Tests the creation of a {@link MinkowskiSum}.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		Convex c1 = Geometry.createCircle(1);
 		Convex c2 = Geometry.createCircle(1);
 		var tx1 = new Transform();
@@ -63,7 +63,7 @@ public class MinkowskiSumTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		Convex c1 = Geometry.createCircle(1);
 		Convex c2 = Geometry.createCircle(1);
 		var tx1 = new Transform();
@@ -78,7 +78,7 @@ public class MinkowskiSumTest {
 	 * Tests getting a support point.
 	 */
 	@Test
-	public void getSupportPoint() {
+	void getSupportPoint() {
 		Convex c1 = Geometry.createCircle(1);
 		Convex c2 = Geometry.createCircle(1);
 		var tx1 = new Transform();
@@ -109,7 +109,7 @@ public class MinkowskiSumTest {
 	 * Tests getting support points.
 	 */
 	@Test
-	public void getSupportPoints() {
+	void getSupportPoints() {
 		Convex c1 = Geometry.createCircle(1);
 		Convex c2 = Geometry.createCircle(1);
 		var tx1 = new Transform();

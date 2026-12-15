@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 4.0.0
  */
-public class IndexedManifoldPointIdTest {
+class IndexedManifoldPointIdTest {
 	/**
 	 * Tests the constructors.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var id = new IndexedManifoldPointId(0, 1, 0);
 		
 		Assertions.assertEquals(0, id.referenceEdgeIndex);
@@ -69,7 +69,7 @@ public class IndexedManifoldPointIdTest {
 	 * Tests the equals method.
 	 */
 	@Test
-	public void equals() {
+	void equals() {
 		var id1 = new IndexedManifoldPointId(0, 1, 0);
 		var id2 = new IndexedManifoldPointId(0, 1, 0);
 		
@@ -104,7 +104,7 @@ public class IndexedManifoldPointIdTest {
 	 * Tests the hashCode method.
 	 */
 	@Test
-	public void hashcode() {
+	void hashcode() {
 		var id1 = new IndexedManifoldPointId(0, 1, 0);
 		var id2 = new IndexedManifoldPointId(0, 1, 0);
 		
@@ -123,7 +123,7 @@ public class IndexedManifoldPointIdTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		var id = new IndexedManifoldPointId(0, 1, 0);
 		Assertions.assertNotNull(id.toString());
 	}
@@ -132,7 +132,7 @@ public class IndexedManifoldPointIdTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var id = new IndexedManifoldPointId(0, 1, 0);
 		IndexedManifoldPointId copy = id.copy();
 		

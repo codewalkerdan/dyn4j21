@@ -42,12 +42,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.0.0
  * @since 4.0.0
  */
-public class PhysicsBodyBroadphaseFilterTest {
+class PhysicsBodyBroadphaseFilterTest {
 	/**
 	 * Tests the enabled/disable part of the filter.
 	 */
 	@Test
-	public void enabled() {
+	void enabled() {
 		var world = new World<Body>();
 		var filter = new PhysicsBodyBroadphaseCollisionDataFilter<Body>(world);
 		
@@ -79,7 +79,7 @@ public class PhysicsBodyBroadphaseFilterTest {
 	 * Tests the filters part of the filter.
 	 */
 	@Test
-	public void filters() {
+	void filters() {
 		var world = new World<Body>();
 		var filter = new PhysicsBodyBroadphaseCollisionDataFilter<Body>(world);
 		
@@ -127,7 +127,7 @@ public class PhysicsBodyBroadphaseFilterTest {
 	 * Tests the enabled/disable part of the filter.
 	 */
 	@Test
-	public void dynamicSensor() {
+	void dynamicSensor() {
 		var world = new World<Body>();
 		var filter = new PhysicsBodyBroadphaseCollisionDataFilter<Body>(world);
 		
@@ -167,7 +167,7 @@ public class PhysicsBodyBroadphaseFilterTest {
 	 * Tests the filters part of the filter.
 	 */
 	@Test
-	public void jointCollisionAllowed() {
+	void jointCollisionAllowed() {
 		var world = new World<Body>();
 		var filter = new PhysicsBodyBroadphaseCollisionDataFilter<Body>(world);
 		

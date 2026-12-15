@@ -34,13 +34,13 @@ import org.junit.jupiter.api.Test;
  * @version 4.2.2
  * @since 1.0.0
  */
-public class Matrix22Test {
+class Matrix22Test {
 	/**
 	 * Test the creation method passing a null matrix.
 	 * @since 4.2.2
 	 */
 	@Test
-	public void createNullMatrix() {
+	void createNullMatrix() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Matrix22((Matrix22)null));
 	}
 	
@@ -49,7 +49,7 @@ public class Matrix22Test {
 	 * @since 4.2.2
 	 */
 	@Test
-	public void createNullArray() {
+	void createNullArray() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Matrix22((double[])null));
 	}
 	
@@ -58,7 +58,7 @@ public class Matrix22Test {
 	 * @since 4.2.2
 	 */
 	@Test
-	public void createLessThanFourElements() {
+	void createLessThanFourElements() {
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> new Matrix22(new double[] { 0.0, 1.0, 5.0 }));
 	}
 
@@ -67,7 +67,7 @@ public class Matrix22Test {
 	 * @since 4.2.2
 	 */
 	@Test
-	public void createMoreThanFourElements() {
+	void createMoreThanFourElements() {
 		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> new Matrix22(new double[] { 0.0, 1.0, 5.0, 4.0, 2.0 }));
 	}
 	
@@ -75,7 +75,7 @@ public class Matrix22Test {
 	 * Test the creation method passing four doubles.
 	 */
 	@Test
-	public void createFull() {
+	void createFull() {
 		var m = new Matrix22(1.0, 2.0, 
 				             -3.0, 8.0);
 		Assertions.assertEquals(1.0, m.m00);
@@ -89,7 +89,7 @@ public class Matrix22Test {
 	 * Test the creation method passing a double array.
 	 */
 	@Test
-	public void createFullArray() {
+	void createFullArray() {
 		var m = new Matrix22(new double[] {1.0, 2.0, 
 				                           -3.0, 8.0});
 		Assertions.assertEquals(1.0, m.m00);
@@ -102,7 +102,7 @@ public class Matrix22Test {
 	 * Tests the copy constructor.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var m1 = new Matrix22();
 		m1.m00 = 0; m1.m01 = 2;
 		m1.m10 = 1; m1.m11 = 3;
@@ -120,7 +120,7 @@ public class Matrix22Test {
 	 * Tests the add method.
 	 */
 	@Test
-	public void add() {
+	void add() {
 		var m1 = new Matrix22(0.0, 2.0, 
 				               3.5, 1.2);
 		var m2 = new Matrix22(1.3, 0.3, 
@@ -137,7 +137,7 @@ public class Matrix22Test {
 	 * Tests the sum method.
 	 */
 	@Test
-	public void sum() {
+	void sum() {
 		var m1 = new Matrix22(0.0, 2.0, 
 				               3.5, 1.2);
 		var m2 = new Matrix22(1.3, 0.3, 
@@ -156,7 +156,7 @@ public class Matrix22Test {
 	 * Tests the subtract method.
 	 */
 	@Test
-	public void subtract() {
+	void subtract() {
 		var m1 = new Matrix22(0.0, 2.0, 
 				               3.5, 1.2);
 		var m2 = new Matrix22(1.3, 0.3, 
@@ -173,7 +173,7 @@ public class Matrix22Test {
 	 * Tests the difference method.
 	 */
 	@Test
-	public void difference() {
+	void difference() {
 		var m1 = new Matrix22(0.0, 2.0, 
 				               3.5, 1.2);
 		var m2 = new Matrix22(1.3, 0.3, 
@@ -192,7 +192,7 @@ public class Matrix22Test {
 	 * Tests the multiply matrix method.
 	 */
 	@Test
-	public void multiplyMatrix() {
+	void multiplyMatrix() {
 		var m1 = new Matrix22(1.0, 2.0, 
 				               3.0, 4.0);
 		var m2 = new Matrix22(4.0, 3.0, 
@@ -208,7 +208,7 @@ public class Matrix22Test {
 	 * Tests the product matrix method.
 	 */
 	@Test
-	public void productMatrix() {
+	void productMatrix() {
 		var m1 = new Matrix22(1.0, 2.0, 
 				               3.0, 4.0);
 		var m2 = new Matrix22(4.0, 3.0, 
@@ -226,7 +226,7 @@ public class Matrix22Test {
 	 * Tests the multiply vector method.
 	 */
 	@Test
-	public void multiplyVector() {
+	void multiplyVector() {
 		var m1 = new Matrix22(1.0, 2.0, 
 	                           3.0, 4.0);
 		var v1 = new Vector2(1.0, -1.0);
@@ -239,7 +239,7 @@ public class Matrix22Test {
 	 * Tests the product vector method.
 	 */
 	@Test
-	public void productVector() {
+	void productVector() {
 		var m1 = new Matrix22(1.0, 2.0, 
 	                           3.0, 4.0);
 		var v1 = new Vector2(1.0, -1.0);
@@ -254,7 +254,7 @@ public class Matrix22Test {
 	 * Tests the multiply vector transpose method.
 	 */
 	@Test
-	public void multiplyVectorT() {
+	void multiplyVectorT() {
 		var m1 = new Matrix22(1.0, 2.0, 
 	                           3.0, 4.0);
 		var v1 = new Vector2(1.0, -1.0);
@@ -267,7 +267,7 @@ public class Matrix22Test {
 	 * Tests the product vector transpose method.
 	 */
 	@Test
-	public void productVectorT() {
+	void productVectorT() {
 		var m1 = new Matrix22(1.0, 2.0, 
 	                           3.0, 4.0);
 		var v1 = new Vector2(1.0, -1.0);
@@ -282,7 +282,7 @@ public class Matrix22Test {
 	 * Tests the multiply by a scalar method.
 	 */
 	@Test
-	public void multiplyScalar() {
+	void multiplyScalar() {
 		var m1 = new Matrix22(1.0, 2.0, 
 	                           3.0, 4.0);
 		m1.multiply(2.0);
@@ -296,7 +296,7 @@ public class Matrix22Test {
 	 * Tests the product by a scalar method.
 	 */
 	@Test
-	public void productScalar() {
+	void productScalar() {
 		var m1 = new Matrix22(1.0, 2.0, 
                 3.0, 4.0);
 		Matrix22 m2 = m1.product(2.0);
@@ -312,7 +312,7 @@ public class Matrix22Test {
 	 * Tests the identity method.
 	 */
 	@Test
-	public void identity() {
+	void identity() {
 		var m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		m1.identity();
@@ -326,7 +326,7 @@ public class Matrix22Test {
 	 * Tests the transpose method.
 	 */
 	@Test
-	public void transpose() {
+	void transpose() {
 		var m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		m1.transpose();
@@ -340,7 +340,7 @@ public class Matrix22Test {
 	 * Tests the get transpose method.
 	 */
 	@Test
-	public void getTranspose() {
+	void getTranspose() {
 		var m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		Matrix22 m2 = m1.getTranspose();
@@ -356,7 +356,7 @@ public class Matrix22Test {
 	 * Tests the determinant method.
 	 */
 	@Test
-	public void determinant() {
+	void determinant() {
 		var m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		double det = m1.determinant();
@@ -367,7 +367,7 @@ public class Matrix22Test {
 	 * Tests the invert method.
 	 */
 	@Test
-	public void invert() {
+	void invert() {
 		var m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		
@@ -394,7 +394,7 @@ public class Matrix22Test {
 	 * Tests the get inverse method.
 	 */
 	@Test
-	public void getInverse() {
+	void getInverse() {
 		var m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		Matrix22 m2 = m1.getInverse();
@@ -410,7 +410,7 @@ public class Matrix22Test {
 	 * Tests the solve method.
 	 */
 	@Test
-	public void solve() {
+	void solve() {
 		var A = new Matrix22(3.0, -1.0, 
                 			 -1.0, -1.0);
 		var b = new Vector2(2.0, 6.0);
@@ -424,7 +424,7 @@ public class Matrix22Test {
 	 * @since 4.2.2
 	 */
 	@Test
-	public void norm() {
+	void norm() {
 		var A = new Matrix22(3.0, -1.0, 
                 			 -1.0, -1.0);
 		
@@ -446,7 +446,7 @@ public class Matrix22Test {
 	 * @since 4.2.2
 	 */
 	@Test
-	public void equals() {
+	void equals() {
 		var A = new Matrix22(3.0, -1.0, -1.0, -1.0);
 		var B = new Matrix22(3, -1, -1, -1);
 		var C = new Matrix22(4, 2, 5, 0);

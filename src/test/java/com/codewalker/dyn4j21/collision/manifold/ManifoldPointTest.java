@@ -35,12 +35,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 4.0.0
  */
-public class ManifoldPointTest {
+class ManifoldPointTest {
 	/**
 	 * Tests the constructors.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		
 		Assertions.assertNotNull(mp.point);
@@ -69,7 +69,7 @@ public class ManifoldPointTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var pt = new Vector2(1.0, 2.0);
 		var mp = new ManifoldPoint(ManifoldPointId.DISTANCE, pt, 1.0);
 		
@@ -112,7 +112,7 @@ public class ManifoldPointTest {
 	 * Tests the get/set point methods.
 	 */
 	@Test
-	public void getSetPoint() {
+	void getSetPoint() {
 		var mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		
 		Assertions.assertNotNull(mp.getPoint());
@@ -136,7 +136,7 @@ public class ManifoldPointTest {
 	 * Tests the get/set depth methods.
 	 */
 	@Test
-	public void getSetDepth() {
+	void getSetDepth() {
 		var mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		
 		Assertions.assertNotNull(mp.getPoint());
@@ -158,7 +158,7 @@ public class ManifoldPointTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		var mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		
 		Assertions.assertNotNull(mp.toString());
@@ -168,7 +168,7 @@ public class ManifoldPointTest {
 	 * Tests the shift method.
 	 */
 	@Test
-	public void shift() {
+	void shift() {
 		var mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		mp.setDepth(4.0);
 		mp.getPoint().x = 1.0;

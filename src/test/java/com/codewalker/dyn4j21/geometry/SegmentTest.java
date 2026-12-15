@@ -36,7 +36,7 @@ import org.junit.jupiter.api.Test;
  * @version 6.0.0
  * @since 1.0.0
  */
-public class SegmentTest {
+class SegmentTest {
 	/** Identity Transform instance */
 	private static final Transform IDENTITY = new Transform();
 	
@@ -45,7 +45,7 @@ public class SegmentTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createNullPoint1() {
+	void createNullPoint1() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Segment(null, new Vector2()));
 	}
 	
@@ -54,7 +54,7 @@ public class SegmentTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createNullPoint2() {
+	void createNullPoint2() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Segment(new Vector2(), null));
 	}
 	
@@ -62,7 +62,7 @@ public class SegmentTest {
 	 * Tests coincident points.
 	 */
 	@Test
-	public void createCoincident() {
+	void createCoincident() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Segment(new Vector2(), new Vector2()));
 	}
 	
@@ -70,7 +70,7 @@ public class SegmentTest {
 	 * Tests a successful creation.
 	 */
 	@Test
-	public void creatSuccess() {
+	void creatSuccess() {
 		var s = new Segment(
 			new Vector2(0.0, 1.0),
 			new Vector2(1.0, 2.0)
@@ -89,7 +89,7 @@ public class SegmentTest {
 	 * Tests the length method.
 	 */
 	@Test
-	public void getLength() {
+	void getLength() {
 		var s = new Segment(
 			new Vector2(0.0, 1.0),
 			new Vector2(1.5, 3.0)
@@ -102,7 +102,7 @@ public class SegmentTest {
 	 * Tests the getLocation method.
 	 */
 	@Test
-	public void getLocation() {
+	void getLocation() {
 		// test invalid line
 		double loc = Segment.getLocation(new Vector2(1.0, 1.0), new Vector2(), new Vector2());
 		Assertions.assertEquals(0.000, loc, 1.0e-3);
@@ -136,7 +136,7 @@ public class SegmentTest {
 	 * Tests the get closest point methods.
 	 */
 	@Test
-	public void getPointClosest() {
+	void getPointClosest() {
 		var pt = new Vector2(1.0, -1.0);
 		
 		// test invalid line/segment
@@ -192,7 +192,7 @@ public class SegmentTest {
 	 * Tests the getAxes method.
 	 */
 	@Test
-	public void getAxes() {
+	void getAxes() {
 		var s = new Segment(
 			new Vector2(0.0, 1.0),
 			new Vector2(1.5, 3.0)
@@ -238,7 +238,7 @@ public class SegmentTest {
 	 * Tests the getFoci method.
 	 */
 	@Test
-	public void getFoci() {
+	void getFoci() {
 		var s = new Segment(
 			new Vector2(0.0, 1.0),
 			new Vector2(1.5, 3.0)
@@ -253,7 +253,7 @@ public class SegmentTest {
 	 * Tests the contains method.
 	 */
 	@Test
-	public void contains() {
+	void contains() {
 		var s = new Segment(
 			new Vector2(0.0, 1.0),
 			new Vector2(1.5, 3.0)
@@ -270,7 +270,7 @@ public class SegmentTest {
 	 * Tests the contains with radius method.
 	 */
 	@Test
-	public void containsRadius() {
+	void containsRadius() {
 		var s = new Segment(
 				new Vector2(1.0, 1.0),
 				new Vector2(-1.0, -1.0)
@@ -288,7 +288,7 @@ public class SegmentTest {
 	 * Tests the project method.
 	 */
 	@Test
-	public void project() {
+	void project() {
 		var s = new Segment(
 			new Vector2(0.0, 1.0),
 			new Vector2(1.5, 3.0)
@@ -327,7 +327,7 @@ public class SegmentTest {
 	 * Tests the getFarthest methods.
 	 */
 	@Test
-	public void getFarthest() {
+	void getFarthest() {
 		var s = new Segment(
 			new Vector2(0.0, 1.0),
 			new Vector2(1.5, 3.0)
@@ -361,7 +361,7 @@ public class SegmentTest {
 	 * Tests the rotate method.
 	 */
 	@Test
-	public void rotate() {
+	void rotate() {
 		var s = new Segment(
 			new Vector2(0.0, 0.0),
 			new Vector2(1.0, 1.0)
@@ -379,7 +379,7 @@ public class SegmentTest {
 	 * Tests the translate method.
 	 */
 	@Test
-	public void translate() {
+	void translate() {
 		var s = new Segment(
 			new Vector2(0.0, 0.0),
 			new Vector2(1.0, 1.0)
@@ -397,7 +397,7 @@ public class SegmentTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void createAABB() {
+	void createAABB() {
 		var s = new Segment(
 			new Vector2(0.0, 0.0),
 			new Vector2(1.0, 1.0)
@@ -431,7 +431,7 @@ public class SegmentTest {
 	 * @since 3.1.1
 	 */
 	@Test
-	public void getLineIntersection() {
+	void getLineIntersection() {
 		// normal case
 		Vector2 p = Segment.getLineIntersection(
 				new Vector2(-1.0, -1.0), new Vector2(2.0, 0.0), 
@@ -523,7 +523,7 @@ public class SegmentTest {
 	 * @since 3.1.1
 	 */
 	@Test
-	public void getSegmentIntersection() {
+	void getSegmentIntersection() {
 		Vector2 p = Segment.getSegmentIntersection(
 				new Vector2(-3.0, -1.0), new Vector2(3.0, 1.0), 
 				new Vector2(-1.0, -2.0), new Vector2(1.0, 2.0));
@@ -720,7 +720,7 @@ public class SegmentTest {
 	 * Test case for the segment createMass method.
 	 */
 	@Test
-	public void createMass() {
+	void createMass() {
 		var s = new Segment(new Vector2(-1.0, 0.0), new Vector2(1.0, 0.5));
 		Mass m = s.createMass(1.0);
 		// the mass of a segment should be l * d
@@ -742,7 +742,7 @@ public class SegmentTest {
 	 * Test case for the segment getArea method.
 	 */
 	@Test
-	public void getArea() {
+	void getArea() {
 		var s = new Segment(new Vector2(-1.0, 0.0), new Vector2(1.0, 0.5));
 		
 		// it's always zero
@@ -753,7 +753,7 @@ public class SegmentTest {
 	 * Tests the getNormals and getNormalIterator methods.
 	 */
 	@Test
-	public void getNormals() {
+	void getNormals() {
 		var p = new Segment(
 				new Vector2(0.0, 1.0),
 				new Vector2(-1.0, 0.0));
@@ -780,7 +780,7 @@ public class SegmentTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var seg = new Segment(
 				new Vector2(0.0, 1.0),
 				new Vector2(-1.0, 0.0));

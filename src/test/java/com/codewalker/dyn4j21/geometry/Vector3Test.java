@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Test;
  * @version 5.0.2
  * @since 1.0.0
  */
-public class Vector3Test {
+class Vector3Test {
 	/**
 	 * Tests the create methods.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var v1 = new Vector3();
 		// should default to zero
 		Assertions.assertEquals(0.0, v1.x);
@@ -73,7 +73,7 @@ public class Vector3Test {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var v = new Vector3(1.0, 3.0, 2.0);
 		Vector3 vc = v.copy();
 		
@@ -87,7 +87,7 @@ public class Vector3Test {
 	 * Tests the distance methods.
 	 */
 	@Test
-	public void distance() {
+	void distance() {
 		var v = new Vector3();
 		
 		Assertions.assertEquals(4.000, v.distanceSquared(2.0, 0.0, 0.0), 1.0e-3);
@@ -105,7 +105,7 @@ public class Vector3Test {
 	 * Tests the triple product method.
 	 */
 	@Test
-	public void tripleProduct() {
+	void tripleProduct() {
 		var v1 = new Vector3(1.0, 1.0, 0.0);
 		var v2 = new Vector3(0.0, -1.0, 1.0);
 		
@@ -120,7 +120,7 @@ public class Vector3Test {
 	 * Tests the equals method.
 	 */
 	@Test
-	public void equals() {
+	void equals() {
 		var v = new Vector3(1.0, 2.0, -1.0);
 		
 		Assertions.assertTrue(v.equals(v));
@@ -147,7 +147,7 @@ public class Vector3Test {
 	 * Tests the set methods.
 	 */
 	@Test
-	public void set() {
+	void set() {
 		var v = new Vector3();
 		
 		var v2 = new Vector3(1.0, -3.0, 2.0);
@@ -178,7 +178,7 @@ public class Vector3Test {
 	 * Tests the get methods.
 	 */
 	@Test
-	public void get() {
+	void get() {
 		var v = new Vector3(2.0, 1.0, -2.0);
 		
 		Vector3 x = v.getXComponent();
@@ -221,7 +221,7 @@ public class Vector3Test {
 	 * Tests the add and sum methods.
 	 */
 	@Test
-	public void add() {
+	void add() {
 		var v1 = new Vector3(1.0, 2.0, 3.0);
 		var v2 = new Vector3(-2.0, 1.0, -1.0);
 		
@@ -250,7 +250,7 @@ public class Vector3Test {
 	 * Tests the subtact and difference methods.
 	 */
 	@Test
-	public void subtract() {
+	void subtract() {
 		var v1 = new Vector3(1.0, 2.0, 3.0);
 		var v2 = new Vector3(-2.0, 1.0, -1.0);
 		
@@ -279,7 +279,7 @@ public class Vector3Test {
 	 * Tests the to method.
 	 */
 	@Test
-	public void to() {
+	void to() {
 		var p1 = new Vector3(1.0, 1.0, 1.0);
 		var p2 = new Vector3(0.0, 1.0, 0.0);
 		
@@ -300,7 +300,7 @@ public class Vector3Test {
 	 * Tests the multiply and product methods.
 	 */
 	@Test
-	public void multiply() {
+	void multiply() {
 		var v1 = new Vector3(2.0, 1.0, -1.0);
 		
 		Vector3 r = v1.product(-1.5);
@@ -318,7 +318,7 @@ public class Vector3Test {
 	 * Tests the dot method.
 	 */
 	@Test
-	public void dot() {
+	void dot() {
 		var v1 = new Vector3(1.0, 1.0, -1.0);
 		var v2 = new Vector3(0.0, 1.0, 0.0);
 		
@@ -336,7 +336,7 @@ public class Vector3Test {
 	 * Tests the cross product methods.
 	 */
 	@Test
-	public void cross() {
+	void cross() {
 		var v1 = new Vector3(1.0, 1.0, 0.0);
 		var v2 = new Vector3(0.0, 1.0, -1.0);
 		
@@ -370,7 +370,7 @@ public class Vector3Test {
 	 * Tests the isOrthoganal method.
 	 */
 	@Test
-	public void isOrthogonal() {
+	void isOrthogonal() {
 		var v1 = new Vector3(1.0, 1.0, 0.0);
 		var v2 = new Vector3(0.0, 1.0, 2.0);
 		
@@ -388,7 +388,7 @@ public class Vector3Test {
 	 * Tests the isZero method.
 	 */
 	@Test
-	public void isZero() {
+	void isZero() {
 		var v = new Vector3();
 		
 		Assertions.assertTrue(v.isZero());
@@ -410,7 +410,7 @@ public class Vector3Test {
 	 * Tests the negate method.
 	 */
 	@Test
-	public void negate() {
+	void negate() {
 		var v = new Vector3(1.0, -6.0, 2.0);
 		
 		v.negate();
@@ -423,7 +423,7 @@ public class Vector3Test {
 	 * Tests the zero method.
 	 */
 	@Test
-	public void zero() {
+	void zero() {
 		var v = new Vector3(1.0, -2.0, 3.0);
 		
 		v.zero();
@@ -436,7 +436,7 @@ public class Vector3Test {
 	 * Tests the project method.
 	 */
 	@Test
-	public void project() {
+	void project() {
 		var v1 = new Vector3(1.0, 1.0, 0.0);
 		var v2 = new Vector3(0.5, 1.0, 1.0);
 		
@@ -456,7 +456,7 @@ public class Vector3Test {
 	 * Tests the normalize method.
 	 */
 	@Test
-	public void normalize() {
+	void normalize() {
 		var v = new Vector3(2.0, 1.0, 2.0);
 		v.normalize();
 		
@@ -470,7 +470,7 @@ public class Vector3Test {
 	 * @since 5.0.2
 	 */
 	@Test
-	public void interpolate() {
+	void interpolate() {
 		var start = new Vector3(1, 1, 1);
 		var end = new Vector3(2, 2, 2);
 		
@@ -589,7 +589,7 @@ public class Vector3Test {
 	 * Tests the equals w/ epsilon method.
 	 */
 	@Test
-	public void equalsEpsilon() {
+	void equalsEpsilon() {
 		var v1 = new Vector3(1, 1, 1);
 		var v2 = new Vector3(2, 2, 2);
 		

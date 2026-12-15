@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 1.0.2
  */
-public class TorqueTest {
+class TorqueTest {
 	/**
 	 * Tests successful creation.
 	 */
 	@Test
-	public void createSuccess() {
+	void createSuccess() {
 		var t = new Torque();
 		t = new Torque(0.2);
 		Assertions.assertEquals(0.2, t.torque);
@@ -58,7 +58,7 @@ public class TorqueTest {
 	 * Tests the set methods successfully.
 	 */
 	@Test
-	public void setSuccess() {
+	void setSuccess() {
 		var t = new Torque();
 		t.set(0.32);
 		Assertions.assertEquals(0.32, t.torque);
@@ -74,7 +74,7 @@ public class TorqueTest {
 	 * Tests creation using a null torque.
 	 */
 	@Test
-	public void createNullTorque() {
+	void createNullTorque() {
 		Assertions.assertThrows(NullPointerException.class, () -> new Torque(null));
 	}
 	
@@ -82,7 +82,7 @@ public class TorqueTest {
 	 * Tests setting the torque using a null torque.
 	 */
 	@Test
-	public void setNullTorque() {
+	void setNullTorque() {
 		var t = new Torque();
 		Assertions.assertThrows(NullPointerException.class, () -> t.set(null));
 	}
@@ -91,7 +91,7 @@ public class TorqueTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		var t = new Torque();
 		Assertions.assertNotNull(t.toString());
 		
@@ -103,7 +103,7 @@ public class TorqueTest {
 	 * Tests the default isComplete method.
 	 */
 	@Test
-	public void isComplete() {
+	void isComplete() {
 		var t = new Torque();
 		
 		// by default it should be true
@@ -114,7 +114,7 @@ public class TorqueTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var to = new Torque(5);
 		Torque tc = to.copy();
 		

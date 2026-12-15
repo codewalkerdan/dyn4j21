@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Test;
  * @version 3.1.1
  * @since 2.0.0
  */
-public class EpsilonTest {
+class EpsilonTest {
 	/**
 	 * Tests the machine epsilon computation.
 	 */
 	@Test
-	public void compute() {
+	void compute() {
 		// ensure that the static variable is set
 		Assertions.assertFalse(Epsilon.E == 0.0);
 		// ensure the compute method returns in a

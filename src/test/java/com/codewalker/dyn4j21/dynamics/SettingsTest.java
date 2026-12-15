@@ -35,7 +35,7 @@ import org.junit.jupiter.api.Test;
  * @version 5.0.0
  * @since 1.0.0
  */
-public class SettingsTest {
+class SettingsTest {
 	/** The test settings */
 	private Settings settings = new Settings();
 	
@@ -43,7 +43,7 @@ public class SettingsTest {
 	 * Setup the test case.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		settings.reset();
 	}
 	
@@ -51,7 +51,7 @@ public class SettingsTest {
 	 * Tests the set step frequency method.
 	 */
 	@Test
-	public void setValidFrequency() {
+	void setValidFrequency() {
 		settings.setStepFrequency(1.0 / 70.0);
 		Assertions.assertEquals(1.0 / 70.0, settings.getStepFrequency());
 	}
@@ -60,7 +60,7 @@ public class SettingsTest {
 	 * Tests the set step frequency method passing a negative frequency value.
 	 */
 	@Test
-	public void setNegativeFrequency() {
+	void setNegativeFrequency() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setStepFrequency(-1.0 / 30.0));
 	}
 	
@@ -68,7 +68,7 @@ public class SettingsTest {
 	 * Tests the set step frequency method passing a zero frequency value.
 	 */
 	@Test
-	public void setZeroFrequency() {
+	void setZeroFrequency() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setStepFrequency(0.0));
 	}
 	
@@ -76,7 +76,7 @@ public class SettingsTest {
 	 * Tests the set maximum translation method.
 	 */
 	@Test
-	public void setValidMaximumTranslation() {
+	void setValidMaximumTranslation() {
 		settings.setMaximumTranslation(3.0);
 		Assertions.assertEquals(3.0, settings.getMaximumTranslation());
 		Assertions.assertEquals(9.0, settings.getMaximumTranslationSquared());
@@ -86,7 +86,7 @@ public class SettingsTest {
 	 * Tests the set maximum translation method passing a negative value.
 	 */
 	@Test
-	public void setNegativeMaximumTranslation() {
+	void setNegativeMaximumTranslation() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setMaximumTranslation(-3.0));
 	}
 	
@@ -94,7 +94,7 @@ public class SettingsTest {
 	 * Tests the set maximum angular velocity method.
 	 */
 	@Test
-	public void setMaximumRotation() {
+	void setMaximumRotation() {
 		settings.setMaximumRotation(3.0);
 		Assertions.assertEquals(3.0, settings.getMaximumRotation());
 		Assertions.assertEquals(9.0, settings.getMaximumRotationSquared());
@@ -104,7 +104,7 @@ public class SettingsTest {
 	 * Tests the set maximum translation method passing a negative value.
 	 */
 	@Test
-	public void setNegativeMaximumRotation() {
+	void setNegativeMaximumRotation() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setMaximumRotation(Math.toRadians(-3.0)));
 	}
 	
@@ -112,7 +112,7 @@ public class SettingsTest {
 	 * Tests the set sleep method.
 	 */
 	@Test
-	public void setSleep() {
+	void setSleep() {
 		settings.reset();
 		settings.setAtRestDetectionEnabled(false);
 		Assertions.assertFalse(settings.isAtRestDetectionEnabled());
@@ -124,7 +124,7 @@ public class SettingsTest {
 	 * Tests the set sleep linear velocity method.
 	 */
 	@Test
-	public void setValidSleepLinearVelocity() {
+	void setValidSleepLinearVelocity() {
 		settings.setMaximumAtRestLinearVelocity(3.0);
 		Assertions.assertEquals(3.0, settings.getMaximumAtRestLinearVelocity());
 		Assertions.assertEquals(9.0, settings.getMaximumAtRestLinearVelocitySquared());
@@ -134,7 +134,7 @@ public class SettingsTest {
 	 * Tests the set sleep linear velocity method passing a negative value.
 	 */
 	@Test
-	public void setNegativeSleepLinearVelocity() {
+	void setNegativeSleepLinearVelocity() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setMaximumAtRestLinearVelocity(-1.0));
 	}
 	
@@ -142,7 +142,7 @@ public class SettingsTest {
 	 * Tests the set sleep angular velocity method.
 	 */
 	@Test
-	public void setValidSleepAngularVelocity() {
+	void setValidSleepAngularVelocity() {
 		settings.setMaximumAtRestAngularVelocity(2.0);
 		Assertions.assertEquals(2.0, settings.getMaximumAtRestAngularVelocity());
 		Assertions.assertEquals(4.0, settings.getMaximumAtRestAngularVelocitySquared());
@@ -152,7 +152,7 @@ public class SettingsTest {
 	 * Tests the set sleep angular velocity method passing a negative value.
 	 */
 	@Test
-	public void setNegativeSleepAngularVelocity() {
+	void setNegativeSleepAngularVelocity() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setMaximumAtRestAngularVelocity(-1.0));
 	}
 	
@@ -160,7 +160,7 @@ public class SettingsTest {
 	 * Tests the set sleep time method.
 	 */
 	@Test
-	public void setValidSleepTime() {
+	void setValidSleepTime() {
 		settings.setMinimumAtRestTime(12.0);
 		Assertions.assertEquals(12.0, settings.getMinimumAtRestTime());
 	}
@@ -169,7 +169,7 @@ public class SettingsTest {
 	 * Tests the set sleep time method passing a negative value.
 	 */
 	@Test
-	public void setNegativeSleepTime() {
+	void setNegativeSleepTime() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setMinimumAtRestTime(-1.0));
 	}
 	
@@ -177,7 +177,7 @@ public class SettingsTest {
 	 * Tests the set velocity constraint solver iterations method.
 	 */
 	@Test
-	public void setValidVelocityConstraintSolverIterations() {
+	void setValidVelocityConstraintSolverIterations() {
 		settings.setVelocityConstraintSolverIterations(17);
 		Assertions.assertEquals(17, settings.getVelocityConstraintSolverIterations());
 	}
@@ -187,7 +187,7 @@ public class SettingsTest {
 	 * a negative value.
 	 */
 	@Test
-	public void setNegativeVelocityConstraintSolverIterations() {
+	void setNegativeVelocityConstraintSolverIterations() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setVelocityConstraintSolverIterations(-3));
 	}
 	
@@ -196,7 +196,7 @@ public class SettingsTest {
 	 * a zero value.
 	 */
 	@Test
-	public void setZeroVelocityConstraintSolverIterations() {
+	void setZeroVelocityConstraintSolverIterations() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setVelocityConstraintSolverIterations(0));
 	}
 	
@@ -204,7 +204,7 @@ public class SettingsTest {
 	 * Tests the set position constraint solver iterations method.
 	 */
 	@Test
-	public void setValidPositionConstraintSolverIterations() {
+	void setValidPositionConstraintSolverIterations() {
 		settings.setPositionConstraintSolverIterations(17);
 		Assertions.assertEquals(17, settings.getPositionConstraintSolverIterations());
 	}
@@ -214,7 +214,7 @@ public class SettingsTest {
 	 * a negative value.
 	 */
 	@Test
-	public void setNegativePositionConstraintSolverIterations() {
+	void setNegativePositionConstraintSolverIterations() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setPositionConstraintSolverIterations(-3));
 	}
 	
@@ -223,7 +223,7 @@ public class SettingsTest {
 	 * a zero value.
 	 */
 	@Test
-	public void setZeroPositionConstraintSolverIterations() {
+	void setZeroPositionConstraintSolverIterations() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setPositionConstraintSolverIterations(0));
 	}
 	
@@ -231,7 +231,7 @@ public class SettingsTest {
 	 * Tests the set warm start distance method.
 	 */
 	@Test
-	public void setValidWarmStartDistance() {
+	void setValidWarmStartDistance() {
 		settings.setMaximumWarmStartDistance(2.0);
 		Assertions.assertEquals(2.0, settings.getMaximumWarmStartDistance());
 		Assertions.assertEquals(4.0, settings.getMaximumWarmStartDistanceSquared());
@@ -241,7 +241,7 @@ public class SettingsTest {
 	 * Tests the set warm start distance method passing a negative value.
 	 */
 	@Test
-	public void setNegativeWarmStartDistance() {
+	void setNegativeWarmStartDistance() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setMaximumWarmStartDistance(-2.0));
 	}
 	
@@ -249,7 +249,7 @@ public class SettingsTest {
 	 * Tests the get/set of warm starting enabled flag.
 	 */
 	@Test
-	public void getSetWarmStartingEnabled() {
+	void getSetWarmStartingEnabled() {
 		Assertions.assertTrue(settings.isWarmStartingEnabled());
 		
 		settings.setWarmStartingEnabled(false);
@@ -263,7 +263,7 @@ public class SettingsTest {
 	 * Tests the set linear tolerance method.
 	 */
 	@Test
-	public void setValidLinearTolerance() {
+	void setValidLinearTolerance() {
 		settings.setLinearTolerance(2.0);
 		Assertions.assertEquals(2.0, settings.getLinearTolerance());
 		Assertions.assertEquals(4.0, settings.getLinearToleranceSquared());
@@ -273,7 +273,7 @@ public class SettingsTest {
 	 * Tests the set linear tolerance method passing a negative value.
 	 */
 	@Test
-	public void setNegativeLinearTolerance() {
+	void setNegativeLinearTolerance() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setLinearTolerance(-0.3));
 	}
 
@@ -281,7 +281,7 @@ public class SettingsTest {
 	 * Tests the set angular tolerance method.
 	 */
 	@Test
-	public void setValidAngularTolerance() {
+	void setValidAngularTolerance() {
 		settings.setAngularTolerance(2.0);
 		Assertions.assertEquals(2.0, settings.getAngularTolerance());
 		Assertions.assertEquals(4.0, settings.getAngularToleranceSquared());
@@ -291,7 +291,7 @@ public class SettingsTest {
 	 * Tests the set angular tolerance method passing a negative value.
 	 */
 	@Test
-	public void setNegativeAngularTolerance() {
+	void setNegativeAngularTolerance() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setAngularTolerance(-2.0));
 	}
 	
@@ -299,7 +299,7 @@ public class SettingsTest {
 	 * Tests the set maximum linear correction method.
 	 */
 	@Test
-	public void setValidMaximumLinearCorrection() {
+	void setValidMaximumLinearCorrection() {
 		settings.setMaximumLinearCorrection(2.0);
 		Assertions.assertEquals(2.0, settings.getMaximumLinearCorrection());
 		Assertions.assertEquals(4.0, settings.getMaximumLinearCorrectionSquared());
@@ -309,7 +309,7 @@ public class SettingsTest {
 	 * Tests the set maximum linear correction method passing a negative value.
 	 */
 	@Test
-	public void setNegativeMaximumLinearCorrection() {
+	void setNegativeMaximumLinearCorrection() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setMaximumLinearCorrection(-3.0));
 	}
 
@@ -317,7 +317,7 @@ public class SettingsTest {
 	 * Tests the set maximum angular correction method.
 	 */
 	@Test
-	public void setValidMaximumAngularCorrection() {
+	void setValidMaximumAngularCorrection() {
 		settings.setMaximumAngularCorrection(2.0);
 		Assertions.assertEquals(2.0, settings.getMaximumAngularCorrection());
 		Assertions.assertEquals(4.0, settings.getMaximumAngularCorrectionSquared());
@@ -327,7 +327,7 @@ public class SettingsTest {
 	 * Tests the set maximum angular correction method passing a negative value.
 	 */
 	@Test
-	public void setNegativeMaximumAngularCorrection() {
+	void setNegativeMaximumAngularCorrection() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setMaximumAngularCorrection(-3.0));
 	}
 	
@@ -335,7 +335,7 @@ public class SettingsTest {
 	 * Tests the set baumgarte method.
 	 */
 	@Test
-	public void setValidBaumgarte() {
+	void setValidBaumgarte() {
 		settings.setBaumgarte(0.3);
 		Assertions.assertEquals(0.3, settings.getBaumgarte());
 	}
@@ -344,7 +344,7 @@ public class SettingsTest {
 	 * Tests the set baumgarte method passing a negative value.
 	 */
 	@Test
-	public void setNegativeBaumgarte() {
+	void setNegativeBaumgarte() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> settings.setBaumgarte(-0.3));
 	}
 	
@@ -353,7 +353,7 @@ public class SettingsTest {
 	 * @since 2.2.3
 	 */
 	@Test
-	public void getSetContinuousDetectionMode() {
+	void getSetContinuousDetectionMode() {
 		settings.setContinuousDetectionMode(ContinuousDetectionMode.ALL);
 		Assertions.assertEquals(ContinuousDetectionMode.ALL, settings.getContinuousDetectionMode());
 		settings.setContinuousDetectionMode(ContinuousDetectionMode.NONE);
@@ -365,7 +365,7 @@ public class SettingsTest {
 	 * @since 4.0.0
 	 */
 	@Test
-	public void setNullContinuousDetectionMode() {
+	void setNullContinuousDetectionMode() {
 		Assertions.assertThrows(NullPointerException.class, () -> settings.setContinuousDetectionMode(null));
 	}
 	
@@ -373,7 +373,7 @@ public class SettingsTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		Assertions.assertNotNull(settings.toString());
 	}
 	
@@ -381,7 +381,7 @@ public class SettingsTest {
 	 * Tests the getter/setter methods.
 	 */
 	@Test
-	public void getSet() {
+	void getSet() {
 		settings.setAngularTolerance(Settings.DEFAULT_ANGULAR_TOLERANCE * 2);
 		settings.setAtRestDetectionEnabled(false);
 		settings.setBaumgarte(Settings.DEFAULT_BAUMGARTE * 2);
@@ -423,7 +423,7 @@ public class SettingsTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		settings.setAngularTolerance(Settings.DEFAULT_ANGULAR_TOLERANCE * 2);
 		settings.setAtRestDetectionEnabled(false);
 		settings.setBaumgarte(Settings.DEFAULT_BAUMGARTE * 2);

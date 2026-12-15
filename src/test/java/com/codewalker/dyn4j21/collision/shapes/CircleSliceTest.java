@@ -45,7 +45,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.1
  * @since 3.1.5
  */
-public class CircleSliceTest extends AbstractNarrowphaseShapeTest {
+class CircleSliceTest extends AbstractNarrowphaseShapeTest {
 	/** The test {@link Circle} */
 	private Circle circle;
 	
@@ -56,7 +56,7 @@ public class CircleSliceTest extends AbstractNarrowphaseShapeTest {
 	 * Sets up the test.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		this.circle = new Circle(0.5);
 		this.slice = new Slice(0.5, Math.toRadians(50));
 	}
@@ -65,7 +65,7 @@ public class CircleSliceTest extends AbstractNarrowphaseShapeTest {
 	 * Tests that sat is unsupported.
 	 */
 	@Test
-	public void detectSat() {
+	void detectSat() {
 		var p = new Penetration();
 		var t1 = new Transform();
 		var t2 = new Transform();
@@ -134,7 +134,7 @@ public class CircleSliceTest extends AbstractNarrowphaseShapeTest {
 	 * Tests {@link Gjk}.
 	 */
 	@Test
-	public void detectGjk() {
+	void detectGjk() {
 		var p = new Penetration();
 		var t1 = new Transform();
 		var t2 = new Transform();
@@ -203,7 +203,7 @@ public class CircleSliceTest extends AbstractNarrowphaseShapeTest {
 	 * Tests the {@link Gjk} distance method.
 	 */
 	@Test
-	public void gjkDistance() {
+	void gjkDistance() {
 		var s = new Separation();
 		
 		var t1 = new Transform();
@@ -292,7 +292,7 @@ public class CircleSliceTest extends AbstractNarrowphaseShapeTest {
 	 * Test the {@link ClippingManifoldSolver}.
 	 */
 	@Test
-	public void getClipManifold() {
+	void getClipManifold() {
 		var m = new Manifold();
 		var p = new Penetration();
 		

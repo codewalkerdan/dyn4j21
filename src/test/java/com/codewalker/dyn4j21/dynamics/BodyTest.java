@@ -40,7 +40,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 6.0.0
  */
-public class BodyTest {
+class BodyTest {
 	/** The {@link Body} object to test */
 	private Body body;
 	
@@ -48,7 +48,7 @@ public class BodyTest {
 	 * Sets up the test.
 	 */
 	@BeforeEach
-	public void setup() {
+	void setup() {
 		// create a body and set everything we can
 		var body = new Body();
 		body.addFixture(Geometry.createCircle(Math.toRadians(30)));
@@ -81,7 +81,7 @@ public class BodyTest {
 	 * Tests the constructor.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var b = new Body();
 		
 		// these field should be defaulted
@@ -109,7 +109,7 @@ public class BodyTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		Body copy = this.body.copy();
 		
 		Assertions.assertNotSame(this.body, copy);

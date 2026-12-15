@@ -41,12 +41,12 @@ import org.junit.jupiter.api.Assertions;
  * @version 4.2.0
  * @since 4.2.0
  */
-public class MotorJointSimulationTest {
+class MotorJointSimulationTest {
 	/**
 	 * Tests the MotorJoint.
 	 */
 	@Test
-	public void simple() {
+	void simple() {
 		var w = new World<Body>();
 		// take gravity out the picture
 		w.setGravity(World.ZERO_GRAVITY);

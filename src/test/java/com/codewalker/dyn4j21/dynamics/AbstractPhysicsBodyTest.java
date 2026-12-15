@@ -43,7 +43,7 @@ import org.junit.jupiter.api.Assertions;
  * @version 6.0.0
  * @since 4.0.0
  */
-public class AbstractPhysicsBodyTest {
+class AbstractPhysicsBodyTest {
 	private class TestBody extends AbstractPhysicsBody {
 		public TestBody() {
 			super();
@@ -60,7 +60,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the constructor.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var b = new TestBody();
 		
 		// these field should be defaulted
@@ -88,7 +88,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the accumulate method.
 	 */
 	@Test
-	public void accumulate() {
+	void accumulate() {
 		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(1.0));
 		b.setMass(MassType.NORMAL);
@@ -108,7 +108,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests adding a valid fixture.
 	 */
 	@Test
-	public void addFixtureByConvexBodyFixture() {
+	void addFixtureByConvexBodyFixture() {
 		var b = new TestBody();
 		
 		b.addFixture(Geometry.createCircle(1.0));
@@ -132,7 +132,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests adding a fixture with density, friction and restitution values.
 	 */
 	@Test
-	public void addFixtureWithDensityFrictionRestitution() {
+	void addFixtureWithDensityFrictionRestitution() {
 		var b = new TestBody();
 		
 		b.addFixture(Geometry.createCircle(1.0), 2.0, 0.5, 0.4);
@@ -156,7 +156,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests adding a fixture using a null convex shape.
 	 */
 	@Test
-	public void addNullConvex() {
+	void addNullConvex() {
 		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.addFixture((Convex) null));
 	}
@@ -165,7 +165,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests adding a fixture using a null convex shape.
 	 */
 	@Test
-	public void addNullConvex2() {
+	void addNullConvex2() {
 		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.addFixture((Convex) null, 0.2));
 	}
@@ -174,7 +174,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests adding a fixture using a null convex shape.
 	 */
 	@Test
-	public void addNullConvex3() {
+	void addNullConvex3() {
 		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.addFixture((Convex) null, 0.2, 0.2, 0.3));
 	}
@@ -183,7 +183,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests adding a null fixture.
 	 */
 	@Test
-	public void addNullFixture() {
+	void addNullFixture() {
 		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.addFixture((BodyFixture)null));
 	}
@@ -192,7 +192,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the apply methods for forces and torques.
 	 */
 	@Test
-	public void apply() {
+	void apply() {
 		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(1.0));
 		b.setMass(MassType.NORMAL);
@@ -264,7 +264,7 @@ public class AbstractPhysicsBodyTest {
 	 * Test the successful use of the applyImpulse methods.
 	 */
 	@Test
-	public void applyImpulse() {
+	void applyImpulse() {
 		var b = new TestBody();
 		b.addFixture(Geometry.createRectangle(1.0, 1.0));
 		b.setMass(MassType.NORMAL);
@@ -312,7 +312,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the apply method for a null force.
 	 */
 	@Test
-	public void applyNullForce() {
+	void applyNullForce() {
 		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyForce((Force) null));
 	}
@@ -321,7 +321,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the apply method for a null force.
 	 */
 	@Test
-	public void applyNullForceVector() {
+	void applyNullForceVector() {
 		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyForce((Vector2) null));
 	}
@@ -330,7 +330,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the apply method for a null torque.
 	 */
 	@Test
-	public void applyNullTorque() {
+	void applyNullTorque() {
 		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyTorque((Torque) null));
 	}
@@ -340,7 +340,7 @@ public class AbstractPhysicsBodyTest {
 	 * at a point.
 	 */
 	@Test
-	public void applyNullForceAtPoint() {
+	void applyNullForceAtPoint() {
 		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyForce(null, new Vector2(0.0, 0.0)));
 	}
@@ -350,7 +350,7 @@ public class AbstractPhysicsBodyTest {
 	 * null point.
 	 */
 	@Test
-	public void applyForceAtNullPoint() {
+	void applyForceAtNullPoint() {
 		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyForce(new Vector2(0.0, 1.0), null));
 	}
@@ -359,7 +359,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests passing a null impulse.
 	 */
 	@Test
-	public void applyNullImpulse() {
+	void applyNullImpulse() {
 		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyImpulse(null));
 	}
@@ -368,7 +368,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests passing a null impulse.
 	 */
 	@Test
-	public void applyNullImpulse2() {
+	void applyNullImpulse2() {
 		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyImpulse(null, new Vector2()));
 	}
@@ -377,7 +377,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests passing a null point.
 	 */
 	@Test
-	public void applyNullImpulsePoint() {
+	void applyNullImpulsePoint() {
 		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.applyImpulse(new Vector2(), null));
 	}
@@ -386,7 +386,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the clearXXX methods.
 	 */
 	@Test
-	public void clear() {
+	void clear() {
 		var b = new TestBody();
 		
 		// this should apply both a force and torque
@@ -411,7 +411,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the createSweptAABB methods.
 	 */
 	@Test
-	public void createSweptAABB() {
+	void createSweptAABB() {
 		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		
@@ -442,7 +442,7 @@ public class AbstractPhysicsBodyTest {
 	 * @since 3.0.2
 	 */
 	@Test
-	public void getAccumulatedForce() {
+	void getAccumulatedForce() {
 		var b = new TestBody();
 		
 		// note: if the body has zero mass applyForce will do nothing, so we add a fixture with some mass/inertia
@@ -484,7 +484,7 @@ public class AbstractPhysicsBodyTest {
 	 * @since 3.0.2
 	 */
 	@Test
-	public void getAccumulatedTorque() {
+	void getAccumulatedTorque() {
 		var b = new TestBody();
 		
 		// note: if the body has zero inertia applyTorque will do nothing, so we add a fixture with some mass/inertia
@@ -515,7 +515,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the get/set linear damping methods.
 	 */
 	@Test
-	public void getSetLinearDamping() {
+	void getSetLinearDamping() {
 		var b = new TestBody();
 		
 		b.setLinearDamping(1.0);
@@ -529,7 +529,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the set linear damping method.
 	 */
 	@Test
-	public void getSetAngularDamping() {
+	void getSetAngularDamping() {
 		var b = new TestBody();
 		
 		b.setAngularDamping(1.0);
@@ -544,7 +544,7 @@ public class AbstractPhysicsBodyTest {
 	 * negative value.
 	 */
 	@Test
-	public void setNegativeLinearDamping() {
+	void setNegativeLinearDamping() {
 		var b = new TestBody();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> b.setLinearDamping(-1.0));
 	}
@@ -554,7 +554,7 @@ public class AbstractPhysicsBodyTest {
 	 * negative value.
 	 */
 	@Test
-	public void setNegativeAngularDamping() {
+	void setNegativeAngularDamping() {
 		var b = new TestBody();
 		Assertions.assertThrows(IllegalArgumentException.class, () -> b.setAngularDamping(-2.0 * Math.PI));
 	}
@@ -563,7 +563,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the get/set linear velocity methods.
 	 */
 	@Test
-	public void getSetLinearVelocity() {
+	void getSetLinearVelocity() {
 		var b = new TestBody();
 		
 		b.setLinearVelocity(new Vector2(1.0, 2.0));
@@ -579,7 +579,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the setLinearVelocity method with a null value.
 	 */
 	@Test
-	public void setNullLinearVelocity() {
+	void setNullLinearVelocity() {
 		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.setLinearVelocity(null));
 	}
@@ -588,7 +588,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the get/set angular velocity methods.
 	 */
 	@Test
-	public void getSetAngularVelocity() {
+	void getSetAngularVelocity() {
 		var b = new TestBody();
 		
 		b.setAngularVelocity(2.0);
@@ -606,7 +606,7 @@ public class AbstractPhysicsBodyTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void getChangeInPosition() {
+	void getChangeInPosition() {
 		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		
@@ -647,7 +647,7 @@ public class AbstractPhysicsBodyTest {
 	 * @since 3.1.5
 	 */
 	@Test
-	public void getChangeInOrientation() {
+	void getChangeInOrientation() {
 		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		b.rotate(Math.toRadians(30));
@@ -808,7 +808,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the getForce method
 	 */
 	@Test
-	public void getForce() {
+	void getForce() {
 		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		b.setMass(MassType.NORMAL);
@@ -838,7 +838,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the getTorque method
 	 */
 	@Test
-	public void getTorque() {
+	void getTorque() {
 		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		b.setMass(MassType.NORMAL);
@@ -858,7 +858,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the get/set gravity scale methods.
 	 */
 	@Test
-	public void getSetGravityScale() {
+	void getSetGravityScale() {
 		var b = new TestBody();
 		
 		// test the default
@@ -883,7 +883,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the get local center method.
 	 */
 	@Test
-	public void getLocalCenter() {
+	void getLocalCenter() {
 		var b = new TestBody();
 		
 		// with no fixtures it's always the origin
@@ -914,7 +914,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the integrateVelocity method.
 	 */
 	@Test
-	public void integrateVelocity() {
+	void integrateVelocity() {
 		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		b.setMass(MassType.NORMAL);
@@ -960,7 +960,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the integrateVelocity method.
 	 */
 	@Test
-	public void integratePosition() {
+	void integratePosition() {
 		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		b.setMass(MassType.NORMAL);
@@ -1003,7 +1003,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the updateAtRestTime method.
 	 */
 	@Test
-	public void updateAtRestTime() {
+	void updateAtRestTime() {
 		var b = new TestBody();
 		b.addFixture(Geometry.createCircle(0.5));
 		b.setMass(MassType.NORMAL);
@@ -1051,7 +1051,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the is/set bullet methods.
 	 */
 	@Test
-	public void getSetBullet() {
+	void getSetBullet() {
 		var b = new TestBody();
 		
 		Assertions.assertFalse(b.isBullet());
@@ -1067,7 +1067,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the set mass methods.
 	 */
 	@Test
-	public void setMass() {
+	void setMass() {
 		var b = new TestBody();
 		
 		// test setting the mass with no fixtures
@@ -1181,7 +1181,7 @@ public class AbstractPhysicsBodyTest {
 	 * @since 2.2.3
 	 */
 	@Test
-	public void setMassType() {
+	void setMassType() {
 		var b = new TestBody();
 		// should auto generate it
 		b.setMassType(MassType.NORMAL);
@@ -1203,7 +1203,7 @@ public class AbstractPhysicsBodyTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void setNullMassType() {
+	void setNullMassType() {
 		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.setMassType(null));
 	}
@@ -1213,7 +1213,7 @@ public class AbstractPhysicsBodyTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void setNullMass() {
+	void setNullMass() {
 		var b = new TestBody();
 		Assertions.assertThrows(NullPointerException.class, () -> b.setMass((Mass)null));
 	}
@@ -1222,7 +1222,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the is dynamic method.
 	 */
 	@Test
-	public void isDynamic() {
+	void isDynamic() {
 		var b = new TestBody();
 		b.addFixture(Geometry.createIsoscelesTriangle(2.0, 1.0));
 		b.setMass(MassType.NORMAL);
@@ -1236,7 +1236,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the is dynamic method.
 	 */
 	@Test
-	public void isKinematic() {
+	void isKinematic() {
 		var b = new TestBody();
 		
 		b.setLinearVelocity(new Vector2(0.0, 2.0));
@@ -1260,7 +1260,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the is dynamic method.
 	 */
 	@Test
-	public void isStatic() {
+	void isStatic() {
 		var b = new TestBody();
 		
 		Assertions.assertFalse(b.isDynamic());
@@ -1272,7 +1272,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the at-rest flag methods.
 	 */
 	@Test
-	public void getSetAtRest() {
+	void getSetAtRest() {
 		var b = new TestBody();
 		b.setAtRestDetectionEnabled(true);
 		Assertions.assertTrue(b.isAtRestDetectionEnabled());
@@ -1306,7 +1306,7 @@ public class AbstractPhysicsBodyTest {
 	 * @since 3.0.1
 	 */
 	@Test
-	public void getLinearVelocityAtPoint() {
+	void getLinearVelocityAtPoint() {
 		var b = new TestBody();
 		b.linearVelocity.set(5.0, 4.0);
 		b.angularVelocity = Math.PI;
@@ -1328,7 +1328,7 @@ public class AbstractPhysicsBodyTest {
 	 * Tests the toString method.
 	 */
 	@Test
-	public void tostring() {
+	void tostring() {
 		var b = new TestBody();
 		
 		Assertions.assertNotNull(b.toString());

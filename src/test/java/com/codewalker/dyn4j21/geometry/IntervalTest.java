@@ -34,12 +34,12 @@ import org.junit.jupiter.api.Test;
  * @version 6.0.0
  * @since 1.0.0
  */
-public class IntervalTest {
+class IntervalTest {
 	/**
 	 * Tests the min > max.
 	 */
 	@Test
-	public void createMinGreaterThanMax() {
+	void createMinGreaterThanMax() {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> new Interval(0.0, -1.0));
 	}
 
@@ -47,7 +47,7 @@ public class IntervalTest {
 	 * Tests the constructor.
 	 */
 	@Test
-	public void create() {
+	void create() {
 		var i = new Interval(0.0, 2.0);
 		Assertions.assertNotNull(i.toString());
 	}
@@ -56,7 +56,7 @@ public class IntervalTest {
 	 * Tests the copy constructor.
 	 */
 	@Test
-	public void createCopy() {
+	void createCopy() {
 		var i1 = new Interval(-1.0, 2.0);
 		var i2 = new Interval(i1);
 		
@@ -69,7 +69,7 @@ public class IntervalTest {
 	 * Tests an invalid max.
 	 */
 	@Test
-	public void setInvalidMax() {
+	void setInvalidMax() {
 		var i = new Interval(0.0, 2.0);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> i.setMax(-1.0));
 	}
@@ -78,7 +78,7 @@ public class IntervalTest {
 	 * Tests a valid max.
 	 */
 	@Test
-	public void setMax() {
+	void setMax() {
 		var i = new Interval(0.0, 2.0);
 		i.setMax(1.5);
 	}
@@ -87,7 +87,7 @@ public class IntervalTest {
 	 * Tests an invalid min.
 	 */
 	@Test
-	public void setInvalidMin() {
+	void setInvalidMin() {
 		var i = new Interval(0.0, 2.0);
 		Assertions.assertThrows(IllegalArgumentException.class, () -> i.setMin(3.0));
 	}
@@ -96,7 +96,7 @@ public class IntervalTest {
 	 * Tests a valid max.
 	 */
 	@Test
-	public void setMin() {
+	void setMin() {
 		var i = new Interval(0.0, 2.0);
 		i.setMin(1.5);
 	}
@@ -105,7 +105,7 @@ public class IntervalTest {
 	 * Tests the includes methods.
 	 */
 	@Test
-	public void includes() {
+	void includes() {
 		var i = new Interval(-2.5, 100.521);
 		
 		Assertions.assertTrue(i.includesExclusive(50.0));
@@ -131,7 +131,7 @@ public class IntervalTest {
 	 * Tests the overlap methods.
 	 */
 	@Test
-	public void overlaps() {
+	void overlaps() {
 		var i1 = new Interval(-2.0, 5.0);
 		var i2 = new Interval(-4.0, 1.0);
 		
@@ -157,7 +157,7 @@ public class IntervalTest {
 	 * Tests the various contains methods.
 	 */
 	@Test
-	public void contains() {
+	void contains() {
 		var i1 = new Interval(-2.0, 5.0);
 		var i2 = new Interval(-1.0, 3.0);
 
@@ -221,7 +221,7 @@ public class IntervalTest {
 	 * Tests the clamp methods.
 	 */
 	@Test
-	public void clamp() {
+	void clamp() {
 		var i = new Interval(-1.0, 6.5);
 		
 		Assertions.assertEquals(2.0, i.clamp(2.0));
@@ -234,7 +234,7 @@ public class IntervalTest {
 	 * Tests the degenerate interval methods.
 	 */
 	@Test
-	public void degenerate() {
+	void degenerate() {
 		var i = new Interval(2.0, 2.0);
 		
 		Assertions.assertTrue(i.isDegenerate());
@@ -253,7 +253,7 @@ public class IntervalTest {
 	 * Tests the union methods.
 	 */
 	@Test
-	public void union() {
+	void union() {
 		var i1 = new Interval(-2.0, 3.0);
 		var i2 = new Interval(-1.0, 4.0);
 		
@@ -287,7 +287,7 @@ public class IntervalTest {
 	 * Test the intersection methods.
 	 */
 	@Test
-	public void intersection() {
+	void intersection() {
 		var i1 = new Interval(-2.0, 3.0);
 		var i2 = new Interval(-1.0, 4.0);
 		
@@ -322,7 +322,7 @@ public class IntervalTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void distance() {
+	void distance() {
 		var i1 = new Interval(-2.0, 3.0);
 		var i2 = new Interval(-1.0, 4.0);
 		
@@ -340,7 +340,7 @@ public class IntervalTest {
 	 * @since 3.1.0
 	 */
 	@Test
-	public void expand() {
+	void expand() {
 		var i = new Interval(-2.0, 2.0);
 		Interval ci = null;
 		
@@ -393,7 +393,7 @@ public class IntervalTest {
 	 * Returns the length of the interval.
 	 */
 	@Test
-	public void getLength() {
+	void getLength() {
 		var i = new Interval(-2.0, 2.0);
 		Assertions.assertEquals(4.0, i.getLength());
 		
@@ -418,7 +418,7 @@ public class IntervalTest {
 	 * Tests the copy method.
 	 */
 	@Test
-	public void copy() {
+	void copy() {
 		var i = new Interval(-1, 0);
 		Interval copy = i.copy();
 		
@@ -431,7 +431,7 @@ public class IntervalTest {
 	 * Tests the set method.
 	 */
 	@Test
-	public void set() {
+	void set() {
 		var i = new Interval(-1, 0);
 		var o = new Interval(0, 0);
 		o.set(i);
