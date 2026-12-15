@@ -38,10 +38,10 @@ import com.codewalker.dyn4j21.dynamics.Settings;
 import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.Vector2;
 import com.codewalker.dyn4j21.world.ValueMixer;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Tests the methods of the {@link ContactConstraint} class.
@@ -81,7 +81,7 @@ public class ContactConstraintTest {
 	/**
 	 * Sets up the test data.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		this.b1 = new Body();
 		this.b2 = new Body();
@@ -102,56 +102,56 @@ public class ContactConstraintTest {
 		ContactConstraint<Body> cc = new ContactConstraint<Body>(this.cp);
 		
 		// test initialization state
-		TestCase.assertNotNull(cc.contacts);
-		TestCase.assertNotNull(cc.getContacts());
-		TestCase.assertEquals(0, cc.contacts.size());
-		TestCase.assertEquals(0, cc.getContacts().size());
-		TestCase.assertNotNull(cc.contactsUnmodifiable);
-		TestCase.assertEquals(0, cc.contactsUnmodifiable.size());
-		TestCase.assertTrue(cc.enabled);
-		TestCase.assertTrue(cc.isEnabled());
-		TestCase.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.friction);
-		TestCase.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.getFriction());
-		TestCase.assertNull(cc.invK);
-		TestCase.assertNull(cc.K);
-		TestCase.assertNotNull(cc.normal);
-		TestCase.assertNotNull(cc.getNormal());
-		TestCase.assertEquals(0.0, cc.normal.x);
-		TestCase.assertEquals(0.0, cc.normal.y);
-		TestCase.assertNotNull(cc.pair);
-		TestCase.assertNotNull(cc.getCollisionPair());
-		TestCase.assertEquals(this.cp, cc.pair);
-		TestCase.assertEquals(this.cp, cc.getCollisionPair());
-		TestCase.assertEquals(this.b1, cc.getBody1());
-		TestCase.assertEquals(this.b2, cc.getBody2());
-		TestCase.assertEquals(this.f1, cc.getFixture1());
-		TestCase.assertEquals(this.f2, cc.getFixture2());
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.restitution);
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.getRestitution());
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.restitutionVelocity);
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.getRestitutionVelocity());
-		TestCase.assertFalse(cc.sensor);
-		TestCase.assertFalse(cc.isSensor());
-		TestCase.assertNotNull(cc.tangent);
-		TestCase.assertNotNull(cc.getTangent());
-		TestCase.assertEquals(0.0, cc.tangent.x);
-		TestCase.assertEquals(0.0, cc.tangent.y);
-		TestCase.assertEquals(0.0, cc.tangentSpeed);
-		TestCase.assertEquals(0.0, cc.getTangentSpeed());
+		Assertions.assertNotNull(cc.contacts);
+		Assertions.assertNotNull(cc.getContacts());
+		Assertions.assertEquals(0, cc.contacts.size());
+		Assertions.assertEquals(0, cc.getContacts().size());
+		Assertions.assertNotNull(cc.contactsUnmodifiable);
+		Assertions.assertEquals(0, cc.contactsUnmodifiable.size());
+		Assertions.assertTrue(cc.enabled);
+		Assertions.assertTrue(cc.isEnabled());
+		Assertions.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.friction);
+		Assertions.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.getFriction());
+		Assertions.assertNull(cc.invK);
+		Assertions.assertNull(cc.K);
+		Assertions.assertNotNull(cc.normal);
+		Assertions.assertNotNull(cc.getNormal());
+		Assertions.assertEquals(0.0, cc.normal.x);
+		Assertions.assertEquals(0.0, cc.normal.y);
+		Assertions.assertNotNull(cc.pair);
+		Assertions.assertNotNull(cc.getCollisionPair());
+		Assertions.assertEquals(this.cp, cc.pair);
+		Assertions.assertEquals(this.cp, cc.getCollisionPair());
+		Assertions.assertEquals(this.b1, cc.getBody1());
+		Assertions.assertEquals(this.b2, cc.getBody2());
+		Assertions.assertEquals(this.f1, cc.getFixture1());
+		Assertions.assertEquals(this.f2, cc.getFixture2());
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.restitution);
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.getRestitution());
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.restitutionVelocity);
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.getRestitutionVelocity());
+		Assertions.assertFalse(cc.sensor);
+		Assertions.assertFalse(cc.isSensor());
+		Assertions.assertNotNull(cc.tangent);
+		Assertions.assertNotNull(cc.getTangent());
+		Assertions.assertEquals(0.0, cc.tangent.x);
+		Assertions.assertEquals(0.0, cc.tangent.y);
+		Assertions.assertEquals(0.0, cc.tangentSpeed);
+		Assertions.assertEquals(0.0, cc.getTangentSpeed());
 	
-		TestCase.assertEquals(this.cp, cc.getCollisionPair());
-		TestCase.assertEquals(this.cp.getFirst().getBody(), cc.getBody(this.b1));
-		TestCase.assertEquals(this.cp.getSecond().getBody(), cc.getBody(this.b2));
-		TestCase.assertEquals(null, cc.getBody(new Body()));
-		TestCase.assertEquals(this.cp.getFirst().getFixture(), cc.getFixture(this.b1));
-		TestCase.assertEquals(this.cp.getSecond().getFixture(), cc.getFixture(this.b2));
-		TestCase.assertEquals(null, cc.getFixture(new Body()));
-		TestCase.assertEquals(this.cp.getSecond().getBody(), cc.getOtherBody(this.b1));
-		TestCase.assertEquals(this.cp.getFirst().getBody(), cc.getOtherBody(this.b2));
-		TestCase.assertEquals(null, cc.getOtherBody(new Body()));
-		TestCase.assertEquals(this.cp.getSecond().getFixture(), cc.getOtherFixture(this.b1));
-		TestCase.assertEquals(this.cp.getFirst().getFixture(), cc.getOtherFixture(this.b2));
-		TestCase.assertEquals(null, cc.getOtherFixture(new Body()));
+		Assertions.assertEquals(this.cp, cc.getCollisionPair());
+		Assertions.assertEquals(this.cp.getFirst().getBody(), cc.getBody(this.b1));
+		Assertions.assertEquals(this.cp.getSecond().getBody(), cc.getBody(this.b2));
+		Assertions.assertEquals(null, cc.getBody(new Body()));
+		Assertions.assertEquals(this.cp.getFirst().getFixture(), cc.getFixture(this.b1));
+		Assertions.assertEquals(this.cp.getSecond().getFixture(), cc.getFixture(this.b2));
+		Assertions.assertEquals(null, cc.getFixture(new Body()));
+		Assertions.assertEquals(this.cp.getSecond().getBody(), cc.getOtherBody(this.b1));
+		Assertions.assertEquals(this.cp.getFirst().getBody(), cc.getOtherBody(this.b2));
+		Assertions.assertEquals(null, cc.getOtherBody(new Body()));
+		Assertions.assertEquals(this.cp.getSecond().getFixture(), cc.getOtherFixture(this.b1));
+		Assertions.assertEquals(this.cp.getFirst().getFixture(), cc.getOtherFixture(this.b2));
+		Assertions.assertEquals(null, cc.getOtherFixture(new Body()));
 	}
 
 	/**
@@ -179,58 +179,58 @@ public class ContactConstraintTest {
 		cc.update(m, s, this.cuh);
 		
 		// test initialization state
-		TestCase.assertNotNull(cc.contacts);
-		TestCase.assertNotNull(cc.getContacts());
-		TestCase.assertEquals(2, cc.contacts.size());
-		TestCase.assertEquals(2, cc.getContacts().size());
-		TestCase.assertNotNull(cc.contactsUnmodifiable);
-		TestCase.assertEquals(2, cc.contactsUnmodifiable.size());
-		TestCase.assertTrue(cc.enabled);
-		TestCase.assertTrue(cc.isEnabled());
-		TestCase.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.friction);
-		TestCase.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.getFriction());
-		TestCase.assertNull(cc.invK);
-		TestCase.assertNull(cc.K);
-		TestCase.assertNotNull(cc.normal);
-		TestCase.assertNotNull(cc.getNormal());
-		TestCase.assertEquals(m.getNormal().x, cc.normal.x);
-		TestCase.assertEquals(m.getNormal().y, cc.normal.y);
-		TestCase.assertNotNull(cc.pair);
-		TestCase.assertNotNull(cc.getCollisionPair());
-		TestCase.assertEquals(this.cp, cc.pair);
-		TestCase.assertEquals(this.cp, cc.getCollisionPair());
-		TestCase.assertEquals(this.b1, cc.getBody1());
-		TestCase.assertEquals(this.b2, cc.getBody2());
-		TestCase.assertEquals(this.f1, cc.getFixture1());
-		TestCase.assertEquals(this.f2, cc.getFixture2());
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.restitution);
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.getRestitution());
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.restitutionVelocity);
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.getRestitutionVelocity());
-		TestCase.assertFalse(cc.sensor);
-		TestCase.assertFalse(cc.isSensor());
-		TestCase.assertNotNull(cc.tangent);
-		TestCase.assertNotNull(cc.getTangent());
-		TestCase.assertEquals(m.getNormal().getLeftHandOrthogonalVector().x, cc.tangent.x);
-		TestCase.assertEquals(m.getNormal().getLeftHandOrthogonalVector().y, cc.tangent.y);
-		TestCase.assertEquals(0.0, cc.tangentSpeed);
-		TestCase.assertEquals(0.0, cc.getTangentSpeed());
+		Assertions.assertNotNull(cc.contacts);
+		Assertions.assertNotNull(cc.getContacts());
+		Assertions.assertEquals(2, cc.contacts.size());
+		Assertions.assertEquals(2, cc.getContacts().size());
+		Assertions.assertNotNull(cc.contactsUnmodifiable);
+		Assertions.assertEquals(2, cc.contactsUnmodifiable.size());
+		Assertions.assertTrue(cc.enabled);
+		Assertions.assertTrue(cc.isEnabled());
+		Assertions.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.friction);
+		Assertions.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.getFriction());
+		Assertions.assertNull(cc.invK);
+		Assertions.assertNull(cc.K);
+		Assertions.assertNotNull(cc.normal);
+		Assertions.assertNotNull(cc.getNormal());
+		Assertions.assertEquals(m.getNormal().x, cc.normal.x);
+		Assertions.assertEquals(m.getNormal().y, cc.normal.y);
+		Assertions.assertNotNull(cc.pair);
+		Assertions.assertNotNull(cc.getCollisionPair());
+		Assertions.assertEquals(this.cp, cc.pair);
+		Assertions.assertEquals(this.cp, cc.getCollisionPair());
+		Assertions.assertEquals(this.b1, cc.getBody1());
+		Assertions.assertEquals(this.b2, cc.getBody2());
+		Assertions.assertEquals(this.f1, cc.getFixture1());
+		Assertions.assertEquals(this.f2, cc.getFixture2());
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.restitution);
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.getRestitution());
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.restitutionVelocity);
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.getRestitutionVelocity());
+		Assertions.assertFalse(cc.sensor);
+		Assertions.assertFalse(cc.isSensor());
+		Assertions.assertNotNull(cc.tangent);
+		Assertions.assertNotNull(cc.getTangent());
+		Assertions.assertEquals(m.getNormal().getLeftHandOrthogonalVector().x, cc.tangent.x);
+		Assertions.assertEquals(m.getNormal().getLeftHandOrthogonalVector().y, cc.tangent.y);
+		Assertions.assertEquals(0.0, cc.tangentSpeed);
+		Assertions.assertEquals(0.0, cc.getTangentSpeed());
 		
-		TestCase.assertEquals(this.cp, cc.getCollisionPair());
-		TestCase.assertEquals(this.cp.getFirst().getBody(), cc.getBody(this.b1));
-		TestCase.assertEquals(this.cp.getSecond().getBody(), cc.getBody(this.b2));
-		TestCase.assertEquals(null, cc.getBody(new Body()));
-		TestCase.assertEquals(this.cp.getFirst().getFixture(), cc.getFixture(this.b1));
-		TestCase.assertEquals(this.cp.getSecond().getFixture(), cc.getFixture(this.b2));
-		TestCase.assertEquals(null, cc.getFixture(new Body()));
-		TestCase.assertEquals(this.cp.getSecond().getBody(), cc.getOtherBody(this.b1));
-		TestCase.assertEquals(this.cp.getFirst().getBody(), cc.getOtherBody(this.b2));
-		TestCase.assertEquals(null, cc.getOtherBody(new Body()));
-		TestCase.assertEquals(this.cp.getSecond().getFixture(), cc.getOtherFixture(this.b1));
-		TestCase.assertEquals(this.cp.getFirst().getFixture(), cc.getOtherFixture(this.b2));
-		TestCase.assertEquals(null, cc.getOtherFixture(new Body()));
+		Assertions.assertEquals(this.cp, cc.getCollisionPair());
+		Assertions.assertEquals(this.cp.getFirst().getBody(), cc.getBody(this.b1));
+		Assertions.assertEquals(this.cp.getSecond().getBody(), cc.getBody(this.b2));
+		Assertions.assertEquals(null, cc.getBody(new Body()));
+		Assertions.assertEquals(this.cp.getFirst().getFixture(), cc.getFixture(this.b1));
+		Assertions.assertEquals(this.cp.getSecond().getFixture(), cc.getFixture(this.b2));
+		Assertions.assertEquals(null, cc.getFixture(new Body()));
+		Assertions.assertEquals(this.cp.getSecond().getBody(), cc.getOtherBody(this.b1));
+		Assertions.assertEquals(this.cp.getFirst().getBody(), cc.getOtherBody(this.b2));
+		Assertions.assertEquals(null, cc.getOtherBody(new Body()));
+		Assertions.assertEquals(this.cp.getSecond().getFixture(), cc.getOtherFixture(this.b1));
+		Assertions.assertEquals(this.cp.getFirst().getFixture(), cc.getOtherFixture(this.b2));
+		Assertions.assertEquals(null, cc.getOtherFixture(new Body()));
 		
-		TestCase.assertEquals(2, this.cuh.begin);
+		Assertions.assertEquals(2, this.cuh.begin);
 		
 		// test persist
 		
@@ -249,59 +249,59 @@ public class ContactConstraintTest {
 		cc.update(m, s, this.cuh);
 		
 		// test initialization state
-		TestCase.assertNotNull(cc.contacts);
-		TestCase.assertNotNull(cc.getContacts());
-		TestCase.assertEquals(3, cc.contacts.size());
-		TestCase.assertEquals(3, cc.getContacts().size());
-		TestCase.assertNotNull(cc.contactsUnmodifiable);
-		TestCase.assertEquals(3, cc.contactsUnmodifiable.size());
-		TestCase.assertTrue(cc.enabled);
-		TestCase.assertTrue(cc.isEnabled());
-		TestCase.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.friction);
-		TestCase.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.getFriction());
-		TestCase.assertNull(cc.invK);
-		TestCase.assertNull(cc.K);
-		TestCase.assertNotNull(cc.normal);
-		TestCase.assertNotNull(cc.getNormal());
-		TestCase.assertEquals(m.getNormal().x, cc.normal.x);
-		TestCase.assertEquals(m.getNormal().y, cc.normal.y);
-		TestCase.assertNotNull(cc.pair);
-		TestCase.assertNotNull(cc.getCollisionPair());
-		TestCase.assertEquals(this.cp, cc.pair);
-		TestCase.assertEquals(this.cp, cc.getCollisionPair());
-		TestCase.assertEquals(this.b1, cc.getBody1());
-		TestCase.assertEquals(this.b2, cc.getBody2());
-		TestCase.assertEquals(this.f1, cc.getFixture1());
-		TestCase.assertEquals(this.f2, cc.getFixture2());
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.restitution);
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.getRestitution());
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.restitutionVelocity);
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.getRestitutionVelocity());
-		TestCase.assertTrue(cc.sensor);
-		TestCase.assertTrue(cc.isSensor());
-		TestCase.assertNotNull(cc.tangent);
-		TestCase.assertNotNull(cc.getTangent());
-		TestCase.assertEquals(m.getNormal().getLeftHandOrthogonalVector().x, cc.tangent.x);
-		TestCase.assertEquals(m.getNormal().getLeftHandOrthogonalVector().y, cc.tangent.y);
-		TestCase.assertEquals(0.0, cc.tangentSpeed);
-		TestCase.assertEquals(0.0, cc.getTangentSpeed());
+		Assertions.assertNotNull(cc.contacts);
+		Assertions.assertNotNull(cc.getContacts());
+		Assertions.assertEquals(3, cc.contacts.size());
+		Assertions.assertEquals(3, cc.getContacts().size());
+		Assertions.assertNotNull(cc.contactsUnmodifiable);
+		Assertions.assertEquals(3, cc.contactsUnmodifiable.size());
+		Assertions.assertTrue(cc.enabled);
+		Assertions.assertTrue(cc.isEnabled());
+		Assertions.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.friction);
+		Assertions.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.getFriction());
+		Assertions.assertNull(cc.invK);
+		Assertions.assertNull(cc.K);
+		Assertions.assertNotNull(cc.normal);
+		Assertions.assertNotNull(cc.getNormal());
+		Assertions.assertEquals(m.getNormal().x, cc.normal.x);
+		Assertions.assertEquals(m.getNormal().y, cc.normal.y);
+		Assertions.assertNotNull(cc.pair);
+		Assertions.assertNotNull(cc.getCollisionPair());
+		Assertions.assertEquals(this.cp, cc.pair);
+		Assertions.assertEquals(this.cp, cc.getCollisionPair());
+		Assertions.assertEquals(this.b1, cc.getBody1());
+		Assertions.assertEquals(this.b2, cc.getBody2());
+		Assertions.assertEquals(this.f1, cc.getFixture1());
+		Assertions.assertEquals(this.f2, cc.getFixture2());
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.restitution);
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.getRestitution());
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.restitutionVelocity);
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.getRestitutionVelocity());
+		Assertions.assertTrue(cc.sensor);
+		Assertions.assertTrue(cc.isSensor());
+		Assertions.assertNotNull(cc.tangent);
+		Assertions.assertNotNull(cc.getTangent());
+		Assertions.assertEquals(m.getNormal().getLeftHandOrthogonalVector().x, cc.tangent.x);
+		Assertions.assertEquals(m.getNormal().getLeftHandOrthogonalVector().y, cc.tangent.y);
+		Assertions.assertEquals(0.0, cc.tangentSpeed);
+		Assertions.assertEquals(0.0, cc.getTangentSpeed());
 		
-		TestCase.assertEquals(this.cp, cc.getCollisionPair());
-		TestCase.assertEquals(this.cp.getFirst().getBody(), cc.getBody(this.b1));
-		TestCase.assertEquals(this.cp.getSecond().getBody(), cc.getBody(this.b2));
-		TestCase.assertEquals(null, cc.getBody(new Body()));
-		TestCase.assertEquals(this.cp.getFirst().getFixture(), cc.getFixture(this.b1));
-		TestCase.assertEquals(this.cp.getSecond().getFixture(), cc.getFixture(this.b2));
-		TestCase.assertEquals(null, cc.getFixture(new Body()));
-		TestCase.assertEquals(this.cp.getSecond().getBody(), cc.getOtherBody(this.b1));
-		TestCase.assertEquals(this.cp.getFirst().getBody(), cc.getOtherBody(this.b2));
-		TestCase.assertEquals(null, cc.getOtherBody(new Body()));
-		TestCase.assertEquals(this.cp.getSecond().getFixture(), cc.getOtherFixture(this.b1));
-		TestCase.assertEquals(this.cp.getFirst().getFixture(), cc.getOtherFixture(this.b2));
-		TestCase.assertEquals(null, cc.getOtherFixture(new Body()));
+		Assertions.assertEquals(this.cp, cc.getCollisionPair());
+		Assertions.assertEquals(this.cp.getFirst().getBody(), cc.getBody(this.b1));
+		Assertions.assertEquals(this.cp.getSecond().getBody(), cc.getBody(this.b2));
+		Assertions.assertEquals(null, cc.getBody(new Body()));
+		Assertions.assertEquals(this.cp.getFirst().getFixture(), cc.getFixture(this.b1));
+		Assertions.assertEquals(this.cp.getSecond().getFixture(), cc.getFixture(this.b2));
+		Assertions.assertEquals(null, cc.getFixture(new Body()));
+		Assertions.assertEquals(this.cp.getSecond().getBody(), cc.getOtherBody(this.b1));
+		Assertions.assertEquals(this.cp.getFirst().getBody(), cc.getOtherBody(this.b2));
+		Assertions.assertEquals(null, cc.getOtherBody(new Body()));
+		Assertions.assertEquals(this.cp.getSecond().getFixture(), cc.getOtherFixture(this.b1));
+		Assertions.assertEquals(this.cp.getFirst().getFixture(), cc.getOtherFixture(this.b2));
+		Assertions.assertEquals(null, cc.getOtherFixture(new Body()));
 		
-		TestCase.assertEquals(1, this.cuh.begin);
-		TestCase.assertEquals(2, this.cuh.persist);
+		Assertions.assertEquals(1, this.cuh.begin);
+		Assertions.assertEquals(2, this.cuh.persist);
 		
 		// test end
 		
@@ -311,60 +311,60 @@ public class ContactConstraintTest {
 		cc.update(m, s, this.cuh);
 		
 		// test initialization state
-		TestCase.assertNotNull(cc.contacts);
-		TestCase.assertNotNull(cc.getContacts());
-		TestCase.assertEquals(2, cc.contacts.size());
-		TestCase.assertEquals(2, cc.getContacts().size());
-		TestCase.assertNotNull(cc.contactsUnmodifiable);
-		TestCase.assertEquals(2, cc.contactsUnmodifiable.size());
-		TestCase.assertTrue(cc.enabled);
-		TestCase.assertTrue(cc.isEnabled());
-		TestCase.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.friction);
-		TestCase.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.getFriction());
-		TestCase.assertNull(cc.invK);
-		TestCase.assertNull(cc.K);
-		TestCase.assertNotNull(cc.normal);
-		TestCase.assertNotNull(cc.getNormal());
-		TestCase.assertEquals(m.getNormal().x, cc.normal.x);
-		TestCase.assertEquals(m.getNormal().y, cc.normal.y);
-		TestCase.assertNotNull(cc.pair);
-		TestCase.assertNotNull(cc.getCollisionPair());
-		TestCase.assertEquals(this.cp, cc.pair);
-		TestCase.assertEquals(this.cp, cc.getCollisionPair());
-		TestCase.assertEquals(this.b1, cc.getBody1());
-		TestCase.assertEquals(this.b2, cc.getBody2());
-		TestCase.assertEquals(this.f1, cc.getFixture1());
-		TestCase.assertEquals(this.f2, cc.getFixture2());
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.restitution);
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.getRestitution());
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.restitutionVelocity);
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.getRestitutionVelocity());
-		TestCase.assertFalse(cc.sensor);
-		TestCase.assertFalse(cc.isSensor());
-		TestCase.assertNotNull(cc.tangent);
-		TestCase.assertNotNull(cc.getTangent());
-		TestCase.assertEquals(m.getNormal().getLeftHandOrthogonalVector().x, cc.tangent.x);
-		TestCase.assertEquals(m.getNormal().getLeftHandOrthogonalVector().y, cc.tangent.y);
-		TestCase.assertEquals(0.0, cc.tangentSpeed);
-		TestCase.assertEquals(0.0, cc.getTangentSpeed());
+		Assertions.assertNotNull(cc.contacts);
+		Assertions.assertNotNull(cc.getContacts());
+		Assertions.assertEquals(2, cc.contacts.size());
+		Assertions.assertEquals(2, cc.getContacts().size());
+		Assertions.assertNotNull(cc.contactsUnmodifiable);
+		Assertions.assertEquals(2, cc.contactsUnmodifiable.size());
+		Assertions.assertTrue(cc.enabled);
+		Assertions.assertTrue(cc.isEnabled());
+		Assertions.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.friction);
+		Assertions.assertEquals(BodyFixture.DEFAULT_FRICTION, cc.getFriction());
+		Assertions.assertNull(cc.invK);
+		Assertions.assertNull(cc.K);
+		Assertions.assertNotNull(cc.normal);
+		Assertions.assertNotNull(cc.getNormal());
+		Assertions.assertEquals(m.getNormal().x, cc.normal.x);
+		Assertions.assertEquals(m.getNormal().y, cc.normal.y);
+		Assertions.assertNotNull(cc.pair);
+		Assertions.assertNotNull(cc.getCollisionPair());
+		Assertions.assertEquals(this.cp, cc.pair);
+		Assertions.assertEquals(this.cp, cc.getCollisionPair());
+		Assertions.assertEquals(this.b1, cc.getBody1());
+		Assertions.assertEquals(this.b2, cc.getBody2());
+		Assertions.assertEquals(this.f1, cc.getFixture1());
+		Assertions.assertEquals(this.f2, cc.getFixture2());
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.restitution);
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION, cc.getRestitution());
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.restitutionVelocity);
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, cc.getRestitutionVelocity());
+		Assertions.assertFalse(cc.sensor);
+		Assertions.assertFalse(cc.isSensor());
+		Assertions.assertNotNull(cc.tangent);
+		Assertions.assertNotNull(cc.getTangent());
+		Assertions.assertEquals(m.getNormal().getLeftHandOrthogonalVector().x, cc.tangent.x);
+		Assertions.assertEquals(m.getNormal().getLeftHandOrthogonalVector().y, cc.tangent.y);
+		Assertions.assertEquals(0.0, cc.tangentSpeed);
+		Assertions.assertEquals(0.0, cc.getTangentSpeed());
 		
-		TestCase.assertEquals(this.cp, cc.getCollisionPair());
-		TestCase.assertEquals(this.cp.getFirst().getBody(), cc.getBody(this.b1));
-		TestCase.assertEquals(this.cp.getSecond().getBody(), cc.getBody(this.b2));
-		TestCase.assertEquals(null, cc.getBody(new Body()));
-		TestCase.assertEquals(this.cp.getFirst().getFixture(), cc.getFixture(this.b1));
-		TestCase.assertEquals(this.cp.getSecond().getFixture(), cc.getFixture(this.b2));
-		TestCase.assertEquals(null, cc.getFixture(new Body()));
-		TestCase.assertEquals(this.cp.getSecond().getBody(), cc.getOtherBody(this.b1));
-		TestCase.assertEquals(this.cp.getFirst().getBody(), cc.getOtherBody(this.b2));
-		TestCase.assertEquals(null, cc.getOtherBody(new Body()));
-		TestCase.assertEquals(this.cp.getSecond().getFixture(), cc.getOtherFixture(this.b1));
-		TestCase.assertEquals(this.cp.getFirst().getFixture(), cc.getOtherFixture(this.b2));
-		TestCase.assertEquals(null, cc.getOtherFixture(new Body()));
+		Assertions.assertEquals(this.cp, cc.getCollisionPair());
+		Assertions.assertEquals(this.cp.getFirst().getBody(), cc.getBody(this.b1));
+		Assertions.assertEquals(this.cp.getSecond().getBody(), cc.getBody(this.b2));
+		Assertions.assertEquals(null, cc.getBody(new Body()));
+		Assertions.assertEquals(this.cp.getFirst().getFixture(), cc.getFixture(this.b1));
+		Assertions.assertEquals(this.cp.getSecond().getFixture(), cc.getFixture(this.b2));
+		Assertions.assertEquals(null, cc.getFixture(new Body()));
+		Assertions.assertEquals(this.cp.getSecond().getBody(), cc.getOtherBody(this.b1));
+		Assertions.assertEquals(this.cp.getFirst().getBody(), cc.getOtherBody(this.b2));
+		Assertions.assertEquals(null, cc.getOtherBody(new Body()));
+		Assertions.assertEquals(this.cp.getSecond().getFixture(), cc.getOtherFixture(this.b1));
+		Assertions.assertEquals(this.cp.getFirst().getFixture(), cc.getOtherFixture(this.b2));
+		Assertions.assertEquals(null, cc.getOtherFixture(new Body()));
 		
-		TestCase.assertEquals(0, this.cuh.begin);
-		TestCase.assertEquals(2, this.cuh.persist);
-		TestCase.assertEquals(1, this.cuh.end);
+		Assertions.assertEquals(0, this.cuh.begin);
+		Assertions.assertEquals(2, this.cuh.persist);
+		Assertions.assertEquals(1, this.cuh.end);
 	}
 	
 	/**
@@ -375,13 +375,13 @@ public class ContactConstraintTest {
 		ContactConstraint<Body> cc = new ContactConstraint<Body>(this.cp);
 		
 		cc.setEnabled(true);
-		TestCase.assertTrue(cc.isEnabled());
+		Assertions.assertTrue(cc.isEnabled());
 		
 		cc.setEnabled(false);
-		TestCase.assertFalse(cc.isEnabled());
+		Assertions.assertFalse(cc.isEnabled());
 		
 		cc.setEnabled(true);
-		TestCase.assertTrue(cc.isEnabled());
+		Assertions.assertTrue(cc.isEnabled());
 	}
 	
 	/**
@@ -392,16 +392,16 @@ public class ContactConstraintTest {
 		ContactConstraint<Body> cc = new ContactConstraint<Body>(this.cp);
 		
 		cc.setTangentSpeed(0.5);
-		TestCase.assertEquals(0.5, cc.getTangentSpeed());
+		Assertions.assertEquals(0.5, cc.getTangentSpeed());
 		
 		cc.setTangentSpeed(0.0);
-		TestCase.assertEquals(0.0, cc.getTangentSpeed());
+		Assertions.assertEquals(0.0, cc.getTangentSpeed());
 		
 		cc.setTangentSpeed(50.0);
-		TestCase.assertEquals(50.0, cc.getTangentSpeed());
+		Assertions.assertEquals(50.0, cc.getTangentSpeed());
 		
 		cc.setTangentSpeed(-0.5);
-		TestCase.assertEquals(-0.5, cc.getTangentSpeed());
+		Assertions.assertEquals(-0.5, cc.getTangentSpeed());
 	}
 	
 	/**
@@ -419,7 +419,7 @@ public class ContactConstraintTest {
 		mp0.setPoint(new Vector2(2.0, 2.0));
 		m.getPoints().add(mp0);
 		
-		TestCase.assertNotNull(cc.toString());
+		Assertions.assertNotNull(cc.toString());
 		
 		ManifoldPoint mp1 = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		mp1.setDepth(2.0);
@@ -427,7 +427,7 @@ public class ContactConstraintTest {
 		m.getPoints().add(mp1);
 		cc.update(m, s, this.cuh);
 		
-		TestCase.assertNotNull(cc.toString());
+		Assertions.assertNotNull(cc.toString());
 	}
 
 	/**
@@ -452,28 +452,28 @@ public class ContactConstraintTest {
 		m.getPoints().add(mp1);
 		cc.update(m, s, this.cuh);
 		
-		TestCase.assertEquals(1.0, cc.getNormal().x);
-		TestCase.assertEquals(1.0, cc.getNormal().y);
-		TestCase.assertEquals(1.0, cc.getTangent().x);
-		TestCase.assertEquals(-1.0, cc.getTangent().y);
-		TestCase.assertEquals(1.0, cc.contacts.get(0).getDepth());
-		TestCase.assertEquals(2.0, cc.getContacts().get(0).getPoint().x);
-		TestCase.assertEquals(2.0, cc.getContacts().get(0).getPoint().y);
-		TestCase.assertEquals(2.0, cc.contacts.get(1).getDepth());
-		TestCase.assertEquals(3.0, cc.getContacts().get(1).getPoint().x);
-		TestCase.assertEquals(2.0, cc.getContacts().get(1).getPoint().y);
+		Assertions.assertEquals(1.0, cc.getNormal().x);
+		Assertions.assertEquals(1.0, cc.getNormal().y);
+		Assertions.assertEquals(1.0, cc.getTangent().x);
+		Assertions.assertEquals(-1.0, cc.getTangent().y);
+		Assertions.assertEquals(1.0, cc.contacts.get(0).getDepth());
+		Assertions.assertEquals(2.0, cc.getContacts().get(0).getPoint().x);
+		Assertions.assertEquals(2.0, cc.getContacts().get(0).getPoint().y);
+		Assertions.assertEquals(2.0, cc.contacts.get(1).getDepth());
+		Assertions.assertEquals(3.0, cc.getContacts().get(1).getPoint().x);
+		Assertions.assertEquals(2.0, cc.getContacts().get(1).getPoint().y);
 		
 		cc.shift(new Vector2(2.0, -1.0));
 		
-		TestCase.assertEquals(1.0, cc.getNormal().x);
-		TestCase.assertEquals(1.0, cc.getNormal().y);
-		TestCase.assertEquals(1.0, cc.getTangent().x);
-		TestCase.assertEquals(-1.0, cc.getTangent().y);
-		TestCase.assertEquals(1.0, cc.contacts.get(0).getDepth());
-		TestCase.assertEquals(4.0, cc.getContacts().get(0).getPoint().x);
-		TestCase.assertEquals(1.0, cc.getContacts().get(0).getPoint().y);
-		TestCase.assertEquals(2.0, cc.contacts.get(1).getDepth());
-		TestCase.assertEquals(5.0, cc.getContacts().get(1).getPoint().x);
-		TestCase.assertEquals(1.0, cc.getContacts().get(1).getPoint().y);
+		Assertions.assertEquals(1.0, cc.getNormal().x);
+		Assertions.assertEquals(1.0, cc.getNormal().y);
+		Assertions.assertEquals(1.0, cc.getTangent().x);
+		Assertions.assertEquals(-1.0, cc.getTangent().y);
+		Assertions.assertEquals(1.0, cc.contacts.get(0).getDepth());
+		Assertions.assertEquals(4.0, cc.getContacts().get(0).getPoint().x);
+		Assertions.assertEquals(1.0, cc.getContacts().get(0).getPoint().y);
+		Assertions.assertEquals(2.0, cc.contacts.get(1).getDepth());
+		Assertions.assertEquals(5.0, cc.getContacts().get(1).getPoint().x);
+		Assertions.assertEquals(1.0, cc.getContacts().get(1).getPoint().y);
 	}
 }

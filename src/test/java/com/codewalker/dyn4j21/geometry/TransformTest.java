@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.geometry;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test case for the {@link Transform} object.
@@ -45,8 +45,8 @@ public class TransformTest {
 		
 		t.identity();
 		
-		TestCase.assertEquals(0.0, t.x);
-		TestCase.assertEquals(0.0, t.y);
+		Assertions.assertEquals(0.0, t.x);
+		Assertions.assertEquals(0.0, t.y);
 	}
 	
 	/**
@@ -59,8 +59,8 @@ public class TransformTest {
 		
 		t.translate(4, 4);
 		
-		TestCase.assertEquals(6.000, t.getTranslationX(), 1.0e-3);
-		TestCase.assertEquals(3.000, t.getTranslationY(), 1.0e-3);
+		Assertions.assertEquals(6.000, t.getTranslationX(), 1.0e-3);
+		Assertions.assertEquals(3.000, t.getTranslationY(), 1.0e-3);
 	}
 	
 	/**
@@ -71,11 +71,11 @@ public class TransformTest {
 		Transform t = new Transform();
 
 		t.rotate(Math.toRadians(30));
-		TestCase.assertEquals(Math.toRadians(30), t.getRotationAngle(), 1.0e-3);
+		Assertions.assertEquals(Math.toRadians(30), t.getRotationAngle(), 1.0e-3);
 		
 		t.rotate(Rotation.ofDegrees(50));
-		TestCase.assertEquals(Math.toRadians(80), t.getRotationAngle(), 1.0e-3);
-		TestCase.assertEquals(Math.toRadians(80), t.getRotation().toRadians(), 1.0e-3);
+		Assertions.assertEquals(Math.toRadians(80), t.getRotationAngle(), 1.0e-3);
+		Assertions.assertEquals(Math.toRadians(80), t.getRotation().toRadians(), 1.0e-3);
 		
 		t.identity();
 		
@@ -83,23 +83,23 @@ public class TransformTest {
 		t.rotate(Math.toRadians(90));
 		
 		Vector2 v = t.getTranslation();
-		TestCase.assertEquals(-5.000, v.x, 1.0e-3);
-		TestCase.assertEquals( 5.000, v.y, 1.0e-3);
+		Assertions.assertEquals(-5.000, v.x, 1.0e-3);
+		Assertions.assertEquals( 5.000, v.y, 1.0e-3);
 		
 		t.rotate(Rotation.ofDegrees(90));
 		v = t.getTranslation();
-		TestCase.assertEquals(-5.000, v.x, 1.0e-3);
-		TestCase.assertEquals(-5.000, v.y, 1.0e-3);
+		Assertions.assertEquals(-5.000, v.x, 1.0e-3);
+		Assertions.assertEquals(-5.000, v.y, 1.0e-3);
 		
 		t.rotate(Math.toRadians(35), -5.0, -5.0);
 		v = t.getTranslation();
-		TestCase.assertEquals(-5.000, v.x, 1.0e-3);
-		TestCase.assertEquals(-5.000, v.y, 1.0e-3);
+		Assertions.assertEquals(-5.000, v.x, 1.0e-3);
+		Assertions.assertEquals(-5.000, v.y, 1.0e-3);
 		
 		t.rotate(Rotation.ofDegrees(45), -1.0, -1.0);
 		v = t.getTranslation();
-		TestCase.assertEquals(-1.000, v.x, 1.0e-3);
-		TestCase.assertEquals(-6.656, v.y, 1.0e-3);
+		Assertions.assertEquals(-1.000, v.x, 1.0e-3);
+		Assertions.assertEquals(-6.656, v.y, 1.0e-3);
 	}
 	
 	/**
@@ -113,12 +113,12 @@ public class TransformTest {
 		
 		Transform tc = t.copy();
 		
-		TestCase.assertEquals(t.cost, tc.cost);
-		TestCase.assertEquals(t.sint, tc.sint);
-		//TestCase.assertEquals(t.m10, tc.m10);
-		//TestCase.assertEquals(t.m11, tc.m11);
-		TestCase.assertEquals(t.x,   tc.x);
-		TestCase.assertEquals(t.y,   tc.y);
+		Assertions.assertEquals(t.cost, tc.cost);
+		Assertions.assertEquals(t.sint, tc.sint);
+		//Assertions.assertEquals(t.m10, tc.m10);
+		//Assertions.assertEquals(t.m11, tc.m11);
+		Assertions.assertEquals(t.x,   tc.x);
+		Assertions.assertEquals(t.y,   tc.y);
 	}
 	
 	/**
@@ -134,46 +134,46 @@ public class TransformTest {
 		
 		// test transformation
 		Vector2 vt = t.getTransformed(v);
-		TestCase.assertEquals(1.967, vt.x, 1.0e-3);
-		TestCase.assertEquals(1.657, vt.y, 1.0e-3);
-		TestCase.assertEquals(1.967, t.getTransformedX(v), 1.0e-3);
-		TestCase.assertEquals(1.657, t.getTransformedY(v), 1.0e-3);
+		Assertions.assertEquals(1.967, vt.x, 1.0e-3);
+		Assertions.assertEquals(1.657, vt.y, 1.0e-3);
+		Assertions.assertEquals(1.967, t.getTransformedX(v), 1.0e-3);
+		Assertions.assertEquals(1.657, t.getTransformedY(v), 1.0e-3);
 		
 		vt.zero();
 		t.getTransformed(v, vt);
-		TestCase.assertEquals(1.967, vt.x, 1.0e-3);
-		TestCase.assertEquals(1.657, vt.y, 1.0e-3);
-		TestCase.assertEquals(1.967, t.getTransformedX(v), 1.0e-3);
-		TestCase.assertEquals(1.657, t.getTransformedY(v), 1.0e-3);
+		Assertions.assertEquals(1.967, vt.x, 1.0e-3);
+		Assertions.assertEquals(1.657, vt.y, 1.0e-3);
+		Assertions.assertEquals(1.967, t.getTransformedX(v), 1.0e-3);
+		Assertions.assertEquals(1.657, t.getTransformedY(v), 1.0e-3);
 		
 		// test inverse transformation
 		vt = t.getInverseTransformed(vt);
-		TestCase.assertEquals(1.000, vt.x, 1.0e-3);
-		TestCase.assertEquals(0.000, vt.y, 1.0e-3);
+		Assertions.assertEquals(1.000, vt.x, 1.0e-3);
+		Assertions.assertEquals(0.000, vt.y, 1.0e-3);
 		
 		Vector2 v2 = t.getTransformed(v);
 		t.getInverseTransformed(v2, vt);
-		TestCase.assertEquals(1.000, vt.x, 1.0e-3);
-		TestCase.assertEquals(0.000, vt.y, 1.0e-3);
+		Assertions.assertEquals(1.000, vt.x, 1.0e-3);
+		Assertions.assertEquals(0.000, vt.y, 1.0e-3);
 		
 		// test just a rotation transformation
 		vt = t.getTransformedR(v);
-		TestCase.assertEquals(0.906, vt.x, 1.0e-3);
-		TestCase.assertEquals(0.422, vt.y, 1.0e-3);
+		Assertions.assertEquals(0.906, vt.x, 1.0e-3);
+		Assertions.assertEquals(0.422, vt.y, 1.0e-3);
 		
 		vt.zero();
 		t.getTransformedR(v, vt);
-		TestCase.assertEquals(0.906, vt.x, 1.0e-3);
-		TestCase.assertEquals(0.422, vt.y, 1.0e-3);
+		Assertions.assertEquals(0.906, vt.x, 1.0e-3);
+		Assertions.assertEquals(0.422, vt.y, 1.0e-3);
 		
 		// test inverse rotation transformation
 		vt = t.getInverseTransformedR(v);
 		vt = t.getTransformedR(vt);
-		TestCase.assertTrue(vt.equals(v));
+		Assertions.assertTrue(vt.equals(v));
 		
 		t.getInverseTransformedR(v, vt);
 		vt = t.getTransformedR(vt);
-		TestCase.assertTrue(vt.equals(v));
+		Assertions.assertTrue(vt.equals(v));
 	}
 	
 	/**
@@ -190,33 +190,33 @@ public class TransformTest {
 
 		Vector2 v2 = v.copy();
 		t.transformX(v2);
-		TestCase.assertEquals(1.967, v2.x, 1.0e-3);
-		TestCase.assertEquals(0.0, v2.y, 1.0e-3);
+		Assertions.assertEquals(1.967, v2.x, 1.0e-3);
+		Assertions.assertEquals(0.0, v2.y, 1.0e-3);
 		
 		v2 = v.copy();
 		t.transformY(v2);
-		TestCase.assertEquals(1.0, v2.x, 1.0e-3);
-		TestCase.assertEquals(1.657, v2.y, 1.0e-3);
+		Assertions.assertEquals(1.0, v2.x, 1.0e-3);
+		Assertions.assertEquals(1.657, v2.y, 1.0e-3);
 		
 		// test transformation
 		t.transform(v);
-		TestCase.assertEquals(1.967, v.x, 1.0e-3);
-		TestCase.assertEquals(1.657, v.y, 1.0e-3);
+		Assertions.assertEquals(1.967, v.x, 1.0e-3);
+		Assertions.assertEquals(1.657, v.y, 1.0e-3);
 		
 		// test inverse transformation
 		t.inverseTransform(v);
-		TestCase.assertEquals(1.000, v.x, 1.0e-3);
-		TestCase.assertEquals(0.000, v.y, 1.0e-3);
+		Assertions.assertEquals(1.000, v.x, 1.0e-3);
+		Assertions.assertEquals(0.000, v.y, 1.0e-3);
 		
 		// test just a rotation transformation
 		t.transformR(v);
-		TestCase.assertEquals(0.906, v.x, 1.0e-3);
-		TestCase.assertEquals(0.422, v.y, 1.0e-3);
+		Assertions.assertEquals(0.906, v.x, 1.0e-3);
+		Assertions.assertEquals(0.422, v.y, 1.0e-3);
 		
 		// test inverse rotation transformation
 		t.inverseTransformR(v);
 		t.transformR(v);
-		TestCase.assertTrue(v.equals(v));
+		Assertions.assertTrue(v.equals(v));
 	}
 	
 	/**
@@ -231,15 +231,15 @@ public class TransformTest {
 		tx2.set(tx);
 		
 		// shouldnt be the same object reference
-		TestCase.assertNotSame(tx2, tx);
+		Assertions.assertNotSame(tx2, tx);
 		
 		// should be the same transformation
-		TestCase.assertEquals(tx.cost, tx2.cost);
-		TestCase.assertEquals(tx.sint, tx2.sint);
-		//TestCase.assertEquals(tx.m10, tx2.m10);
-		//TestCase.assertEquals(tx.m11, tx2.m11);
-		TestCase.assertEquals(tx.x, tx2.x);
-		TestCase.assertEquals(tx.y, tx2.y);
+		Assertions.assertEquals(tx.cost, tx2.cost);
+		Assertions.assertEquals(tx.sint, tx2.sint);
+		//Assertions.assertEquals(tx.m10, tx2.m10);
+		//Assertions.assertEquals(tx.m11, tx2.m11);
+		Assertions.assertEquals(tx.x, tx2.x);
+		Assertions.assertEquals(tx.y, tx2.y);
 	}
 	
 	/**
@@ -252,24 +252,24 @@ public class TransformTest {
 		tx.rotate(Math.toRadians(45));
 		tx.setTranslation(0.0, 0.0);
 		
-		TestCase.assertEquals(0.0, tx.x);
-		TestCase.assertEquals(0.0, tx.y);
-		TestCase.assertEquals(Math.toRadians(45.000), tx.getRotationAngle(), 1.0e-3);
+		Assertions.assertEquals(0.0, tx.x);
+		Assertions.assertEquals(0.0, tx.y);
+		Assertions.assertEquals(Math.toRadians(45.000), tx.getRotationAngle(), 1.0e-3);
 		
 		tx.setTranslationX(2.0);
-		TestCase.assertEquals(2.0, tx.x);
-		TestCase.assertEquals(0.0, tx.y);
-		TestCase.assertEquals(Math.toRadians(45.000), tx.getRotationAngle(), 1.0e-3);
+		Assertions.assertEquals(2.0, tx.x);
+		Assertions.assertEquals(0.0, tx.y);
+		Assertions.assertEquals(Math.toRadians(45.000), tx.getRotationAngle(), 1.0e-3);
 		
 		tx.setTranslationY(3.0);
-		TestCase.assertEquals(2.0, tx.x);
-		TestCase.assertEquals(3.0, tx.y);
-		TestCase.assertEquals(Math.toRadians(45.000), tx.getRotationAngle(), 1.0e-3);
+		Assertions.assertEquals(2.0, tx.x);
+		Assertions.assertEquals(3.0, tx.y);
+		Assertions.assertEquals(Math.toRadians(45.000), tx.getRotationAngle(), 1.0e-3);
 		
 		tx.setTranslation(new Vector2(5, -7));
-		TestCase.assertEquals(5.0, tx.x);
-		TestCase.assertEquals(-7.0, tx.y);
-		TestCase.assertEquals(Math.toRadians(45.000), tx.getRotationAngle(), 1.0e-3);
+		Assertions.assertEquals(5.0, tx.x);
+		Assertions.assertEquals(-7.0, tx.y);
+		Assertions.assertEquals(Math.toRadians(45.000), tx.getRotationAngle(), 1.0e-3);
 	}
 	
 	/**
@@ -282,14 +282,14 @@ public class TransformTest {
 		tx.translate(1.0, 0.0);
 		
 		tx.setRotation(Math.toRadians(30.0));
-		TestCase.assertEquals(30.000, Math.toDegrees(tx.getRotationAngle()), 1.0e-3);
-		TestCase.assertEquals(1.0, tx.x);
-		TestCase.assertEquals(0.0, tx.y);
+		Assertions.assertEquals(30.000, Math.toDegrees(tx.getRotationAngle()), 1.0e-3);
+		Assertions.assertEquals(1.0, tx.x);
+		Assertions.assertEquals(0.0, tx.y);
 		
 		tx.setRotation(Rotation.rotation135());
-		TestCase.assertEquals(135.000, Math.toDegrees(tx.getRotationAngle()), 1.0e-3);
-		TestCase.assertEquals(1.0, tx.x);
-		TestCase.assertEquals(0.0, tx.y);
+		Assertions.assertEquals(135.000, Math.toDegrees(tx.getRotationAngle()), 1.0e-3);
+		Assertions.assertEquals(1.0, tx.x);
+		Assertions.assertEquals(0.0, tx.y);
 	}
 	
 	/**
@@ -320,14 +320,14 @@ public class TransformTest {
 		Vector2 m = mid.getTransformed(p);
 		// this test only works this way for the mid point
 		// otherwise we would have to replicate the lerp method
-		TestCase.assertEquals((s.x + e.x) * alpha, m.x, 1.0e-9);
-		TestCase.assertEquals((s.y + e.y) * alpha, m.y, 1.0e-9);
+		Assertions.assertEquals((s.x + e.x) * alpha, m.x, 1.0e-9);
+		Assertions.assertEquals((s.y + e.y) * alpha, m.y, 1.0e-9);
 		
 		m = start.getTransformed(p);
 		// this test only works this way for the mid point
 		// otherwise we would have to replicate the lerp method
-		TestCase.assertEquals((s.x + e.x) * alpha, m.x, 1.0e-9);
-		TestCase.assertEquals((s.y + e.y) * alpha, m.y, 1.0e-9);
+		Assertions.assertEquals((s.x + e.x) * alpha, m.x, 1.0e-9);
+		Assertions.assertEquals((s.y + e.y) * alpha, m.y, 1.0e-9);
 		
 		// test opposing sign angles
 		start.identity();
@@ -337,7 +337,7 @@ public class TransformTest {
 		end.rotate(Math.toRadians(-168));
 		
 		Transform l = start.lerped(end, alpha);
-		TestCase.assertEquals(-3.089, l.getRotationAngle(), 1.0e-3);
+		Assertions.assertEquals(-3.089, l.getRotationAngle(), 1.0e-3);
 		
 		// test opposing sign angles
 		start.identity();
@@ -347,14 +347,14 @@ public class TransformTest {
 		end.rotate(Math.toRadians(2.0));
 		
 		l = start.lerped(end, alpha);
-		TestCase.assertEquals(-0.034, l.getRotationAngle(), 1.0e-3);
+		Assertions.assertEquals(-0.034, l.getRotationAngle(), 1.0e-3);
 		
 		start.identity();
 		start.translate(1.0, 0.0);
 		start.lerp(new Vector2(1.0, 0.0), Math.toRadians(90), 0.5);
-		TestCase.assertEquals(Math.toRadians(45), start.getRotationAngle(), 1.0e-3);
-		TestCase.assertEquals(1.5, start.getTranslationX(), 1.0e-3);
-		TestCase.assertEquals(0.0, start.getTranslationY(), 1.0e-3);
+		Assertions.assertEquals(Math.toRadians(45), start.getRotationAngle(), 1.0e-3);
+		Assertions.assertEquals(1.5, start.getTranslationX(), 1.0e-3);
+		Assertions.assertEquals(0.0, start.getTranslationY(), 1.0e-3);
 	}
 	
 	/**
@@ -367,12 +367,12 @@ public class TransformTest {
 		t.translate(2.0, -1.0);
 		
 		double[] values = t.getValues();
-		TestCase.assertEquals(1.0, values[0]);
-		TestCase.assertEquals(-0.0, values[1]);
-		TestCase.assertEquals(2.0, values[2]);
-		TestCase.assertEquals(0.0, values[3]);
-		TestCase.assertEquals(1.0, values[4]);
-		TestCase.assertEquals(-1.0, values[5]);
+		Assertions.assertEquals(1.0, values[0]);
+		Assertions.assertEquals(-0.0, values[1]);
+		Assertions.assertEquals(2.0, values[2]);
+		Assertions.assertEquals(0.0, values[3]);
+		Assertions.assertEquals(1.0, values[4]);
+		Assertions.assertEquals(-1.0, values[5]);
 	}
 
 	/**
@@ -386,13 +386,13 @@ public class TransformTest {
 		t.translate(2.0, -1.0);
 		
 		Transform t2 = t.getTranslationTransform();
-		TestCase.assertEquals( 2.0, t2.x);
-		TestCase.assertEquals(-1.0, t2.y);
-		TestCase.assertEquals(0.0, t2.getRotationAngle(), 1.0e-3);
+		Assertions.assertEquals( 2.0, t2.x);
+		Assertions.assertEquals(-1.0, t2.y);
+		Assertions.assertEquals(0.0, t2.getRotationAngle(), 1.0e-3);
 		
 		t2 = t.getRotationTransform();
-		TestCase.assertEquals( 0.0, t2.x);
-		TestCase.assertEquals( 0.0, t2.y);
-		TestCase.assertEquals( Math.toRadians(30), t2.getRotationAngle(), 1.0e-3);
+		Assertions.assertEquals( 0.0, t2.x);
+		Assertions.assertEquals( 0.0, t2.y);
+		Assertions.assertEquals( Math.toRadians(30), t2.getRotationAngle(), 1.0e-3);
 	}
 }

@@ -30,9 +30,9 @@ import com.codewalker.dyn4j21.collision.narrowphase.Penetration;
 import com.codewalker.dyn4j21.geometry.Convex;
 import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.Transform;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link ManifoldPointId} interface.
@@ -63,13 +63,13 @@ public class ClippingManifoldSolverTest {
 		Manifold manifold = new Manifold();
 		boolean isManifoldCollision = solver.getManifold(penetration, c1, tx1, c2, tx2, manifold);
 		
-		TestCase.assertTrue(isManifoldCollision);
-		TestCase.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
-		TestCase.assertEquals(-1.000, manifold.getNormal().y, 1.0e-3);
-		TestCase.assertEquals(1, manifold.getPoints().size());
-		TestCase.assertEquals(0.250, manifold.getPoints().get(0).getDepth(), 1.0e-3);
-		TestCase.assertEquals(0.500, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(0.000, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
+		Assertions.assertTrue(isManifoldCollision);
+		Assertions.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
+		Assertions.assertEquals(-1.000, manifold.getNormal().y, 1.0e-3);
+		Assertions.assertEquals(1, manifold.getPoints().size());
+		Assertions.assertEquals(0.250, manifold.getPoints().get(0).getDepth(), 1.0e-3);
+		Assertions.assertEquals(0.500, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(0.000, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
 		
 		// try the reverse order
 		penetration.clear();
@@ -78,13 +78,13 @@ public class ClippingManifoldSolverTest {
 		manifold.clear();
 		isManifoldCollision = solver.getManifold(penetration, c2, tx2, c1, tx1, manifold);
 		
-		TestCase.assertTrue(isManifoldCollision);
-		TestCase.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
-		TestCase.assertEquals(1.000, manifold.getNormal().y, 1.0e-3);
-		TestCase.assertEquals(1, manifold.getPoints().size());
-		TestCase.assertEquals(0.250, manifold.getPoints().get(0).getDepth(), 1.0e-3);
-		TestCase.assertEquals(0.500, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(0.000, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
+		Assertions.assertTrue(isManifoldCollision);
+		Assertions.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
+		Assertions.assertEquals(1.000, manifold.getNormal().y, 1.0e-3);
+		Assertions.assertEquals(1, manifold.getPoints().size());
+		Assertions.assertEquals(0.250, manifold.getPoints().get(0).getDepth(), 1.0e-3);
+		Assertions.assertEquals(0.500, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(0.000, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
 	}
 	
 	/**
@@ -109,16 +109,16 @@ public class ClippingManifoldSolverTest {
 		Manifold manifold = new Manifold();
 		boolean isManifoldCollision = solver.getManifold(penetration, c1, tx1, c2, tx2, manifold);
 		
-		TestCase.assertTrue(isManifoldCollision);
-		TestCase.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
-		TestCase.assertEquals(1.000, manifold.getNormal().y, 1.0e-3);
-		TestCase.assertEquals(2, manifold.getPoints().size());
-		TestCase.assertEquals(0.150, manifold.getPoints().get(0).getDepth(), 1.0e-3);
-		TestCase.assertEquals(-0.250, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(-0.100, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
-		TestCase.assertEquals(0.150, manifold.getPoints().get(1).getDepth(), 1.0e-3);
-		TestCase.assertEquals(-0.500, manifold.getPoints().get(1).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(-0.100, manifold.getPoints().get(1).getPoint().y, 1.0e-3);
+		Assertions.assertTrue(isManifoldCollision);
+		Assertions.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
+		Assertions.assertEquals(1.000, manifold.getNormal().y, 1.0e-3);
+		Assertions.assertEquals(2, manifold.getPoints().size());
+		Assertions.assertEquals(0.150, manifold.getPoints().get(0).getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.250, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(-0.100, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
+		Assertions.assertEquals(0.150, manifold.getPoints().get(1).getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.500, manifold.getPoints().get(1).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(-0.100, manifold.getPoints().get(1).getPoint().y, 1.0e-3);
 		
 		// try the reverse order
 		penetration.clear();
@@ -127,16 +127,16 @@ public class ClippingManifoldSolverTest {
 		manifold.clear();
 		isManifoldCollision = solver.getManifold(penetration, c2, tx2, c1, tx1, manifold);
 		
-		TestCase.assertTrue(isManifoldCollision);
-		TestCase.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
-		TestCase.assertEquals(-1.000, manifold.getNormal().y, 1.0e-3);
-		TestCase.assertEquals(2, manifold.getPoints().size());
-		TestCase.assertEquals(0.150, manifold.getPoints().get(0).getDepth(), 1.0e-3);
-		TestCase.assertEquals(-0.500, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(-0.250, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
-		TestCase.assertEquals(0.150, manifold.getPoints().get(1).getDepth(), 1.0e-3);
-		TestCase.assertEquals(-0.250, manifold.getPoints().get(1).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(-0.250, manifold.getPoints().get(1).getPoint().y, 1.0e-3);
+		Assertions.assertTrue(isManifoldCollision);
+		Assertions.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
+		Assertions.assertEquals(-1.000, manifold.getNormal().y, 1.0e-3);
+		Assertions.assertEquals(2, manifold.getPoints().size());
+		Assertions.assertEquals(0.150, manifold.getPoints().get(0).getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.500, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(-0.250, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
+		Assertions.assertEquals(0.150, manifold.getPoints().get(1).getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.250, manifold.getPoints().get(1).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(-0.250, manifold.getPoints().get(1).getPoint().y, 1.0e-3);
 	}
 	
 	/**
@@ -162,16 +162,16 @@ public class ClippingManifoldSolverTest {
 		Manifold manifold = new Manifold();
 		boolean isManifoldCollision = solver.getManifold(penetration, c1, tx1, c2, tx2, manifold);
 		
-		TestCase.assertTrue(isManifoldCollision);
-		TestCase.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
-		TestCase.assertEquals(1.000, manifold.getNormal().y, 1.0e-3);
-		TestCase.assertEquals(2, manifold.getPoints().size());
-		TestCase.assertEquals(0.039, manifold.getPoints().get(0).getDepth(), 1.0e-3);
-		TestCase.assertEquals(-0.297, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(-0.210, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
-		TestCase.assertEquals(0.003, manifold.getPoints().get(1).getDepth(), 1.0e-3);
-		TestCase.assertEquals(-0.500, manifold.getPoints().get(1).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(-0.246, manifold.getPoints().get(1).getPoint().y, 1.0e-3);
+		Assertions.assertTrue(isManifoldCollision);
+		Assertions.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
+		Assertions.assertEquals(1.000, manifold.getNormal().y, 1.0e-3);
+		Assertions.assertEquals(2, manifold.getPoints().size());
+		Assertions.assertEquals(0.039, manifold.getPoints().get(0).getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.297, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(-0.210, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
+		Assertions.assertEquals(0.003, manifold.getPoints().get(1).getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.500, manifold.getPoints().get(1).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(-0.246, manifold.getPoints().get(1).getPoint().y, 1.0e-3);
 		
 		// try the reverse order
 		penetration.clear();
@@ -180,16 +180,16 @@ public class ClippingManifoldSolverTest {
 		manifold.clear();
 		isManifoldCollision = solver.getManifold(penetration, c2, tx2, c1, tx1, manifold);
 		
-		TestCase.assertTrue(isManifoldCollision);
-		TestCase.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
-		TestCase.assertEquals(-1.000, manifold.getNormal().y, 1.0e-3);
-		TestCase.assertEquals(2, manifold.getPoints().size());
-		TestCase.assertEquals(0.039, manifold.getPoints().get(0).getDepth(), 1.0e-3);
-		TestCase.assertEquals(-0.297, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(-0.210, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
-		TestCase.assertEquals(0.003, manifold.getPoints().get(1).getDepth(), 1.0e-3);
-		TestCase.assertEquals(-0.500, manifold.getPoints().get(1).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(-0.246, manifold.getPoints().get(1).getPoint().y, 1.0e-3);
+		Assertions.assertTrue(isManifoldCollision);
+		Assertions.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
+		Assertions.assertEquals(-1.000, manifold.getNormal().y, 1.0e-3);
+		Assertions.assertEquals(2, manifold.getPoints().size());
+		Assertions.assertEquals(0.039, manifold.getPoints().get(0).getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.297, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(-0.210, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
+		Assertions.assertEquals(0.003, manifold.getPoints().get(1).getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.500, manifold.getPoints().get(1).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(-0.246, manifold.getPoints().get(1).getPoint().y, 1.0e-3);
 	}
 	
 	/**
@@ -215,13 +215,13 @@ public class ClippingManifoldSolverTest {
 		Manifold manifold = new Manifold();
 		boolean isManifoldCollision = solver.getManifold(penetration, c1, tx1, c2, tx2, manifold);
 		
-		TestCase.assertTrue(isManifoldCollision);
-		TestCase.assertEquals(0.500, manifold.getNormal().x, 1.0e-3);
-		TestCase.assertEquals(0.866, manifold.getNormal().y, 1.0e-3);
-		TestCase.assertEquals(1, manifold.getPoints().size());
-		TestCase.assertEquals(0.033, manifold.getPoints().get(0).getDepth(), 1.0e-3);
-		TestCase.assertEquals(-0.500, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(-0.250, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
+		Assertions.assertTrue(isManifoldCollision);
+		Assertions.assertEquals(0.500, manifold.getNormal().x, 1.0e-3);
+		Assertions.assertEquals(0.866, manifold.getNormal().y, 1.0e-3);
+		Assertions.assertEquals(1, manifold.getPoints().size());
+		Assertions.assertEquals(0.033, manifold.getPoints().get(0).getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.500, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(-0.250, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
 		
 		// try the reverse order
 		penetration.clear();
@@ -230,13 +230,13 @@ public class ClippingManifoldSolverTest {
 		manifold.clear();
 		isManifoldCollision = solver.getManifold(penetration, c2, tx2, c1, tx1, manifold);
 		
-		TestCase.assertTrue(isManifoldCollision);
-		TestCase.assertEquals(-0.500, manifold.getNormal().x, 1.0e-3);
-		TestCase.assertEquals(-0.866, manifold.getNormal().y, 1.0e-3);
-		TestCase.assertEquals(1, manifold.getPoints().size());
-		TestCase.assertEquals(0.033, manifold.getPoints().get(0).getDepth(), 1.0e-3);
-		TestCase.assertEquals(-0.500, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(-0.250, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
+		Assertions.assertTrue(isManifoldCollision);
+		Assertions.assertEquals(-0.500, manifold.getNormal().x, 1.0e-3);
+		Assertions.assertEquals(-0.866, manifold.getNormal().y, 1.0e-3);
+		Assertions.assertEquals(1, manifold.getPoints().size());
+		Assertions.assertEquals(0.033, manifold.getPoints().get(0).getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.500, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(-0.250, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
 	}
 	
 	/**
@@ -261,16 +261,16 @@ public class ClippingManifoldSolverTest {
 		Manifold manifold = new Manifold();
 		boolean isManifoldCollision = solver.getManifold(penetration, c1, tx1, c2, tx2, manifold);
 		
-		TestCase.assertTrue(isManifoldCollision);
-		TestCase.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
-		TestCase.assertEquals(1.000, manifold.getNormal().y, 1.0e-3);
-		TestCase.assertEquals(2, manifold.getPoints().size());
-		TestCase.assertEquals(0.150, manifold.getPoints().get(0).getDepth(), 1.0e-3);
-		TestCase.assertEquals(0.250, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(-0.100, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
-		TestCase.assertEquals(0.150, manifold.getPoints().get(1).getDepth(), 1.0e-3);
-		TestCase.assertEquals(-0.250, manifold.getPoints().get(1).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(-0.100, manifold.getPoints().get(1).getPoint().y, 1.0e-3);
+		Assertions.assertTrue(isManifoldCollision);
+		Assertions.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
+		Assertions.assertEquals(1.000, manifold.getNormal().y, 1.0e-3);
+		Assertions.assertEquals(2, manifold.getPoints().size());
+		Assertions.assertEquals(0.150, manifold.getPoints().get(0).getDepth(), 1.0e-3);
+		Assertions.assertEquals(0.250, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(-0.100, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
+		Assertions.assertEquals(0.150, manifold.getPoints().get(1).getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.250, manifold.getPoints().get(1).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(-0.100, manifold.getPoints().get(1).getPoint().y, 1.0e-3);
 		
 		// try the reverse order
 		penetration.clear();
@@ -279,15 +279,15 @@ public class ClippingManifoldSolverTest {
 		manifold.clear();
 		isManifoldCollision = solver.getManifold(penetration, c2, tx2, c1, tx1, manifold);
 		
-		TestCase.assertTrue(isManifoldCollision);
-		TestCase.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
-		TestCase.assertEquals(-1.000, manifold.getNormal().y, 1.0e-3);
-		TestCase.assertEquals(2, manifold.getPoints().size());
-		TestCase.assertEquals(0.150, manifold.getPoints().get(0).getDepth(), 1.0e-3);
-		TestCase.assertEquals(0.250, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(-0.250, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
-		TestCase.assertEquals(0.150, manifold.getPoints().get(1).getDepth(), 1.0e-3);
-		TestCase.assertEquals(-0.250, manifold.getPoints().get(1).getPoint().x, 1.0e-3);
-		TestCase.assertEquals(-0.250, manifold.getPoints().get(1).getPoint().y, 1.0e-3);
+		Assertions.assertTrue(isManifoldCollision);
+		Assertions.assertEquals(0.000, manifold.getNormal().x, 1.0e-3);
+		Assertions.assertEquals(-1.000, manifold.getNormal().y, 1.0e-3);
+		Assertions.assertEquals(2, manifold.getPoints().size());
+		Assertions.assertEquals(0.150, manifold.getPoints().get(0).getDepth(), 1.0e-3);
+		Assertions.assertEquals(0.250, manifold.getPoints().get(0).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(-0.250, manifold.getPoints().get(0).getPoint().y, 1.0e-3);
+		Assertions.assertEquals(0.150, manifold.getPoints().get(1).getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.250, manifold.getPoints().get(1).getPoint().x, 1.0e-3);
+		Assertions.assertEquals(-0.250, manifold.getPoints().get(1).getPoint().y, 1.0e-3);
 	}
 }

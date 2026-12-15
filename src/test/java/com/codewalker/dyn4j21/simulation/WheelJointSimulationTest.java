@@ -31,9 +31,9 @@ import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.geometry.Vector2;
 import com.codewalker.dyn4j21.world.World;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Used to test the {@link WheelJoint} class in simulation.
@@ -76,8 +76,8 @@ public class WheelJointSimulationTest {
 		// because the allowed axis is the x-axis and the position of the axis is at body2's world center
 		// gravity is applied but has no effect
 		Vector2 v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.0, v2.x, 1e-3);
-		TestCase.assertEquals(2.0, v2.y, 1e-3);
+		Assertions.assertEquals(0.0, v2.x, 1e-3);
+		Assertions.assertEquals(2.0, v2.y, 1e-3);
 		
 		// apply some velocity along the y-axis
 		b.setLinearVelocity(0.0, 1.0);
@@ -86,8 +86,8 @@ public class WheelJointSimulationTest {
 		
 		// still nothing should happen
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.0, v2.x, 1e-3);
-		TestCase.assertEquals(2.0, v2.y, 1e-3);
+		Assertions.assertEquals(0.0, v2.x, 1e-3);
+		Assertions.assertEquals(2.0, v2.y, 1e-3);
 		
 		// now apply some velocity along the x-axis
 		b.setLinearVelocity(1.0, 1.0);
@@ -96,8 +96,8 @@ public class WheelJointSimulationTest {
 		
 		// things should happen
 		v2 = b.getWorldCenter();
-		TestCase.assertTrue(v2.x > 0.0);
-		TestCase.assertEquals(2.0, v2.y, 1e-3);
+		Assertions.assertTrue(v2.x > 0.0);
+		Assertions.assertEquals(2.0, v2.y, 1e-3);
 		
 		b.applyTorque(Math.toRadians(30));
 		w.step(1);
@@ -106,11 +106,11 @@ public class WheelJointSimulationTest {
 		
 		// The torque should rotate the body
 		v2 = b.getWorldCenter();
-		TestCase.assertTrue(v2.x > 0.0);
-		TestCase.assertEquals(2.0, v2.y, 1e-3);
-		TestCase.assertEquals(0.001, b.getTransform().getRotationAngle(), 1e-3);
-		TestCase.assertEquals(7.89277, dj.getReactionForce(invdt).getMagnitude(), 1e-5);
-		TestCase.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-5);
+		Assertions.assertTrue(v2.x > 0.0);
+		Assertions.assertEquals(2.0, v2.y, 1e-3);
+		Assertions.assertEquals(0.001, b.getTransform().getRotationAngle(), 1e-3);
+		Assertions.assertEquals(7.89277, dj.getReactionForce(invdt).getMagnitude(), 1e-5);
+		Assertions.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-5);
 	}
 	
 	/**
@@ -148,16 +148,16 @@ public class WheelJointSimulationTest {
 		w.addJoint(dj);
 		
 		Vector2 v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.0, p.distance(v2));
+		Assertions.assertEquals(0.0, p.distance(v2));
 		
 		double invdt = w.getTimeStep().getInverseDeltaTime();
 		w.step(30);
 		
 		// gravity pulls down the circle to the lower limit
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(1.000, p.distance(v2), 1e-3);
-		TestCase.assertEquals(7.696, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
-		TestCase.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(1.000, p.distance(v2), 1e-3);
+		Assertions.assertEquals(7.696, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
 		
 		w.setGravity(0.0, 98.0);
 		
@@ -165,9 +165,9 @@ public class WheelJointSimulationTest {
 
 		// gravity pulls up the circle to the upper limit
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(5.0, p.distance(v2), 1e-5);
-		TestCase.assertEquals(76.969, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
-		TestCase.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(5.0, p.distance(v2), 1e-5);
+		Assertions.assertEquals(76.969, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
 		
 		w.setGravity(0.0, -9.8);
 		dj.setLimitsEnabled(-1.0, 4.0);
@@ -175,9 +175,9 @@ public class WheelJointSimulationTest {
 		
 		// the bodies should be placed at the upper limit
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(4.0, p.distance(v2), 1e-5);
-		TestCase.assertEquals(0.0, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
-		TestCase.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(4.0, p.distance(v2), 1e-5);
+		Assertions.assertEquals(0.0, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
 		
 		w.step(50);
 		
@@ -186,9 +186,9 @@ public class WheelJointSimulationTest {
 		
 		// the bodies should be placed at the lower limit
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(1.0, p.distance(v2), 1e-5);
-		TestCase.assertEquals(400.238, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
-		TestCase.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(1.0, p.distance(v2), 1e-5);
+		Assertions.assertEquals(400.238, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
 	}
 
 	/**
@@ -225,16 +225,16 @@ public class WheelJointSimulationTest {
 		w.addJoint(dj);
 		
 		Vector2 v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.0, p.distance(v2));
+		Assertions.assertEquals(0.0, p.distance(v2));
 		
 		w.step(20);
 		double invdt = w.getTimeStep().getInverseDeltaTime();
 		
 		// gravity pulls down the circle, but spring fights back
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.00387, p.distance(v2), 1e-5);
-		TestCase.assertEquals(7.695, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
-		TestCase.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(0.00387, p.distance(v2), 1e-5);
+		Assertions.assertEquals(7.695, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
 		
 		// swap the lower limit
 		dj.setLimitsEnabled(1.0, 5.0);
@@ -242,9 +242,9 @@ public class WheelJointSimulationTest {
 		
 		// gravity pulls down the circle, but spring fights back
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(1.0, p.distance(v2), 1e-5);
-		TestCase.assertEquals(7.696, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
-		TestCase.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(1.0, p.distance(v2), 1e-5);
+		Assertions.assertEquals(7.696, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
 
 		// swap the upper limit
 		dj.setLimitsEnabled(-1.0, -0.5);
@@ -252,9 +252,9 @@ public class WheelJointSimulationTest {
 		
 		// gravity pulls down the circle, but spring fights back
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.5, p.distance(v2), 1e-5);
-		TestCase.assertEquals(911.350, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
-		TestCase.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(0.5, p.distance(v2), 1e-5);
+		Assertions.assertEquals(911.350, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
 		
 		dj.setLimitsEnabled(-1.5, 1.0);
 		dj.setMaximumSpringForceEnabled(true);
@@ -263,10 +263,10 @@ public class WheelJointSimulationTest {
 		
 		// gravity pulls down the circle, but spring fights back
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.29596, p.distance(v2), 1e-5);
-		TestCase.assertEquals(200.0, dj.getSpringForce(invdt), 1e-3);
-		TestCase.assertEquals(200.0, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
-		TestCase.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(0.29596, p.distance(v2), 1e-5);
+		Assertions.assertEquals(200.0, dj.getSpringForce(invdt), 1e-3);
+		Assertions.assertEquals(200.0, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(0.0, dj.getReactionTorque(invdt), 1e-3);
 	}
 
 	/**
@@ -311,22 +311,22 @@ public class WheelJointSimulationTest {
 		
 		Vector2 v2 = b.getWorldCenter();
 		Vector2 v = b.getLinearVelocity();
-		TestCase.assertEquals(0.0, p.distance(v2));
-		TestCase.assertEquals(0.0, dj.getAngularTranslation());
-		TestCase.assertEquals(0.0, v.x);
-		TestCase.assertEquals(0.0000, dj.getAngularSpeed(), 1e-5);
-		TestCase.assertEquals(0.0, dj.getReactionTorque(invdt));
+		Assertions.assertEquals(0.0, p.distance(v2));
+		Assertions.assertEquals(0.0, dj.getAngularTranslation());
+		Assertions.assertEquals(0.0, v.x);
+		Assertions.assertEquals(0.0000, dj.getAngularSpeed(), 1e-5);
+		Assertions.assertEquals(0.0, dj.getReactionTorque(invdt));
 		
 		w.step(1);
 		
 		// since the bodies are already 2.0 units apparent, nothing should happen
 		v2 = b.getWorldCenter();
 		v = b.getLinearVelocity();
-		TestCase.assertEquals(0.0, p.distance(v2), 1e-3);
-		TestCase.assertEquals(0.026, dj.getAngularTranslation(), 1e-3);
-		TestCase.assertEquals(0.0, v.x, 1e-3);
-		TestCase.assertEquals(1.5707, dj.getAngularSpeed(), 1e-3);
-		TestCase.assertEquals(9.252, dj.getReactionTorque(invdt), 1e-3);
-		TestCase.assertEquals(9.252, dj.getMotorTorque(invdt), 1e-3);
+		Assertions.assertEquals(0.0, p.distance(v2), 1e-3);
+		Assertions.assertEquals(0.026, dj.getAngularTranslation(), 1e-3);
+		Assertions.assertEquals(0.0, v.x, 1e-3);
+		Assertions.assertEquals(1.5707, dj.getAngularSpeed(), 1e-3);
+		Assertions.assertEquals(9.252, dj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(9.252, dj.getMotorTorque(invdt), 1e-3);
 	}
 }

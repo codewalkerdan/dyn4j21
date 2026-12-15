@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.collision.narrowphase;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link Containment} class.
@@ -42,19 +42,19 @@ public class ContainmentTest {
 	public void create() {
 		Containment con = new Containment();
 		
-		TestCase.assertFalse(con.aContainedInB);
-		TestCase.assertFalse(con.bContainedInA);
-		TestCase.assertFalse(con.isAContainedInB());
-		TestCase.assertFalse(con.isBContainedInA());
+		Assertions.assertFalse(con.aContainedInB);
+		Assertions.assertFalse(con.bContainedInA);
+		Assertions.assertFalse(con.isAContainedInB());
+		Assertions.assertFalse(con.isBContainedInA());
 		
 		con = new Containment(true, false);
 		
-		TestCase.assertTrue(con.aContainedInB);
-		TestCase.assertFalse(con.bContainedInA);
-		TestCase.assertTrue(con.isAContainedInB());
-		TestCase.assertFalse(con.isBContainedInA());
+		Assertions.assertTrue(con.aContainedInB);
+		Assertions.assertFalse(con.bContainedInA);
+		Assertions.assertTrue(con.isAContainedInB());
+		Assertions.assertFalse(con.isBContainedInA());
 		
-		TestCase.assertNotNull(con.toString());
+		Assertions.assertNotNull(con.toString());
 	}
 	
 	/**
@@ -64,30 +64,30 @@ public class ContainmentTest {
 	public void getSet() {
 		Containment con = new Containment();
 		
-		TestCase.assertFalse(con.isAContainedInB());
-		TestCase.assertFalse(con.isBContainedInA());
+		Assertions.assertFalse(con.isAContainedInB());
+		Assertions.assertFalse(con.isBContainedInA());
 		
 		con.setAContainedInB(true);
 		
-		TestCase.assertTrue(con.isAContainedInB());
-		TestCase.assertFalse(con.isBContainedInA());
+		Assertions.assertTrue(con.isAContainedInB());
+		Assertions.assertFalse(con.isBContainedInA());
 		
 		con.setBContainedInA(true);
 		
-		TestCase.assertTrue(con.isAContainedInB());
-		TestCase.assertTrue(con.isBContainedInA());
+		Assertions.assertTrue(con.isAContainedInB());
+		Assertions.assertTrue(con.isBContainedInA());
 		
 
 		con.setAContainedInB(false);
 		
-		TestCase.assertFalse(con.isAContainedInB());
-		TestCase.assertTrue(con.isBContainedInA());
+		Assertions.assertFalse(con.isAContainedInB());
+		Assertions.assertTrue(con.isBContainedInA());
 		
 
 		con.setBContainedInA(false);
 		
-		TestCase.assertFalse(con.isAContainedInB());
-		TestCase.assertFalse(con.isBContainedInA());
+		Assertions.assertFalse(con.isAContainedInB());
+		Assertions.assertFalse(con.isBContainedInA());
 	}
 	
 	/**
@@ -97,13 +97,13 @@ public class ContainmentTest {
 	public void clear() {
 		Containment con = new Containment(true, true);
 		
-		TestCase.assertTrue(con.isAContainedInB());
-		TestCase.assertTrue(con.isBContainedInA());
+		Assertions.assertTrue(con.isAContainedInB());
+		Assertions.assertTrue(con.isBContainedInA());
 		
 		con.clear();
 		
-		TestCase.assertFalse(con.isAContainedInB());
-		TestCase.assertFalse(con.isBContainedInA());
+		Assertions.assertFalse(con.isAContainedInB());
+		Assertions.assertFalse(con.isBContainedInA());
 	}
 	
 	/**
@@ -113,13 +113,13 @@ public class ContainmentTest {
 	public void copy() {
 		Containment con = new Containment(true, true);
 		
-		TestCase.assertTrue(con.isAContainedInB());
-		TestCase.assertTrue(con.isBContainedInA());
+		Assertions.assertTrue(con.isAContainedInB());
+		Assertions.assertTrue(con.isBContainedInA());
 		
 		Containment con3 = con.copy();
 		
-		TestCase.assertTrue(con3.isAContainedInB());
-		TestCase.assertTrue(con3.isBContainedInA());
+		Assertions.assertTrue(con3.isAContainedInB());
+		Assertions.assertTrue(con3.isBContainedInA());
 	}
 
 	/**
@@ -129,13 +129,13 @@ public class ContainmentTest {
 	public void set() {
 		Containment con = new Containment(true, true);
 		
-		TestCase.assertTrue(con.isAContainedInB());
-		TestCase.assertTrue(con.isBContainedInA());
+		Assertions.assertTrue(con.isAContainedInB());
+		Assertions.assertTrue(con.isBContainedInA());
 		
 		Containment con3 = new Containment();
 		con3.set(con);
 		
-		TestCase.assertTrue(con3.isAContainedInB());
-		TestCase.assertTrue(con3.isBContainedInA());
+		Assertions.assertTrue(con3.isAContainedInB());
+		Assertions.assertTrue(con3.isBContainedInA());
 	}
 }

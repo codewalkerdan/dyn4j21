@@ -27,9 +27,9 @@ package com.codewalker.dyn4j21.collision;
 import com.codewalker.dyn4j21.geometry.AABB;
 import com.codewalker.dyn4j21.geometry.Transform;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link AbstractBounds} class.
@@ -78,16 +78,16 @@ public class AbstractBoundsTest {
 	@Test
 	public void create() {
 		Bounds b = new TestBounds();
-		TestCase.assertEquals(0.0, b.getTranslation().x);
-		TestCase.assertEquals(0.0, b.getTranslation().y);
+		Assertions.assertEquals(0.0, b.getTranslation().x);
+		Assertions.assertEquals(0.0, b.getTranslation().y);
 		
 		b = new TestBounds(1.0, 2.0);
-		TestCase.assertEquals(1.0, b.getTranslation().x);
-		TestCase.assertEquals(2.0, b.getTranslation().y);
+		Assertions.assertEquals(1.0, b.getTranslation().x);
+		Assertions.assertEquals(2.0, b.getTranslation().y);
 		
 		b = new TestBounds(new Vector2(1.0, 2.0));
-		TestCase.assertEquals(1.0, b.getTranslation().x);
-		TestCase.assertEquals(2.0, b.getTranslation().y);
+		Assertions.assertEquals(1.0, b.getTranslation().x);
+		Assertions.assertEquals(2.0, b.getTranslation().y);
 	}
 	
 	/**
@@ -96,20 +96,20 @@ public class AbstractBoundsTest {
 	@Test
 	public void translation() {
 		Bounds b = new TestBounds();
-		TestCase.assertEquals(0.0, b.getTranslation().x);
-		TestCase.assertEquals(0.0, b.getTranslation().y);
+		Assertions.assertEquals(0.0, b.getTranslation().x);
+		Assertions.assertEquals(0.0, b.getTranslation().y);
 		
 		b.translate(1.0, 0.0);
-		TestCase.assertEquals(1.0, b.getTranslation().x);
-		TestCase.assertEquals(0.0, b.getTranslation().y);
+		Assertions.assertEquals(1.0, b.getTranslation().x);
+		Assertions.assertEquals(0.0, b.getTranslation().y);
 		
 		b.translate(5.0, 6.0);
-		TestCase.assertEquals(6.0, b.getTranslation().x);
-		TestCase.assertEquals(6.0, b.getTranslation().y);
+		Assertions.assertEquals(6.0, b.getTranslation().x);
+		Assertions.assertEquals(6.0, b.getTranslation().y);
 		
 		b.translate(new Vector2(-2.0, 1.5));
-		TestCase.assertEquals(4.0, b.getTranslation().x);
-		TestCase.assertEquals(7.5, b.getTranslation().y);
+		Assertions.assertEquals(4.0, b.getTranslation().x);
+		Assertions.assertEquals(7.5, b.getTranslation().y);
 	}
 	
 	/**
@@ -118,12 +118,12 @@ public class AbstractBoundsTest {
 	@Test
 	public void shiftCoordinates() {
 		Bounds b = new TestBounds();
-		TestCase.assertEquals(0.0, b.getTranslation().x);
-		TestCase.assertEquals(0.0, b.getTranslation().y);
+		Assertions.assertEquals(0.0, b.getTranslation().x);
+		Assertions.assertEquals(0.0, b.getTranslation().y);
 		
 		// test the shifting which is really just a translation
 		b.shift(new Vector2(1.0, 1.0));
-		TestCase.assertEquals(1.0, b.getTranslation().x);
-		TestCase.assertEquals(1.0, b.getTranslation().y);
+		Assertions.assertEquals(1.0, b.getTranslation().x);
+		Assertions.assertEquals(1.0, b.getTranslation().y);
 	}
 }

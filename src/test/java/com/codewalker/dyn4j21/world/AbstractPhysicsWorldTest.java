@@ -66,9 +66,9 @@ import com.codewalker.dyn4j21.world.listener.StepListener;
 import com.codewalker.dyn4j21.world.listener.StepListenerAdapter;
 import com.codewalker.dyn4j21.world.listener.TimeOfImpactListener;
 import com.codewalker.dyn4j21.world.listener.TimeOfImpactListenerAdapter;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link AbstractPhysicsWorld} class.
@@ -163,42 +163,42 @@ public class AbstractPhysicsWorldTest {
 	public void createSuccess() {
 		TestWorld w = new TestWorld();
 		
-		TestCase.assertNotNull(w.bodies);
-		TestCase.assertNotNull(w.bodiesUnmodifiable);
-		TestCase.assertNull(w.bounds);
-		TestCase.assertNotNull(w.boundsListeners);
-		TestCase.assertNotNull(w.broadphaseDetector);
-		TestCase.assertNotNull(w.collisionData);
-		TestCase.assertNotNull(w.collisionListeners);
-		TestCase.assertNotNull(w.broadphaseFilter);
-		TestCase.assertNotNull(w.manifoldSolver);
-		TestCase.assertNotNull(w.narrowphaseDetector);
-		TestCase.assertNotNull(w.narrowphasePostProcessor);
-		TestCase.assertNotNull(w.raycastDetector);
-		TestCase.assertNotNull(w.timeOfImpactDetector);
-		TestCase.assertNull(w.userData);
+		Assertions.assertNotNull(w.bodies);
+		Assertions.assertNotNull(w.bodiesUnmodifiable);
+		Assertions.assertNull(w.bounds);
+		Assertions.assertNotNull(w.boundsListeners);
+		Assertions.assertNotNull(w.broadphaseDetector);
+		Assertions.assertNotNull(w.collisionData);
+		Assertions.assertNotNull(w.collisionListeners);
+		Assertions.assertNotNull(w.broadphaseFilter);
+		Assertions.assertNotNull(w.manifoldSolver);
+		Assertions.assertNotNull(w.narrowphaseDetector);
+		Assertions.assertNotNull(w.narrowphasePostProcessor);
+		Assertions.assertNotNull(w.raycastDetector);
+		Assertions.assertNotNull(w.timeOfImpactDetector);
+		Assertions.assertNull(w.userData);
 		
-		TestCase.assertNotNull(w.valueMixer);
-		TestCase.assertNotNull(w.contactCollisions);
-		TestCase.assertNotNull(w.contactConstraintSolver);
-		TestCase.assertNotNull(w.contactListeners);
-		TestCase.assertNotNull(w.contactListenersUnmodifiable);
-		TestCase.assertNotNull(w.destructionListeners);
-		TestCase.assertNotNull(w.destructionListenersUnmodifiable);
-		TestCase.assertNotNull(w.gravity);
-		TestCase.assertNotNull(w.constraintGraph);
-		TestCase.assertNotNull(w.joints);
-		TestCase.assertNotNull(w.jointsUnmodifiable);
-		TestCase.assertNotNull(w.settings);
-		TestCase.assertNotNull(w.timeStep);
-		TestCase.assertNotNull(w.stepListeners);
-		TestCase.assertNotNull(w.stepListenersUnmodifiable);
-		TestCase.assertEquals(0.0, w.time);
-		TestCase.assertNotNull(w.timeOfImpactDetector);
-		TestCase.assertNotNull(w.timeOfImpactListeners);
-		TestCase.assertNotNull(w.timeOfImpactListenersUnmodifiable);
-		TestCase.assertNotNull(w.timeOfImpactSolver);
-		TestCase.assertTrue(w.updateRequired);
+		Assertions.assertNotNull(w.valueMixer);
+		Assertions.assertNotNull(w.contactCollisions);
+		Assertions.assertNotNull(w.contactConstraintSolver);
+		Assertions.assertNotNull(w.contactListeners);
+		Assertions.assertNotNull(w.contactListenersUnmodifiable);
+		Assertions.assertNotNull(w.destructionListeners);
+		Assertions.assertNotNull(w.destructionListenersUnmodifiable);
+		Assertions.assertNotNull(w.gravity);
+		Assertions.assertNotNull(w.constraintGraph);
+		Assertions.assertNotNull(w.joints);
+		Assertions.assertNotNull(w.jointsUnmodifiable);
+		Assertions.assertNotNull(w.settings);
+		Assertions.assertNotNull(w.timeStep);
+		Assertions.assertNotNull(w.stepListeners);
+		Assertions.assertNotNull(w.stepListenersUnmodifiable);
+		Assertions.assertEquals(0.0, w.time);
+		Assertions.assertNotNull(w.timeOfImpactDetector);
+		Assertions.assertNotNull(w.timeOfImpactListeners);
+		Assertions.assertNotNull(w.timeOfImpactListenersUnmodifiable);
+		Assertions.assertNotNull(w.timeOfImpactSolver);
+		Assertions.assertTrue(w.updateRequired);
 		
 		// test create with initial size
 		w = new TestWorld(16, 2);
@@ -219,11 +219,11 @@ public class AbstractPhysicsWorldTest {
 		Body b = new Body();
 		b.addFixture(Geometry.createCapsule(1.0, 0.5));
 		
-		TestCase.assertFalse(w.constraintGraph.containsBody(b));
+		Assertions.assertFalse(w.constraintGraph.containsBody(b));
 		
 		w.addBody(b);
 		
-		TestCase.assertTrue(w.constraintGraph.containsBody(b));
+		Assertions.assertTrue(w.constraintGraph.containsBody(b));
 	}
 	
 	/**
@@ -238,49 +238,49 @@ public class AbstractPhysicsWorldTest {
 		
 		Joint<Body> j = new AngleJoint<Body>(b1, b2);
 		
-		TestCase.assertNull(j.getOwner());
-		TestCase.assertEquals(0, w.joints.size());
-		TestCase.assertFalse(w.constraintGraph.containsBody(b1));
-		TestCase.assertFalse(w.constraintGraph.containsBody(b2));
+		Assertions.assertNull(j.getOwner());
+		Assertions.assertEquals(0, w.joints.size());
+		Assertions.assertFalse(w.constraintGraph.containsBody(b1));
+		Assertions.assertFalse(w.constraintGraph.containsBody(b2));
 		
 		w.addBody(b1);
 		w.addBody(b2);
 		w.addJoint(j);
-		TestCase.assertEquals(1, w.joints.size());
+		Assertions.assertEquals(1, w.joints.size());
 		
 		// make sure the joint has the right owner
-		TestCase.assertNotNull(j.getOwner());
-		TestCase.assertEquals(w, j.getOwner());
-		TestCase.assertTrue(w.constraintGraph.containsBody(b1));
-		TestCase.assertTrue(w.constraintGraph.containsBody(b2));
-		TestCase.assertTrue(w.constraintGraph.containsJoint(j));
+		Assertions.assertNotNull(j.getOwner());
+		Assertions.assertEquals(w, j.getOwner());
+		Assertions.assertTrue(w.constraintGraph.containsBody(b1));
+		Assertions.assertTrue(w.constraintGraph.containsBody(b2));
+		Assertions.assertTrue(w.constraintGraph.containsJoint(j));
 		
 		ConstraintGraphNode<Body> n1 = w.constraintGraph.getNode(b1);
-		TestCase.assertNotNull(n1);
-		TestCase.assertEquals(1, n1.joints.size());
+		Assertions.assertNotNull(n1);
+		Assertions.assertEquals(1, n1.joints.size());
 		
 		ConstraintGraphNode<Body> n2 = w.constraintGraph.getNode(b2);
-		TestCase.assertNotNull(n2);
-		TestCase.assertEquals(1, n2.joints.size());
+		Assertions.assertNotNull(n2);
+		Assertions.assertEquals(1, n2.joints.size());
 
-		TestCase.assertTrue(w.getJointCount() == 1);
-		TestCase.assertTrue(w.isJoined(b1, b2));
-		TestCase.assertTrue(!w.isJointCollisionAllowed(b1, b2));
+		Assertions.assertTrue(w.getJointCount() == 1);
+		Assertions.assertTrue(w.isJoined(b1, b2));
+		Assertions.assertTrue(!w.isJointCollisionAllowed(b1, b2));
 	}
 
 	/**
 	 * Tests the add joint method passing a null value.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void addNullJoint() {
 		TestWorld w = new TestWorld();
-		w.addJoint((Joint<Body>) null);
+		Assertions.assertThrows(NullPointerException.class, () -> w.addJoint((Joint<Body>) null));
 	}
 
 	/**
 	 * Tests adding a joint that's on another world.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void addJointFromOtherWorld() {
 		TestWorld w1 = new TestWorld();
 		TestWorld w2 = new TestWorld();
@@ -293,13 +293,13 @@ public class AbstractPhysicsWorldTest {
 		w1.addBody(b2);
 		w1.addJoint(j);
 		
-		w2.addJoint(j);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> w2.addJoint(j));
 	}
 	
 	/**
 	 * Tests adding a joint that's already on this world.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void addSameJointToSameWorld() {
 		TestWorld w = new TestWorld();
 		
@@ -311,13 +311,13 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b2);
 		w.addJoint(j);
 		
-		w.addJoint(j);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> w.addJoint(j));
 	}
 
 	/**
 	 * Tests adding a joint that's already on this world.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void addJointWithoutBodies() {
 		TestWorld w = new TestWorld();
 		
@@ -326,25 +326,25 @@ public class AbstractPhysicsWorldTest {
 		Joint<Body> j = new AngleJoint<Body>(b1, b2);
 		
 		// you must add the bodies first
-		w.addJoint(j);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> w.addJoint(j));
 	}
 	
 	/**
 	 * Makes sure the returned list is unmodifiable.
 	 */
-	@Test(expected = UnsupportedOperationException.class)
+	@Test
 	public void getJointsAndAdd() {
 		TestWorld w = new TestWorld();
-		w.getJoints().add(new AngleJoint<Body>(new Body(), new Body()));
+		Assertions.assertThrows(UnsupportedOperationException.class, () -> w.getJoints().add(new AngleJoint<Body>(new Body(), new Body())));
 	}
 
 	/**
 	 * Makes sure the returned list is unmodifiable.
 	 */
-	@Test(expected = UnsupportedOperationException.class)
+	@Test
 	public void getJointsAndRemove() {
 		TestWorld w = new TestWorld();
-		w.getJoints().remove(0);
+		Assertions.assertThrows(UnsupportedOperationException.class, () -> w.getJoints().remove(0));
 	}
 
 	/**
@@ -362,25 +362,25 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b2);
 		w.addJoint(j);
 		
-		TestCase.assertEquals(j, w.getJoint(0));
+		Assertions.assertEquals(j, w.getJoint(0));
 	}
 	
 	/**
 	 * Tests the getJoint(int) method w/ a negative value.
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void getJointAtNegativeIndex() {
 		TestWorld w = new TestWorld();
-		w.getJoint(-1);
+		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.getJoint(-1));
 	}
 
 	/**
 	 * Tests the getJoint(int) method w/ a value out of range.
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void getJointAtBadIndex() {
 		TestWorld w = new TestWorld();
-		w.getJoint(1);
+		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.getJoint(1));
 	}
 	
 	/**
@@ -390,7 +390,7 @@ public class AbstractPhysicsWorldTest {
 	public void getJointCount() {
 		TestWorld w = new TestWorld();
 		
-		TestCase.assertEquals(0, w.getJointCount());
+		Assertions.assertEquals(0, w.getJointCount());
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
@@ -400,7 +400,7 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b2);
 		w.addJoint(j);
 		
-		TestCase.assertEquals(1, w.getJointCount());
+		Assertions.assertEquals(1, w.getJointCount());
 	}
 
 	/**
@@ -410,7 +410,7 @@ public class AbstractPhysicsWorldTest {
 	public void getJointIterator() {
 		TestWorld w = new TestWorld();
 		
-		TestCase.assertNotNull(w.getJointIterator());
+		Assertions.assertNotNull(w.getJointIterator());
 		
 		// setup the bodies
 		Body b1 = new Body();
@@ -426,16 +426,16 @@ public class AbstractPhysicsWorldTest {
 		w.addJoint(j1);
 		w.addJoint(j2);
 		
-		TestCase.assertNotNull(w.getJointIterator());
+		Assertions.assertNotNull(w.getJointIterator());
 		
 		int i = 0;
 		Iterator<Joint<Body>> it = w.getJointIterator();
 		while (it.hasNext()) {
-			TestCase.assertNotNull(it.next());
+			Assertions.assertNotNull(it.next());
 			i++;
 		}
 		
-		TestCase.assertEquals(w.joints.size(), i);
+		Assertions.assertEquals(w.joints.size(), i);
 		
 		i = 0;
 		it = w.getJointIterator();
@@ -443,7 +443,7 @@ public class AbstractPhysicsWorldTest {
 			i++;
 			it.next();
 			it.remove();
-			TestCase.assertEquals(2 - i, w.joints.size());
+			Assertions.assertEquals(2 - i, w.joints.size());
 		}
 	}
 	
@@ -474,20 +474,20 @@ public class AbstractPhysicsWorldTest {
 			it.next();
 			it.next();
 			it.next();
-			TestCase.fail();
+			Assertions.fail();
 		} catch (IndexOutOfBoundsException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test remove
 		it = w.getJointIterator();
 		try {
 			it.remove();
-			TestCase.fail();
+			Assertions.fail();
 		} catch (IllegalStateException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test second remove
@@ -496,10 +496,10 @@ public class AbstractPhysicsWorldTest {
 			it.next();
 			it.remove();
 			it.remove();
-			TestCase.fail();
+			Assertions.fail();
 		} catch (IllegalStateException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test source modification before remove
@@ -508,10 +508,10 @@ public class AbstractPhysicsWorldTest {
 			it.next();
 			w.removeAllJoints();
 			it.remove();
-			TestCase.fail();
+			Assertions.fail();
 		} catch (IndexOutOfBoundsException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 	}
 
@@ -533,27 +533,27 @@ public class AbstractPhysicsWorldTest {
 		
 		w.addJoint(j1);
 
-		TestCase.assertTrue(w.containsJoint(j1));
-		TestCase.assertFalse(w.containsJoint(null));
-		TestCase.assertFalse(w.containsJoint(new AngleJoint<Body>(b1, b2)));
+		Assertions.assertTrue(w.containsJoint(j1));
+		Assertions.assertFalse(w.containsJoint(null));
+		Assertions.assertFalse(w.containsJoint(new AngleJoint<Body>(b1, b2)));
 	}
 
 	/**
 	 * Tests the removeJoint method w/ a negative index.
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void removeJointNegativeIndex() {
 		TestWorld w = new TestWorld();
-		w.removeJoint(-1);
+		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.removeJoint(-1));
 	}
 	
 	/**
 	 * Tests the removeJoint method w/ a non-existent index.
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void removeJointBadIndex() {
 		TestWorld w = new TestWorld();
-		w.removeJoint(2);
+		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.removeJoint(2));
 	}
 	
 	/**
@@ -565,7 +565,7 @@ public class AbstractPhysicsWorldTest {
 		
 		// test removing a null body
 		boolean success = w.removeJoint((Joint<Body>) null);
-		TestCase.assertFalse(success);
+		Assertions.assertFalse(success);
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
@@ -582,22 +582,22 @@ public class AbstractPhysicsWorldTest {
 		j.setCollisionAllowed(true);
 		w.addJoint(j);
 		
-		TestCase.assertEquals(1, w.joints.size());
+		Assertions.assertEquals(1, w.joints.size());
 		// remove a joint and make sure destruction events are called
-		TestCase.assertTrue(w.removeJoint(j));
+		Assertions.assertTrue(w.removeJoint(j));
 		// make sure the world has zero joints
-		TestCase.assertEquals(0, w.joints.size());
+		Assertions.assertEquals(0, w.joints.size());
 		// make sure the world still has both bodies
-		TestCase.assertEquals(2, w.bodies.size());
-		TestCase.assertNull(j.getOwner());
+		Assertions.assertEquals(2, w.bodies.size());
+		Assertions.assertNull(j.getOwner());
 		
 		ConstraintGraphNode<Body> n1 = w.constraintGraph.getNode(b1);
-		TestCase.assertNotNull(n1);
-		TestCase.assertEquals(0, n1.joints.size());
+		Assertions.assertNotNull(n1);
+		Assertions.assertEquals(0, n1.joints.size());
 
 		ConstraintGraphNode<Body> n2 = w.constraintGraph.getNode(b2);
-		TestCase.assertNotNull(n2);
-		TestCase.assertEquals(0, n2.joints.size());
+		Assertions.assertNotNull(n2);
+		Assertions.assertEquals(0, n2.joints.size());
 	}
 
 	/**
@@ -611,7 +611,7 @@ public class AbstractPhysicsWorldTest {
 		
 		// test removing a null body
 		boolean success = w.removeJoint((Joint<Body>) null);
-		TestCase.assertFalse(success);
+		Assertions.assertFalse(success);
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
@@ -632,19 +632,19 @@ public class AbstractPhysicsWorldTest {
 		w.removeAllJoints();
 		
 		// make sure the world has zero joints
-		TestCase.assertEquals(0, w.joints.size());
+		Assertions.assertEquals(0, w.joints.size());
 		// make sure the world still has both bodies
-		TestCase.assertEquals(2, w.bodies.size());
-		TestCase.assertNull(j.getOwner());
-		TestCase.assertEquals(0, dlc.called);
+		Assertions.assertEquals(2, w.bodies.size());
+		Assertions.assertNull(j.getOwner());
+		Assertions.assertEquals(0, dlc.called);
 		
 		ConstraintGraphNode<Body> n1 = w.constraintGraph.getNode(b1);
-		TestCase.assertNotNull(n1);
-		TestCase.assertEquals(0, n1.joints.size());
+		Assertions.assertNotNull(n1);
+		Assertions.assertEquals(0, n1.joints.size());
 
 		ConstraintGraphNode<Body> n2 = w.constraintGraph.getNode(b2);
-		TestCase.assertNotNull(n2);
-		TestCase.assertEquals(0, n2.joints.size());
+		Assertions.assertNotNull(n2);
+		Assertions.assertEquals(0, n2.joints.size());
 		
 		// try without notification
 		w.addJoint(j);
@@ -654,19 +654,19 @@ public class AbstractPhysicsWorldTest {
 		w.removeAllJoints(true);
 		
 		// make sure the world has zero joints
-		TestCase.assertEquals(0, w.joints.size());
+		Assertions.assertEquals(0, w.joints.size());
 		// make sure the world still has both bodies
-		TestCase.assertEquals(2, w.bodies.size());
-		TestCase.assertNull(j.getOwner());
-		TestCase.assertEquals(1, dlc.called);
+		Assertions.assertEquals(2, w.bodies.size());
+		Assertions.assertNull(j.getOwner());
+		Assertions.assertEquals(1, dlc.called);
 		
 		n1 = w.constraintGraph.getNode(b1);
-		TestCase.assertNotNull(n1);
-		TestCase.assertEquals(0, n1.joints.size());
+		Assertions.assertNotNull(n1);
+		Assertions.assertEquals(0, n1.joints.size());
 
 		n2 = w.constraintGraph.getNode(b2);
-		TestCase.assertNotNull(n2);
-		TestCase.assertEquals(0, n2.joints.size());
+		Assertions.assertNotNull(n2);
+		Assertions.assertEquals(0, n2.joints.size());
 	}
 
 	/**
@@ -690,75 +690,75 @@ public class AbstractPhysicsWorldTest {
 		w.detect();
 		
 		// sanity checks
-		TestCase.assertTrue(w.broadphaseDetector.contains(b1, f1));
-		TestCase.assertEquals(1, w.collisionData.size());
+		Assertions.assertTrue(w.broadphaseDetector.contains(b1, f1));
+		Assertions.assertEquals(1, w.collisionData.size());
 		WorldCollisionData<Body> data = w.getCollisionData(b1, f1, b2, f2);
-		TestCase.assertNotNull(data);
-		TestCase.assertTrue(data.isBroadphaseCollision());
-		TestCase.assertTrue(data.isNarrowphaseCollision());
-		TestCase.assertTrue(data.isManifoldCollision());
-		TestCase.assertTrue(data.isContactConstraintCollision());
-		TestCase.assertEquals(1, w.constraintGraph.getNode(b1).getContactConstraints().size());
-		TestCase.assertEquals(1, w.constraintGraph.getNode(b2).getContactConstraints().size());
+		Assertions.assertNotNull(data);
+		Assertions.assertTrue(data.isBroadphaseCollision());
+		Assertions.assertTrue(data.isNarrowphaseCollision());
+		Assertions.assertTrue(data.isManifoldCollision());
+		Assertions.assertTrue(data.isContactConstraintCollision());
+		Assertions.assertEquals(1, w.constraintGraph.getNode(b1).getContactConstraints().size());
+		Assertions.assertEquals(1, w.constraintGraph.getNode(b2).getContactConstraints().size());
 		
 		// test adding a new fixture
 		BodyFixture f3 = b1.addFixture(c2);
 		w.detect();
 		
-		TestCase.assertTrue(w.broadphaseDetector.contains(b1, f3));
-		TestCase.assertEquals(2, w.collisionData.size());
+		Assertions.assertTrue(w.broadphaseDetector.contains(b1, f3));
+		Assertions.assertEquals(2, w.collisionData.size());
 		data = w.getCollisionData(b1, f3, b2, f2);
-		TestCase.assertNotNull(data);
-		TestCase.assertTrue(data.isBroadphaseCollision());
-		TestCase.assertTrue(data.isNarrowphaseCollision());
-		TestCase.assertTrue(data.isManifoldCollision());
-		TestCase.assertTrue(data.isContactConstraintCollision());
-		TestCase.assertEquals(2, w.constraintGraph.getNode(b1).getContactConstraints().size());
-		TestCase.assertEquals(2, w.constraintGraph.getNode(b2).getContactConstraints().size());
+		Assertions.assertNotNull(data);
+		Assertions.assertTrue(data.isBroadphaseCollision());
+		Assertions.assertTrue(data.isNarrowphaseCollision());
+		Assertions.assertTrue(data.isManifoldCollision());
+		Assertions.assertTrue(data.isContactConstraintCollision());
+		Assertions.assertEquals(2, w.constraintGraph.getNode(b1).getContactConstraints().size());
+		Assertions.assertEquals(2, w.constraintGraph.getNode(b2).getContactConstraints().size());
 		
 		// test removing a fixture
 		b1.removeFixture(f1);
-		TestCase.assertFalse(w.broadphaseDetector.contains(b1, f1));
-		TestCase.assertTrue(w.broadphaseDetector.contains(b1, f3));
-		TestCase.assertEquals(1, w.collisionData.size());
+		Assertions.assertFalse(w.broadphaseDetector.contains(b1, f1));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b1, f3));
+		Assertions.assertEquals(1, w.collisionData.size());
 		data = w.getCollisionData(b1, f1, b2, f2);
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		data = w.getCollisionData(b1, f3, b2, f2);
-		TestCase.assertNotNull(data);
-		TestCase.assertTrue(data.isBroadphaseCollision());
-		TestCase.assertTrue(data.isNarrowphaseCollision());
-		TestCase.assertTrue(data.isManifoldCollision());
-		TestCase.assertTrue(data.isContactConstraintCollision());
-		TestCase.assertEquals(1, w.constraintGraph.getNode(b1).getContactConstraints().size());
-		TestCase.assertEquals(1, w.constraintGraph.getNode(b2).getContactConstraints().size());
+		Assertions.assertNotNull(data);
+		Assertions.assertTrue(data.isBroadphaseCollision());
+		Assertions.assertTrue(data.isNarrowphaseCollision());
+		Assertions.assertTrue(data.isManifoldCollision());
+		Assertions.assertTrue(data.isContactConstraintCollision());
+		Assertions.assertEquals(1, w.constraintGraph.getNode(b1).getContactConstraints().size());
+		Assertions.assertEquals(1, w.constraintGraph.getNode(b2).getContactConstraints().size());
 		
 		// add f1 back
 		b1.addFixture(f1);
 		w.detect();
 		
-		TestCase.assertTrue(w.broadphaseDetector.contains(b1, f1));
-		TestCase.assertEquals(2, w.collisionData.size());
+		Assertions.assertTrue(w.broadphaseDetector.contains(b1, f1));
+		Assertions.assertEquals(2, w.collisionData.size());
 		data = w.getCollisionData(b1, f1, b2, f2);
-		TestCase.assertNotNull(data);
-		TestCase.assertTrue(data.isBroadphaseCollision());
-		TestCase.assertTrue(data.isNarrowphaseCollision());
-		TestCase.assertTrue(data.isManifoldCollision());
-		TestCase.assertTrue(data.isContactConstraintCollision());
-		TestCase.assertEquals(2, w.constraintGraph.getNode(b1).getContactConstraints().size());
-		TestCase.assertEquals(2, w.constraintGraph.getNode(b2).getContactConstraints().size());
+		Assertions.assertNotNull(data);
+		Assertions.assertTrue(data.isBroadphaseCollision());
+		Assertions.assertTrue(data.isNarrowphaseCollision());
+		Assertions.assertTrue(data.isManifoldCollision());
+		Assertions.assertTrue(data.isContactConstraintCollision());
+		Assertions.assertEquals(2, w.constraintGraph.getNode(b1).getContactConstraints().size());
+		Assertions.assertEquals(2, w.constraintGraph.getNode(b2).getContactConstraints().size());
 		
 		// test removing all fixtures
 		b1.removeAllFixtures();
 		
-		TestCase.assertFalse(w.broadphaseDetector.contains(b1, f1));
-		TestCase.assertFalse(w.broadphaseDetector.contains(b1, f3));
-		TestCase.assertEquals(0, w.collisionData.size());
+		Assertions.assertFalse(w.broadphaseDetector.contains(b1, f1));
+		Assertions.assertFalse(w.broadphaseDetector.contains(b1, f3));
+		Assertions.assertEquals(0, w.collisionData.size());
 		data = w.getCollisionData(b1, f1, b2, f2);
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		data = w.getCollisionData(b1, f3, b2, f2);
-		TestCase.assertNull(data);
-		TestCase.assertEquals(0, w.constraintGraph.getNode(b1).getContactConstraints().size());
-		TestCase.assertEquals(0, w.constraintGraph.getNode(b2).getContactConstraints().size());
+		Assertions.assertNull(data);
+		Assertions.assertEquals(0, w.constraintGraph.getNode(b1).getContactConstraints().size());
+		Assertions.assertEquals(0, w.constraintGraph.getNode(b2).getContactConstraints().size());
 	}
 	
 	/**
@@ -778,27 +778,27 @@ public class AbstractPhysicsWorldTest {
 		w.addDestructionListener(dl);
 		w.addTimeOfImpactListener(tl);
 		
-		TestCase.assertEquals(0, w.collisionListeners.size());
-		TestCase.assertEquals(0, w.boundsListeners.size());
-		TestCase.assertEquals(1, w.contactListeners.size());
-		TestCase.assertEquals(1, w.stepListeners.size());
-		TestCase.assertEquals(1, w.destructionListeners.size());
-		TestCase.assertEquals(1, w.timeOfImpactListeners.size());
+		Assertions.assertEquals(0, w.collisionListeners.size());
+		Assertions.assertEquals(0, w.boundsListeners.size());
+		Assertions.assertEquals(1, w.contactListeners.size());
+		Assertions.assertEquals(1, w.stepListeners.size());
+		Assertions.assertEquals(1, w.destructionListeners.size());
+		Assertions.assertEquals(1, w.timeOfImpactListeners.size());
 		
 		List<ContactListener<Body>> cls = w.getContactListeners();
 		List<StepListener<Body>> sls = w.getStepListeners();
 		List<DestructionListener<Body>> dls = w.getDestructionListeners();
 		List<TimeOfImpactListener<Body>> tls = w.getTimeOfImpactListeners();
 		
-		TestCase.assertEquals(1, cls.size());
-		TestCase.assertEquals(1, sls.size());
-		TestCase.assertEquals(1, dls.size());
-		TestCase.assertEquals(1, tls.size());
+		Assertions.assertEquals(1, cls.size());
+		Assertions.assertEquals(1, sls.size());
+		Assertions.assertEquals(1, dls.size());
+		Assertions.assertEquals(1, tls.size());
 		
-		TestCase.assertEquals(cl, cls.get(0));
-		TestCase.assertEquals(sl, sls.get(0));
-		TestCase.assertEquals(dl, dls.get(0));
-		TestCase.assertEquals(tl, tls.get(0));
+		Assertions.assertEquals(cl, cls.get(0));
+		Assertions.assertEquals(sl, sls.get(0));
+		Assertions.assertEquals(dl, dls.get(0));
+		Assertions.assertEquals(tl, tls.get(0));
 		
 		// confirm duplicates are allowed
 		w.addContactListener(cl);
@@ -806,10 +806,10 @@ public class AbstractPhysicsWorldTest {
 		w.addDestructionListener(dl);
 		w.addTimeOfImpactListener(tl);
 		
-		TestCase.assertEquals(2, cls.size());
-		TestCase.assertEquals(2, sls.size());
-		TestCase.assertEquals(2, dls.size());
-		TestCase.assertEquals(2, tls.size());
+		Assertions.assertEquals(2, cls.size());
+		Assertions.assertEquals(2, sls.size());
+		Assertions.assertEquals(2, dls.size());
+		Assertions.assertEquals(2, tls.size());
 		
 		// test removing a single one
 		
@@ -818,40 +818,40 @@ public class AbstractPhysicsWorldTest {
 		sls = w.getStepListeners();
 		dls = w.getDestructionListeners();
 		tls = w.getTimeOfImpactListeners();
-		TestCase.assertEquals(1, cls.size());
-		TestCase.assertEquals(2, sls.size());
-		TestCase.assertEquals(2, dls.size());
-		TestCase.assertEquals(2, tls.size());
+		Assertions.assertEquals(1, cls.size());
+		Assertions.assertEquals(2, sls.size());
+		Assertions.assertEquals(2, dls.size());
+		Assertions.assertEquals(2, tls.size());
 		
 		w.removeStepListener(sl);
 		cls = w.getContactListeners();
 		sls = w.getStepListeners();
 		dls = w.getDestructionListeners();
 		tls = w.getTimeOfImpactListeners();
-		TestCase.assertEquals(1, cls.size());
-		TestCase.assertEquals(1, sls.size());
-		TestCase.assertEquals(2, dls.size());
-		TestCase.assertEquals(2, tls.size());
+		Assertions.assertEquals(1, cls.size());
+		Assertions.assertEquals(1, sls.size());
+		Assertions.assertEquals(2, dls.size());
+		Assertions.assertEquals(2, tls.size());
 		
 		w.removeDestructionListener(dl);
 		cls = w.getContactListeners();
 		sls = w.getStepListeners();
 		dls = w.getDestructionListeners();
 		tls = w.getTimeOfImpactListeners();
-		TestCase.assertEquals(1, cls.size());
-		TestCase.assertEquals(1, sls.size());
-		TestCase.assertEquals(1, dls.size());
-		TestCase.assertEquals(2, tls.size());
+		Assertions.assertEquals(1, cls.size());
+		Assertions.assertEquals(1, sls.size());
+		Assertions.assertEquals(1, dls.size());
+		Assertions.assertEquals(2, tls.size());
 		
 		w.removeTimeOfImpactListener(tl);
 		cls = w.getContactListeners();
 		sls = w.getStepListeners();
 		dls = w.getDestructionListeners();
 		tls = w.getTimeOfImpactListeners();
-		TestCase.assertEquals(1, cls.size());
-		TestCase.assertEquals(1, sls.size());
-		TestCase.assertEquals(1, dls.size());
-		TestCase.assertEquals(1, tls.size());
+		Assertions.assertEquals(1, cls.size());
+		Assertions.assertEquals(1, sls.size());
+		Assertions.assertEquals(1, dls.size());
+		Assertions.assertEquals(1, tls.size());
 		
 		// test removing all of a specific type
 		
@@ -860,40 +860,40 @@ public class AbstractPhysicsWorldTest {
 		sls = w.getStepListeners();
 		dls = w.getDestructionListeners();
 		tls = w.getTimeOfImpactListeners();
-		TestCase.assertEquals(0, cls.size());
-		TestCase.assertEquals(1, sls.size());
-		TestCase.assertEquals(1, dls.size());
-		TestCase.assertEquals(1, tls.size());
+		Assertions.assertEquals(0, cls.size());
+		Assertions.assertEquals(1, sls.size());
+		Assertions.assertEquals(1, dls.size());
+		Assertions.assertEquals(1, tls.size());
 		
 		w.removeAllStepListeners();
 		cls = w.getContactListeners();
 		sls = w.getStepListeners();
 		dls = w.getDestructionListeners();
 		tls = w.getTimeOfImpactListeners();
-		TestCase.assertEquals(0, cls.size());
-		TestCase.assertEquals(0, sls.size());
-		TestCase.assertEquals(1, dls.size());
-		TestCase.assertEquals(1, tls.size());
+		Assertions.assertEquals(0, cls.size());
+		Assertions.assertEquals(0, sls.size());
+		Assertions.assertEquals(1, dls.size());
+		Assertions.assertEquals(1, tls.size());
 		
 		w.removeAllDestructionListeners();
 		cls = w.getContactListeners();
 		sls = w.getStepListeners();
 		dls = w.getDestructionListeners();
 		tls = w.getTimeOfImpactListeners();
-		TestCase.assertEquals(0, cls.size());
-		TestCase.assertEquals(0, sls.size());
-		TestCase.assertEquals(0, dls.size());
-		TestCase.assertEquals(1, tls.size());
+		Assertions.assertEquals(0, cls.size());
+		Assertions.assertEquals(0, sls.size());
+		Assertions.assertEquals(0, dls.size());
+		Assertions.assertEquals(1, tls.size());
 		
 		w.removeAllTimeOfImpactListeners();
 		cls = w.getContactListeners();
 		sls = w.getStepListeners();
 		dls = w.getDestructionListeners();
 		tls = w.getTimeOfImpactListeners();
-		TestCase.assertEquals(0, cls.size());
-		TestCase.assertEquals(0, sls.size());
-		TestCase.assertEquals(0, dls.size());
-		TestCase.assertEquals(0, tls.size());
+		Assertions.assertEquals(0, cls.size());
+		Assertions.assertEquals(0, sls.size());
+		Assertions.assertEquals(0, dls.size());
+		Assertions.assertEquals(0, tls.size());
 		
 		// test removing all
 		
@@ -906,10 +906,10 @@ public class AbstractPhysicsWorldTest {
 		sls = w.getStepListeners();
 		dls = w.getDestructionListeners();
 		tls = w.getTimeOfImpactListeners();
-		TestCase.assertEquals(0, cls.size());
-		TestCase.assertEquals(0, sls.size());
-		TestCase.assertEquals(0, dls.size());
-		TestCase.assertEquals(0, tls.size());
+		Assertions.assertEquals(0, cls.size());
+		Assertions.assertEquals(0, sls.size());
+		Assertions.assertEquals(0, dls.size());
+		Assertions.assertEquals(0, tls.size());
 	}
 	
 	/**
@@ -919,26 +919,26 @@ public class AbstractPhysicsWorldTest {
 	public void getSetAccumulatedTime() {
 		TestWorld w = new TestWorld();
 		
-		TestCase.assertEquals(0.0, w.getAccumulatedTime());
+		Assertions.assertEquals(0.0, w.getAccumulatedTime());
 		
 		double halfStep = Settings.DEFAULT_STEP_FREQUENCY * 0.5;
 		w.update(halfStep);
-		TestCase.assertEquals(halfStep, w.getAccumulatedTime());
+		Assertions.assertEquals(halfStep, w.getAccumulatedTime());
 		
 		w.update(halfStep);
-		TestCase.assertEquals(0.0, w.getAccumulatedTime());
+		Assertions.assertEquals(0.0, w.getAccumulatedTime());
 		
 		w.setAccumulatedTime(halfStep);
-		TestCase.assertEquals(halfStep, w.getAccumulatedTime());
+		Assertions.assertEquals(halfStep, w.getAccumulatedTime());
 		
 		// try setting to 0 or less
 		
 		w.setAccumulatedTime(0);
-		TestCase.assertEquals(0.0, w.getAccumulatedTime());
+		Assertions.assertEquals(0.0, w.getAccumulatedTime());
 		
 		w.setAccumulatedTime(halfStep);
 		w.setAccumulatedTime(-10);
-		TestCase.assertEquals(halfStep, w.getAccumulatedTime());
+		Assertions.assertEquals(halfStep, w.getAccumulatedTime());
 	}
 	
 	/**
@@ -948,7 +948,7 @@ public class AbstractPhysicsWorldTest {
 	public void getSetValueMixer() {
 		TestWorld w = new TestWorld();
 		
-		TestCase.assertEquals(ValueMixer.DEFAULT_MIXER, w.getValueMixer());
+		Assertions.assertEquals(ValueMixer.DEFAULT_MIXER, w.getValueMixer());
 		
 		ValueMixer cm = new ValueMixer() {
 			@Override
@@ -960,16 +960,16 @@ public class AbstractPhysicsWorldTest {
 		};
 		w.setValueMixer(cm);
 		
-		TestCase.assertEquals(cm, w.getValueMixer());
+		Assertions.assertEquals(cm, w.getValueMixer());
 	}
 	
 	/**
 	 * Tests the set value mixer method passing a null value.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullVaueMixer() {
 		TestWorld w = new TestWorld();
-		w.setValueMixer(null);
+		Assertions.assertThrows(NullPointerException.class, () -> w.setValueMixer(null));
 	}
 	
 	/**
@@ -989,16 +989,16 @@ public class AbstractPhysicsWorldTest {
 		};
 		w.setContactConstraintSolver(ccs);
 		
-		TestCase.assertEquals(ccs, w.getContactConstraintSolver());
+		Assertions.assertEquals(ccs, w.getContactConstraintSolver());
 	}
 	
 	/**
 	 * Tests the set contact constraint solver method passing a null value.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullContactConstraintSolver() {
 		TestWorld w = new TestWorld();
-		w.setContactConstraintSolver(null);
+		Assertions.assertThrows(NullPointerException.class, () -> w.setContactConstraintSolver(null));
 	}
 	
 	/**
@@ -1008,11 +1008,11 @@ public class AbstractPhysicsWorldTest {
 	public void getSetGravity() {
 		TestWorld w = new TestWorld();
 		
-		TestCase.assertEquals(PhysicsWorld.EARTH_GRAVITY, w.getGravity());
+		Assertions.assertEquals(PhysicsWorld.EARTH_GRAVITY, w.getGravity());
 		
 		Vector2 g = new Vector2(0.0, -10.0);
 		w.setGravity(g);
-		TestCase.assertEquals(g, w.getGravity());
+		Assertions.assertEquals(g, w.getGravity());
 	}
 	
 	/**
@@ -1025,18 +1025,18 @@ public class AbstractPhysicsWorldTest {
 		
 		w.setGravity(null);
 		
-		TestCase.assertNotNull(w.getGravity());
-		TestCase.assertEquals(0.0, w.getGravity().x);
-		TestCase.assertEquals(-4.0, w.getGravity().y);
+		Assertions.assertNotNull(w.getGravity());
+		Assertions.assertEquals(0.0, w.getGravity().x);
+		Assertions.assertEquals(-4.0, w.getGravity().y);
 	}
 	
 	/**
 	 * Tests the set CCD broadphase detector method.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullCCDBroadphaseDetector() {
 		TestWorld w = new TestWorld();
-		w.setContinuousCollisionDetectionBroadphaseDetector(null);
+		Assertions.assertThrows(NullPointerException.class, () -> w.setContinuousCollisionDetectionBroadphaseDetector(null));
 	}
 	
 	/**
@@ -1051,7 +1051,7 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b);
 		
 		BroadphaseDetector<Body> original = w.getContinuousCollisionDetectionBroadphaseDetector();
-		TestCase.assertNotNull(original);
+		Assertions.assertNotNull(original);
 		
 		BroadphaseFilter<Body> broadphaseFilter = new CollisionBodyBroadphaseFilter<Body>();
 		AABBProducer<Body> aabbProducer = new CollisionBodyAABBProducer<Body>();
@@ -1059,11 +1059,11 @@ public class AbstractPhysicsWorldTest {
     	BroadphaseDetector<Body> bd = new Sap<Body>(broadphaseFilter, aabbProducer, aabbExpansionMethod); 
 		
 		w.setContinuousCollisionDetectionBroadphaseDetector(bd);
-		TestCase.assertSame(bd, w.getContinuousCollisionDetectionBroadphaseDetector());
-		TestCase.assertNotSame(original, w.getContinuousCollisionDetectionBroadphaseDetector());
+		Assertions.assertSame(bd, w.getContinuousCollisionDetectionBroadphaseDetector());
+		Assertions.assertNotSame(original, w.getContinuousCollisionDetectionBroadphaseDetector());
 		
 		// test bodies are re-added
-		TestCase.assertTrue(w.ccdBroadphase.contains(b));
+		Assertions.assertTrue(w.ccdBroadphase.contains(b));
 	}
 	
 	/**
@@ -1082,20 +1082,20 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b3);
 		
 		// test null test
-		TestCase.assertFalse(w.isJoined(b1, null));
+		Assertions.assertFalse(w.isJoined(b1, null));
 		
 		// test no connections
-		TestCase.assertFalse(w.isJoined(b1, b2));
+		Assertions.assertFalse(w.isJoined(b1, b2));
 				
 		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
 		
 		w.addJoint(j);
 		
 		// test no connection to b3
-		TestCase.assertFalse(w.isJoined(b1, b3));
+		Assertions.assertFalse(w.isJoined(b1, b3));
 		
 		// test that they are connected
-		TestCase.assertTrue(w.isJoined(b1, b2));
+		Assertions.assertTrue(w.isJoined(b1, b2));
 	}
 	
 	/**
@@ -1121,12 +1121,12 @@ public class AbstractPhysicsWorldTest {
 		w.addJoint(aj);
 		
 		// test both with no collision
-		TestCase.assertFalse(w.isJointCollisionAllowed(b1, b2));
+		Assertions.assertFalse(w.isJointCollisionAllowed(b1, b2));
 		
 		// set one joint to allow collision
 		aj.setCollisionAllowed(true);
 		
-		TestCase.assertTrue(w.isJointCollisionAllowed(b1, b2));
+		Assertions.assertTrue(w.isJointCollisionAllowed(b1, b2));
 	}
 
 	/**
@@ -1143,17 +1143,17 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b2);
 		
 		List<Body> bodies = w.getJoinedBodies(b1);
-		TestCase.assertNotNull(bodies);
-		TestCase.assertTrue(bodies.isEmpty());
+		Assertions.assertNotNull(bodies);
+		Assertions.assertTrue(bodies.isEmpty());
 		
 		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
 		
 		w.addJoint(j);
 		
 		bodies = w.getJoinedBodies(b1);
-		TestCase.assertNotNull(bodies);
-		TestCase.assertFalse(bodies.isEmpty());
-		TestCase.assertSame(b2, bodies.get(0));
+		Assertions.assertNotNull(bodies);
+		Assertions.assertFalse(bodies.isEmpty());
+		Assertions.assertSame(b2, bodies.get(0));
 	}
 	
 	/**
@@ -1170,17 +1170,17 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b2);
 		
 		List<Joint<Body>> joints = w.getJoints(b1);
-		TestCase.assertNotNull(joints);
-		TestCase.assertTrue(joints.isEmpty());
+		Assertions.assertNotNull(joints);
+		Assertions.assertTrue(joints.isEmpty());
 		
 		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
 		
 		w.addJoint(j);
 		
 		joints = w.getJoints(b1);
-		TestCase.assertNotNull(joints);
-		TestCase.assertFalse(joints.isEmpty());
-		TestCase.assertSame(j, joints.get(0));
+		Assertions.assertNotNull(joints);
+		Assertions.assertFalse(joints.isEmpty());
+		Assertions.assertSame(j, joints.get(0));
 	}
 	
 	/**
@@ -1205,30 +1205,30 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b2);
 		
 		List<Body> bodies = w.getInContactBodies(b1, false);
-		TestCase.assertNotNull(bodies);
-		TestCase.assertTrue(bodies.isEmpty());
+		Assertions.assertNotNull(bodies);
+		Assertions.assertTrue(bodies.isEmpty());
 		bodies = w.getInContactBodies(b1, true);
-		TestCase.assertNotNull(bodies);
-		TestCase.assertTrue(bodies.isEmpty());
+		Assertions.assertNotNull(bodies);
+		Assertions.assertTrue(bodies.isEmpty());
 		
 		w.step(1);
 		
 		bodies = w.getInContactBodies(b1, false);
-		TestCase.assertNotNull(bodies);
-		TestCase.assertFalse(bodies.isEmpty());
-		TestCase.assertSame(b2, bodies.get(0));
+		Assertions.assertNotNull(bodies);
+		Assertions.assertFalse(bodies.isEmpty());
+		Assertions.assertSame(b2, bodies.get(0));
 		
 		f1.setSensor(true);
 		w.step(1);
 		
 		bodies = w.getInContactBodies(b1, false);
-		TestCase.assertNotNull(bodies);
-		TestCase.assertTrue(bodies.isEmpty());
+		Assertions.assertNotNull(bodies);
+		Assertions.assertTrue(bodies.isEmpty());
 		
 		bodies = w.getInContactBodies(b1, true);
-		TestCase.assertNotNull(bodies);
-		TestCase.assertFalse(bodies.isEmpty());
-		TestCase.assertSame(b2, bodies.get(0));
+		Assertions.assertNotNull(bodies);
+		Assertions.assertFalse(bodies.isEmpty());
+		Assertions.assertSame(b2, bodies.get(0));
 	}
 	
 	/**
@@ -1253,14 +1253,14 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b2);
 		
 		List<ContactConstraint<Body>> contacts = w.getContacts(b1);
-		TestCase.assertNotNull(contacts);
-		TestCase.assertTrue(contacts.isEmpty());
+		Assertions.assertNotNull(contacts);
+		Assertions.assertTrue(contacts.isEmpty());
 		
 		w.step(1);
 		
 		contacts = w.getContacts(b1);
-		TestCase.assertNotNull(contacts);
-		TestCase.assertFalse(contacts.isEmpty());
+		Assertions.assertNotNull(contacts);
+		Assertions.assertFalse(contacts.isEmpty());
 	}
 
 	/**
@@ -1284,11 +1284,11 @@ public class AbstractPhysicsWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		TestCase.assertFalse(w.isInContact(b1, b2));
+		Assertions.assertFalse(w.isInContact(b1, b2));
 		
 		w.step(1);
 		
-		TestCase.assertTrue(w.isInContact(b1, b2));
+		Assertions.assertTrue(w.isInContact(b1, b2));
 	}
 	
 	/**
@@ -1313,7 +1313,7 @@ public class AbstractPhysicsWorldTest {
 		w.addJoint(j2);
 		
 		List<Body> jbs = w.getJoinedBodies(b1);
-		TestCase.assertEquals(1, jbs.size());
+		Assertions.assertEquals(1, jbs.size());
 	}
 	
 	/**
@@ -1344,7 +1344,7 @@ public class AbstractPhysicsWorldTest {
 		w.step(1);
 		
 		List<Body> cbs = w.getInContactBodies(b1, false);
-		TestCase.assertEquals(1, cbs.size());
+		Assertions.assertEquals(1, cbs.size());
 	}
 
 	/**
@@ -1357,8 +1357,8 @@ public class AbstractPhysicsWorldTest {
 		Settings s = new Settings();
 		s.setLinearTolerance(10000.0);
 		w.setSettings(s);
-		TestCase.assertNotSame(s, w.getSettings());
-		TestCase.assertEquals(10000.0, w.getSettings().getLinearTolerance());
+		Assertions.assertNotSame(s, w.getSettings());
+		Assertions.assertEquals(10000.0, w.getSettings().getLinearTolerance());
 	}
 	
 	/**
@@ -1371,8 +1371,8 @@ public class AbstractPhysicsWorldTest {
 		
 		w.setSettings(null);
 		
-		TestCase.assertNotNull(w.getSettings());
-		TestCase.assertEquals(4.0, w.getSettings().getAngularTolerance());
+		Assertions.assertNotNull(w.getSettings());
+		Assertions.assertEquals(4.0, w.getSettings().getAngularTolerance());
 	}
 	
 	/**
@@ -1385,16 +1385,16 @@ public class AbstractPhysicsWorldTest {
 		ForceCollisionTimeOfImpactSolver<Body> tois = new ForceCollisionTimeOfImpactSolver<Body>();
 		w.setTimeOfImpactSolver(tois);
 		
-		TestCase.assertEquals(tois, w.getTimeOfImpactSolver());
+		Assertions.assertEquals(tois, w.getTimeOfImpactSolver());
 	}
 	
 	/**
 	 * Tests the set contact constraint solver method passing a null value.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullTimeOfImpactSolver() {
 		TestWorld w = new TestWorld();
-		w.setTimeOfImpactSolver(null);
+		Assertions.assertThrows(NullPointerException.class, () -> w.setTimeOfImpactSolver(null));
 	}
 	
 	/**
@@ -1404,14 +1404,14 @@ public class AbstractPhysicsWorldTest {
 	public void getTimeStep() {
 		TestWorld w = new TestWorld();
 		
-		TestCase.assertNotNull(w.getTimeStep());
+		Assertions.assertNotNull(w.getTimeStep());
 		
 		TimeStep step = w.getTimeStep();
-		TestCase.assertEquals(Settings.DEFAULT_STEP_FREQUENCY, step.getDeltaTime());
+		Assertions.assertEquals(Settings.DEFAULT_STEP_FREQUENCY, step.getDeltaTime());
 		
 		w.step(1);
 		
-		TestCase.assertEquals(Settings.DEFAULT_STEP_FREQUENCY, step.getDeltaTime());
+		Assertions.assertEquals(Settings.DEFAULT_STEP_FREQUENCY, step.getDeltaTime());
 	}
 
 	/**
@@ -1422,24 +1422,24 @@ public class AbstractPhysicsWorldTest {
 	public void isEmpty() {
 		TestWorld w = new TestWorld();
 		
-		TestCase.assertTrue(w.isEmpty());
+		Assertions.assertTrue(w.isEmpty());
 		
 		Body b1 = new Body();
 		Body b2 = new Body();
 		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
 		
 		w.addBody(b1);
-		TestCase.assertFalse(w.isEmpty());
+		Assertions.assertFalse(w.isEmpty());
 		
 		w.removeAllBodiesAndJoints();
-		TestCase.assertTrue(w.isEmpty());
+		Assertions.assertTrue(w.isEmpty());
 		
 		w.addBody(b1);
 		w.addBody(b2);
-		TestCase.assertFalse(w.isEmpty());
+		Assertions.assertFalse(w.isEmpty());
 		
 		w.addJoint(j);
-		TestCase.assertFalse(w.isEmpty());
+		Assertions.assertFalse(w.isEmpty());
 	}
 	
 	/**
@@ -1449,15 +1449,15 @@ public class AbstractPhysicsWorldTest {
 	public void getSetUpdateRequired() {
 		TestWorld w = new TestWorld();
 		
-		TestCase.assertTrue(w.isUpdateRequired());
+		Assertions.assertTrue(w.isUpdateRequired());
 		
 		w.step(1);
 		
-		TestCase.assertFalse(w.isUpdateRequired());
+		Assertions.assertFalse(w.isUpdateRequired());
 		
 		w.setUpdateRequired(true);
 		
-		TestCase.assertTrue(w.isUpdateRequired());
+		Assertions.assertTrue(w.isUpdateRequired());
 	}
 	
 	/**
@@ -1485,8 +1485,8 @@ public class AbstractPhysicsWorldTest {
 		
 		w.shift(new Vector2(5.0, 6.0));
 		
-		TestCase.assertEquals(5.0, joint.getAnchor().x);
-		TestCase.assertEquals(6.0, joint.getAnchor().y);
+		Assertions.assertEquals(5.0, joint.getAnchor().x);
+		Assertions.assertEquals(6.0, joint.getAnchor().y);
 	}
 	
 	/**
@@ -1499,26 +1499,26 @@ public class AbstractPhysicsWorldTest {
 		
 		// update using enough elapsed time to make a step happen
 		boolean stepped = w.update(s.getStepFrequency());
-		TestCase.assertTrue(stepped);
+		Assertions.assertTrue(stepped);
 		
 		stepped = w.update(s.getStepFrequency() * 2.5, 10);
-		TestCase.assertTrue(stepped);
+		Assertions.assertTrue(stepped);
 		// verify left over time
-		TestCase.assertEquals(s.getStepFrequency() * 0.5, w.getAccumulatedTime(), 1.0e-8);
+		Assertions.assertEquals(s.getStepFrequency() * 0.5, w.getAccumulatedTime(), 1.0e-8);
 		
 		// make sure negative or zero does nothing
 		stepped = w.update(-2.0);
-		TestCase.assertFalse(stepped);
+		Assertions.assertFalse(stepped);
 		stepped = w.update(0.0);
-		TestCase.assertFalse(stepped);
+		Assertions.assertFalse(stepped);
 		
 		w.setAccumulatedTime(0.0);
-		TestCase.assertTrue(w.update(0.02, 0.01));
-		TestCase.assertEquals(0.02 - w.getSettings().getStepFrequency(), w.getAccumulatedTime());
+		Assertions.assertTrue(w.update(0.02, 0.01));
+		Assertions.assertEquals(0.02 - w.getSettings().getStepFrequency(), w.getAccumulatedTime());
 		
 		w.setAccumulatedTime(0.0);
-		TestCase.assertTrue(w.update(w.getSettings().getStepFrequency()*4, 0.01, 5));
-		TestCase.assertEquals(0.0, w.getAccumulatedTime(), 1e-8);
+		Assertions.assertTrue(w.update(w.getSettings().getStepFrequency()*4, 0.01, 5));
+		Assertions.assertEquals(0.0, w.getAccumulatedTime(), 1e-8);
 	}
 	
 	/**
@@ -1533,14 +1533,14 @@ public class AbstractPhysicsWorldTest {
 		// a step is always taken unless the update time
 		// is zero or less
 		w.updatev(3.0);
-		TestCase.assertEquals(1, sl.steps);
+		Assertions.assertEquals(1, sl.steps);
 		
 		// shouldnt step at all
 		w.updatev(0.0);
-		TestCase.assertEquals(1, sl.steps);
+		Assertions.assertEquals(1, sl.steps);
 		// shouldnt step at all
 		w.updatev(-1.0);
-		TestCase.assertEquals(1, sl.steps);
+		Assertions.assertEquals(1, sl.steps);
 	}
 	
 	/**
@@ -1554,13 +1554,13 @@ public class AbstractPhysicsWorldTest {
 		
 		// make sure the specified number of steps are taken
 		w.step(3);
-		TestCase.assertEquals(3, sl.steps);
+		Assertions.assertEquals(3, sl.steps);
 		
 		// test zero and negative
 		w.step(0);
-		TestCase.assertEquals(3, sl.steps);
+		Assertions.assertEquals(3, sl.steps);
 		w.step(-2);
-		TestCase.assertEquals(3, sl.steps);
+		Assertions.assertEquals(3, sl.steps);
 	}
 	
 	/**
@@ -1575,21 +1575,21 @@ public class AbstractPhysicsWorldTest {
 		
 		// make sure the specified number of steps are taken
 		w.step(3, 1.0 / 50.0);
-		TestCase.assertEquals(3, sl.steps);
+		Assertions.assertEquals(3, sl.steps);
 		
 		// test zero and negative
 		w.step(0, 1.0 / 50.0);
-		TestCase.assertEquals(3, sl.steps);
+		Assertions.assertEquals(3, sl.steps);
 		w.step(-2, 1.0 / 50.0);
-		TestCase.assertEquals(3, sl.steps);
+		Assertions.assertEquals(3, sl.steps);
 		
 		// test zero elapsed time (no steps should occur)
 		w.step(1, 0);
-		TestCase.assertEquals(3, sl.steps);
+		Assertions.assertEquals(3, sl.steps);
 		
 		// test negative elapsed time (no steps should occur)
 		w.step(1, -1);
-		TestCase.assertEquals(3, sl.steps);
+		Assertions.assertEquals(3, sl.steps);
 	}
 	
 	/**
@@ -1607,11 +1607,11 @@ public class AbstractPhysicsWorldTest {
 		
 		// test removing a null body
 		boolean success = w.removeBody((Body) null);
-		TestCase.assertFalse(success);
+		Assertions.assertFalse(success);
 		
 		// test removing a body not in the list
 		success = w.removeBody(new Body());
-		TestCase.assertFalse(success);
+		Assertions.assertFalse(success);
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(1.0);
@@ -1625,17 +1625,17 @@ public class AbstractPhysicsWorldTest {
 		
 		// remove one of them
 		success = w.removeBody(b1, true);
-		TestCase.assertTrue(success);
-		TestCase.assertEquals(1, w.bodies.size());
-		TestCase.assertNull(b1.getOwner());
-		TestCase.assertNull(b1.getFixtureModificationHandler());
-		TestCase.assertFalse(w.broadphaseDetector.contains(b1));
+		Assertions.assertTrue(success);
+		Assertions.assertEquals(1, w.bodies.size());
+		Assertions.assertNull(b1.getOwner());
+		Assertions.assertNull(b1.getFixtureModificationHandler());
+		Assertions.assertFalse(w.broadphaseDetector.contains(b1));
 		
 		// add that one back
 		w.addBody(b1);
-		TestCase.assertNotNull(b1.getOwner());
-		TestCase.assertNotNull(b1.getFixtureModificationHandler());
-		TestCase.assertTrue(w.broadphaseDetector.contains(b1));
+		Assertions.assertNotNull(b1.getOwner());
+		Assertions.assertNotNull(b1.getFixtureModificationHandler());
+		Assertions.assertTrue(w.broadphaseDetector.contains(b1));
 		
 		// create a joint
 		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
@@ -1645,37 +1645,37 @@ public class AbstractPhysicsWorldTest {
 		// perform a world step to get contacts
 		w.step(1);
 		
-		TestCase.assertEquals(1, w.collisionData.size());
+		Assertions.assertEquals(1, w.collisionData.size());
 		
 		// remove a body and make sure destruction events are called
 		success = w.removeBody(b2, true);
-		TestCase.assertTrue(success);
+		Assertions.assertTrue(success);
 		// make sure it was added to the broadphase
-		TestCase.assertNull(b2.getOwner());
-		TestCase.assertNull(b2.getFixtureModificationHandler());
-		TestCase.assertFalse(w.broadphaseDetector.contains(b2));
+		Assertions.assertNull(b2.getOwner());
+		Assertions.assertNull(b2.getFixtureModificationHandler());
+		Assertions.assertFalse(w.broadphaseDetector.contains(b2));
 		// make sure the world has zero joints now
-		TestCase.assertEquals(0, w.joints.size());
+		Assertions.assertEquals(0, w.joints.size());
 		// make sure the world still has the first body
-		TestCase.assertEquals(1, w.bodies.size());
+		Assertions.assertEquals(1, w.bodies.size());
 		// make sure it really is the first body
-		TestCase.assertEquals(b1, w.getBody(0));
-		TestCase.assertEquals(1, cl.destroyed);
+		Assertions.assertEquals(b1, w.getBody(0));
+		Assertions.assertEquals(1, cl.destroyed);
 		
 		ConstraintGraphNode<Body> n1 = w.constraintGraph.getNode(b1);
-		TestCase.assertNotNull(n1);
-		TestCase.assertEquals(0, n1.contactConstraints.size());
-		TestCase.assertEquals(0, n1.joints.size());
+		Assertions.assertNotNull(n1);
+		Assertions.assertEquals(0, n1.contactConstraints.size());
+		Assertions.assertEquals(0, n1.joints.size());
 
 		ConstraintGraphNode<Body> n2 = w.constraintGraph.getNode(b2);
-		TestCase.assertNull(n2);
+		Assertions.assertNull(n2);
 
 		// make sure the destruction listener was called for the one
 		// joint and one contact
-		TestCase.assertEquals(2, dl.called);
+		Assertions.assertEquals(2, dl.called);
 		
 		// make sure the collision data was cleaned up
-		TestCase.assertEquals(0, w.collisionData.size());
+		Assertions.assertEquals(0, w.collisionData.size());
 		
 		// test no notification
 		w.addBody(b2);
@@ -1687,35 +1687,35 @@ public class AbstractPhysicsWorldTest {
 		// reset the destruction listener count
 		dl.called = 0;
 		
-		TestCase.assertEquals(1, w.collisionData.size());
+		Assertions.assertEquals(1, w.collisionData.size());
 		
 		// remove a body and make sure destruction events are called
 		success = w.removeBody(b2, false);
-		TestCase.assertTrue(success);
+		Assertions.assertTrue(success);
 		// make sure it was added to the broadphase
-		TestCase.assertNull(b2.getOwner());
-		TestCase.assertNull(b2.getFixtureModificationHandler());
-		TestCase.assertFalse(w.broadphaseDetector.contains(b2));
+		Assertions.assertNull(b2.getOwner());
+		Assertions.assertNull(b2.getFixtureModificationHandler());
+		Assertions.assertFalse(w.broadphaseDetector.contains(b2));
 		// make sure the world has zero joints now
-		TestCase.assertEquals(0, w.joints.size());
+		Assertions.assertEquals(0, w.joints.size());
 		// make sure the world still has the first body
-		TestCase.assertEquals(1, w.bodies.size());
+		Assertions.assertEquals(1, w.bodies.size());
 		// make sure it really is the first body
-		TestCase.assertEquals(b1, w.getBody(0));
+		Assertions.assertEquals(b1, w.getBody(0));
 		
 		n1 = w.constraintGraph.getNode(b1);
-		TestCase.assertNotNull(n1);
-		TestCase.assertEquals(0, n1.contactConstraints.size());
-		TestCase.assertEquals(0, n1.joints.size());
+		Assertions.assertNotNull(n1);
+		Assertions.assertEquals(0, n1.contactConstraints.size());
+		Assertions.assertEquals(0, n1.joints.size());
 
 		n2 = w.constraintGraph.getNode(b2);
-		TestCase.assertNull(n2);
+		Assertions.assertNull(n2);
 
 		// make sure the destruction listener was NOT called
-		TestCase.assertEquals(0, dl.called);
+		Assertions.assertEquals(0, dl.called);
 		
 		// make sure the collision data was cleaned up
-		TestCase.assertEquals(0, w.collisionData.size());
+		Assertions.assertEquals(0, w.collisionData.size());
 	}
 	
 	/**
@@ -1741,17 +1741,17 @@ public class AbstractPhysicsWorldTest {
 		
 		// remove one of them
 		boolean success = w.removeBody(0);
-		TestCase.assertTrue(success);
-		TestCase.assertEquals(1, w.bodies.size());
-		TestCase.assertNull(b1.getOwner());
-		TestCase.assertNull(b1.getFixtureModificationHandler());
-		TestCase.assertFalse(w.broadphaseDetector.contains(b1));
+		Assertions.assertTrue(success);
+		Assertions.assertEquals(1, w.bodies.size());
+		Assertions.assertNull(b1.getOwner());
+		Assertions.assertNull(b1.getFixtureModificationHandler());
+		Assertions.assertFalse(w.broadphaseDetector.contains(b1));
 		
 		// add that one back
 		w.addBody(b1);
-		TestCase.assertNotNull(b1.getOwner());
-		TestCase.assertNotNull(b1.getFixtureModificationHandler());
-		TestCase.assertTrue(w.broadphaseDetector.contains(b1));
+		Assertions.assertNotNull(b1.getOwner());
+		Assertions.assertNotNull(b1.getFixtureModificationHandler());
+		Assertions.assertTrue(w.broadphaseDetector.contains(b1));
 		
 		// create a joint
 		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
@@ -1761,36 +1761,36 @@ public class AbstractPhysicsWorldTest {
 		// perform a world step to get contacts
 		w.step(1);
 		
-		TestCase.assertEquals(1, w.collisionData.size());
+		Assertions.assertEquals(1, w.collisionData.size());
 		
 		// remove a body and make sure destruction events are called
 		success = w.removeBody(0, true);
-		TestCase.assertTrue(success);
+		Assertions.assertTrue(success);
 		// make sure it was added to the broadphase
-		TestCase.assertNull(b2.getOwner());
-		TestCase.assertNull(b2.getFixtureModificationHandler());
-		TestCase.assertFalse(w.broadphaseDetector.contains(b2));
+		Assertions.assertNull(b2.getOwner());
+		Assertions.assertNull(b2.getFixtureModificationHandler());
+		Assertions.assertFalse(w.broadphaseDetector.contains(b2));
 		// make sure the world has zero joints now
-		TestCase.assertEquals(0, w.joints.size());
+		Assertions.assertEquals(0, w.joints.size());
 		// make sure the world still has the first body
-		TestCase.assertEquals(1, w.bodies.size());
+		Assertions.assertEquals(1, w.bodies.size());
 		// make sure it really is the first body
-		TestCase.assertEquals(b1, w.getBody(0));
+		Assertions.assertEquals(b1, w.getBody(0));
 		
 		ConstraintGraphNode<Body> n1 = w.constraintGraph.getNode(b1);
-		TestCase.assertNotNull(n1);
-		TestCase.assertEquals(0, n1.contactConstraints.size());
-		TestCase.assertEquals(0, n1.joints.size());
+		Assertions.assertNotNull(n1);
+		Assertions.assertEquals(0, n1.contactConstraints.size());
+		Assertions.assertEquals(0, n1.joints.size());
 
 		ConstraintGraphNode<Body> n2 = w.constraintGraph.getNode(b2);
-		TestCase.assertNull(n2);
+		Assertions.assertNull(n2);
 
 		// make sure the destruction listener was called for the one
 		// joint and one contact
-		TestCase.assertEquals(2, dl.called);
+		Assertions.assertEquals(2, dl.called);
 		
 		// make sure the collision data was cleaned up
-		TestCase.assertEquals(0, w.collisionData.size());
+		Assertions.assertEquals(0, w.collisionData.size());
 		
 		// test no notification
 		w.addBody(b2);
@@ -1802,35 +1802,35 @@ public class AbstractPhysicsWorldTest {
 		// reset the destruction listener count
 		dl.called = 0;
 		
-		TestCase.assertEquals(1, w.collisionData.size());
+		Assertions.assertEquals(1, w.collisionData.size());
 		
 		// remove a body and make sure destruction events are called
 		success = w.removeBody(1, false);
-		TestCase.assertTrue(success);
+		Assertions.assertTrue(success);
 		// make sure it was added to the broadphase
-		TestCase.assertNull(b2.getOwner());
-		TestCase.assertNull(b2.getFixtureModificationHandler());
-		TestCase.assertFalse(w.broadphaseDetector.contains(b2));
+		Assertions.assertNull(b2.getOwner());
+		Assertions.assertNull(b2.getFixtureModificationHandler());
+		Assertions.assertFalse(w.broadphaseDetector.contains(b2));
 		// make sure the world has zero joints now
-		TestCase.assertEquals(0, w.joints.size());
+		Assertions.assertEquals(0, w.joints.size());
 		// make sure the world still has the first body
-		TestCase.assertEquals(1, w.bodies.size());
+		Assertions.assertEquals(1, w.bodies.size());
 		// make sure it really is the first body
-		TestCase.assertEquals(b1, w.getBody(0));
+		Assertions.assertEquals(b1, w.getBody(0));
 		
 		n1 = w.constraintGraph.getNode(b1);
-		TestCase.assertNotNull(n1);
-		TestCase.assertEquals(0, n1.contactConstraints.size());
-		TestCase.assertEquals(0, n1.joints.size());
+		Assertions.assertNotNull(n1);
+		Assertions.assertEquals(0, n1.contactConstraints.size());
+		Assertions.assertEquals(0, n1.joints.size());
 
 		n2 = w.constraintGraph.getNode(b2);
-		TestCase.assertNull(n2);
+		Assertions.assertNull(n2);
 
 		// make sure the destruction listener was NOT called
-		TestCase.assertEquals(0, dl.called);
+		Assertions.assertEquals(0, dl.called);
 		
 		// make sure the collision data was cleaned up
-		TestCase.assertEquals(0, w.collisionData.size());
+		Assertions.assertEquals(0, w.collisionData.size());
 	}
 	
 	/**
@@ -1846,11 +1846,11 @@ public class AbstractPhysicsWorldTest {
 		
 		// test removing a null body
 		boolean success = w.removeBody((Body) null);
-		TestCase.assertFalse(success);
+		Assertions.assertFalse(success);
 		
 		// test removing a body not in the list
 		success = w.removeBody(new Body());
-		TestCase.assertFalse(success);
+		Assertions.assertFalse(success);
 		
 		// setup the bodies
 		Convex c1 = Geometry.createSquare(1.0);
@@ -1865,17 +1865,17 @@ public class AbstractPhysicsWorldTest {
 		
 		// remove one of them
 		success = w.removeBody(b1, true);
-		TestCase.assertTrue(success);
-		TestCase.assertEquals(1, w.bodies.size());
-		TestCase.assertNull(b1.getOwner());
-		TestCase.assertNull(b1.getFixtureModificationHandler());
-		TestCase.assertFalse(w.broadphaseDetector.contains(b1));
+		Assertions.assertTrue(success);
+		Assertions.assertEquals(1, w.bodies.size());
+		Assertions.assertNull(b1.getOwner());
+		Assertions.assertNull(b1.getFixtureModificationHandler());
+		Assertions.assertFalse(w.broadphaseDetector.contains(b1));
 		
 		// add that one back
 		w.addBody(b1);
-		TestCase.assertNotNull(b1.getOwner());
-		TestCase.assertNotNull(b1.getFixtureModificationHandler());
-		TestCase.assertTrue(w.broadphaseDetector.contains(b1));
+		Assertions.assertNotNull(b1.getOwner());
+		Assertions.assertNotNull(b1.getFixtureModificationHandler());
+		Assertions.assertTrue(w.broadphaseDetector.contains(b1));
 		
 		// create a joint
 		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
@@ -1885,43 +1885,43 @@ public class AbstractPhysicsWorldTest {
 		// perform a world step to get contacts
 		w.step(1);
 		
-		TestCase.assertEquals(1, w.collisionData.size());
+		Assertions.assertEquals(1, w.collisionData.size());
 		
 		// remove a body and make sure destruction events are called
 		success = w.removeBody(b2, true);
-		TestCase.assertTrue(success);
+		Assertions.assertTrue(success);
 		// make sure it was added to the broadphase
-		TestCase.assertNull(b2.getOwner());
-		TestCase.assertNull(b2.getFixtureModificationHandler());
-		TestCase.assertFalse(w.broadphaseDetector.contains(b2));
+		Assertions.assertNull(b2.getOwner());
+		Assertions.assertNull(b2.getFixtureModificationHandler());
+		Assertions.assertFalse(w.broadphaseDetector.contains(b2));
 		// make sure the world has zero joints now
-		TestCase.assertEquals(0, w.joints.size());
+		Assertions.assertEquals(0, w.joints.size());
 		// make sure the world still has the first body
-		TestCase.assertEquals(1, w.bodies.size());
+		Assertions.assertEquals(1, w.bodies.size());
 		// make sure it really is the first body
-		TestCase.assertEquals(b1, w.getBody(0));
+		Assertions.assertEquals(b1, w.getBody(0));
 		
 		ConstraintGraphNode<Body> n1 = w.constraintGraph.getNode(b1);
-		TestCase.assertNotNull(n1);
-		TestCase.assertEquals(0, n1.contactConstraints.size());
-		TestCase.assertEquals(0, n1.joints.size());
+		Assertions.assertNotNull(n1);
+		Assertions.assertEquals(0, n1.contactConstraints.size());
+		Assertions.assertEquals(0, n1.joints.size());
 
 		ConstraintGraphNode<Body> n2 = w.constraintGraph.getNode(b2);
-		TestCase.assertNull(n2);
+		Assertions.assertNull(n2);
 
 		// make sure the destruction listener was called for the joint
-		TestCase.assertEquals(1, dl.called);
+		Assertions.assertEquals(1, dl.called);
 		
 		// NOTE: the collision will remain because it didn't make it to
 		// the contact constraint stage, but it should be cleaned up
 		// in the next iteration of the engine
-		TestCase.assertEquals(1, w.collisionData.size());
+		Assertions.assertEquals(1, w.collisionData.size());
 		
 		// step the engine
 		w.step(1);
 		
 		// make sure the leaked collision was cleaned up
-		TestCase.assertEquals(0, w.collisionData.size());
+		Assertions.assertEquals(0, w.collisionData.size());
 	}
 	
 	/**
@@ -1956,13 +1956,13 @@ public class AbstractPhysicsWorldTest {
 		w.removeAllBodiesAndJoints(true);
 		
 		// verify that it cleared everything and made all the callbacks
-		TestCase.assertEquals(0, w.constraintGraph.size());
-		TestCase.assertEquals(0, w.collisionData.size());
-		TestCase.assertEquals(0, w.joints.size());
-		TestCase.assertEquals(0, w.bodies.size());
+		Assertions.assertEquals(0, w.constraintGraph.size());
+		Assertions.assertEquals(0, w.collisionData.size());
+		Assertions.assertEquals(0, w.joints.size());
+		Assertions.assertEquals(0, w.bodies.size());
 
 		// one contact, one joint, and two bodies
-		TestCase.assertEquals(4, dl.called);
+		Assertions.assertEquals(4, dl.called);
 	}
 	
 	/**
@@ -2003,15 +2003,15 @@ public class AbstractPhysicsWorldTest {
 		// without the bodies
 		
 		// verify that it cleared everything and made all the callbacks
-		TestCase.assertEquals(0, w.constraintGraph.size());
-		TestCase.assertEquals(0, w.collisionData.size());
-		TestCase.assertEquals(0, w.joints.size());
-		TestCase.assertEquals(0, w.bodies.size());
+		Assertions.assertEquals(0, w.constraintGraph.size());
+		Assertions.assertEquals(0, w.collisionData.size());
+		Assertions.assertEquals(0, w.joints.size());
+		Assertions.assertEquals(0, w.bodies.size());
 		
 		// one contact, one joint, and two bodies
-		TestCase.assertEquals(4, dl.called);
-		TestCase.assertEquals(1, cl.destroyed);
-		TestCase.assertEquals(0, cl.end);
+		Assertions.assertEquals(4, dl.called);
+		Assertions.assertEquals(1, cl.destroyed);
+		Assertions.assertEquals(0, cl.end);
 		
 		// now try without notification
 		dl.called = 0;
@@ -2031,15 +2031,15 @@ public class AbstractPhysicsWorldTest {
 		// without the bodies
 		
 		// verify that it cleared everything and made all the callbacks
-		TestCase.assertEquals(0, w.constraintGraph.size());
-		TestCase.assertEquals(0, w.collisionData.size());
-		TestCase.assertEquals(0, w.joints.size());
-		TestCase.assertEquals(0, w.bodies.size());
+		Assertions.assertEquals(0, w.constraintGraph.size());
+		Assertions.assertEquals(0, w.collisionData.size());
+		Assertions.assertEquals(0, w.joints.size());
+		Assertions.assertEquals(0, w.bodies.size());
 		
 		// one contact, one joint, and two bodies
-		TestCase.assertEquals(0, dl.called);
-		TestCase.assertEquals(0, cl.destroyed);
-		TestCase.assertEquals(0, cl.end);
+		Assertions.assertEquals(0, dl.called);
+		Assertions.assertEquals(0, cl.destroyed);
+		Assertions.assertEquals(0, cl.end);
 	}
 
 	/**
@@ -2141,7 +2141,7 @@ public class AbstractPhysicsWorldTest {
 			public void initialize(List<ContactConstraint<Body>> contactConstraints, TimeStep step, Settings settings) {
 				for (ContactConstraint<Body> cc : contactConstraints) {
 					if (!cc.isEnabled() || cc.isSensor()) {
-						TestCase.fail();
+						Assertions.fail();
 					}
 				}
 				super.initialize(contactConstraints, step, settings);
@@ -2177,20 +2177,20 @@ public class AbstractPhysicsWorldTest {
 		w.step(10);
 		
 		b2.setAtRest(true);
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 		
 		b1.removeFixture(bf);
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 		
 		// now try the remove all method
 		
 		b1.addFixture(bf);
 		w.step(1);
 		b2.setAtRest(true);
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 		
 		b1.removeAllFixtures();
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 		
 		// try removal when the state of the contact is disabled
 		
@@ -2206,10 +2206,10 @@ public class AbstractPhysicsWorldTest {
 		
 		w.step(1);
 		b2.setAtRest(true);
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 		
 		b1.removeFixture(bf);
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 	}
 	
 	/**
@@ -2241,9 +2241,9 @@ public class AbstractPhysicsWorldTest {
 		
 		List<ContactConstraint<Body>> ccs = w.getContacts(b1);
 		ContactConstraint<Body> cc = ccs.get(0);
-		TestCase.assertEquals(2, cc.getContacts().size());
-		TestCase.assertFalse(cc.getContacts().get(0).isSolved());
-		TestCase.assertFalse(cc.getContacts().get(1).isSolved());
+		Assertions.assertEquals(2, cc.getContacts().size());
+		Assertions.assertFalse(cc.getContacts().get(0).isSolved());
+		Assertions.assertFalse(cc.getContacts().get(1).isSolved());
 		
 		// disable, but reset sensor to false
 		bf1.setSensor(false);
@@ -2251,17 +2251,17 @@ public class AbstractPhysicsWorldTest {
 		
 		w.step(1);
 		
-		TestCase.assertEquals(2, cc.getContacts().size());
-		TestCase.assertFalse(cc.getContacts().get(0).isSolved());
-		TestCase.assertFalse(cc.getContacts().get(1).isSolved());
+		Assertions.assertEquals(2, cc.getContacts().size());
+		Assertions.assertFalse(cc.getContacts().get(0).isSolved());
+		Assertions.assertFalse(cc.getContacts().get(1).isSolved());
 		
 		// disable, but reset sensor to false
 		cc.setEnabled(true);
 		
 		w.step(1);
 		
-		TestCase.assertEquals(2, cc.getContacts().size());
-		TestCase.assertTrue(cc.getContacts().get(0).isSolved());
-		TestCase.assertTrue(cc.getContacts().get(1).isSolved());
+		Assertions.assertEquals(2, cc.getContacts().size());
+		Assertions.assertTrue(cc.getContacts().get(0).isSolved());
+		Assertions.assertTrue(cc.getContacts().get(1).isSolved());
 	}
 }

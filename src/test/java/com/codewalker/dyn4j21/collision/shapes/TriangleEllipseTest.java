@@ -34,10 +34,10 @@ import com.codewalker.dyn4j21.geometry.Ellipse;
 import com.codewalker.dyn4j21.geometry.Transform;
 import com.codewalker.dyn4j21.geometry.Triangle;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for {@link Triangle} - {@link Ellipse} collision detection.
@@ -55,7 +55,7 @@ public class TriangleEllipseTest extends AbstractNarrowphaseShapeTest {
 	/**
 	 * Sets up the test.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		this.t = new Triangle(
 						new Vector2(1.29, 0.25),
@@ -67,13 +67,13 @@ public class TriangleEllipseTest extends AbstractNarrowphaseShapeTest {
 	/**
 	 * Tests that SAT is not supported.
 	 */
-	@Test(expected = UnsupportedOperationException.class)
+	@Test
 	public void detectSat() {
 		Penetration p = new Penetration();
 		Transform t1 = new Transform();
 		Transform t2 = new Transform();
 		
-		this.sat.detect(t, t1, e, t2, p);
+		Assertions.assertThrows(UnsupportedOperationException.class, () -> this.sat.detect(t, t1, e, t2, p));
 	}
 	
 	/**
@@ -88,62 +88,62 @@ public class TriangleEllipseTest extends AbstractNarrowphaseShapeTest {
 		Vector2 n = null;
 		
 		// test containment
-		TestCase.assertTrue(this.gjk.detect(t, t1, e, t2, p));
-		TestCase.assertTrue(this.gjk.detect(t, t1, e, t2));
+		Assertions.assertTrue(this.gjk.detect(t, t1, e, t2, p));
+		Assertions.assertTrue(this.gjk.detect(t, t1, e, t2));
 		n = p.getNormal();
-		TestCase.assertEquals( 0.196, n.x, 1.0e-3);
-		TestCase.assertEquals( 0.980, n.y, 1.0e-3);
-		TestCase.assertEquals( 0.762, p.getDepth(), 1.0e-3);
+		Assertions.assertEquals( 0.196, n.x, 1.0e-3);
+		Assertions.assertEquals( 0.980, n.y, 1.0e-3);
+		Assertions.assertEquals( 0.762, p.getDepth(), 1.0e-3);
 		
 		// try reversing the shapes
 		p.clear();
-		TestCase.assertTrue(this.gjk.detect(e, t2, t, t1, p));
-		TestCase.assertTrue(this.gjk.detect(e, t2, t, t1));
+		Assertions.assertTrue(this.gjk.detect(e, t2, t, t1, p));
+		Assertions.assertTrue(this.gjk.detect(e, t2, t, t1));
 		n = p.getNormal();
-		TestCase.assertEquals(-0.196, n.x, 1.0e-3);
-		TestCase.assertEquals(-0.980, n.y, 1.0e-3);
-		TestCase.assertEquals( 0.762, p.getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.196, n.x, 1.0e-3);
+		Assertions.assertEquals(-0.980, n.y, 1.0e-3);
+		Assertions.assertEquals( 0.762, p.getDepth(), 1.0e-3);
 		
 		// test overlap
 		p.clear();
 		t1.translate(-0.8, 0.0);
-		TestCase.assertTrue(this.gjk.detect(t, t1, e, t2, p));
-		TestCase.assertTrue(this.gjk.detect(t, t1, e, t2));
+		Assertions.assertTrue(this.gjk.detect(t, t1, e, t2, p));
+		Assertions.assertTrue(this.gjk.detect(t, t1, e, t2));
 		n = p.getNormal();
-		TestCase.assertEquals( 0.505, n.x, 1.0e-3);
-		TestCase.assertEquals(-0.863, n.y, 1.0e-3);
-		TestCase.assertEquals( 0.363, p.getDepth(), 1.0e-3);
+		Assertions.assertEquals( 0.505, n.x, 1.0e-3);
+		Assertions.assertEquals(-0.863, n.y, 1.0e-3);
+		Assertions.assertEquals( 0.363, p.getDepth(), 1.0e-3);
 		
 		// try reversing the shapes
 		p.clear();
-		TestCase.assertTrue(this.gjk.detect(e, t2, t, t1, p));
-		TestCase.assertTrue(this.gjk.detect(e, t2, t, t1));
+		Assertions.assertTrue(this.gjk.detect(e, t2, t, t1, p));
+		Assertions.assertTrue(this.gjk.detect(e, t2, t, t1));
 		n = p.getNormal();
-		TestCase.assertEquals(-0.505, n.x, 1.0e-3);
-		TestCase.assertEquals( 0.863, n.y, 1.0e-3);
-		TestCase.assertEquals( 0.363, p.getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.505, n.x, 1.0e-3);
+		Assertions.assertEquals( 0.863, n.y, 1.0e-3);
+		Assertions.assertEquals( 0.363, p.getDepth(), 1.0e-3);
 		
 		// test AABB overlap
 		p.clear();
 		t2.translate(0.5, -0.5);
-		TestCase.assertFalse(this.gjk.detect(t, t1, e, t2, p));
-		TestCase.assertFalse(this.gjk.detect(t, t1, e, t2));
+		Assertions.assertFalse(this.gjk.detect(t, t1, e, t2, p));
+		Assertions.assertFalse(this.gjk.detect(t, t1, e, t2));
 		
 		// try reversing the shapes
 		p.clear();
-		TestCase.assertFalse(this.gjk.detect(e, t2, t, t1, p));
-		TestCase.assertFalse(this.gjk.detect(e, t2, t, t1));
+		Assertions.assertFalse(this.gjk.detect(e, t2, t, t1, p));
+		Assertions.assertFalse(this.gjk.detect(e, t2, t, t1));
 		
 		// test no overlap
 		p.clear();
 		t2.translate(1.0, 0.5);
-		TestCase.assertFalse(this.gjk.detect(t, t1, e, t2, p));
-		TestCase.assertFalse(this.gjk.detect(t, t1, e, t2));
+		Assertions.assertFalse(this.gjk.detect(t, t1, e, t2, p));
+		Assertions.assertFalse(this.gjk.detect(t, t1, e, t2));
 		
 		// try reversing the shapes
 		p.clear();
-		TestCase.assertFalse(this.gjk.detect(e, t2, t, t1, p));
-		TestCase.assertFalse(this.gjk.detect(e, t2, t, t1));
+		Assertions.assertFalse(this.gjk.detect(e, t2, t, t1, p));
+		Assertions.assertFalse(this.gjk.detect(e, t2, t, t1));
 	}
 	
 	/**
@@ -159,78 +159,78 @@ public class TriangleEllipseTest extends AbstractNarrowphaseShapeTest {
 		Vector2 n, p1, p2;
 		
 		// test containment
-		TestCase.assertFalse(this.gjk.distance(t, t1, e, t2, s));
+		Assertions.assertFalse(this.gjk.distance(t, t1, e, t2, s));
 		
 		// try reversing the shapes
 		s.clear();
-		TestCase.assertFalse(this.gjk.distance(e, t2, t, t1, s));
+		Assertions.assertFalse(this.gjk.distance(e, t2, t, t1, s));
 		
 		// test overlap
 		s.clear();
 		t1.translate(-0.8, 0.0);
-		TestCase.assertFalse(this.gjk.distance(t, t1, e, t2, s));
+		Assertions.assertFalse(this.gjk.distance(t, t1, e, t2, s));
 		
 		// try reversing the shapes
 		s.clear();
-		TestCase.assertFalse(this.gjk.distance(e, t2, t, t1, s));
+		Assertions.assertFalse(this.gjk.distance(e, t2, t, t1, s));
 		
 		// test AABB overlap
 		s.clear();
 		t2.translate(0.5, -0.5);
-		TestCase.assertTrue(this.gjk.distance(t, t1, e, t2, s));
+		Assertions.assertTrue(this.gjk.distance(t, t1, e, t2, s));
 		n = s.getNormal();
 		p1 = s.getPoint1();
 		p2 = s.getPoint2();
-		TestCase.assertEquals( 0.320, s.getDistance(), 1.0e-3);
-		TestCase.assertEquals( 0.505, n.x, 1.0e-3);
-		TestCase.assertEquals(-0.863, n.y, 1.0e-3);
-		TestCase.assertEquals(-0.041, p1.x, 1.0e-3);
-		TestCase.assertEquals(-0.061, p1.y, 1.0e-3);
-		TestCase.assertEquals( 0.119, p2.x, 1.0e-3);
-		TestCase.assertEquals(-0.337, p2.y, 1.0e-3);
+		Assertions.assertEquals( 0.320, s.getDistance(), 1.0e-3);
+		Assertions.assertEquals( 0.505, n.x, 1.0e-3);
+		Assertions.assertEquals(-0.863, n.y, 1.0e-3);
+		Assertions.assertEquals(-0.041, p1.x, 1.0e-3);
+		Assertions.assertEquals(-0.061, p1.y, 1.0e-3);
+		Assertions.assertEquals( 0.119, p2.x, 1.0e-3);
+		Assertions.assertEquals(-0.337, p2.y, 1.0e-3);
 		
 		// try reversing the shapes
 		s.clear();
-		TestCase.assertTrue(this.gjk.distance(e, t2, t, t1, s));
+		Assertions.assertTrue(this.gjk.distance(e, t2, t, t1, s));
 		n = s.getNormal();
 		p1 = s.getPoint1();
 		p2 = s.getPoint2();
-		TestCase.assertEquals( 0.320, s.getDistance(), 1.0e-3);
-		TestCase.assertEquals(-0.505, n.x, 1.0e-3);
-		TestCase.assertEquals( 0.863, n.y, 1.0e-3);
-		TestCase.assertEquals( 0.119, p1.x, 1.0e-3);
-		TestCase.assertEquals(-0.337, p1.y, 1.0e-3);
-		TestCase.assertEquals(-0.041, p2.x, 1.0e-3);
-		TestCase.assertEquals(-0.061, p2.y, 1.0e-3);
+		Assertions.assertEquals( 0.320, s.getDistance(), 1.0e-3);
+		Assertions.assertEquals(-0.505, n.x, 1.0e-3);
+		Assertions.assertEquals( 0.863, n.y, 1.0e-3);
+		Assertions.assertEquals( 0.119, p1.x, 1.0e-3);
+		Assertions.assertEquals(-0.337, p1.y, 1.0e-3);
+		Assertions.assertEquals(-0.041, p2.x, 1.0e-3);
+		Assertions.assertEquals(-0.061, p2.y, 1.0e-3);
 		
 		// test no overlap
 		s.clear();
 		t2.translate(1.0, 0.5);
-		TestCase.assertTrue(this.gjk.distance(t, t1, e, t2, s));
+		Assertions.assertTrue(this.gjk.distance(t, t1, e, t2, s));
 		n = s.getNormal();
 		p1 = s.getPoint1();
 		p2 = s.getPoint2();
-		TestCase.assertEquals( 0.557, s.getDistance(), 1.0e-3);
-		TestCase.assertEquals( 0.931, n.x, 1.0e-3);
-		TestCase.assertEquals(-0.362, n.y, 1.0e-3);
-		TestCase.assertEquals( 0.490, p1.x, 1.0e-3);
-		TestCase.assertEquals( 0.250, p1.y, 1.0e-3);
-		TestCase.assertEquals( 1.009, p2.x, 1.0e-3);
-		TestCase.assertEquals( 0.047, p2.y, 1.0e-3);
+		Assertions.assertEquals( 0.557, s.getDistance(), 1.0e-3);
+		Assertions.assertEquals( 0.931, n.x, 1.0e-3);
+		Assertions.assertEquals(-0.362, n.y, 1.0e-3);
+		Assertions.assertEquals( 0.490, p1.x, 1.0e-3);
+		Assertions.assertEquals( 0.250, p1.y, 1.0e-3);
+		Assertions.assertEquals( 1.009, p2.x, 1.0e-3);
+		Assertions.assertEquals( 0.047, p2.y, 1.0e-3);
 		
 		// try reversing the shapes
 		s.clear();
-		TestCase.assertTrue(this.gjk.distance(e, t2, t, t1, s));
+		Assertions.assertTrue(this.gjk.distance(e, t2, t, t1, s));
 		n = s.getNormal();
 		p1 = s.getPoint1();
 		p2 = s.getPoint2();
-		TestCase.assertEquals( 0.557, s.getDistance(), 1.0e-3);
-		TestCase.assertEquals(-0.931, n.x, 1.0e-3);
-		TestCase.assertEquals( 0.362, n.y, 1.0e-3);
-		TestCase.assertEquals( 1.009, p1.x, 1.0e-3);
-		TestCase.assertEquals( 0.047, p1.y, 1.0e-3);
-		TestCase.assertEquals( 0.490, p2.x, 1.0e-3);
-		TestCase.assertEquals( 0.250, p2.y, 1.0e-3);
+		Assertions.assertEquals( 0.557, s.getDistance(), 1.0e-3);
+		Assertions.assertEquals(-0.931, n.x, 1.0e-3);
+		Assertions.assertEquals( 0.362, n.y, 1.0e-3);
+		Assertions.assertEquals( 1.009, p1.x, 1.0e-3);
+		Assertions.assertEquals( 0.047, p1.y, 1.0e-3);
+		Assertions.assertEquals( 0.490, p2.x, 1.0e-3);
+		Assertions.assertEquals( 0.250, p2.y, 1.0e-3);
 	}
 	
 	/**
@@ -249,15 +249,15 @@ public class TriangleEllipseTest extends AbstractNarrowphaseShapeTest {
 		
 		// test containment gjk
 		this.gjk.detect(t, t1, e, t2, p);
-		TestCase.assertTrue(this.cmfs.getManifold(p, t, t1, e, t2, m));
-		TestCase.assertEquals(1, m.getPoints().size());
+		Assertions.assertTrue(this.cmfs.getManifold(p, t, t1, e, t2, m));
+		Assertions.assertEquals(1, m.getPoints().size());
 		
 		// try reversing the shapes
 		p.clear();
 		m.clear();
 		this.gjk.detect(e, t2, t, t1, p);
-		TestCase.assertTrue(this.cmfs.getManifold(p, e, t2, t, t1, m));
-		TestCase.assertEquals(1, m.getPoints().size());
+		Assertions.assertTrue(this.cmfs.getManifold(p, e, t2, t, t1, m));
+		Assertions.assertEquals(1, m.getPoints().size());
 		
 		t1.translate(-0.8, 0.0);
 		
@@ -265,24 +265,24 @@ public class TriangleEllipseTest extends AbstractNarrowphaseShapeTest {
 		p.clear();
 		m.clear();
 		this.gjk.detect(t, t1, e, t2, p);
-		TestCase.assertTrue(this.cmfs.getManifold(p, t, t1, e, t2, m));
-		TestCase.assertEquals(1, m.getPoints().size());
+		Assertions.assertTrue(this.cmfs.getManifold(p, t, t1, e, t2, m));
+		Assertions.assertEquals(1, m.getPoints().size());
 		mp1 = m.getPoints().get(0);
 		p1 = mp1.getPoint();
-		TestCase.assertEquals(-0.380, p1.x, 1.0e-3);
-		TestCase.assertEquals( 0.162, p1.y, 1.0e-3);
-		TestCase.assertEquals( 0.363, mp1.getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.380, p1.x, 1.0e-3);
+		Assertions.assertEquals( 0.162, p1.y, 1.0e-3);
+		Assertions.assertEquals( 0.363, mp1.getDepth(), 1.0e-3);
 		
 		// try reversing the shapes
 		p.clear();
 		m.clear();
 		this.gjk.detect(e, t2, t, t1, p);
-		TestCase.assertTrue(this.cmfs.getManifold(p, e, t2, t, t1, m));
-		TestCase.assertEquals(1, m.getPoints().size());
+		Assertions.assertTrue(this.cmfs.getManifold(p, e, t2, t, t1, m));
+		Assertions.assertEquals(1, m.getPoints().size());
 		mp1 = m.getPoints().get(0);
 		p1 = mp1.getPoint();
-		TestCase.assertEquals(-0.380, p1.x, 1.0e-3);
-		TestCase.assertEquals( 0.162, p1.y, 1.0e-3);
-		TestCase.assertEquals( 0.363, mp1.getDepth(), 1.0e-3);
+		Assertions.assertEquals(-0.380, p1.x, 1.0e-3);
+		Assertions.assertEquals( 0.162, p1.y, 1.0e-3);
+		Assertions.assertEquals( 0.363, mp1.getDepth(), 1.0e-3);
 	}
 }

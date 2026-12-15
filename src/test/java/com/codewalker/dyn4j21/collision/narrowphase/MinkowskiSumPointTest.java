@@ -25,9 +25,9 @@
 package com.codewalker.dyn4j21.collision.narrowphase;
 
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Tests the {@link MinkowskiSumPoint} class.
@@ -46,16 +46,16 @@ public class MinkowskiSumPointTest {
 		
 		MinkowskiSumPoint msp = new MinkowskiSumPoint(p1, p2);
 		
-		TestCase.assertEquals(p1, msp.getSupportPoint1());
-		TestCase.assertEquals(p2, msp.getSupportPoint2());
+		Assertions.assertEquals(p1, msp.getSupportPoint1());
+		Assertions.assertEquals(p2, msp.getSupportPoint2());
 		
-		TestCase.assertEquals(p1.x, msp.getSupportPoint1().x);
-		TestCase.assertEquals(p1.y, msp.getSupportPoint1().y);
-		TestCase.assertEquals(p2.x, msp.getSupportPoint2().x);
-		TestCase.assertEquals(p2.y, msp.getSupportPoint2().y);
-		TestCase.assertEquals(-1.0, msp.getPoint().x);
-		TestCase.assertEquals(-1.0, msp.getPoint().y);
+		Assertions.assertEquals(p1.x, msp.getSupportPoint1().x);
+		Assertions.assertEquals(p1.y, msp.getSupportPoint1().y);
+		Assertions.assertEquals(p2.x, msp.getSupportPoint2().x);
+		Assertions.assertEquals(p2.y, msp.getSupportPoint2().y);
+		Assertions.assertEquals(-1.0, msp.getPoint().x);
+		Assertions.assertEquals(-1.0, msp.getPoint().y);
 		
-		TestCase.assertNotNull(msp.toString());
+		Assertions.assertNotNull(msp.toString());
 	}
 }

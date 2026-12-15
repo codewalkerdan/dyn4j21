@@ -29,9 +29,9 @@ import com.codewalker.dyn4j21.collision.Filter;
 import com.codewalker.dyn4j21.dynamics.Body;
 import com.codewalker.dyn4j21.dynamics.BodyFixture;
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link DetectFilter} class.
@@ -50,37 +50,37 @@ public class DetectFilterTest {
 				false,
 				null);
 
-		TestCase.assertFalse(filter.isIgnoreSensorsEnabled());
-		TestCase.assertFalse(filter.IsIgnoreDisabledEnabled());
-		TestCase.assertNull(filter.getFilter());
+		Assertions.assertFalse(filter.isIgnoreSensorsEnabled());
+		Assertions.assertFalse(filter.IsIgnoreDisabledEnabled());
+		Assertions.assertNull(filter.getFilter());
 
 		filter = new DetectFilter<Body, BodyFixture>(
 				true,
 				false,
 				null);
 
-		TestCase.assertTrue(filter.isIgnoreSensorsEnabled());
-		TestCase.assertFalse(filter.IsIgnoreDisabledEnabled());
-		TestCase.assertNull(filter.getFilter());
+		Assertions.assertTrue(filter.isIgnoreSensorsEnabled());
+		Assertions.assertFalse(filter.IsIgnoreDisabledEnabled());
+		Assertions.assertNull(filter.getFilter());
 		
 		filter = new DetectFilter<Body, BodyFixture>(
 				false,
 				true,
 				null);
 
-		TestCase.assertFalse(filter.isIgnoreSensorsEnabled());
-		TestCase.assertTrue(filter.IsIgnoreDisabledEnabled());
-		TestCase.assertNull(filter.getFilter());
+		Assertions.assertFalse(filter.isIgnoreSensorsEnabled());
+		Assertions.assertTrue(filter.IsIgnoreDisabledEnabled());
+		Assertions.assertNull(filter.getFilter());
 		
 		filter = new DetectFilter<Body, BodyFixture>(
 				false,
 				false,
 				Filter.DEFAULT_FILTER);
 
-		TestCase.assertFalse(filter.isIgnoreSensorsEnabled());
-		TestCase.assertFalse(filter.IsIgnoreDisabledEnabled());
-		TestCase.assertNotNull(filter.getFilter());
-		TestCase.assertEquals(Filter.DEFAULT_FILTER, filter.getFilter());
+		Assertions.assertFalse(filter.isIgnoreSensorsEnabled());
+		Assertions.assertFalse(filter.IsIgnoreDisabledEnabled());
+		Assertions.assertNotNull(filter.getFilter());
+		Assertions.assertEquals(Filter.DEFAULT_FILTER, filter.getFilter());
 	}
 	
 	/**
@@ -97,15 +97,15 @@ public class DetectFilterTest {
 				null);
 		
 		// default behavior
-		TestCase.assertTrue(filter.isAllowed(body, fixture));
+		Assertions.assertTrue(filter.isAllowed(body, fixture));
 		
 		// when the fixture is flagged as a sensor
 		fixture.setSensor(true);
-		TestCase.assertFalse(filter.isAllowed(body, fixture));
+		Assertions.assertFalse(filter.isAllowed(body, fixture));
 		
 		// when the fixture is re-flagged as not a sensor
 		fixture.setSensor(false);
-		TestCase.assertTrue(filter.isAllowed(body, fixture));
+		Assertions.assertTrue(filter.isAllowed(body, fixture));
 		
 		// when the filter is set to ignore the sensor check
 		filter = new DetectFilter<Body, BodyFixture>(
@@ -113,7 +113,7 @@ public class DetectFilterTest {
 				false,
 				null);
 		fixture.setSensor(true);
-		TestCase.assertTrue(filter.isAllowed(body, fixture));
+		Assertions.assertTrue(filter.isAllowed(body, fixture));
 	}
 	
 	/**
@@ -130,15 +130,15 @@ public class DetectFilterTest {
 				null);
 		
 		// default behavior
-		TestCase.assertTrue(filter.isAllowed(body, fixture));
+		Assertions.assertTrue(filter.isAllowed(body, fixture));
 		
 		// when the body is disabled
 		body.setEnabled(false);
-		TestCase.assertFalse(filter.isAllowed(body, fixture));
+		Assertions.assertFalse(filter.isAllowed(body, fixture));
 		
 		// when the body is re-enabled
 		body.setEnabled(true);
-		TestCase.assertTrue(filter.isAllowed(body, fixture));
+		Assertions.assertTrue(filter.isAllowed(body, fixture));
 		
 		// when the disabled filter is turned off
 		filter = new DetectFilter<Body, BodyFixture>(
@@ -146,7 +146,7 @@ public class DetectFilterTest {
 				false,
 				null);
 		body.setEnabled(false);
-		TestCase.assertTrue(filter.isAllowed(body, fixture));
+		Assertions.assertTrue(filter.isAllowed(body, fixture));
 	}
 
 	/**
@@ -171,14 +171,14 @@ public class DetectFilterTest {
 				null);
 
 		// test no filter (null-DEFAULT)
-		TestCase.assertTrue(filter.isAllowed(body, fixture));
+		Assertions.assertTrue(filter.isAllowed(body, fixture));
 		
 		// test filter type mis-match (CFA-DEFAULT)
 		filter = new DetectFilter<Body, BodyFixture>(
 				false,
 				false,
 				cfa);
-		TestCase.assertTrue(filter.isAllowed(body, fixture));
+		Assertions.assertTrue(filter.isAllowed(body, fixture));
 		
 		// test filter match (CFB-CF)
 		fixture.setFilter(cf);
@@ -186,7 +186,7 @@ public class DetectFilterTest {
 				false,
 				false,
 				cfb);
-		TestCase.assertTrue(filter.isAllowed(body, fixture));
+		Assertions.assertTrue(filter.isAllowed(body, fixture));
 		
 		// test filter no match (CFA-CF)
 		fixture.setFilter(cf);
@@ -194,6 +194,6 @@ public class DetectFilterTest {
 				false,
 				false,
 				cfa);
-		TestCase.assertFalse(filter.isAllowed(body, fixture));
+		Assertions.assertFalse(filter.isAllowed(body, fixture));
 	}
 }

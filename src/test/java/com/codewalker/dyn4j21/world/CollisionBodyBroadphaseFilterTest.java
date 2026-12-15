@@ -29,9 +29,9 @@ import com.codewalker.dyn4j21.collision.Filter;
 import com.codewalker.dyn4j21.dynamics.Body;
 import com.codewalker.dyn4j21.dynamics.BodyFixture;
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link CollisionBodyBroadphaseCollisionDataFilter} class.
@@ -52,17 +52,17 @@ public class CollisionBodyBroadphaseFilterTest {
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
 		BodyFixture b2f1 = b2.addFixture(Geometry.createCircle(0.5));
 		
-		TestCase.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
 		
 		b1.setEnabled(false);
-		TestCase.assertFalse(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertFalse(filter.isAllowed(b1, b1f1, b2, b2f1));
 		
 		b2.setEnabled(false);
-		TestCase.assertFalse(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertFalse(filter.isAllowed(b1, b1f1, b2, b2f1));
 		
 		b1.setEnabled(true);
 		b2.setEnabled(true);
-		TestCase.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
 	}
 	
 	/**
@@ -87,22 +87,22 @@ public class CollisionBodyBroadphaseFilterTest {
 		
 		b1f1.setFilter(cf1);
 		b2f1.setFilter(cf1);
-		TestCase.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
 		
 		b1f1.setFilter(cf1);
 		b2f1.setFilter(cf2);
-		TestCase.assertFalse(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertFalse(filter.isAllowed(b1, b1f1, b2, b2f1));
 		
 		b1f1.setFilter(cf1);
 		b2f1.setFilter(cf3);
-		TestCase.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
 		
 		b1f1.setFilter(Filter.DEFAULT_FILTER);
 		b2f1.setFilter(cf3);
-		TestCase.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
 		
 		b1f1.setFilter(cf2);
 		b2f1.setFilter(cf3);
-		TestCase.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
 	}
 }

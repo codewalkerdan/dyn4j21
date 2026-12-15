@@ -36,9 +36,9 @@ import com.codewalker.dyn4j21.geometry.Polygon;
 import com.codewalker.dyn4j21.geometry.Rectangle;
 import com.codewalker.dyn4j21.geometry.Transform;
 import com.codewalker.dyn4j21.geometry.Triangle;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link FallbackNarrowphaseDetector} class.
@@ -79,25 +79,25 @@ public class FallbackNarrowphaseDetectorTest {
 		List<FallbackCondition> conditions = new ArrayList<FallbackCondition>();
 		FallbackNarrowphaseDetector nd = new FallbackNarrowphaseDetector(np1, np2, conditions);
 		
-		TestCase.assertEquals(np1, nd.getPrimaryNarrowphaseDetector());
-		TestCase.assertEquals(np2, nd.getFallbackNarrowphaseDetector());
-		TestCase.assertSame(conditions, nd.fallbackConditions);
+		Assertions.assertEquals(np1, nd.getPrimaryNarrowphaseDetector());
+		Assertions.assertEquals(np2, nd.getFallbackNarrowphaseDetector());
+		Assertions.assertSame(conditions, nd.fallbackConditions);
 	}
 	
 	/**
 	 * Tests the creation of the detector with a null primary.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullPrimary() {
-		new FallbackNarrowphaseDetector(null, new Gjk());
+		Assertions.assertThrows(NullPointerException.class, () -> new FallbackNarrowphaseDetector(null, new Gjk()));
 	}
 	
 	/**
 	 * Tests the creation of the detector with a null secondary.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullSecondary() {
-		new FallbackNarrowphaseDetector(new Sat(), null);
+		Assertions.assertThrows(NullPointerException.class, () -> new FallbackNarrowphaseDetector(new Sat(), null));
 	}
 	
 	/**
@@ -109,11 +109,11 @@ public class FallbackNarrowphaseDetectorTest {
 		// try all combos
 		for (int i = 0; i < TYPES.length; i++) {
 			for (int j = i; j < TYPES.length; j++) {
-				TestCase.assertFalse(detector.isFallbackRequired(TYPES[i], TYPES[j]));
+				Assertions.assertFalse(detector.isFallbackRequired(TYPES[i], TYPES[j]));
 			}
 		}
 		
-		TestCase.assertEquals(0, detector.getConditionCount());
+		Assertions.assertEquals(0, detector.getConditionCount());
 	}
 	
 	/**
@@ -124,18 +124,18 @@ public class FallbackNarrowphaseDetectorTest {
 		FallbackNarrowphaseDetector detector = new FallbackNarrowphaseDetector(new Sat(), new Gjk());
 		FallbackCondition condition = new SingleTypedFallbackCondition(Capsule.class);
 		detector.addCondition(condition);
-		TestCase.assertTrue(detector.containsCondition(condition));
-		TestCase.assertEquals(1, detector.getConditionCount());
-		TestCase.assertSame(condition, detector.getCondition(0));
+		Assertions.assertTrue(detector.containsCondition(condition));
+		Assertions.assertEquals(1, detector.getConditionCount());
+		Assertions.assertSame(condition, detector.getCondition(0));
 		
 		// verify the equals is working as expected
-		TestCase.assertFalse(condition.equals(new SingleTypedFallbackCondition(Capsule.class)));
-		TestCase.assertFalse(condition.equals(new SingleTypedFallbackCondition(Capsule.class, false)));
-		TestCase.assertFalse(condition.equals(new SingleTypedFallbackCondition(Capsule.class, 1)));
+		Assertions.assertFalse(condition.equals(new SingleTypedFallbackCondition(Capsule.class)));
+		Assertions.assertFalse(condition.equals(new SingleTypedFallbackCondition(Capsule.class, false)));
+		Assertions.assertFalse(condition.equals(new SingleTypedFallbackCondition(Capsule.class, 1)));
 		
-		TestCase.assertTrue(detector.removeCondition(condition));
-		TestCase.assertEquals(0, detector.getConditionCount());
-		TestCase.assertFalse(detector.containsCondition(condition));
+		Assertions.assertTrue(detector.removeCondition(condition));
+		Assertions.assertEquals(0, detector.getConditionCount());
+		Assertions.assertFalse(detector.containsCondition(condition));
 	}
 	
 	/**
@@ -151,10 +151,10 @@ public class FallbackNarrowphaseDetectorTest {
 				boolean fallback = detector.isFallbackRequired(TYPES[i], TYPES[j]);
 				if (TYPES[i] instanceof Ellipse || TYPES[j] instanceof Ellipse) {
 					// any combo with an ellipse should fallback
-					TestCase.assertTrue(fallback);
+					Assertions.assertTrue(fallback);
 				} else {
 					// all other combos shouldn't
-					TestCase.assertFalse(fallback);
+					Assertions.assertFalse(fallback);
 				}
 			}
 		}
@@ -175,10 +175,10 @@ public class FallbackNarrowphaseDetectorTest {
 				if (TYPES[i].getClass() == Polygon.class || TYPES[j].getClass() == Polygon.class) {
 					// any combo with specifically a Polygon (so not Rectangle, Triangle, etc. since
 					// we are using strict mode) should fallback
-					TestCase.assertTrue(fallback);
+					Assertions.assertTrue(fallback);
 				} else {
 					// all other combos shouldn't
-					TestCase.assertFalse(fallback);
+					Assertions.assertFalse(fallback);
 				}
 			}
 		}
@@ -197,7 +197,7 @@ public class FallbackNarrowphaseDetectorTest {
 		detector.addCondition(c2);
 		
 		// make sure the sorting works
-		TestCase.assertSame(detector.getCondition(0), c2);
+		Assertions.assertSame(detector.getCondition(0), c2);
 		
 		// try all combos
 		for (int i = 0; i < TYPES.length; i++) {
@@ -207,10 +207,10 @@ public class FallbackNarrowphaseDetectorTest {
 					TYPES[i].getClass() == Rectangle.class || TYPES[j].getClass() == Rectangle.class) {
 					// any combo with specifically a Polygon (so not Rectangle, Triangle, etc. since
 					// we are using strict mode) should fallback
-					TestCase.assertTrue(fallback);
+					Assertions.assertTrue(fallback);
 				} else {
 					// all other combos shouldn't
-					TestCase.assertFalse(fallback);
+					Assertions.assertFalse(fallback);
 				}
 			}
 		}
@@ -229,10 +229,10 @@ public class FallbackNarrowphaseDetectorTest {
 				boolean fallback = detector.isFallbackRequired(TYPES[i], TYPES[j]);
 				if (TYPES[i] instanceof Ellipse && TYPES[j] instanceof Ellipse) {
 					// if both are ellipses then they should fallback
-					TestCase.assertTrue(fallback);
+					Assertions.assertTrue(fallback);
 				} else {
 					// all other combos shouldn't
-					TestCase.assertFalse(fallback);
+					Assertions.assertFalse(fallback);
 				}
 			}
 		}
@@ -252,10 +252,10 @@ public class FallbackNarrowphaseDetectorTest {
 				if ((TYPES[i].getClass() == Polygon.class && TYPES[j] instanceof Ellipse) ||
 					(TYPES[i] instanceof Ellipse && TYPES[j].getClass() == Polygon.class)) {
 					// order doesn't matter
-					TestCase.assertTrue(fallback);
+					Assertions.assertTrue(fallback);
 				} else {
 					// all other combos shouldn't
-					TestCase.assertFalse(fallback);
+					Assertions.assertFalse(fallback);
 				}
 			}
 		}
@@ -276,10 +276,10 @@ public class FallbackNarrowphaseDetectorTest {
 				if ((TYPES[i].getClass() == Polygon.class && TYPES[j] instanceof Polygon) ||
 					(TYPES[i] instanceof Polygon && TYPES[j].getClass() == Polygon.class)) {
 					// order doesn't matter
-					TestCase.assertTrue(fallback);
+					Assertions.assertTrue(fallback);
 				} else {
 					// all other combos shouldn't
-					TestCase.assertFalse(fallback);
+					Assertions.assertFalse(fallback);
 				}
 			}
 		}
@@ -301,24 +301,24 @@ public class FallbackNarrowphaseDetectorTest {
 		
 		// the detect method should throw an exception if the fallback condition doesn't
 		// execute appropriately because SAT doesn't support Ellipse or HalfEllipse
-		TestCase.assertTrue(detector.detect(e, tx, r, tx));
-		TestCase.assertTrue(detector.detect(r, tx, e, tx));
-		TestCase.assertTrue(detector.detect(he, tx, r, tx));
-		TestCase.assertTrue(detector.detect(r, tx, he, tx));
+		Assertions.assertTrue(detector.detect(e, tx, r, tx));
+		Assertions.assertTrue(detector.detect(r, tx, e, tx));
+		Assertions.assertTrue(detector.detect(he, tx, r, tx));
+		Assertions.assertTrue(detector.detect(r, tx, he, tx));
 		
 		Penetration p = new Penetration();
-		TestCase.assertTrue(detector.detect(e, tx, r, tx, p));
-		TestCase.assertTrue(detector.detect(r, tx, e, tx, p));
-		TestCase.assertTrue(detector.detect(he, tx, r, tx, p));
-		TestCase.assertTrue(detector.detect(r, tx, he, tx, p));
+		Assertions.assertTrue(detector.detect(e, tx, r, tx, p));
+		Assertions.assertTrue(detector.detect(r, tx, e, tx, p));
+		Assertions.assertTrue(detector.detect(he, tx, r, tx, p));
+		Assertions.assertTrue(detector.detect(r, tx, he, tx, p));
 		
 		// test no fallback needed
 		Triangle t = Geometry.createEquilateralTriangle(0.5);
 		
-		TestCase.assertTrue(detector.detect(t, tx, r, tx));
-		TestCase.assertTrue(detector.detect(r, tx, t, tx));
+		Assertions.assertTrue(detector.detect(t, tx, r, tx));
+		Assertions.assertTrue(detector.detect(r, tx, t, tx));
 		
-		TestCase.assertTrue(detector.detect(t, tx, r, tx, p));
-		TestCase.assertTrue(detector.detect(r, tx, t, tx, p));
+		Assertions.assertTrue(detector.detect(t, tx, r, tx, p));
+		Assertions.assertTrue(detector.detect(r, tx, t, tx, p));
 	}
 }

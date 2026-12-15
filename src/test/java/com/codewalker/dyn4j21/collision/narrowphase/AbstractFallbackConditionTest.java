@@ -25,9 +25,9 @@
 package com.codewalker.dyn4j21.collision.narrowphase;
 
 import com.codewalker.dyn4j21.geometry.Convex;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link FallbackNarrowphaseDetector} class.
@@ -58,11 +58,11 @@ public class AbstractFallbackConditionTest {
 	public void create() {
 		TestCondition tc1 = new TestCondition(1);
 		
-		TestCase.assertEquals(1, tc1.getSortIndex());
+		Assertions.assertEquals(1, tc1.getSortIndex());
 		
 		TestTypedFallbackCondition tc2 = new TestTypedFallbackCondition();
 		
-		TestCase.assertEquals(0, tc2.getSortIndex());
+		Assertions.assertEquals(0, tc2.getSortIndex());
 	}
 	
 	/**
@@ -76,11 +76,11 @@ public class AbstractFallbackConditionTest {
 		TestCondition tc4 = new TestCondition(-1);
 		TestCondition tc5 = new TestCondition(2);
 		
-		TestCase.assertEquals(1, tc1.getSortIndex());
-		TestCase.assertEquals(2, tc2.getSortIndex());
-		TestCase.assertEquals(5, tc3.getSortIndex());
-		TestCase.assertEquals(-1, tc4.getSortIndex());
-		TestCase.assertEquals(2, tc5.getSortIndex());
+		Assertions.assertEquals(1, tc1.getSortIndex());
+		Assertions.assertEquals(2, tc2.getSortIndex());
+		Assertions.assertEquals(5, tc3.getSortIndex());
+		Assertions.assertEquals(-1, tc4.getSortIndex());
+		Assertions.assertEquals(2, tc5.getSortIndex());
 	}
 	
 	/**
@@ -94,11 +94,11 @@ public class AbstractFallbackConditionTest {
 		TestCondition tc4 = new TestCondition(-1);
 		TestCondition tc5 = new TestCondition(2);
 		
-		TestCase.assertTrue(tc1.compareTo(tc4) > 0);
-		TestCase.assertTrue(tc4.compareTo(tc1) < 0);
-		TestCase.assertEquals(0, tc2.compareTo(tc5));
-		TestCase.assertEquals(0, tc5.compareTo(tc2));
-		TestCase.assertTrue(tc1.compareTo(tc3) < 0);
-		TestCase.assertTrue(tc3.compareTo(tc1) > 0);
+		Assertions.assertTrue(tc1.compareTo(tc4) > 0);
+		Assertions.assertTrue(tc4.compareTo(tc1) < 0);
+		Assertions.assertEquals(0, tc2.compareTo(tc5));
+		Assertions.assertEquals(0, tc5.compareTo(tc2));
+		Assertions.assertTrue(tc1.compareTo(tc3) < 0);
+		Assertions.assertTrue(tc3.compareTo(tc1) > 0);
 	}
 }

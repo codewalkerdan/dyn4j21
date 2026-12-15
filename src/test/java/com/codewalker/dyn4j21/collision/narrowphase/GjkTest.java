@@ -38,9 +38,9 @@ import com.codewalker.dyn4j21.geometry.Slice;
 import com.codewalker.dyn4j21.geometry.Transform;
 import com.codewalker.dyn4j21.geometry.Triangle;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test cases for the {@link Gjk} class (primarily raycast and getter/setters).
@@ -59,13 +59,13 @@ public class GjkTest {
 	public void createGetSet() {
 		Gjk gjk = new Gjk();
 		
-		TestCase.assertEquals(Epa.class, gjk.getMinkowskiPenetrationSolver().getClass());
-		TestCase.assertEquals(Gjk.DEFAULT_DETECT_EPSILON, gjk.getDetectEpsilon());
-		TestCase.assertEquals(Gjk.DEFAULT_DISTANCE_EPSILON, gjk.getDistanceEpsilon());
-		TestCase.assertEquals(Gjk.DEFAULT_RAYCAST_EPSILON, gjk.getRaycastEpsilon());
-		TestCase.assertEquals(Gjk.DEFAULT_MAX_ITERATIONS, gjk.getMaxDetectIterations());
-		TestCase.assertEquals(Gjk.DEFAULT_MAX_ITERATIONS, gjk.getMaxDistanceIterations());
-		TestCase.assertEquals(Gjk.DEFAULT_MAX_ITERATIONS, gjk.getMaxRaycastIterations());
+		Assertions.assertEquals(Epa.class, gjk.getMinkowskiPenetrationSolver().getClass());
+		Assertions.assertEquals(Gjk.DEFAULT_DETECT_EPSILON, gjk.getDetectEpsilon());
+		Assertions.assertEquals(Gjk.DEFAULT_DISTANCE_EPSILON, gjk.getDistanceEpsilon());
+		Assertions.assertEquals(Gjk.DEFAULT_RAYCAST_EPSILON, gjk.getRaycastEpsilon());
+		Assertions.assertEquals(Gjk.DEFAULT_MAX_ITERATIONS, gjk.getMaxDetectIterations());
+		Assertions.assertEquals(Gjk.DEFAULT_MAX_ITERATIONS, gjk.getMaxDistanceIterations());
+		Assertions.assertEquals(Gjk.DEFAULT_MAX_ITERATIONS, gjk.getMaxRaycastIterations());
 		
 		Epa epa = new Epa();
 		gjk.setMinkowskiPenetrationSolver(epa);
@@ -76,35 +76,35 @@ public class GjkTest {
 		gjk.setMaxDistanceIterations(7);
 		gjk.setMaxRaycastIterations(8);
 		
-		TestCase.assertEquals(epa, gjk.getMinkowskiPenetrationSolver());
-		TestCase.assertEquals(0.1, gjk.getDetectEpsilon());
-		TestCase.assertEquals(0.2, gjk.getDistanceEpsilon());
-		TestCase.assertEquals(0.3, gjk.getRaycastEpsilon());
-		TestCase.assertEquals(6, gjk.getMaxDetectIterations());
-		TestCase.assertEquals(7, gjk.getMaxDistanceIterations());
-		TestCase.assertEquals(8, gjk.getMaxRaycastIterations());
+		Assertions.assertEquals(epa, gjk.getMinkowskiPenetrationSolver());
+		Assertions.assertEquals(0.1, gjk.getDetectEpsilon());
+		Assertions.assertEquals(0.2, gjk.getDistanceEpsilon());
+		Assertions.assertEquals(0.3, gjk.getRaycastEpsilon());
+		Assertions.assertEquals(6, gjk.getMaxDetectIterations());
+		Assertions.assertEquals(7, gjk.getMaxDistanceIterations());
+		Assertions.assertEquals(8, gjk.getMaxRaycastIterations());
 		
 		// test creation with epa
 		gjk = new Gjk(epa);
 		
-		TestCase.assertEquals(epa, gjk.getMinkowskiPenetrationSolver());
+		Assertions.assertEquals(epa, gjk.getMinkowskiPenetrationSolver());
 	}
 	
 	/**
 	 * Tests the creation of Gjk with a null penetration solver.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createWithNullMinkowskiPenetrationSolver() {
-		new Gjk(null);
+		Assertions.assertThrows(NullPointerException.class, () -> new Gjk(null));
 	}
 	
 	/**
 	 * Tests the creation of Gjk and setting a null penetration solver.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void nullMinkowskiPenetrationSolver() {
 		Gjk gjk = new Gjk();
-		gjk.setMinkowskiPenetrationSolver(null);
+		Assertions.assertThrows(NullPointerException.class, () -> gjk.setMinkowskiPenetrationSolver(null));
 	}
 	
 	/**
@@ -119,127 +119,127 @@ public class GjkTest {
 	/**
 	 * Tests setting the detect epsilon to a negative value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeDetectEpsilon() {
 		Gjk gjk = new Gjk();
-		gjk.setDetectEpsilon(-0.1);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setDetectEpsilon(-0.1));
 	}
 	
 	/**
 	 * Tests setting the distance epsilon to zero.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setZeroDistanceEpsilon() {
 		Gjk gjk = new Gjk();
-		gjk.setDistanceEpsilon(0.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setDistanceEpsilon(0.0));
 	}
 	
 	/**
 	 * Tests setting the distance epsilon to a negative value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeDistanceEpsilon() {
 		Gjk gjk = new Gjk();
-		gjk.setDistanceEpsilon(-0.1);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setDistanceEpsilon(-0.1));
 	}
 	
 	/**
 	 * Tests setting the raycast epsilon to zero.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setZeroRaycastEpsilon() {
 		Gjk gjk = new Gjk();
-		gjk.setRaycastEpsilon(0.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setRaycastEpsilon(0.0));
 	}
 	
 	/**
 	 * Tests setting the raycast epsilon to a negative value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeRaycastEpsilon() {
 		Gjk gjk = new Gjk();
-		gjk.setRaycastEpsilon(-0.1);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setRaycastEpsilon(-0.1));
 	}
 	
 	/**
 	 * Tests setting the detect max iterations to a too low value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setTooLowDetectMaxIterations() {
 		Gjk gjk = new Gjk();
-		gjk.setMaxDetectIterations(4);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDetectIterations(4));
 	}
 	
 	/**
 	 * Tests setting the detect max iterations to zero.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setZeroDetectMaxIterations() {
 		Gjk gjk = new Gjk();
-		gjk.setMaxDetectIterations(0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDetectIterations(0));
 	}
 	
 	/**
 	 * Tests setting the detect max iterations to a negative value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeDetectMaxIterations() {
 		Gjk gjk = new Gjk();
-		gjk.setMaxDetectIterations(-5);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDetectIterations(-5));
 	}
 	
 	/**
 	 * Tests setting the distance max iterations to a too low value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setTooLowDistanceMaxIterations() {
 		Gjk gjk = new Gjk();
-		gjk.setMaxDistanceIterations(4);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDistanceIterations(4));
 	}
 	
 	/**
 	 * Tests setting the distance max iterations to zero.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setZeroDistanceMaxIterations() {
 		Gjk gjk = new Gjk();
-		gjk.setMaxDistanceIterations(0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDistanceIterations(0));
 	}
 	
 	/**
 	 * Tests setting the distance max iterations to a negative value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeDistanceMaxIterations() {
 		Gjk gjk = new Gjk();
-		gjk.setMaxDistanceIterations(-5);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxDistanceIterations(-5));
 	}
 	
 	/**
 	 * Tests setting the raycast max iterations to a too low value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setTooLowRaycastMaxIterations() {
 		Gjk gjk = new Gjk();
-		gjk.setMaxRaycastIterations(4);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxRaycastIterations(4));
 	}
 	
 	/**
 	 * Tests setting the raycast max iterations to zero.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setZeroRaycastMaxIterations() {
 		Gjk gjk = new Gjk();
-		gjk.setMaxRaycastIterations(0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxRaycastIterations(0));
 	}
 	
 	/**
 	 * Tests setting the raycast max iterations to a negative value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeRaycastMaxIterations() {
 		Gjk gjk = new Gjk();
-		gjk.setMaxRaycastIterations(-5);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> gjk.setMaxRaycastIterations(-5));
 	}
 	
 	/**
@@ -257,33 +257,33 @@ public class GjkTest {
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, r, t, raycast);
 		
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		Vector2 point = raycast.getPoint();
 		Vector2 normal = raycast.getNormal();
 		
-		TestCase.assertEquals(1.500, point.x, 1.0e-3);
-		TestCase.assertEquals(0.000, point.y, 1.0e-3);
-		TestCase.assertEquals(-1.000, normal.x, 1.0e-3);
-		TestCase.assertEquals(0.000, normal.y, 1.0e-3);
-		TestCase.assertEquals(1.500, raycast.getDistance(), 1.0e-3);
+		Assertions.assertEquals(1.500, point.x, 1.0e-3);
+		Assertions.assertEquals(0.000, point.y, 1.0e-3);
+		Assertions.assertEquals(-1.000, normal.x, 1.0e-3);
+		Assertions.assertEquals(0.000, normal.y, 1.0e-3);
+		Assertions.assertEquals(1.500, raycast.getDistance(), 1.0e-3);
 		raycast.clear();
 		
 		// length test
-		TestCase.assertFalse(gjk.raycast(ray, 1.4, r, t, raycast));
-		TestCase.assertTrue(gjk.raycast(ray, 1.6, r, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 1.4, r, t, raycast));
+		Assertions.assertTrue(gjk.raycast(ray, 1.6, r, t, raycast));
 		
 		// opposite direction test
 		ray.getDirectionVector().negate();
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, r, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, r, t, raycast));
 		
 		// non-intersection case
 		ray.getDirectionVector().set(new Vector2(1.0, 1.0));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, r, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, r, t, raycast));
 		
 		// start at center case (or any point within the convex shape)
 		ray.getStart().set(t.getTransformed(r.getCenter()));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, r, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, r, t, raycast));
 	}
 	
 	/**
@@ -303,33 +303,33 @@ public class GjkTest {
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
 		
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		Vector2 point = raycast.getPoint();
 		Vector2 normal = raycast.getNormal();
 		
-		TestCase.assertEquals(1.190, point.x, 1.0e-3);
-		TestCase.assertEquals(1.190, point.y, 1.0e-3);
-		TestCase.assertEquals(-1.000, normal.x, 1.0e-3);
-		TestCase.assertEquals(0.000, normal.y, 1.0e-3);
-		TestCase.assertEquals(1.684, raycast.getDistance(), 1.0e-3);
+		Assertions.assertEquals(1.190, point.x, 1.0e-3);
+		Assertions.assertEquals(1.190, point.y, 1.0e-3);
+		Assertions.assertEquals(-1.000, normal.x, 1.0e-3);
+		Assertions.assertEquals(0.000, normal.y, 1.0e-3);
+		Assertions.assertEquals(1.684, raycast.getDistance(), 1.0e-3);
 		raycast.clear();
 		
 		// length test
-		TestCase.assertFalse(gjk.raycast(ray, 1.4, c, t, raycast));
-		TestCase.assertTrue(gjk.raycast(ray, 1.7, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 1.4, c, t, raycast));
+		Assertions.assertTrue(gjk.raycast(ray, 1.7, c, t, raycast));
 		
 		// opposite direction test
 		ray.getDirectionVector().negate();
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// non-intersection case
 		ray.getDirectionVector().set(new Vector2(1.0, 2.0));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// start at center case (or any point within the convex shape)
 		ray.getStart().set(t.getTransformed(c.getCenter()));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 	}
 	
 	/**
@@ -349,33 +349,33 @@ public class GjkTest {
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
 		
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		Vector2 point = raycast.getPoint();
 		Vector2 normal = raycast.getNormal();
 		
-		TestCase.assertEquals(1.458, point.x, 1.0e-3);
-		TestCase.assertEquals(0.729, point.y, 1.0e-3);
-		TestCase.assertEquals(-0.866, normal.x, 1.0e-3);
-		TestCase.assertEquals(0.5, normal.y, 1.0e-3);
-		TestCase.assertEquals(1.631, raycast.getDistance(), 1.0e-3);
+		Assertions.assertEquals(1.458, point.x, 1.0e-3);
+		Assertions.assertEquals(0.729, point.y, 1.0e-3);
+		Assertions.assertEquals(-0.866, normal.x, 1.0e-3);
+		Assertions.assertEquals(0.5, normal.y, 1.0e-3);
+		Assertions.assertEquals(1.631, raycast.getDistance(), 1.0e-3);
 		raycast.clear();
 		
 		// length test
-		TestCase.assertFalse(gjk.raycast(ray, 1.4, c, t, raycast));
-		TestCase.assertTrue(gjk.raycast(ray, 1.7, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 1.4, c, t, raycast));
+		Assertions.assertTrue(gjk.raycast(ray, 1.7, c, t, raycast));
 		
 		// opposite direction test
 		ray.getDirectionVector().negate();
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// non-intersection case
 		ray.getDirectionVector().set(new Vector2(1.0, 2.0));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// start at center case (or any point within the convex shape)
 		ray.getStart().set(t.getTransformed(c.getCenter()));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 	}
 	
 	/**
@@ -394,53 +394,53 @@ public class GjkTest {
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
 		
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		Vector2 point = raycast.getPoint();
 		Vector2 normal = raycast.getNormal();
 		
-		TestCase.assertEquals(1.599, point.x, 1.0e-3);
-		TestCase.assertEquals(0.799, point.y, 1.0e-3);
-		TestCase.assertEquals(-0.800, normal.x, 1.0e-3);
-		TestCase.assertEquals(0.599, normal.y, 1.0e-3);
-		TestCase.assertEquals(1.788, raycast.getDistance(), 1.0e-3);
+		Assertions.assertEquals(1.599, point.x, 1.0e-3);
+		Assertions.assertEquals(0.799, point.y, 1.0e-3);
+		Assertions.assertEquals(-0.800, normal.x, 1.0e-3);
+		Assertions.assertEquals(0.599, normal.y, 1.0e-3);
+		Assertions.assertEquals(1.788, raycast.getDistance(), 1.0e-3);
 		raycast.clear();
 		
 		// length test
-		TestCase.assertFalse(gjk.raycast(ray, 1.7, c, t, raycast));
-		TestCase.assertTrue(gjk.raycast(ray, 1.8, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 1.7, c, t, raycast));
+		Assertions.assertTrue(gjk.raycast(ray, 1.8, c, t, raycast));
 		
 		// opposite direction test
 		ray.getDirectionVector().negate();
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// non-intersection case
 		ray.setDirection(new Vector2(1.0, 2.0));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// start at center case (or any point within the convex shape)
 		ray.setStart(t.getTransformed(c.getCenter()));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// towards the ray, but missing the circle
 		ray.setStart(new Vector2(0.0, 0.0));
 		ray.setDirection(new Vector2(1.0, 1.0));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// towards the ray, but missing the circle because of length
 		ray.setStart(new Vector2(0.0, 0.0));
 		ray.setDirection(new Vector2(1.0, 0.5));
-		TestCase.assertFalse(gjk.raycast(ray, 1.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 1.0, c, t, raycast));
 		
 		// towards the ray, but missing the circle because of length
 		ray.setStart(new Vector2(0.0, 0.0));
 		ray.setDirection(new Vector2(1.0, 0.5));
-		TestCase.assertTrue(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertTrue(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// vertical ray
 		ray.setStart(new Vector2(2.0, -1.0));
 		ray.setDirection(new Vector2(0.0, 1.0));
-		TestCase.assertTrue(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertTrue(gjk.raycast(ray, 0.0, c, t, raycast));
 	}
 	
 	/**
@@ -461,33 +461,33 @@ public class GjkTest {
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
 		
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		Vector2 point = raycast.getPoint();
 		Vector2 normal = raycast.getNormal();
 		
-		TestCase.assertEquals( 1.699, point.x, 1.0e-3);
-		TestCase.assertEquals( 0.849, point.y, 1.0e-3);
-		TestCase.assertEquals(-0.548, normal.x, 1.0e-3);
-		TestCase.assertEquals(-0.836, normal.y, 1.0e-3);
-		TestCase.assertEquals( 1.900, raycast.getDistance(), 1.0e-3);
+		Assertions.assertEquals( 1.699, point.x, 1.0e-3);
+		Assertions.assertEquals( 0.849, point.y, 1.0e-3);
+		Assertions.assertEquals(-0.548, normal.x, 1.0e-3);
+		Assertions.assertEquals(-0.836, normal.y, 1.0e-3);
+		Assertions.assertEquals( 1.900, raycast.getDistance(), 1.0e-3);
 		raycast.clear();
 		
 		// length test
-		TestCase.assertFalse(gjk.raycast(ray, 1.7, c, t, raycast));
-		TestCase.assertTrue(gjk.raycast(ray, 1.95, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 1.7, c, t, raycast));
+		Assertions.assertTrue(gjk.raycast(ray, 1.95, c, t, raycast));
 		
 		// opposite direction test
 		ray.getDirectionVector().negate();
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// non-intersection case
 		ray.getDirectionVector().set(new Vector2(1.0, 2.0));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// start at center case (or any point within the convex shape)
 		ray.getStart().set(t.getTransformed(c.getCenter()));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 	}
 	
 	/**
@@ -506,33 +506,33 @@ public class GjkTest {
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
 		
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		Vector2 point = raycast.getPoint();
 		Vector2 normal = raycast.getNormal();
 		
-		TestCase.assertEquals(-0.671, point.x, 1.0e-3);
-		TestCase.assertEquals( 0.800, point.y, 1.0e-3);
-		TestCase.assertEquals( 0.000, normal.x, 1.0e-3);
-		TestCase.assertEquals(-1.000, normal.y, 1.0e-3);
-		TestCase.assertEquals( 1.044, raycast.getDistance(), 1.0e-3);
+		Assertions.assertEquals(-0.671, point.x, 1.0e-3);
+		Assertions.assertEquals( 0.800, point.y, 1.0e-3);
+		Assertions.assertEquals( 0.000, normal.x, 1.0e-3);
+		Assertions.assertEquals(-1.000, normal.y, 1.0e-3);
+		Assertions.assertEquals( 1.044, raycast.getDistance(), 1.0e-3);
 		raycast.clear();
 		
 		// length test
-		TestCase.assertFalse(gjk.raycast(ray, 0.7, c, t, raycast));
-		TestCase.assertTrue(gjk.raycast(ray, 1.2, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.7, c, t, raycast));
+		Assertions.assertTrue(gjk.raycast(ray, 1.2, c, t, raycast));
 		
 		// opposite direction test
 		ray.getDirectionVector().negate();
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// non-intersection case
 		ray.getDirectionVector().set(new Vector2(Math.toRadians(120)));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// start at center case (or any point within the convex shape)
 		ray.getStart().set(t.getTransformed(c.getCenter()));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 	}
 	
 	/**
@@ -551,33 +551,33 @@ public class GjkTest {
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
 		
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		Vector2 point = raycast.getPoint();
 		Vector2 normal = raycast.getNormal();
 		
-		TestCase.assertEquals( 1.192, point.x, 1.0e-3);
-		TestCase.assertEquals(-0.688, point.y, 1.0e-3);
-		TestCase.assertEquals(-0.500, normal.x, 1.0e-3);
-		TestCase.assertEquals( 0.866, normal.y, 1.0e-3);
-		TestCase.assertEquals( 1.377, raycast.getDistance(), 1.0e-3);
+		Assertions.assertEquals( 1.192, point.x, 1.0e-3);
+		Assertions.assertEquals(-0.688, point.y, 1.0e-3);
+		Assertions.assertEquals(-0.500, normal.x, 1.0e-3);
+		Assertions.assertEquals( 0.866, normal.y, 1.0e-3);
+		Assertions.assertEquals( 1.377, raycast.getDistance(), 1.0e-3);
 		raycast.clear();
 		
 		// length test
-		TestCase.assertFalse(gjk.raycast(ray, 1.3, c, t, raycast));
-		TestCase.assertTrue(gjk.raycast(ray, 1.5, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 1.3, c, t, raycast));
+		Assertions.assertTrue(gjk.raycast(ray, 1.5, c, t, raycast));
 		
 		// opposite direction test
 		ray.getDirectionVector().negate();
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// non-intersection case
 		ray.getDirectionVector().set(new Vector2(Math.toRadians(-45)));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// start at center case (or any point within the convex shape)
 		ray.getStart().set(t.getTransformed(c.getCenter()));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 	}
 	
 	/**
@@ -596,33 +596,33 @@ public class GjkTest {
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
 		
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		Vector2 point = raycast.getPoint();
 		Vector2 normal = raycast.getNormal();
 		
-		TestCase.assertEquals(-0.547, point.x, 1.0e-3);
-		TestCase.assertEquals(-0.652, point.y, 1.0e-3);
-		TestCase.assertEquals( 0.816, normal.x, 1.0e-3);
-		TestCase.assertEquals( 0.577, normal.y, 1.0e-3);
-		TestCase.assertEquals( 0.852, raycast.getDistance(), 1.0e-3);
+		Assertions.assertEquals(-0.547, point.x, 1.0e-3);
+		Assertions.assertEquals(-0.652, point.y, 1.0e-3);
+		Assertions.assertEquals( 0.816, normal.x, 1.0e-3);
+		Assertions.assertEquals( 0.577, normal.y, 1.0e-3);
+		Assertions.assertEquals( 0.852, raycast.getDistance(), 1.0e-3);
 		raycast.clear();
 		
 		// length test
-		TestCase.assertFalse(gjk.raycast(ray, 0.7, c, t, raycast));
-		TestCase.assertTrue(gjk.raycast(ray, 0.9, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.7, c, t, raycast));
+		Assertions.assertTrue(gjk.raycast(ray, 0.9, c, t, raycast));
 		
 		// opposite direction test
 		ray.getDirectionVector().negate();
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// non-intersection case
 		ray.getDirectionVector().set(new Vector2(Math.toRadians(-115)));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// start at center case (or any point within the convex shape)
 		ray.getStart().set(t.getTransformed(c.getCenter()));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 	}
 	
 	/**
@@ -642,33 +642,33 @@ public class GjkTest {
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
 		
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		Vector2 point = raycast.getPoint();
 		Vector2 normal = raycast.getNormal();
 		
-		TestCase.assertEquals(2.000, point.x, 1.0e-3);
-		TestCase.assertEquals(1.000, point.y, 1.0e-3);
-		TestCase.assertEquals(0.000, normal.x, 1.0e-3);
-		TestCase.assertEquals(-1.000, normal.y, 1.0e-3);
-		TestCase.assertEquals(2.236, raycast.getDistance(), 1.0e-3);
+		Assertions.assertEquals(2.000, point.x, 1.0e-3);
+		Assertions.assertEquals(1.000, point.y, 1.0e-3);
+		Assertions.assertEquals(0.000, normal.x, 1.0e-3);
+		Assertions.assertEquals(-1.000, normal.y, 1.0e-3);
+		Assertions.assertEquals(2.236, raycast.getDistance(), 1.0e-3);
 		raycast.clear();
 		
 		// length test
-		TestCase.assertFalse(gjk.raycast(ray, 2.2, c, t, raycast));
-		TestCase.assertTrue(gjk.raycast(ray, 2.4, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 2.2, c, t, raycast));
+		Assertions.assertTrue(gjk.raycast(ray, 2.4, c, t, raycast));
 		
 		// opposite direction test
 		ray.getDirectionVector().negate();
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// non-intersection case
 		ray.getDirectionVector().set(new Vector2(1.0, 2.0));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// start at center case (or any point within the convex shape)
 		ray.getStart().set(t.getTransformed(c.getCenter()));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 	}
 	
 	/**
@@ -687,32 +687,32 @@ public class GjkTest {
 		// successful test
 		boolean collision = gjk.raycast(ray, 0.0, c, t, raycast);
 		
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		Vector2 point = raycast.getPoint();
 		Vector2 normal = raycast.getNormal();
 		
-		TestCase.assertEquals(1.500, point.x, 1.0e-3);
-		TestCase.assertEquals(0.000, point.y, 1.0e-3);
-		TestCase.assertEquals(-1.000, normal.x, 1.0e-3);
-		TestCase.assertEquals(0.000, normal.y, 1.0e-3);
-		TestCase.assertEquals(1.500, raycast.getDistance(), 1.0e-3);
+		Assertions.assertEquals(1.500, point.x, 1.0e-3);
+		Assertions.assertEquals(0.000, point.y, 1.0e-3);
+		Assertions.assertEquals(-1.000, normal.x, 1.0e-3);
+		Assertions.assertEquals(0.000, normal.y, 1.0e-3);
+		Assertions.assertEquals(1.500, raycast.getDistance(), 1.0e-3);
 		raycast.clear();
 		
 		// length test
-		TestCase.assertFalse(gjk.raycast(ray, 1.4, c, t, raycast));
-		TestCase.assertTrue(gjk.raycast(ray, 2.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 1.4, c, t, raycast));
+		Assertions.assertTrue(gjk.raycast(ray, 2.0, c, t, raycast));
 		
 		// opposite direction test
 		ray.getDirectionVector().negate();
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// non-intersection case
 		ray.getStart().set(new Vector2(0.0, 1.0));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 		
 		// start at center case (or any point within the convex shape)
 		ray.getStart().set(t.getTransformed(c.getCenter()));
-		TestCase.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
+		Assertions.assertFalse(gjk.raycast(ray, 0.0, c, t, raycast));
 	}
 }

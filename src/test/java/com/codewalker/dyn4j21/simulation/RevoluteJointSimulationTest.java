@@ -31,9 +31,9 @@ import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.geometry.Vector2;
 import com.codewalker.dyn4j21.world.World;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Used to test the {@link RevoluteJoint} class in simulation.
@@ -78,9 +78,9 @@ public class RevoluteJointSimulationTest {
 		// because the allowed axis is the x-axis and the position of the axis is at body2's world center
 		// gravity is applied but has no effect
 		Vector2 v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.0, v2.x);
-		TestCase.assertEquals(2.0, v2.y);
-		TestCase.assertEquals(7.6969, rj.getReactionForce(invdt).getMagnitude(), 1e-5);
+		Assertions.assertEquals(0.0, v2.x);
+		Assertions.assertEquals(2.0, v2.y);
+		Assertions.assertEquals(7.6969, rj.getReactionForce(invdt).getMagnitude(), 1e-5);
 		
 		// apply some velocity along the y-axis
 		b.setLinearVelocity(0.0, 1.0);
@@ -88,9 +88,9 @@ public class RevoluteJointSimulationTest {
 		
 		// still nothing should happen
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.0, v2.x);
-		TestCase.assertEquals(2.0, v2.y);
-		TestCase.assertEquals(7.6969, rj.getReactionForce(invdt).getMagnitude(), 1e-5);
+		Assertions.assertEquals(0.0, v2.x);
+		Assertions.assertEquals(2.0, v2.y);
+		Assertions.assertEquals(7.6969, rj.getReactionForce(invdt).getMagnitude(), 1e-5);
 		
 		// now apply some velocity along the x-axis
 		b.setLinearVelocity(1.0, 1.0);
@@ -98,20 +98,20 @@ public class RevoluteJointSimulationTest {
 		
 		// still nothing should happen
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.0, v2.x);
-		TestCase.assertEquals(2.0, v2.y);
-		TestCase.assertEquals(7.6969, rj.getReactionForce(invdt).getMagnitude(), 1e-5);
+		Assertions.assertEquals(0.0, v2.x);
+		Assertions.assertEquals(2.0, v2.y);
+		Assertions.assertEquals(7.6969, rj.getReactionForce(invdt).getMagnitude(), 1e-5);
 		
 		b.applyTorque(Math.toRadians(30));
 		w.step(1);
 		
 		// still nothing should happen
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.0, v2.x);
-		TestCase.assertEquals(2.0, v2.y);
-		TestCase.assertEquals(0.00148, b.getTransform().getRotationAngle(), 1e-5);
-		TestCase.assertEquals(0.0, rj.getReactionTorque(invdt), 1e-5);
-		TestCase.assertEquals(7.6969, rj.getReactionForce(invdt).getMagnitude(), 1e-5);
+		Assertions.assertEquals(0.0, v2.x);
+		Assertions.assertEquals(2.0, v2.y);
+		Assertions.assertEquals(0.00148, b.getTransform().getRotationAngle(), 1e-5);
+		Assertions.assertEquals(0.0, rj.getReactionTorque(invdt), 1e-5);
+		Assertions.assertEquals(7.6969, rj.getReactionForce(invdt).getMagnitude(), 1e-5);
 	}
 	
 	/**
@@ -149,10 +149,10 @@ public class RevoluteJointSimulationTest {
 		rj.setLimitsEnabled(-Math.toRadians(30), Math.toRadians(30));
 		w.addJoint(rj);
 		
-		TestCase.assertEquals(0.0, b.getAngularVelocity());
-		TestCase.assertEquals(0.0, rj.getAngularTranslation());
-		TestCase.assertEquals(0.0, b.getTransform().getRotationAngle());
-		TestCase.assertEquals(0.0, rj.getLimitsReferenceAngle());
+		Assertions.assertEquals(0.0, b.getAngularVelocity());
+		Assertions.assertEquals(0.0, rj.getAngularTranslation());
+		Assertions.assertEquals(0.0, b.getTransform().getRotationAngle());
+		Assertions.assertEquals(0.0, rj.getLimitsReferenceAngle());
 		
 		b.setAngularVelocity(Math.toRadians(10));
 		w.step(1);
@@ -160,32 +160,32 @@ public class RevoluteJointSimulationTest {
 		double invdt = w.getTimeStep().getInverseDeltaTime();
 		
 		// since the bodies within the limits, it should continue to rotate freely
-		TestCase.assertEquals(0.00290, b.getTransform().getRotationAngle(), 1e-5);
-		TestCase.assertEquals(0.17453, b.getAngularVelocity(), 1e-5);
-		TestCase.assertEquals(0.17453, rj.getAngularSpeed(), 1e-3);
-		TestCase.assertEquals(0.00290, rj.getAngularTranslation(), 1e-3);
-		TestCase.assertEquals(0.0, rj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(0.00290, b.getTransform().getRotationAngle(), 1e-5);
+		Assertions.assertEquals(0.17453, b.getAngularVelocity(), 1e-5);
+		Assertions.assertEquals(0.17453, rj.getAngularSpeed(), 1e-3);
+		Assertions.assertEquals(0.00290, rj.getAngularTranslation(), 1e-3);
+		Assertions.assertEquals(0.0, rj.getReactionTorque(invdt), 1e-3);
 		
 		rj.setLimitsEnabled(Math.toRadians(10), Math.toRadians(30));
 		w.step(1);
 		
 		// the bodies should be placed at the lower limit
-		TestCase.assertEquals(0.17453, b.getTransform().getRotationAngle(), 1e-5);
-		TestCase.assertEquals(0.17453, b.getAngularVelocity(), 1e-5);
-		TestCase.assertEquals(0.17453, rj.getAngularSpeed(), 1e-3);
-		TestCase.assertEquals(0.17453, rj.getAngularTranslation(), 1e-3);
-		TestCase.assertEquals(0.0, rj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(0.17453, b.getTransform().getRotationAngle(), 1e-5);
+		Assertions.assertEquals(0.17453, b.getAngularVelocity(), 1e-5);
+		Assertions.assertEquals(0.17453, rj.getAngularSpeed(), 1e-3);
+		Assertions.assertEquals(0.17453, rj.getAngularTranslation(), 1e-3);
+		Assertions.assertEquals(0.0, rj.getReactionTorque(invdt), 1e-3);
 		
 		b.setAngularVelocity(-Math.toRadians(10));
 		rj.setLimitsEnabled(-Math.toRadians(30), Math.toRadians(5));
 		w.step(1);
 		
 		// the bodies should be placed at the upper limit
-		TestCase.assertEquals( 0.08726, b.getTransform().getRotationAngle(), 1e-5);
-		TestCase.assertEquals(-0.17453, b.getAngularVelocity(), 1e-5);
-		TestCase.assertEquals(-0.17453, rj.getAngularSpeed(), 1e-3);
-		TestCase.assertEquals( 0.08726, rj.getAngularTranslation(), 1e-3);
-		TestCase.assertEquals( 0.0, rj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals( 0.08726, b.getTransform().getRotationAngle(), 1e-5);
+		Assertions.assertEquals(-0.17453, b.getAngularVelocity(), 1e-5);
+		Assertions.assertEquals(-0.17453, rj.getAngularSpeed(), 1e-3);
+		Assertions.assertEquals( 0.08726, rj.getAngularTranslation(), 1e-3);
+		Assertions.assertEquals( 0.0, rj.getReactionTorque(invdt), 1e-3);
 	}
 
 	/**
@@ -228,47 +228,47 @@ public class RevoluteJointSimulationTest {
 		
 		double invdt = w.getTimeStep().getInverseDeltaTime();
 		
-		TestCase.assertEquals(0.0, rj.getAngularTranslation());
-		TestCase.assertEquals(0.0000, rj.getAngularSpeed(), 1e-5);
-		TestCase.assertEquals(0.0, rj.getMotorTorque(invdt));
+		Assertions.assertEquals(0.0, rj.getAngularTranslation());
+		Assertions.assertEquals(0.0000, rj.getAngularSpeed(), 1e-5);
+		Assertions.assertEquals(0.0, rj.getMotorTorque(invdt));
 		
 		w.step(1);
 		
 		// since the bodies are already 2.0 units apparent, nothing should happen
-		TestCase.assertEquals(0.00581, b.getTransform().getRotationAngle(), 1e-5);
-		TestCase.assertEquals(0.34906, b.getAngularVelocity(), 1e-5);
-		TestCase.assertEquals(Math.toRadians(20) / 60.0, rj.getAngularTranslation(), 1e-5);
-		TestCase.assertEquals(Math.toRadians(20), rj.getAngularSpeed(), 1e-5);
-		TestCase.assertEquals(2.05616, rj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(0.00581, b.getTransform().getRotationAngle(), 1e-5);
+		Assertions.assertEquals(0.34906, b.getAngularVelocity(), 1e-5);
+		Assertions.assertEquals(Math.toRadians(20) / 60.0, rj.getAngularTranslation(), 1e-5);
+		Assertions.assertEquals(Math.toRadians(20), rj.getAngularSpeed(), 1e-5);
+		Assertions.assertEquals(2.05616, rj.getReactionTorque(invdt), 1e-3);
 		
 		rj.setLimitsEnabled(-Math.toRadians(5), Math.toRadians(5));
 		w.step(30);
 		
 		// the bodies should be placed at the upper limit
-		TestCase.assertEquals(0.08726, b.getTransform().getRotationAngle(), 1e-5);
-		TestCase.assertEquals(0.00000, b.getAngularVelocity(), 1e-5);
-		TestCase.assertEquals(0.00000, rj.getAngularSpeed(), 1e-3);
-		TestCase.assertEquals(0.08726, rj.getAngularTranslation(), 1e-3);
-		TestCase.assertEquals(0.000, rj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(0.08726, b.getTransform().getRotationAngle(), 1e-5);
+		Assertions.assertEquals(0.00000, b.getAngularVelocity(), 1e-5);
+		Assertions.assertEquals(0.00000, rj.getAngularSpeed(), 1e-3);
+		Assertions.assertEquals(0.08726, rj.getAngularTranslation(), 1e-3);
+		Assertions.assertEquals(0.000, rj.getReactionTorque(invdt), 1e-3);
 		
 		rj.setMotorSpeed(-Math.toRadians(20));
 		w.step(1);
 		
 		// the bodies should be placed at the upper limit
-		TestCase.assertEquals(0.08144, b.getTransform().getRotationAngle(), 1e-5);
-		TestCase.assertEquals(-0.34906, b.getAngularVelocity(), 1e-5);
-		TestCase.assertEquals(-0.34906, rj.getAngularSpeed(), 1e-3);
-		TestCase.assertEquals(0.08144, rj.getAngularTranslation(), 1e-3);
-		TestCase.assertEquals(-2.05616, rj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(0.08144, b.getTransform().getRotationAngle(), 1e-5);
+		Assertions.assertEquals(-0.34906, b.getAngularVelocity(), 1e-5);
+		Assertions.assertEquals(-0.34906, rj.getAngularSpeed(), 1e-3);
+		Assertions.assertEquals(0.08144, rj.getAngularTranslation(), 1e-3);
+		Assertions.assertEquals(-2.05616, rj.getReactionTorque(invdt), 1e-3);
 		
 		w.step(60);
 		
 		// the bodies should be placed at the lower limit
-		TestCase.assertEquals(-0.08726, b.getTransform().getRotationAngle(), 1e-5);
-		TestCase.assertEquals(0.00000, b.getAngularVelocity(), 1e-5);
-		TestCase.assertEquals(0.00000, rj.getAngularSpeed(), 1e-3);
-		TestCase.assertEquals(-0.08726, rj.getAngularTranslation(), 1e-3);
-		TestCase.assertEquals(0.000, rj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(-0.08726, b.getTransform().getRotationAngle(), 1e-5);
+		Assertions.assertEquals(0.00000, b.getAngularVelocity(), 1e-5);
+		Assertions.assertEquals(0.00000, rj.getAngularSpeed(), 1e-3);
+		Assertions.assertEquals(-0.08726, rj.getAngularTranslation(), 1e-3);
+		Assertions.assertEquals(0.000, rj.getReactionTorque(invdt), 1e-3);
 	}
 	
 }

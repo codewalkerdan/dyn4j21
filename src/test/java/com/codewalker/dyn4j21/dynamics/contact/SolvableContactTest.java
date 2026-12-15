@@ -26,9 +26,9 @@ package com.codewalker.dyn4j21.dynamics.contact;
 
 import com.codewalker.dyn4j21.collision.manifold.ManifoldPointId;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Tests the methods of the {@link SolvableContact} class.
@@ -49,24 +49,24 @@ public class SolvableContactTest {
 		Vector2 p2 = new Vector2(5, 6);
 		SolvableContact c = new SolvableContact(id, p, d, p1, p2);
 		
-		TestCase.assertEquals(id, c.getId());
-		TestCase.assertEquals(p.x, c.getPoint().x);
-		TestCase.assertEquals(p.y, c.getPoint().y);
-		TestCase.assertEquals(p1.x, c.p1.x);
-		TestCase.assertEquals(p1.y, c.p1.y);
-		TestCase.assertEquals(p2.x, c.p2.x);
-		TestCase.assertEquals(p2.y, c.p2.y);
-		TestCase.assertEquals(d, c.getDepth());
-		TestCase.assertEquals(0.0, c.getNormalImpulse());
-		TestCase.assertEquals(0.0, c.getTangentialImpulse());
-		TestCase.assertEquals(0.0, c.jp);
-		TestCase.assertEquals(0.0, c.massN);
-		TestCase.assertEquals(0.0, c.massT);
-		TestCase.assertEquals(0.0, c.vb);
-		TestCase.assertEquals(false, c.ignored);
-		TestCase.assertEquals(null, c.r1);
-		TestCase.assertEquals(null, c.r2);
-		TestCase.assertEquals(false, c.isSolved());
+		Assertions.assertEquals(id, c.getId());
+		Assertions.assertEquals(p.x, c.getPoint().x);
+		Assertions.assertEquals(p.y, c.getPoint().y);
+		Assertions.assertEquals(p1.x, c.p1.x);
+		Assertions.assertEquals(p1.y, c.p1.y);
+		Assertions.assertEquals(p2.x, c.p2.x);
+		Assertions.assertEquals(p2.y, c.p2.y);
+		Assertions.assertEquals(d, c.getDepth());
+		Assertions.assertEquals(0.0, c.getNormalImpulse());
+		Assertions.assertEquals(0.0, c.getTangentialImpulse());
+		Assertions.assertEquals(0.0, c.jp);
+		Assertions.assertEquals(0.0, c.massN);
+		Assertions.assertEquals(0.0, c.massT);
+		Assertions.assertEquals(0.0, c.vb);
+		Assertions.assertEquals(false, c.ignored);
+		Assertions.assertEquals(null, c.r1);
+		Assertions.assertEquals(null, c.r2);
+		Assertions.assertEquals(false, c.isSolved());
 		
 		
 	}
@@ -83,15 +83,15 @@ public class SolvableContactTest {
 		Vector2 p2 = new Vector2(5, 6);
 		SolvableContact c = new SolvableContact(id, p, d, p1, p2);
 		
-		TestCase.assertEquals(false, c.ignored);
-		TestCase.assertEquals(false, c.isSolved());
+		Assertions.assertEquals(false, c.ignored);
+		Assertions.assertEquals(false, c.isSolved());
 		
 		c.ignored = true;
-		TestCase.assertEquals(true, c.ignored);
-		TestCase.assertEquals(false, c.isSolved());
+		Assertions.assertEquals(true, c.ignored);
+		Assertions.assertEquals(false, c.isSolved());
 		
 		c.solved = true;
-		TestCase.assertEquals(true, c.ignored);
-		TestCase.assertEquals(true, c.isSolved());
+		Assertions.assertEquals(true, c.ignored);
+		Assertions.assertEquals(true, c.isSolved());
 	}
 }

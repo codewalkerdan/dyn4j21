@@ -32,9 +32,9 @@ import com.codewalker.dyn4j21.dynamics.BodyFixture;
 import com.codewalker.dyn4j21.dynamics.contact.ContactConstraint;
 import com.codewalker.dyn4j21.dynamics.joint.AngleJoint;
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link Island} class.
@@ -49,9 +49,9 @@ public class IslandTest {
 	@Test
 	public void createSuccess() {
 		Island<Body> island = new Island<Body>();
-		TestCase.assertNotNull(island.bodies);
-		TestCase.assertNotNull(island.contactConstraints);
-		TestCase.assertNotNull(island.joints);
+		Assertions.assertNotNull(island.bodies);
+		Assertions.assertNotNull(island.contactConstraints);
+		Assertions.assertNotNull(island.joints);
 	}
 	
 	/**
@@ -60,9 +60,9 @@ public class IslandTest {
 	@Test
 	public void createInvalidInitialCapacity() {
 		Island<Body> island = new Island<Body>(-1, 0);
-		TestCase.assertNotNull(island.bodies);
-		TestCase.assertNotNull(island.contactConstraints);
-		TestCase.assertNotNull(island.joints);
+		Assertions.assertNotNull(island.bodies);
+		Assertions.assertNotNull(island.contactConstraints);
+		Assertions.assertNotNull(island.joints);
 	}
 	
 	/**
@@ -89,9 +89,9 @@ public class IslandTest {
 		i.add(j1);
 		i.add(c1);
 		
-		TestCase.assertEquals(2, i.bodies.size());
-		TestCase.assertEquals(1, i.joints.size());
-		TestCase.assertEquals(1, i.contactConstraints.size());
+		Assertions.assertEquals(2, i.bodies.size());
+		Assertions.assertEquals(1, i.joints.size());
+		Assertions.assertEquals(1, i.contactConstraints.size());
 		
 		// the island doesn't do any duplicate checking
 		
@@ -100,9 +100,9 @@ public class IslandTest {
 		i.add(j1);
 		i.add(c1);
 		
-		TestCase.assertEquals(4, i.bodies.size());
-		TestCase.assertEquals(2, i.joints.size());
-		TestCase.assertEquals(2, i.contactConstraints.size());
+		Assertions.assertEquals(4, i.bodies.size());
+		Assertions.assertEquals(2, i.joints.size());
+		Assertions.assertEquals(2, i.contactConstraints.size());
 	}
 	
 	/**
@@ -123,14 +123,14 @@ public class IslandTest {
 							new Body(), 
 							new BodyFixture(Geometry.createCircle(1.0))))));
 		
-		TestCase.assertEquals(1, i.bodies.size());
-		TestCase.assertEquals(1, i.joints.size());
-		TestCase.assertEquals(1, i.contactConstraints.size());
+		Assertions.assertEquals(1, i.bodies.size());
+		Assertions.assertEquals(1, i.joints.size());
+		Assertions.assertEquals(1, i.contactConstraints.size());
 		
 		i.clear();
 		
-		TestCase.assertEquals(0, i.bodies.size());
-		TestCase.assertEquals(0, i.joints.size());
-		TestCase.assertEquals(0, i.contactConstraints.size());
+		Assertions.assertEquals(0, i.bodies.size());
+		Assertions.assertEquals(0, i.joints.size());
+		Assertions.assertEquals(0, i.contactConstraints.size());
 	}
 }

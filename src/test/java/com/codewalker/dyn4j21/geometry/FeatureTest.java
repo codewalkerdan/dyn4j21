@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.geometry;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link Feature}, {@link EdgeFeature}, and {@link PointFeature} classes.
@@ -44,23 +44,23 @@ public class FeatureTest {
 		PointFeature pf2 = new PointFeature(new Vector2(1.0, 2.0), 0);
 		EdgeFeature ef = new EdgeFeature(pf1, pf2, pf1, pf1.point.to(pf2.point), 2);
 		
-		TestCase.assertEquals(1.0, pf1.getPoint().x);
-		TestCase.assertEquals(1.0, pf1.getPoint().y);
-		TestCase.assertEquals(1, pf1.getIndex());
-		TestCase.assertNotNull(pf1.toString());
+		Assertions.assertEquals(1.0, pf1.getPoint().x);
+		Assertions.assertEquals(1.0, pf1.getPoint().y);
+		Assertions.assertEquals(1, pf1.getIndex());
+		Assertions.assertNotNull(pf1.toString());
 		
-		TestCase.assertEquals(1.0, pf2.getPoint().x);
-		TestCase.assertEquals(2.0, pf2.getPoint().y);
-		TestCase.assertEquals(0, pf2.getIndex());
-		TestCase.assertNotNull(pf2.toString());
+		Assertions.assertEquals(1.0, pf2.getPoint().x);
+		Assertions.assertEquals(2.0, pf2.getPoint().y);
+		Assertions.assertEquals(0, pf2.getIndex());
+		Assertions.assertNotNull(pf2.toString());
 		
-		TestCase.assertEquals(pf1, ef.getMaximum());
-		TestCase.assertEquals(pf1, ef.getVertex1());
-		TestCase.assertEquals(pf2, ef.getVertex2());
-		TestCase.assertEquals(0.0, ef.getEdge().x);
-		TestCase.assertEquals(1.0, ef.getEdge().y);
-		TestCase.assertEquals(2, ef.getIndex());
-		TestCase.assertNotNull(ef.toString());
+		Assertions.assertEquals(pf1, ef.getMaximum());
+		Assertions.assertEquals(pf1, ef.getVertex1());
+		Assertions.assertEquals(pf2, ef.getVertex2());
+		Assertions.assertEquals(0.0, ef.getEdge().x);
+		Assertions.assertEquals(1.0, ef.getEdge().y);
+		Assertions.assertEquals(2, ef.getIndex());
+		Assertions.assertNotNull(ef.toString());
 	}
 	
 	/**
@@ -70,10 +70,10 @@ public class FeatureTest {
 	public void createNonIndexed() {
 		PointFeature pf1 = new PointFeature(new Vector2(1.0, 1.0), Feature.NOT_INDEXED);
 		
-		TestCase.assertEquals(1.0, pf1.getPoint().x);
-		TestCase.assertEquals(1.0, pf1.getPoint().y);
-		TestCase.assertEquals(Feature.NOT_INDEXED, pf1.getIndex());
-		TestCase.assertNotNull(pf1.toString());
+		Assertions.assertEquals(1.0, pf1.getPoint().x);
+		Assertions.assertEquals(1.0, pf1.getPoint().y);
+		Assertions.assertEquals(Feature.NOT_INDEXED, pf1.getIndex());
+		Assertions.assertNotNull(pf1.toString());
 	}
 	
 	/**
@@ -84,36 +84,36 @@ public class FeatureTest {
 		PointFeature pf = new PointFeature(new Vector2(5, -4), 1);
 		PointFeature cpf = pf.copy();
 		
-		TestCase.assertNotSame(pf, cpf);
-		TestCase.assertNotSame(pf.point, cpf.point);
-		TestCase.assertEquals(pf.index, cpf.index);
-		TestCase.assertEquals(pf.point.x, cpf.point.x);
-		TestCase.assertEquals(pf.point.y, cpf.point.y);
+		Assertions.assertNotSame(pf, cpf);
+		Assertions.assertNotSame(pf.point, cpf.point);
+		Assertions.assertEquals(pf.index, cpf.index);
+		Assertions.assertEquals(pf.point.x, cpf.point.x);
+		Assertions.assertEquals(pf.point.y, cpf.point.y);
 		
 		PointFeature pf1 = new PointFeature(new Vector2(5, -4), 1);
 		PointFeature pf2 = new PointFeature(new Vector2(5, -4), 2);
 		EdgeFeature ef = new EdgeFeature(pf1, pf2, pf1, new Vector2(-1, 0), 1);
 		EdgeFeature cef = ef.copy();
 		
-		TestCase.assertNotSame(ef, cef);
-		TestCase.assertNotSame(ef.vertex1, cef.vertex1);
-		TestCase.assertNotSame(ef.vertex1.point, cef.vertex1.point);
-		TestCase.assertEquals(ef.vertex1.index, cef.vertex1.index);
-		TestCase.assertEquals(ef.vertex1.point.x, cef.vertex1.point.x);
-		TestCase.assertEquals(ef.vertex1.point.y, cef.vertex1.point.y);
-		TestCase.assertNotSame(ef.vertex2, cef.vertex2);
-		TestCase.assertNotSame(ef.vertex2.point, cef.vertex2.point);
-		TestCase.assertEquals(ef.vertex2.index, cef.vertex2.index);
-		TestCase.assertEquals(ef.vertex2.point.x, cef.vertex2.point.x);
-		TestCase.assertEquals(ef.vertex2.point.y, cef.vertex2.point.y);
-		TestCase.assertNotSame(ef.max, cef.max);
-		TestCase.assertNotSame(ef.max.point, cef.max.point);
-		TestCase.assertEquals(ef.max.index, cef.max.index);
-		TestCase.assertEquals(ef.max.point.x, cef.max.point.x);
-		TestCase.assertEquals(ef.max.point.y, cef.max.point.y);
-		TestCase.assertNotSame(ef.edge, cef.edge);
-		TestCase.assertEquals(ef.edge.x, cef.edge.x);
-		TestCase.assertEquals(ef.edge.y, cef.edge.y);
-		TestCase.assertEquals(ef.index, cef.index);
+		Assertions.assertNotSame(ef, cef);
+		Assertions.assertNotSame(ef.vertex1, cef.vertex1);
+		Assertions.assertNotSame(ef.vertex1.point, cef.vertex1.point);
+		Assertions.assertEquals(ef.vertex1.index, cef.vertex1.index);
+		Assertions.assertEquals(ef.vertex1.point.x, cef.vertex1.point.x);
+		Assertions.assertEquals(ef.vertex1.point.y, cef.vertex1.point.y);
+		Assertions.assertNotSame(ef.vertex2, cef.vertex2);
+		Assertions.assertNotSame(ef.vertex2.point, cef.vertex2.point);
+		Assertions.assertEquals(ef.vertex2.index, cef.vertex2.index);
+		Assertions.assertEquals(ef.vertex2.point.x, cef.vertex2.point.x);
+		Assertions.assertEquals(ef.vertex2.point.y, cef.vertex2.point.y);
+		Assertions.assertNotSame(ef.max, cef.max);
+		Assertions.assertNotSame(ef.max.point, cef.max.point);
+		Assertions.assertEquals(ef.max.index, cef.max.index);
+		Assertions.assertEquals(ef.max.point.x, cef.max.point.x);
+		Assertions.assertEquals(ef.max.point.y, cef.max.point.y);
+		Assertions.assertNotSame(ef.edge, cef.edge);
+		Assertions.assertEquals(ef.edge.x, cef.edge.x);
+		Assertions.assertEquals(ef.edge.y, cef.edge.y);
+		Assertions.assertEquals(ef.index, cef.index);
 	}
 }

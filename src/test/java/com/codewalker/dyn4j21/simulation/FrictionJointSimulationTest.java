@@ -31,9 +31,9 @@ import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.geometry.Vector2;
 import com.codewalker.dyn4j21.world.World;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Used to test the {@link FrictionJoint} class.
@@ -82,21 +82,21 @@ public class FrictionJointSimulationTest {
 		w.step(1);
 		
 		// make sure that the body has been slowed linearly and angularly
-		TestCase.assertTrue(b.getLinearVelocity().getMagnitude() < 5.0);
-		TestCase.assertTrue(b.getAngularVelocity() < Math.toRadians(30));
+		Assertions.assertTrue(b.getLinearVelocity().getMagnitude() < 5.0);
+		Assertions.assertTrue(b.getAngularVelocity() < Math.toRadians(30));
 		
 		double invdt = w.getTimeStep().getInverseDeltaTime();
-		TestCase.assertEquals(3.084, fj.getReactionTorque(invdt), 1e-3);
-		TestCase.assertEquals(235.619, fj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(3.084, fj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(235.619, fj.getReactionForce(invdt).getMagnitude(), 1e-3);
 		
 		// perform another step to ensure it doesn't increase velocities
 		// with the maximums as high as above, the first iteration should
 		// complete stop the body
 		w.step(1);
-		TestCase.assertTrue(b.getLinearVelocity().getMagnitude() < 5.0);
-		TestCase.assertTrue(b.getAngularVelocity() < Math.toRadians(30));
-		TestCase.assertEquals(0.0, fj.getReactionTorque(invdt), 1e-3);
-		TestCase.assertEquals(0.0, fj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertTrue(b.getLinearVelocity().getMagnitude() < 5.0);
+		Assertions.assertTrue(b.getAngularVelocity() < Math.toRadians(30));
+		Assertions.assertEquals(0.0, fj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(0.0, fj.getReactionForce(invdt).getMagnitude(), 1e-3);
 	}
 	
 	/**
@@ -173,17 +173,17 @@ public class FrictionJointSimulationTest {
 		double invdt = w.getTimeStep().getInverseDeltaTime();
 		
 		// make sure that the body has been slowed linearly and angularly
-		TestCase.assertTrue(b.getLinearVelocity().getMagnitude() < 5.0);
-		TestCase.assertTrue(b.getAngularVelocity() < Math.toRadians(30));
-		TestCase.assertEquals(0.25, fj.getReactionTorque(invdt), 1e-3);
-		TestCase.assertEquals(10.0, fj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertTrue(b.getLinearVelocity().getMagnitude() < 5.0);
+		Assertions.assertTrue(b.getAngularVelocity() < Math.toRadians(30));
+		Assertions.assertEquals(0.25, fj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(10.0, fj.getReactionForce(invdt).getMagnitude(), 1e-3);
 		
 		for (int i = 0 ; i < 12; i++) {
 			w.step(1);
 		}
 		
 		// should be close enough to zero
-		TestCase.assertTrue(b.getAngularVelocity() < 1e-10);
+		Assertions.assertTrue(b.getAngularVelocity() < 1e-10);
 		
 		// 11 more iterations for the linear velocity
 		for (int i = 0 ; i < 11; i++) {
@@ -191,6 +191,6 @@ public class FrictionJointSimulationTest {
 		}
 		
 		// should be close enough to zero
-		TestCase.assertTrue(b.getLinearVelocity().getMagnitude() < 1e-10);
+		Assertions.assertTrue(b.getLinearVelocity().getMagnitude() < 1e-10);
 	}
 }

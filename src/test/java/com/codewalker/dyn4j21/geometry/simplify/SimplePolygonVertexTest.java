@@ -25,9 +25,9 @@
 package com.codewalker.dyn4j21.geometry.simplify;
 
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link SimplePolygonVertex} class.
@@ -44,13 +44,13 @@ public class SimplePolygonVertexTest {
 		Vector2 p1 = new Vector2(1.0, 2.0);
 		SimplePolygonVertex vertex = new SimplePolygonVertex(2, p1);
 		
-		TestCase.assertSame(p1, vertex.point);
-		TestCase.assertEquals(2, vertex.index);
-		TestCase.assertNull(vertex.next);
-		TestCase.assertNull(vertex.nextSegment);
-		TestCase.assertNull(vertex.prev);
-		TestCase.assertNull(vertex.prevSegment);
+		Assertions.assertSame(p1, vertex.point);
+		Assertions.assertEquals(2, vertex.index);
+		Assertions.assertNull(vertex.next);
+		Assertions.assertNull(vertex.nextSegment);
+		Assertions.assertNull(vertex.prev);
+		Assertions.assertNull(vertex.prevSegment);
 		
-		TestCase.assertNotNull(vertex.toString());
+		Assertions.assertNotNull(vertex.toString());
 	}
 }

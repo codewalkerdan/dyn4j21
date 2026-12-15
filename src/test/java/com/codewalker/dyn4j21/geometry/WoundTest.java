@@ -24,11 +24,11 @@
  */
 package com.codewalker.dyn4j21.geometry;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 import java.util.Iterator;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test case for the {@link Wound} class.
@@ -43,16 +43,16 @@ public class WoundTest {
 	@Test
 	public void getRadius() {
 		Polygon p = Geometry.createUnitCirclePolygon(5, 0.5);
-		TestCase.assertEquals(0.500, p.getRadius(), 1.0e-3);
+		Assertions.assertEquals(0.500, p.getRadius(), 1.0e-3);
 		
 		Segment s = Geometry.createHorizontalSegment(4.0);
-		TestCase.assertEquals(2.000, s.getRadius(), 1.0e-3);
+		Assertions.assertEquals(2.000, s.getRadius(), 1.0e-3);
 		
 		Rectangle r = Geometry.createRectangle(3.0, 2.0);
-		TestCase.assertEquals(1.802, r.getRadius(), 1.0e-3);
+		Assertions.assertEquals(1.802, r.getRadius(), 1.0e-3);
 		
 		Triangle t = Geometry.createEquilateralTriangle(2.0);
-		TestCase.assertEquals(1.333, t.getRadius(), 1.0e-3);
+		Assertions.assertEquals(1.333, t.getRadius(), 1.0e-3);
 	}
 	
 	/**
@@ -63,16 +63,16 @@ public class WoundTest {
 		Vector2 c = new Vector2(1.0, 0.0);
 		
 		Polygon p = Geometry.createUnitCirclePolygon(5, 0.5);
-		TestCase.assertEquals(1.434, p.getRadius(c), 1.0e-3);
+		Assertions.assertEquals(1.434, p.getRadius(c), 1.0e-3);
 		
 		Segment s = Geometry.createHorizontalSegment(4.0);
-		TestCase.assertEquals(3.000, s.getRadius(c), 1.0e-3);
+		Assertions.assertEquals(3.000, s.getRadius(c), 1.0e-3);
 		
 		Rectangle r = Geometry.createRectangle(3.0, 2.0);
-		TestCase.assertEquals(2.692, r.getRadius(c), 1.0e-3);
+		Assertions.assertEquals(2.692, r.getRadius(c), 1.0e-3);
 		
 		Triangle t = Geometry.createEquilateralTriangle(2.0);
-		TestCase.assertEquals(2.255, t.getRadius(c), 1.0e-3);
+		Assertions.assertEquals(2.255, t.getRadius(c), 1.0e-3);
 	}
 	
 	/**
@@ -88,7 +88,7 @@ public class WoundTest {
 		int i = 0; 
 		while (it.hasNext()) {
 			Vector2 v = it.next();
-			TestCase.assertEquals(w.getVertices()[i], v);
+			Assertions.assertEquals(w.getVertices()[i], v);
 			i++;
 		}
 	}
@@ -109,37 +109,36 @@ public class WoundTest {
 			i++;
 		}
 		
-		TestCase.assertEquals(w.getVertices().length, i);
+		Assertions.assertEquals(w.getVertices().length, i);
 	}
 
 	/**
 	 * You should NOT be able to remove points of a wound shape.
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void woundIteratorFail() {
 		Wound w = Geometry.createPolygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(1.0, 0.0),
 				new Vector2(0.0, 1.0));
 		Iterator<Vector2> it = w.getVertexIterator();
-		while (true) {
-			it.next();
-		}
+		it.next();
+		it.next();
+		it.next();
+		Assertions.assertThrows(IndexOutOfBoundsException.class, it::next);
 	}
 	
 	/**
 	 * You should NOT be able to remove points of a wound shape.
 	 */
-	@Test(expected = UnsupportedOperationException.class)
+	@Test
 	public void woundIteratorRemove() {
 		Wound w = Geometry.createPolygon(
 				new Vector2(0.0, 0.0),
 				new Vector2(1.0, 0.0),
 				new Vector2(0.0, 1.0));
 		Iterator<Vector2> it = w.getVertexIterator();
-		while (it.hasNext()) {
-			it.next();
-			it.remove();
-		}
+		it.next();
+		Assertions.assertThrows(UnsupportedOperationException.class, it::remove);
 	}
 }

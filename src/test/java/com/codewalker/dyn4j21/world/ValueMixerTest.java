@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.world;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link ValueMixer} class.
@@ -43,7 +43,7 @@ public class ValueMixerTest {
 		double f1 = 0.5;
 		double f2 = 0.7;
 		double result = ValueMixer.DEFAULT_MIXER.mixFriction(f1, f2);
-		TestCase.assertEquals(Math.sqrt(f1*f2), result);
+		Assertions.assertEquals(Math.sqrt(f1*f2), result);
 	}
 	
 	/**
@@ -54,7 +54,7 @@ public class ValueMixerTest {
 		double r1 = 0.5;
 		double r2 = 0.7;
 		double result = ValueMixer.DEFAULT_MIXER.mixRestitution(r1, r2);
-		TestCase.assertEquals(Math.max(r1, r2), result);
+		Assertions.assertEquals(Math.max(r1, r2), result);
 	}
 
 	/**
@@ -65,6 +65,6 @@ public class ValueMixerTest {
 		double r1 = 0.5;
 		double r2 = 0.7;
 		double result = ValueMixer.DEFAULT_MIXER.mixRestitutionVelocity(r1, r2);
-		TestCase.assertEquals(Math.min(r1, r2), result);
+		Assertions.assertEquals(Math.min(r1, r2), result);
 	}
 }

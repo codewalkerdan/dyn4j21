@@ -24,11 +24,11 @@
  */
 package com.codewalker.dyn4j21.geometry;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 import java.util.Iterator;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test case for the {@link Polygon} class.
@@ -43,24 +43,24 @@ public class PolygonTest {
 	/**
 	 * Tests not enough points.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createNotEnoughPoints() {
-		new Polygon(new Vector2[] {
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new Polygon(new Vector2[] {
 			new Vector2(), 
 			new Vector2()
-		});
+		}));
 	}
 	
 	/**
 	 * Tests not CCW.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createNotCCW() {
-		new Polygon(new Vector2[] {
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new Polygon(new Vector2[] {
 			new Vector2(), 
 			new Vector2(2.0, 2.0), 
 			new Vector2(1.0, 0.0)
-		});
+		}));
 	}
 	
 	/**
@@ -78,60 +78,60 @@ public class PolygonTest {
 	/**
 	 * Tests coincident points
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createCoincident() {
-		new Polygon(new Vector2[] {
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new Polygon(new Vector2[] {
 			new Vector2(),
 			new Vector2(2.0, 2.0),
 			new Vector2(2.0, 2.0),
 			new Vector2(1.0, 0.0)
-		});
+		}));
 	}
 	
 	/**
 	 * Tests non convex.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createNonConvex() {
-		new Polygon(new Vector2[] {
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new Polygon(new Vector2[] {
 			new Vector2(1.0, 1.0),
 			new Vector2(-1.0, 1.0),
 			new Vector2(-0.5, 0.0),
 			new Vector2(-1.0, -1.0),
 			new Vector2(1.0, -1.0)
-		});
+		}));
 	}
 
 	/**
 	 * Tests degenerate poly.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createDegenerate() {
-		new Polygon(new Vector2[] {
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new Polygon(new Vector2[] {
 			new Vector2(1.0, 0.0),
 			new Vector2(2.0, 0.0),
 			new Vector2(1.0, 0.0)
-		});
+		}));
 	}
 	
 	/**
 	 * Tests null point array.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullPoints() {
-		new Polygon((Vector2[])null);
+		Assertions.assertThrows(NullPointerException.class, () -> new Polygon((Vector2[])null));
 	}
 	
 	/**
 	 * Tests an array with null points
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullPoint() {
-		new Polygon(new Vector2[] {
+		Assertions.assertThrows(NullPointerException.class, () -> new Polygon(new Vector2[] {
 			new Vector2(),
 			null,
 			new Vector2(0, 2)
-		});
+		}));
 	}
 	
 	/**
@@ -162,33 +162,33 @@ public class PolygonTest {
 		Vector2 pt = new Vector2(2.0, 4.0);
 		
 		// shouldn't be in the polygon
-		TestCase.assertTrue(!p.contains(pt, t));
-		TestCase.assertTrue(!p.contains(pt, t, false));
+		Assertions.assertTrue(!p.contains(pt, t));
+		Assertions.assertTrue(!p.contains(pt, t, false));
 		
 		// move the polygon a bit
 		t.translate(2.0, 3.5);
 		
 		// should be in the polygon
-		TestCase.assertTrue(p.contains(pt, t));
-		TestCase.assertTrue(p.contains(pt, t, false));
+		Assertions.assertTrue(p.contains(pt, t));
+		Assertions.assertTrue(p.contains(pt, t, false));
 		
 		t.translate(0.0, -0.5);
 		
 		// should be on a vertex
-		TestCase.assertTrue(p.contains(pt, t));
-		TestCase.assertFalse(p.contains(pt, t, false));
+		Assertions.assertTrue(p.contains(pt, t));
+		Assertions.assertFalse(p.contains(pt, t, false));
 
 		t.translate(0.5, 0.5);
 		
 		// should be on an edge
-		TestCase.assertTrue(p.contains(pt, t));
-		TestCase.assertFalse(p.contains(pt, t, false));
+		Assertions.assertTrue(p.contains(pt, t));
+		Assertions.assertFalse(p.contains(pt, t, false));
 		
 		t.translate(-1.0, -1.0);
 		
 		// should be outside, but colinear
-		TestCase.assertFalse(p.contains(pt, t));
-		TestCase.assertFalse(p.contains(pt, t, false));
+		Assertions.assertFalse(p.contains(pt, t));
+		Assertions.assertFalse(p.contains(pt, t, false));
 	}
 	
 	/**
@@ -210,16 +210,16 @@ public class PolygonTest {
 		
 		Interval i = p.project(x, t);
 		
-		TestCase.assertEquals(0.000, i.min, 1.0e-3);
-		TestCase.assertEquals(2.000, i.max, 1.0e-3);
+		Assertions.assertEquals(0.000, i.min, 1.0e-3);
+		Assertions.assertEquals(2.000, i.max, 1.0e-3);
 		
 		// rotating about the center
 		t.rotate(Math.toRadians(90), 1.0, 0.5);
 		
 		i = p.project(y, t);
 		
-		TestCase.assertEquals(-0.500, i.min, 1.0e-3);
-		TestCase.assertEquals(1.500, i.max, 1.0e-3);
+		Assertions.assertEquals(-0.500, i.min, 1.0e-3);
+		Assertions.assertEquals(1.500, i.max, 1.0e-3);
 	}
 	
 	/**
@@ -238,25 +238,25 @@ public class PolygonTest {
 		
 		EdgeFeature f = p.getFarthestFeature(y, t);
 		// should always get an edge
-		TestCase.assertEquals(-1.000, f.max.point.x, 1.0e-3);
-		TestCase.assertEquals(-1.000, f.max.point.y, 1.0e-3);
-		TestCase.assertEquals(-1.000, f.vertex1.point.x, 1.0e-3);
-		TestCase.assertEquals(-1.000, f.vertex1.point.y, 1.0e-3);
-		TestCase.assertEquals( 1.000, f.vertex2.point.x, 1.0e-3);
-		TestCase.assertEquals(-1.000, f.vertex2.point.y, 1.0e-3);
+		Assertions.assertEquals(-1.000, f.max.point.x, 1.0e-3);
+		Assertions.assertEquals(-1.000, f.max.point.y, 1.0e-3);
+		Assertions.assertEquals(-1.000, f.vertex1.point.x, 1.0e-3);
+		Assertions.assertEquals(-1.000, f.vertex1.point.y, 1.0e-3);
+		Assertions.assertEquals( 1.000, f.vertex2.point.x, 1.0e-3);
+		Assertions.assertEquals(-1.000, f.vertex2.point.y, 1.0e-3);
 		
 		Vector2 pt = p.getFarthestPoint(y, t);
 		
-		TestCase.assertEquals(-1.000, pt.x, 1.0e-3);
-		TestCase.assertEquals(-1.000, pt.y, 1.0e-3);
+		Assertions.assertEquals(-1.000, pt.x, 1.0e-3);
+		Assertions.assertEquals(-1.000, pt.y, 1.0e-3);
 		
 		// rotating about the origin
 		t.rotate(Math.toRadians(90), 0, 0);
 		
 		pt = p.getFarthestPoint(y, t);
 		
-		TestCase.assertEquals( 1.000, pt.x, 1.0e-3);
-		TestCase.assertEquals(-1.000, pt.y, 1.0e-3);
+		Assertions.assertEquals( 1.000, pt.x, 1.0e-3);
+		Assertions.assertEquals(-1.000, pt.y, 1.0e-3);
 	}
 	
 	/**
@@ -273,25 +273,25 @@ public class PolygonTest {
 		Transform t = new Transform();
 		
 		Vector2[] axes = p.getAxes(null, t);
-		TestCase.assertNotNull(axes);
-		TestCase.assertEquals(3, axes.length);
+		Assertions.assertNotNull(axes);
+		Assertions.assertEquals(3, axes.length);
 		
 		// test passing some focal points
 		Vector2 pt = new Vector2(-3.0, 2.0);
 		axes = p.getAxes(new Vector2[] {pt}, t);
-		TestCase.assertEquals(4, axes.length);
+		Assertions.assertEquals(4, axes.length);
 		
 		// make sure the axes are perpendicular to the edges
 		Vector2 ab = p.vertices[0].to(p.vertices[1]);
 		Vector2 bc = p.vertices[1].to(p.vertices[2]);
 		Vector2 ca = p.vertices[2].to(p.vertices[0]);
 		
-		TestCase.assertEquals(0.000, ab.dot(axes[0]), 1.0e-3);
-		TestCase.assertEquals(0.000, bc.dot(axes[1]), 1.0e-3);
-		TestCase.assertEquals(0.000, ca.dot(axes[2]), 1.0e-3);
+		Assertions.assertEquals(0.000, ab.dot(axes[0]), 1.0e-3);
+		Assertions.assertEquals(0.000, bc.dot(axes[1]), 1.0e-3);
+		Assertions.assertEquals(0.000, ca.dot(axes[2]), 1.0e-3);
 		
 		// make sure that the focal axes are correct
-		TestCase.assertEquals(0.000, p.vertices[0].to(pt).cross(axes[3]), 1.0e-3);
+		Assertions.assertEquals(0.000, p.vertices[0].to(pt).cross(axes[3]), 1.0e-3);
 	}
 	
 	/**
@@ -308,7 +308,7 @@ public class PolygonTest {
 		Transform t = new Transform();
 		// should return none
 		Vector2[] foci = p.getFoci(t);
-		TestCase.assertNull(foci);
+		Assertions.assertNull(foci);
 	}
 	
 	/**
@@ -326,14 +326,14 @@ public class PolygonTest {
 		// should move the points
 		p.rotate(Math.toRadians(90), 0, 0);
 		
-		TestCase.assertEquals(-1.000, p.vertices[0].x, 1.0e-3);
-		TestCase.assertEquals( 0.000, p.vertices[0].y, 1.0e-3);
+		Assertions.assertEquals(-1.000, p.vertices[0].x, 1.0e-3);
+		Assertions.assertEquals( 0.000, p.vertices[0].y, 1.0e-3);
 		
-		TestCase.assertEquals( 1.000, p.vertices[1].x, 1.0e-3);
-		TestCase.assertEquals(-1.000, p.vertices[1].y, 1.0e-3);
+		Assertions.assertEquals( 1.000, p.vertices[1].x, 1.0e-3);
+		Assertions.assertEquals(-1.000, p.vertices[1].y, 1.0e-3);
 		
-		TestCase.assertEquals( 1.000, p.vertices[2].x, 1.0e-3);
-		TestCase.assertEquals( 1.000, p.vertices[2].y, 1.0e-3);
+		Assertions.assertEquals( 1.000, p.vertices[2].x, 1.0e-3);
+		Assertions.assertEquals( 1.000, p.vertices[2].y, 1.0e-3);
 	}
 	
 	/**
@@ -350,14 +350,14 @@ public class PolygonTest {
 		
 		p.translate(1.0, -0.5);
 		
-		TestCase.assertEquals( 1.000, p.vertices[0].x, 1.0e-3);
-		TestCase.assertEquals( 0.500, p.vertices[0].y, 1.0e-3);
+		Assertions.assertEquals( 1.000, p.vertices[0].x, 1.0e-3);
+		Assertions.assertEquals( 0.500, p.vertices[0].y, 1.0e-3);
 		
-		TestCase.assertEquals( 0.000, p.vertices[1].x, 1.0e-3);
-		TestCase.assertEquals(-1.500, p.vertices[1].y, 1.0e-3);
+		Assertions.assertEquals( 0.000, p.vertices[1].x, 1.0e-3);
+		Assertions.assertEquals(-1.500, p.vertices[1].y, 1.0e-3);
 		
-		TestCase.assertEquals( 2.000, p.vertices[2].x, 1.0e-3);
-		TestCase.assertEquals(-1.500, p.vertices[2].y, 1.0e-3);
+		Assertions.assertEquals( 2.000, p.vertices[2].x, 1.0e-3);
+		Assertions.assertEquals(-1.500, p.vertices[2].y, 1.0e-3);
 	}
 	
 	/**
@@ -374,26 +374,26 @@ public class PolygonTest {
 		Polygon p = new Polygon(vertices);
 		
 		AABB aabb = p.createAABB(IDENTITY);
-		TestCase.assertEquals(-1.0, aabb.getMinX(), 1.0e-3);
-		TestCase.assertEquals(-1.0, aabb.getMinY(), 1.0e-3);
-		TestCase.assertEquals( 1.0, aabb.getMaxX(), 1.0e-3);
-		TestCase.assertEquals( 1.0, aabb.getMaxY(), 1.0e-3);
+		Assertions.assertEquals(-1.0, aabb.getMinX(), 1.0e-3);
+		Assertions.assertEquals(-1.0, aabb.getMinY(), 1.0e-3);
+		Assertions.assertEquals( 1.0, aabb.getMaxX(), 1.0e-3);
+		Assertions.assertEquals( 1.0, aabb.getMaxY(), 1.0e-3);
 		
 		// try using the default method
 		AABB aabb2 = p.createAABB();
-		TestCase.assertEquals(aabb.getMinX(), aabb2.getMinX());
-		TestCase.assertEquals(aabb.getMinY(), aabb2.getMinY());
-		TestCase.assertEquals(aabb.getMaxX(), aabb2.getMaxX());
-		TestCase.assertEquals(aabb.getMaxY(), aabb2.getMaxY());
+		Assertions.assertEquals(aabb.getMinX(), aabb2.getMinX());
+		Assertions.assertEquals(aabb.getMinY(), aabb2.getMinY());
+		Assertions.assertEquals(aabb.getMaxX(), aabb2.getMaxX());
+		Assertions.assertEquals(aabb.getMaxY(), aabb2.getMaxY());
 		
 		Transform tx = new Transform();
 		tx.rotate(Math.toRadians(30.0));
 		tx.translate(1.0, 2.0);
 		aabb = p.createAABB(tx);
-		TestCase.assertEquals( 0.500, aabb.getMinX(), 1.0e-3);
-		TestCase.assertEquals( 0.634, aabb.getMinY(), 1.0e-3);
-		TestCase.assertEquals( 2.366, aabb.getMaxX(), 1.0e-3);
-		TestCase.assertEquals( 2.866, aabb.getMaxY(), 1.0e-3);
+		Assertions.assertEquals( 0.500, aabb.getMinX(), 1.0e-3);
+		Assertions.assertEquals( 0.634, aabb.getMinY(), 1.0e-3);
+		Assertions.assertEquals( 2.366, aabb.getMaxX(), 1.0e-3);
+		Assertions.assertEquals( 2.866, aabb.getMaxY(), 1.0e-3);
 	}
 
 	/**
@@ -414,7 +414,7 @@ public class PolygonTest {
 			};
 		Polygon p = new Polygon(vertices);
 		
-		TestCase.assertFalse(p.contains(new Vector2(0.0, 0.0)));
+		Assertions.assertFalse(p.contains(new Vector2(0.0, 0.0)));
 	}
 	
 	/**
@@ -435,7 +435,7 @@ public class PolygonTest {
 			};
 		Polygon p = new Polygon(vertices);
 		
-		TestCase.assertFalse(p.contains(new Vector2(0.0, 0.0)));
+		Assertions.assertFalse(p.contains(new Vector2(0.0, 0.0)));
 	}
 	
 	/**
@@ -457,7 +457,7 @@ public class PolygonTest {
 			};
 		Polygon p = new Polygon(vertices);
 		
-		TestCase.assertFalse(p.contains(new Vector2(0.0, 0.0)));
+		Assertions.assertFalse(p.contains(new Vector2(0.0, 0.0)));
 	}
 	
 	/**
@@ -479,7 +479,7 @@ public class PolygonTest {
 			};
 		Polygon p = new Polygon(vertices);
 		
-		TestCase.assertTrue(p.contains(new Vector2(4.5, 0.0)));
+		Assertions.assertTrue(p.contains(new Vector2(4.5, 0.0)));
 	}
 	
 	/**
@@ -496,19 +496,19 @@ public class PolygonTest {
 		
 		Vector2[] normals = p.getNormals();
 		
-		TestCase.assertNotNull(normals);
-		TestCase.assertEquals(3, normals.length);
-		TestCase.assertEquals(-0.707, normals[0].x, 1e-3);
-		TestCase.assertEquals( 0.707, normals[0].y, 1e-3);
-		TestCase.assertEquals( 0.0, normals[1].x, 1e-3);
-		TestCase.assertEquals(-1.0, normals[1].y, 1e-3);
-		TestCase.assertEquals( 0.707, normals[2].x, 1e-3);
-		TestCase.assertEquals( 0.707, normals[2].y, 1e-3);
+		Assertions.assertNotNull(normals);
+		Assertions.assertEquals(3, normals.length);
+		Assertions.assertEquals(-0.707, normals[0].x, 1e-3);
+		Assertions.assertEquals( 0.707, normals[0].y, 1e-3);
+		Assertions.assertEquals( 0.0, normals[1].x, 1e-3);
+		Assertions.assertEquals(-1.0, normals[1].y, 1e-3);
+		Assertions.assertEquals( 0.707, normals[2].x, 1e-3);
+		Assertions.assertEquals( 0.707, normals[2].y, 1e-3);
 		
 		Iterator<Vector2> iterator = p.getNormalIterator();
 		
-		TestCase.assertNotNull(iterator);
-		TestCase.assertEquals(WoundIterator.class, iterator.getClass());
+		Assertions.assertNotNull(iterator);
+		Assertions.assertEquals(WoundIterator.class, iterator.getClass());
 		while (iterator.hasNext()) {
 			iterator.next();
 		}
@@ -522,17 +522,17 @@ public class PolygonTest {
 		Polygon p = Geometry.createUnitCirclePolygon(5, 0.5);
 		Mass m = p.createMass(1.0);
 		// the polygon mass should be the area * d
-		TestCase.assertEquals(0.594, m.getMass(), 1.0e-3);
-		TestCase.assertEquals(0.057, m.getInertia(), 1.0e-3);
+		Assertions.assertEquals(0.594, m.getMass(), 1.0e-3);
+		Assertions.assertEquals(0.057, m.getInertia(), 1.0e-3);
 		
 		m = p.createMass(0);
-		TestCase.assertEquals(0.000, m.getMass(), 1e-3);
-		TestCase.assertEquals(0.000, m.getInertia(), 1e-3);
-		TestCase.assertEquals(0.000, m.getInverseMass(), 1e-3);
-		TestCase.assertEquals(0.000, m.getInverseInertia(), 1e-3);
-		TestCase.assertEquals(0.000, m.getCenter().x, 1e-3);
-		TestCase.assertEquals(0.000, m.getCenter().y, 1e-3);
-		TestCase.assertEquals(MassType.INFINITE, m.getType());
+		Assertions.assertEquals(0.000, m.getMass(), 1e-3);
+		Assertions.assertEquals(0.000, m.getInertia(), 1e-3);
+		Assertions.assertEquals(0.000, m.getInverseMass(), 1e-3);
+		Assertions.assertEquals(0.000, m.getInverseInertia(), 1e-3);
+		Assertions.assertEquals(0.000, m.getCenter().x, 1e-3);
+		Assertions.assertEquals(0.000, m.getCenter().y, 1e-3);
+		Assertions.assertEquals(MassType.INFINITE, m.getType());
 	}
 
 	/**
@@ -541,7 +541,7 @@ public class PolygonTest {
 	@Test
 	public void getArea() {
 		Polygon p = Geometry.createUnitCirclePolygon(5, 0.5);
-		TestCase.assertEquals(0.594, p.getArea(), 1.0e-3);
+		Assertions.assertEquals(0.594, p.getArea(), 1.0e-3);
 	}
 
 	/**
@@ -553,26 +553,26 @@ public class PolygonTest {
 		poly.setUserData(new Object());
 		Polygon copy = poly.copy();
 		
-		TestCase.assertNotSame(poly, copy);
-		TestCase.assertNotSame(poly.center, copy.center);
-		TestCase.assertNotSame(poly.normals, copy.normals);
-		TestCase.assertNotSame(poly.vertices, copy.vertices);
-		TestCase.assertEquals(poly.radius, copy.radius);
-		TestCase.assertNull(copy.userData);
+		Assertions.assertNotSame(poly, copy);
+		Assertions.assertNotSame(poly.center, copy.center);
+		Assertions.assertNotSame(poly.normals, copy.normals);
+		Assertions.assertNotSame(poly.vertices, copy.vertices);
+		Assertions.assertEquals(poly.radius, copy.radius);
+		Assertions.assertNull(copy.userData);
 		
-		TestCase.assertEquals(poly.center.x, copy.center.x);
-		TestCase.assertEquals(poly.center.y, copy.center.y);
+		Assertions.assertEquals(poly.center.x, copy.center.x);
+		Assertions.assertEquals(poly.center.y, copy.center.y);
 		
-		TestCase.assertEquals(poly.normals.length, copy.normals.length);
+		Assertions.assertEquals(poly.normals.length, copy.normals.length);
 		for (int i = 0; i < poly.normals.length; i++) {
-			TestCase.assertEquals(poly.normals[i].x, copy.normals[i].x);
-			TestCase.assertEquals(poly.normals[i].y, copy.normals[i].y);
+			Assertions.assertEquals(poly.normals[i].x, copy.normals[i].x);
+			Assertions.assertEquals(poly.normals[i].y, copy.normals[i].y);
 		}
 		
-		TestCase.assertEquals(poly.vertices.length, copy.vertices.length);
+		Assertions.assertEquals(poly.vertices.length, copy.vertices.length);
 		for (int i = 0; i < poly.vertices.length; i++) {
-			TestCase.assertEquals(poly.vertices[i].x, copy.vertices[i].x);
-			TestCase.assertEquals(poly.vertices[i].y, copy.vertices[i].y);
+			Assertions.assertEquals(poly.vertices[i].x, copy.vertices[i].x);
+			Assertions.assertEquals(poly.vertices[i].y, copy.vertices[i].y);
 		}
 	}
 }

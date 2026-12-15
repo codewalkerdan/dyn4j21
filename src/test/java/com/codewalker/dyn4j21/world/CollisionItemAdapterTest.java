@@ -27,10 +27,10 @@ package com.codewalker.dyn4j21.world;
 import com.codewalker.dyn4j21.dynamics.Body;
 import com.codewalker.dyn4j21.dynamics.BodyFixture;
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link CollisionItemAdapter} class.
@@ -45,7 +45,7 @@ public class CollisionItemAdapterTest {
 	/**
 	 * Setup of the tests.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		this.item = new CollisionItemAdapter<Body, BodyFixture>();
 	}
@@ -60,16 +60,16 @@ public class CollisionItemAdapterTest {
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
 		BodyFixture b2f1 = b2.addFixture(Geometry.createCircle(0.5));
 		
-		TestCase.assertNull(this.item.getBody());
-		TestCase.assertNull(this.item.getFixture());
+		Assertions.assertNull(this.item.getBody());
+		Assertions.assertNull(this.item.getFixture());
 		
 		this.item.set(b1, b1f1);
-		TestCase.assertSame(b1, this.item.getBody());
-		TestCase.assertSame(b1f1, this.item.getFixture());
+		Assertions.assertSame(b1, this.item.getBody());
+		Assertions.assertSame(b1f1, this.item.getFixture());
 		
 		this.item.set(b2, b2f1);
-		TestCase.assertSame(b2, this.item.getBody());
-		TestCase.assertSame(b2f1, this.item.getFixture());
+		Assertions.assertSame(b2, this.item.getBody());
+		Assertions.assertSame(b2f1, this.item.getFixture());
 	}
 	
 	/**
@@ -88,14 +88,14 @@ public class CollisionItemAdapterTest {
 		item1.set(b1, b1f1);
 		item2.set(b1, b1f1);
 		
-		TestCase.assertTrue(item1.equals(item2));
-		TestCase.assertEquals(item1.hashCode(), item2.hashCode());
+		Assertions.assertTrue(item1.equals(item2));
+		Assertions.assertEquals(item1.hashCode(), item2.hashCode());
 		
 		item2.set(b2, b2f1);
-		TestCase.assertFalse(item1.equals(item2));
+		Assertions.assertFalse(item1.equals(item2));
 		
 		item2.set(b1, b2f1);
-		TestCase.assertFalse(item1.equals(item2));
+		Assertions.assertFalse(item1.equals(item2));
 	}
 	
 	/**
@@ -107,20 +107,20 @@ public class CollisionItemAdapterTest {
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
 		
 		CollisionItemAdapter<Body, BodyFixture> c1 = this.item.copy();
-		TestCase.assertNull(c1.getBody());
-		TestCase.assertNull(c1.getFixture());
+		Assertions.assertNull(c1.getBody());
+		Assertions.assertNull(c1.getFixture());
 		
 		this.item.set(b1, b1f1);
 		CollisionItemAdapter<Body, BodyFixture> c2 = this.item.copy();
-		TestCase.assertSame(b1, c2.getBody());
-		TestCase.assertSame(b1f1, c2.getFixture());
+		Assertions.assertSame(b1, c2.getBody());
+		Assertions.assertSame(b1f1, c2.getFixture());
 		
 		// make sure it's a deep copy
 		c1.set(null, null);
-		TestCase.assertNull(c1.getBody());
-		TestCase.assertNull(c1.getFixture());
-		TestCase.assertSame(b1, c2.getBody());
-		TestCase.assertSame(b1f1, c2.getFixture());
+		Assertions.assertNull(c1.getBody());
+		Assertions.assertNull(c1.getFixture());
+		Assertions.assertSame(b1, c2.getBody());
+		Assertions.assertSame(b1f1, c2.getFixture());
 	}
 	
 	/**
@@ -132,12 +132,12 @@ public class CollisionItemAdapterTest {
 		BodyFixture b1f1 = b1.addFixture(Geometry.createCircle(0.5));
 		
 		CollisionItemAdapter<Body, BodyFixture> ci = new CollisionItemAdapter<>();
-		TestCase.assertNull(ci.getBody());
-		TestCase.assertNull(ci.getFixture());
+		Assertions.assertNull(ci.getBody());
+		Assertions.assertNull(ci.getFixture());
 		
 		ci = new CollisionItemAdapter<>(b1, b1f1);
-		TestCase.assertSame(b1, ci.getBody());
-		TestCase.assertSame(b1f1, ci.getFixture());
+		Assertions.assertSame(b1, ci.getBody());
+		Assertions.assertSame(b1f1, ci.getFixture());
 	}
 	
 	/**
@@ -151,7 +151,7 @@ public class CollisionItemAdapterTest {
 		CollisionItemAdapter<Body, BodyFixture> ci = new CollisionItemAdapter<>(b1, b1f1);
 		
 		this.item.set(ci);
-		TestCase.assertSame(this.item.getBody(), ci.getBody());
-		TestCase.assertSame(this.item.getFixture(), ci.getFixture());
+		Assertions.assertSame(this.item.getBody(), ci.getBody());
+		Assertions.assertSame(this.item.getFixture(), ci.getFixture());
 	}
 }

@@ -27,9 +27,9 @@ package com.codewalker.dyn4j21.world;
 import com.codewalker.dyn4j21.dynamics.Body;
 import com.codewalker.dyn4j21.dynamics.BodyFixture;
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link BroadphaseCollisionDataFilterAdapter} class.
@@ -51,7 +51,7 @@ public class BroadphaseFilterAdapterTest {
 		BodyFixture b2f1 = b2.addFixture(Geometry.createCircle(0.5));
 		
 		// always returns true
-		TestCase.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
-		TestCase.assertTrue(filter.isAllowed(null, null, null, null));
+		Assertions.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertTrue(filter.isAllowed(null, null, null, null));
 	}
 }

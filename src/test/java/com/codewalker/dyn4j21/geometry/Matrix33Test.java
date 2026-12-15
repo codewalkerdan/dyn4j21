@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.geometry;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test cases for the {@link Matrix22} class.
@@ -43,17 +43,17 @@ public class Matrix33Test {
 		Matrix33 m = new Matrix33(1.0, 2.0, 1.0,
 				                 -3.0, 8.0, 2.0,
 				                  1.0, 5.0, -1.0);
-		TestCase.assertEquals(1.0, m.m00);
-		TestCase.assertEquals(2.0, m.m01);
-		TestCase.assertEquals(1.0, m.m02);
-		TestCase.assertEquals(-3.0, m.m10);
-		TestCase.assertEquals(8.0, m.m11);
-		TestCase.assertEquals(2.0, m.m12);
-		TestCase.assertEquals(1.0, m.m20);
-		TestCase.assertEquals(5.0, m.m21);
-		TestCase.assertEquals(-1.0, m.m22);
+		Assertions.assertEquals(1.0, m.m00);
+		Assertions.assertEquals(2.0, m.m01);
+		Assertions.assertEquals(1.0, m.m02);
+		Assertions.assertEquals(-3.0, m.m10);
+		Assertions.assertEquals(8.0, m.m11);
+		Assertions.assertEquals(2.0, m.m12);
+		Assertions.assertEquals(1.0, m.m20);
+		Assertions.assertEquals(5.0, m.m21);
+		Assertions.assertEquals(-1.0, m.m22);
 		
-		TestCase.assertNotNull(m.toString());
+		Assertions.assertNotNull(m.toString());
 	}
 	
 	/**
@@ -64,33 +64,33 @@ public class Matrix33Test {
 		Matrix33 m = new Matrix33(new double[] {1.0, 2.0, 1.0,
                                                -3.0, 8.0, 2.0,
                                                 1.0, 5.0, -1.0});
-		TestCase.assertEquals(1.0, m.m00);
-		TestCase.assertEquals(2.0, m.m01);
-		TestCase.assertEquals(1.0, m.m02);
-		TestCase.assertEquals(-3.0, m.m10);
-		TestCase.assertEquals(8.0, m.m11);
-		TestCase.assertEquals(2.0, m.m12);
-		TestCase.assertEquals(1.0, m.m20);
-		TestCase.assertEquals(5.0, m.m21);
-		TestCase.assertEquals(-1.0, m.m22);
+		Assertions.assertEquals(1.0, m.m00);
+		Assertions.assertEquals(2.0, m.m01);
+		Assertions.assertEquals(1.0, m.m02);
+		Assertions.assertEquals(-3.0, m.m10);
+		Assertions.assertEquals(8.0, m.m11);
+		Assertions.assertEquals(2.0, m.m12);
+		Assertions.assertEquals(1.0, m.m20);
+		Assertions.assertEquals(5.0, m.m21);
+		Assertions.assertEquals(-1.0, m.m22);
 	}
 
 	/**
 	 * Test the creation method passing a double array.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullArray() {
-		new Matrix33((double[])null);
+		Assertions.assertThrows(NullPointerException.class, () -> new Matrix33((double[])null));
 	}
 	
 	/**
 	 * Test the creation method passing a double array.
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void createPartialArray() {
-		new Matrix33(new double[] {1.0, 2.0, 1.0,
+		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> new Matrix33(new double[] {1.0, 2.0, 1.0,
                                    -3.0, 8.0, 2.0,
-                                   1.0, 5.0});
+                                   1.0, 5.0}));
 	}
 	
 	/**
@@ -102,23 +102,23 @@ public class Matrix33Test {
 				                 -3.0, 8.0, 2.0,
 				                  1.0, 5.0, -1.0);
 		
-		TestCase.assertTrue(m.equals(m));
+		Assertions.assertTrue(m.equals(m));
 		
 		Matrix33 m2 = new Matrix33(m);
 		
-		TestCase.assertNotSame(m, m2);
-		TestCase.assertTrue(m.equals(m2));
-		TestCase.assertTrue(m2.equals(m));
-		TestCase.assertEquals(m.hashCode(), m2.hashCode());
+		Assertions.assertNotSame(m, m2);
+		Assertions.assertTrue(m.equals(m2));
+		Assertions.assertTrue(m2.equals(m));
+		Assertions.assertEquals(m.hashCode(), m2.hashCode());
 		
 		m2.m22 = -5.0;
-		TestCase.assertNotSame(m, m2);
-		TestCase.assertFalse(m.equals(m2));
-		TestCase.assertFalse(m2.equals(m));
-		TestCase.assertFalse(m.hashCode() == m2.hashCode());
+		Assertions.assertNotSame(m, m2);
+		Assertions.assertFalse(m.equals(m2));
+		Assertions.assertFalse(m2.equals(m));
+		Assertions.assertFalse(m.hashCode() == m2.hashCode());
 		
-		TestCase.assertFalse(m.equals(null));
-		TestCase.assertFalse(m.equals(new Object()));
+		Assertions.assertFalse(m.equals(null));
+		Assertions.assertFalse(m.equals(new Object()));
 	}
 	
 	/**
@@ -133,15 +133,15 @@ public class Matrix33Test {
 		// make a copy
 		Matrix33 m2 = new Matrix33(m1);
 		// test the values
-		TestCase.assertEquals(m2.m00, m1.m00);
-		TestCase.assertEquals(m2.m01, m1.m01);
-		TestCase.assertEquals(m2.m02, m1.m02);
-		TestCase.assertEquals(m2.m10, m1.m10);
-		TestCase.assertEquals(m2.m11, m1.m11);
-		TestCase.assertEquals(m2.m12, m1.m12);
-		TestCase.assertEquals(m2.m20, m1.m20);
-		TestCase.assertEquals(m2.m21, m1.m21);
-		TestCase.assertEquals(m2.m22, m1.m22);
+		Assertions.assertEquals(m2.m00, m1.m00);
+		Assertions.assertEquals(m2.m01, m1.m01);
+		Assertions.assertEquals(m2.m02, m1.m02);
+		Assertions.assertEquals(m2.m10, m1.m10);
+		Assertions.assertEquals(m2.m11, m1.m11);
+		Assertions.assertEquals(m2.m12, m1.m12);
+		Assertions.assertEquals(m2.m20, m1.m20);
+		Assertions.assertEquals(m2.m21, m1.m21);
+		Assertions.assertEquals(m2.m22, m1.m22);
 	}
 	
 	/**
@@ -157,15 +157,15 @@ public class Matrix33Test {
 				                   2.0, 2.0, 1.0);
 		m1.add(m2);
 		// test the values
-		TestCase.assertEquals(1.0, m1.m00);
-		TestCase.assertEquals(3.0, m1.m01);
-		TestCase.assertEquals(3.0, m1.m02);
-		TestCase.assertEquals(3.0, m1.m10);
-		TestCase.assertEquals(5.0, m1.m11);
-		TestCase.assertEquals(2.0, m1.m12);
-		TestCase.assertEquals(4.0, m1.m20);
-		TestCase.assertEquals(2.0, m1.m21);
-		TestCase.assertEquals(0.0, m1.m22);
+		Assertions.assertEquals(1.0, m1.m00);
+		Assertions.assertEquals(3.0, m1.m01);
+		Assertions.assertEquals(3.0, m1.m02);
+		Assertions.assertEquals(3.0, m1.m10);
+		Assertions.assertEquals(5.0, m1.m11);
+		Assertions.assertEquals(2.0, m1.m12);
+		Assertions.assertEquals(4.0, m1.m20);
+		Assertions.assertEquals(2.0, m1.m21);
+		Assertions.assertEquals(0.0, m1.m22);
 	}
 
 	/**
@@ -181,17 +181,17 @@ public class Matrix33Test {
 		                           2.0, 2.0, 1.0);
 		Matrix33 m3 = m1.sum(m2);
 		// test the values
-		TestCase.assertEquals(1.0, m3.m00);
-		TestCase.assertEquals(3.0, m3.m01);
-		TestCase.assertEquals(3.0, m3.m02);
-		TestCase.assertEquals(3.0, m3.m10);
-		TestCase.assertEquals(5.0, m3.m11);
-		TestCase.assertEquals(2.0, m3.m12);
-		TestCase.assertEquals(4.0, m3.m20);
-		TestCase.assertEquals(2.0, m3.m21);
-		TestCase.assertEquals(0.0, m3.m22);
+		Assertions.assertEquals(1.0, m3.m00);
+		Assertions.assertEquals(3.0, m3.m01);
+		Assertions.assertEquals(3.0, m3.m02);
+		Assertions.assertEquals(3.0, m3.m10);
+		Assertions.assertEquals(5.0, m3.m11);
+		Assertions.assertEquals(2.0, m3.m12);
+		Assertions.assertEquals(4.0, m3.m20);
+		Assertions.assertEquals(2.0, m3.m21);
+		Assertions.assertEquals(0.0, m3.m22);
 		// make sure we didnt modify the first matrix
-		TestCase.assertFalse(m1.equals(m3));
+		Assertions.assertFalse(m1.equals(m3));
 	}
 
 	/**
@@ -207,15 +207,15 @@ public class Matrix33Test {
 		                           2.0, 2.0, 1.0);
 		m1.subtract(m2);
 		// test the values
-		TestCase.assertEquals(-1.0, m1.m00);
-		TestCase.assertEquals( 1.0, m1.m01);
-		TestCase.assertEquals(-3.0, m1.m02);
-		TestCase.assertEquals( 3.0, m1.m10);
-		TestCase.assertEquals(-3.0, m1.m11);
-		TestCase.assertEquals( 0.0, m1.m12);
-		TestCase.assertEquals( 0.0, m1.m20);
-		TestCase.assertEquals(-2.0, m1.m21);
-		TestCase.assertEquals(-2.0, m1.m22);
+		Assertions.assertEquals(-1.0, m1.m00);
+		Assertions.assertEquals( 1.0, m1.m01);
+		Assertions.assertEquals(-3.0, m1.m02);
+		Assertions.assertEquals( 3.0, m1.m10);
+		Assertions.assertEquals(-3.0, m1.m11);
+		Assertions.assertEquals( 0.0, m1.m12);
+		Assertions.assertEquals( 0.0, m1.m20);
+		Assertions.assertEquals(-2.0, m1.m21);
+		Assertions.assertEquals(-2.0, m1.m22);
 	}
 
 	/**
@@ -231,17 +231,17 @@ public class Matrix33Test {
 		                           2.0, 2.0, 1.0);
 		Matrix33 m3 = m1.difference(m2);
 		// test the values
-		TestCase.assertEquals(-1.0, m3.m00);
-		TestCase.assertEquals( 1.0, m3.m01);
-		TestCase.assertEquals(-3.0, m3.m02);
-		TestCase.assertEquals( 3.0, m3.m10);
-		TestCase.assertEquals(-3.0, m3.m11);
-		TestCase.assertEquals( 0.0, m3.m12);
-		TestCase.assertEquals( 0.0, m3.m20);
-		TestCase.assertEquals(-2.0, m3.m21);
-		TestCase.assertEquals(-2.0, m3.m22);
+		Assertions.assertEquals(-1.0, m3.m00);
+		Assertions.assertEquals( 1.0, m3.m01);
+		Assertions.assertEquals(-3.0, m3.m02);
+		Assertions.assertEquals( 3.0, m3.m10);
+		Assertions.assertEquals(-3.0, m3.m11);
+		Assertions.assertEquals( 0.0, m3.m12);
+		Assertions.assertEquals( 0.0, m3.m20);
+		Assertions.assertEquals(-2.0, m3.m21);
+		Assertions.assertEquals(-2.0, m3.m22);
 		// make sure we didnt modify the first matrix
-		TestCase.assertFalse(m1.equals(m3));
+		Assertions.assertFalse(m1.equals(m3));
 	}
 	
 	/**
@@ -256,15 +256,15 @@ public class Matrix33Test {
 		                           0.0, 4.0, 1.0,
 		                           2.0, 2.0, 1.0);
 		m1.multiply(m2);
-		TestCase.assertEquals(0.0, m1.m00);
-		TestCase.assertEquals(8.0, m1.m01);
-		TestCase.assertEquals(2.0, m1.m02);
-		TestCase.assertEquals(5.0, m1.m10);
-		TestCase.assertEquals(9.0, m1.m11);
-		TestCase.assertEquals(11.0, m1.m12);
-		TestCase.assertEquals(0.0, m1.m20);
-		TestCase.assertEquals(0.0, m1.m21);
-		TestCase.assertEquals(5.0, m1.m22);
+		Assertions.assertEquals(0.0, m1.m00);
+		Assertions.assertEquals(8.0, m1.m01);
+		Assertions.assertEquals(2.0, m1.m02);
+		Assertions.assertEquals(5.0, m1.m10);
+		Assertions.assertEquals(9.0, m1.m11);
+		Assertions.assertEquals(11.0, m1.m12);
+		Assertions.assertEquals(0.0, m1.m20);
+		Assertions.assertEquals(0.0, m1.m21);
+		Assertions.assertEquals(5.0, m1.m22);
 	}
 	
 	/**
@@ -279,17 +279,17 @@ public class Matrix33Test {
 		                           0.0, 4.0, 1.0,
 		                           2.0, 2.0, 1.0);
 		Matrix33 m3 = m1.product(m2);
-		TestCase.assertEquals(0.0, m3.m00);
-		TestCase.assertEquals(8.0, m3.m01);
-		TestCase.assertEquals(2.0, m3.m02);
-		TestCase.assertEquals(5.0, m3.m10);
-		TestCase.assertEquals(9.0, m3.m11);
-		TestCase.assertEquals(11.0, m3.m12);
-		TestCase.assertEquals(0.0, m3.m20);
-		TestCase.assertEquals(0.0, m3.m21);
-		TestCase.assertEquals(5.0, m3.m22);
+		Assertions.assertEquals(0.0, m3.m00);
+		Assertions.assertEquals(8.0, m3.m01);
+		Assertions.assertEquals(2.0, m3.m02);
+		Assertions.assertEquals(5.0, m3.m10);
+		Assertions.assertEquals(9.0, m3.m11);
+		Assertions.assertEquals(11.0, m3.m12);
+		Assertions.assertEquals(0.0, m3.m20);
+		Assertions.assertEquals(0.0, m3.m21);
+		Assertions.assertEquals(5.0, m3.m22);
 		// make sure we didnt modify the first matrix
-		TestCase.assertFalse(m1.equals(m3));
+		Assertions.assertFalse(m1.equals(m3));
 	}
 	
 	/** 
@@ -303,9 +303,9 @@ public class Matrix33Test {
 		Vector3 v1 = new Vector3(1.0, -1.0, 2.0);
 		
 		m1.multiply(v1);
-		TestCase.assertEquals(-2.0, v1.x);
-		TestCase.assertEquals( 4.0, v1.y);
-		TestCase.assertEquals( 0.0, v1.z);
+		Assertions.assertEquals(-2.0, v1.x);
+		Assertions.assertEquals( 4.0, v1.y);
+		Assertions.assertEquals( 0.0, v1.z);
 	}
 
 	/** 
@@ -319,11 +319,11 @@ public class Matrix33Test {
 		Vector3 v1 = new Vector3(1.0, -1.0, 2.0);
 		
 		Vector3 v2 = m1.product(v1);
-		TestCase.assertEquals(-2.0, v2.x);
-		TestCase.assertEquals( 4.0, v2.y);
-		TestCase.assertEquals( 0.0, v2.z);
+		Assertions.assertEquals(-2.0, v2.x);
+		Assertions.assertEquals( 4.0, v2.y);
+		Assertions.assertEquals( 0.0, v2.z);
 		// make sure we didnt modify the first vector
-		TestCase.assertFalse(v1.equals(v2));
+		Assertions.assertFalse(v1.equals(v2));
 	}
 
 	/** 
@@ -337,9 +337,9 @@ public class Matrix33Test {
 		Vector3 v1 = new Vector3(1.0, -1.0, 2.0);
 		
 		m1.multiplyT(v1);
-		TestCase.assertEquals( 1.0, v1.x);
-		TestCase.assertEquals( 1.0, v1.y);
-		TestCase.assertEquals(-3.0, v1.z);
+		Assertions.assertEquals( 1.0, v1.x);
+		Assertions.assertEquals( 1.0, v1.y);
+		Assertions.assertEquals(-3.0, v1.z);
 	}
 
 	/** 
@@ -353,11 +353,11 @@ public class Matrix33Test {
 		Vector3 v1 = new Vector3(1.0, -1.0, 2.0);
 		
 		Vector3 v2 = m1.productT(v1);
-		TestCase.assertEquals( 1.0, v2.x);
-		TestCase.assertEquals( 1.0, v2.y);
-		TestCase.assertEquals(-3.0, v2.z);
+		Assertions.assertEquals( 1.0, v2.x);
+		Assertions.assertEquals( 1.0, v2.y);
+		Assertions.assertEquals(-3.0, v2.z);
 		// make sure we didnt modify the first vector
-		TestCase.assertFalse(v1.equals(v2));
+		Assertions.assertFalse(v1.equals(v2));
 	}
 	
 	/** 
@@ -369,15 +369,15 @@ public class Matrix33Test {
                                    3.0, 1.0, 1.0,
                                    2.0, 0.0, -1.0);
 		m1.multiply(2.0);
-		TestCase.assertEquals(0.0, m1.m00);
-		TestCase.assertEquals(4.0, m1.m01);
-		TestCase.assertEquals(0.0, m1.m02);
-		TestCase.assertEquals(6.0, m1.m10);
-		TestCase.assertEquals(2.0, m1.m11);
-		TestCase.assertEquals(2.0, m1.m12);
-		TestCase.assertEquals(4.0, m1.m20);
-		TestCase.assertEquals(0.0, m1.m21);
-		TestCase.assertEquals(-2.0, m1.m22);
+		Assertions.assertEquals(0.0, m1.m00);
+		Assertions.assertEquals(4.0, m1.m01);
+		Assertions.assertEquals(0.0, m1.m02);
+		Assertions.assertEquals(6.0, m1.m10);
+		Assertions.assertEquals(2.0, m1.m11);
+		Assertions.assertEquals(2.0, m1.m12);
+		Assertions.assertEquals(4.0, m1.m20);
+		Assertions.assertEquals(0.0, m1.m21);
+		Assertions.assertEquals(-2.0, m1.m22);
 	}
 
 	/** 
@@ -389,17 +389,17 @@ public class Matrix33Test {
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
 		Matrix33 m2 = m1.product(2.0);
-		TestCase.assertEquals(0.0, m2.m00);
-		TestCase.assertEquals(4.0, m2.m01);
-		TestCase.assertEquals(0.0, m2.m02);
-		TestCase.assertEquals(6.0, m2.m10);
-		TestCase.assertEquals(2.0, m2.m11);
-		TestCase.assertEquals(2.0, m2.m12);
-		TestCase.assertEquals(4.0, m2.m20);
-		TestCase.assertEquals(0.0, m2.m21);
-		TestCase.assertEquals(-2.0, m2.m22);
+		Assertions.assertEquals(0.0, m2.m00);
+		Assertions.assertEquals(4.0, m2.m01);
+		Assertions.assertEquals(0.0, m2.m02);
+		Assertions.assertEquals(6.0, m2.m10);
+		Assertions.assertEquals(2.0, m2.m11);
+		Assertions.assertEquals(2.0, m2.m12);
+		Assertions.assertEquals(4.0, m2.m20);
+		Assertions.assertEquals(0.0, m2.m21);
+		Assertions.assertEquals(-2.0, m2.m22);
 		// make sure we didnt modify the first matrix
-		TestCase.assertFalse(m1.equals(m2));
+		Assertions.assertFalse(m1.equals(m2));
 	}
 	
 	/**
@@ -411,15 +411,15 @@ public class Matrix33Test {
                                    3.0, 1.0, 1.0,
                                    2.0, 0.0, -1.0);
 		m1.identity();
-		TestCase.assertEquals(1.0, m1.m00);
-		TestCase.assertEquals(0.0, m1.m01);
-		TestCase.assertEquals(0.0, m1.m02);
-		TestCase.assertEquals(0.0, m1.m10);
-		TestCase.assertEquals(1.0, m1.m11);
-		TestCase.assertEquals(0.0, m1.m12);
-		TestCase.assertEquals(0.0, m1.m20);
-		TestCase.assertEquals(0.0, m1.m21);
-		TestCase.assertEquals(1.0, m1.m22);
+		Assertions.assertEquals(1.0, m1.m00);
+		Assertions.assertEquals(0.0, m1.m01);
+		Assertions.assertEquals(0.0, m1.m02);
+		Assertions.assertEquals(0.0, m1.m10);
+		Assertions.assertEquals(1.0, m1.m11);
+		Assertions.assertEquals(0.0, m1.m12);
+		Assertions.assertEquals(0.0, m1.m20);
+		Assertions.assertEquals(0.0, m1.m21);
+		Assertions.assertEquals(1.0, m1.m22);
 	}
 	
 	/**
@@ -431,15 +431,15 @@ public class Matrix33Test {
                                    3.0, 1.0, 1.0,
                                    2.0, 0.0, -1.0);
 		m1.transpose();
-		TestCase.assertEquals(0.0, m1.m00);
-		TestCase.assertEquals(3.0, m1.m01);
-		TestCase.assertEquals(2.0, m1.m02);
-		TestCase.assertEquals(2.0, m1.m10);
-		TestCase.assertEquals(1.0, m1.m11);
-		TestCase.assertEquals(0.0, m1.m12);
-		TestCase.assertEquals(0.0, m1.m20);
-		TestCase.assertEquals(1.0, m1.m21);
-		TestCase.assertEquals(-1.0, m1.m22);
+		Assertions.assertEquals(0.0, m1.m00);
+		Assertions.assertEquals(3.0, m1.m01);
+		Assertions.assertEquals(2.0, m1.m02);
+		Assertions.assertEquals(2.0, m1.m10);
+		Assertions.assertEquals(1.0, m1.m11);
+		Assertions.assertEquals(0.0, m1.m12);
+		Assertions.assertEquals(0.0, m1.m20);
+		Assertions.assertEquals(1.0, m1.m21);
+		Assertions.assertEquals(-1.0, m1.m22);
 	}
 	
 	/**
@@ -451,17 +451,17 @@ public class Matrix33Test {
 		                           3.0, 1.0, 1.0,
 		                           2.0, 0.0, -1.0);
 		Matrix33 m2 = m1.getTranspose();
-		TestCase.assertEquals(0.0, m2.m00);
-		TestCase.assertEquals(3.0, m2.m01);
-		TestCase.assertEquals(2.0, m2.m02);
-		TestCase.assertEquals(2.0, m2.m10);
-		TestCase.assertEquals(1.0, m2.m11);
-		TestCase.assertEquals(0.0, m2.m12);
-		TestCase.assertEquals(0.0, m2.m20);
-		TestCase.assertEquals(1.0, m2.m21);
-		TestCase.assertEquals(-1.0, m2.m22);
+		Assertions.assertEquals(0.0, m2.m00);
+		Assertions.assertEquals(3.0, m2.m01);
+		Assertions.assertEquals(2.0, m2.m02);
+		Assertions.assertEquals(2.0, m2.m10);
+		Assertions.assertEquals(1.0, m2.m11);
+		Assertions.assertEquals(0.0, m2.m12);
+		Assertions.assertEquals(0.0, m2.m20);
+		Assertions.assertEquals(1.0, m2.m21);
+		Assertions.assertEquals(-1.0, m2.m22);
 		// make sure we didnt modify the first matrix
-		TestCase.assertFalse(m1.equals(m2));
+		Assertions.assertFalse(m1.equals(m2));
 	}
 	
 	/**
@@ -473,7 +473,7 @@ public class Matrix33Test {
                                    2.0, 1.0, 6.0,
                                    3.0, 4.0, 0.0);
 		double det = m1.determinant();
-		TestCase.assertEquals(1.0, det);
+		Assertions.assertEquals(1.0, det);
 	}
 	
 	/**
@@ -486,15 +486,15 @@ public class Matrix33Test {
                                    3.0, 4.0, 0.0);
 		m1.invert();
 		//-24.0 20.0 -5.0 18.0 -15.0 4.0 5.0 -4.0 1.0
-		TestCase.assertEquals(-24.0, m1.m00);
-		TestCase.assertEquals( 20.0, m1.m01);
-		TestCase.assertEquals( -5.0, m1.m02);
-		TestCase.assertEquals( 18.0, m1.m10);
-		TestCase.assertEquals(-15.0, m1.m11);
-		TestCase.assertEquals(  4.0, m1.m12);
-		TestCase.assertEquals(  5.0, m1.m20);
-		TestCase.assertEquals( -4.0, m1.m21);
-		TestCase.assertEquals(  1.0, m1.m22);
+		Assertions.assertEquals(-24.0, m1.m00);
+		Assertions.assertEquals( 20.0, m1.m01);
+		Assertions.assertEquals( -5.0, m1.m02);
+		Assertions.assertEquals( 18.0, m1.m10);
+		Assertions.assertEquals(-15.0, m1.m11);
+		Assertions.assertEquals(  4.0, m1.m12);
+		Assertions.assertEquals(  5.0, m1.m20);
+		Assertions.assertEquals( -4.0, m1.m21);
+		Assertions.assertEquals(  1.0, m1.m22);
 	}
 	
 	/**
@@ -507,17 +507,17 @@ public class Matrix33Test {
 		                           3.0, 4.0, 0.0);
 		Matrix33 m2 = m1.getInverse();
 		//-24.0 20.0 -5.0 18.0 -15.0 4.0 5.0 -4.0 1.0
-		TestCase.assertEquals(-24.0, m2.m00);
-		TestCase.assertEquals( 20.0, m2.m01);
-		TestCase.assertEquals( -5.0, m2.m02);
-		TestCase.assertEquals( 18.0, m2.m10);
-		TestCase.assertEquals(-15.0, m2.m11);
-		TestCase.assertEquals(  4.0, m2.m12);
-		TestCase.assertEquals(  5.0, m2.m20);
-		TestCase.assertEquals( -4.0, m2.m21);
-		TestCase.assertEquals(  1.0, m2.m22);
+		Assertions.assertEquals(-24.0, m2.m00);
+		Assertions.assertEquals( 20.0, m2.m01);
+		Assertions.assertEquals( -5.0, m2.m02);
+		Assertions.assertEquals( 18.0, m2.m10);
+		Assertions.assertEquals(-15.0, m2.m11);
+		Assertions.assertEquals(  4.0, m2.m12);
+		Assertions.assertEquals(  5.0, m2.m20);
+		Assertions.assertEquals( -4.0, m2.m21);
+		Assertions.assertEquals(  1.0, m2.m22);
 		// make sure we didnt modify the first matrix
-		TestCase.assertFalse(m1.equals(m2));
+		Assertions.assertFalse(m1.equals(m2));
 	}
 	
 	/**
@@ -530,8 +530,8 @@ public class Matrix33Test {
                 			      0.0,  0.0, 0.0);
 		Vector2 b = new Vector2(2.0, 6.0);
 		Vector2 x = A.solve22(b);
-		TestCase.assertEquals(-1.0, x.x);
-		TestCase.assertEquals(-5.0, x.y);
+		Assertions.assertEquals(-1.0, x.x);
+		Assertions.assertEquals(-5.0, x.y);
 	}
 	
 	/**
@@ -545,8 +545,8 @@ public class Matrix33Test {
 		Vector3 b = new Vector3(-4.0, 15.0, 19.0);
 		Vector3 x = A.solve33(b);
 		//(5.0, 1.0, -2.0)
-		TestCase.assertEquals( 5.0, x.x);
-		TestCase.assertEquals( 1.0, x.y);
-		TestCase.assertEquals(-2.0, x.z);
+		Assertions.assertEquals( 5.0, x.x);
+		Assertions.assertEquals( 1.0, x.y);
+		Assertions.assertEquals(-2.0, x.z);
 	}
 }

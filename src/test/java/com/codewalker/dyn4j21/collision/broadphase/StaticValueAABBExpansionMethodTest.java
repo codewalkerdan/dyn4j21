@@ -25,9 +25,9 @@
 package com.codewalker.dyn4j21.collision.broadphase;
 
 import com.codewalker.dyn4j21.geometry.AABB;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Class used to test the {@link StaticValueAABBExpansionMethod} class.
@@ -43,22 +43,22 @@ public class StaticValueAABBExpansionMethodTest {
 	public void expand() {
 		StaticValueAABBExpansionMethod<Object> method = new StaticValueAABBExpansionMethod<Object>(4);
 		
-		TestCase.assertEquals(4.0, method.getExpansion());
+		Assertions.assertEquals(4.0, method.getExpansion());
 		
 		AABB aabb = new AABB(0,0,0,0);
 		method.expand(null, aabb);
 		
-		TestCase.assertEquals(-2.0, aabb.getMinX());
-		TestCase.assertEquals(-2.0, aabb.getMinY());
-		TestCase.assertEquals(2.0, aabb.getMaxX());
-		TestCase.assertEquals(2.0, aabb.getMaxY());
+		Assertions.assertEquals(-2.0, aabb.getMinX());
+		Assertions.assertEquals(-2.0, aabb.getMinY());
+		Assertions.assertEquals(2.0, aabb.getMaxX());
+		Assertions.assertEquals(2.0, aabb.getMaxY());
 		
 		aabb = new AABB(-3, -2, 1, 5);
 		method.expand(null, aabb);
 		
-		TestCase.assertEquals(-5.0, aabb.getMinX());
-		TestCase.assertEquals(-4.0, aabb.getMinY());
-		TestCase.assertEquals(3.0, aabb.getMaxX());
-		TestCase.assertEquals(7.0, aabb.getMaxY());
+		Assertions.assertEquals(-5.0, aabb.getMinX());
+		Assertions.assertEquals(-4.0, aabb.getMinY());
+		Assertions.assertEquals(3.0, aabb.getMaxX());
+		Assertions.assertEquals(7.0, aabb.getMaxY());
 	}
 }

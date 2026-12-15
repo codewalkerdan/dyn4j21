@@ -28,9 +28,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link Manifold} class.
@@ -46,24 +46,24 @@ public class ManifoldTest {
 	public void create() {
 		Manifold m = new Manifold();
 		
-		TestCase.assertNotNull(m.normal);
-		TestCase.assertNotNull(m.points);
-		TestCase.assertNotNull(m.getNormal());
-		TestCase.assertNotNull(m.getPoints());
-		TestCase.assertSame(m.normal, m.getNormal());
-		TestCase.assertSame(m.points, m.getPoints());
+		Assertions.assertNotNull(m.normal);
+		Assertions.assertNotNull(m.points);
+		Assertions.assertNotNull(m.getNormal());
+		Assertions.assertNotNull(m.getPoints());
+		Assertions.assertSame(m.normal, m.getNormal());
+		Assertions.assertSame(m.points, m.getPoints());
 		
-		TestCase.assertEquals(0.0, m.normal.x);
-		TestCase.assertEquals(0.0, m.normal.y);
-		TestCase.assertEquals(0.0, m.getNormal().x);
-		TestCase.assertEquals(0.0, m.getNormal().y);
+		Assertions.assertEquals(0.0, m.normal.x);
+		Assertions.assertEquals(0.0, m.normal.y);
+		Assertions.assertEquals(0.0, m.getNormal().x);
+		Assertions.assertEquals(0.0, m.getNormal().y);
 		
-		TestCase.assertEquals(0, m.points.size());
+		Assertions.assertEquals(0, m.points.size());
 		
 		// test internal constructor (copy by reference)
 		Manifold m2 = new Manifold(m.normal, m.points);
-		TestCase.assertEquals(m.normal, m2.normal);
-		TestCase.assertEquals(m.points, m2.points);
+		Assertions.assertEquals(m.normal, m2.normal);
+		Assertions.assertEquals(m.points, m2.points);
 	}
 	
 	/**
@@ -78,13 +78,13 @@ public class ManifoldTest {
 		
 		m.clear();
 		
-		TestCase.assertNotNull(m.normal);
-		TestCase.assertNotNull(m.points);
+		Assertions.assertNotNull(m.normal);
+		Assertions.assertNotNull(m.points);
 		
-		TestCase.assertEquals(0.0, m.normal.x);
-		TestCase.assertEquals(0.0, m.normal.y);
+		Assertions.assertEquals(0.0, m.normal.x);
+		Assertions.assertEquals(0.0, m.normal.y);
 		
-		TestCase.assertEquals(0, m.points.size());
+		Assertions.assertEquals(0, m.points.size());
 	}
 	
 	/**
@@ -99,40 +99,40 @@ public class ManifoldTest {
 		
 		Manifold m2 = m.copy();
 		
-		TestCase.assertNotNull(m2.normal);
-		TestCase.assertNotNull(m2.points);
-		TestCase.assertEquals(1.0, m2.normal.x);
-		TestCase.assertEquals(1.0, m2.normal.y);
-		TestCase.assertEquals(1, m2.points.size());
-		TestCase.assertSame(m2.points.get(0).id, m.points.get(0).id);
-		TestCase.assertEquals(1.0, m2.points.get(0).point.x);
-		TestCase.assertEquals(1.0, m2.points.get(0).point.y);
-		TestCase.assertEquals(1.0, m2.points.get(0).depth);
+		Assertions.assertNotNull(m2.normal);
+		Assertions.assertNotNull(m2.points);
+		Assertions.assertEquals(1.0, m2.normal.x);
+		Assertions.assertEquals(1.0, m2.normal.y);
+		Assertions.assertEquals(1, m2.points.size());
+		Assertions.assertSame(m2.points.get(0).id, m.points.get(0).id);
+		Assertions.assertEquals(1.0, m2.points.get(0).point.x);
+		Assertions.assertEquals(1.0, m2.points.get(0).point.y);
+		Assertions.assertEquals(1.0, m2.points.get(0).depth);
 		
 		// test copy by value
-		TestCase.assertNotSame(m.normal, m2.normal);
-		TestCase.assertNotSame(m.points, m2.points);
-		TestCase.assertNotSame(m.points.get(0), m2.points.get(0));
-		TestCase.assertNotSame(m.points.get(0).point, m2.points.get(0).point);
+		Assertions.assertNotSame(m.normal, m2.normal);
+		Assertions.assertNotSame(m.points, m2.points);
+		Assertions.assertNotSame(m.points.get(0), m2.points.get(0));
+		Assertions.assertNotSame(m.points.get(0).point, m2.points.get(0).point);
 		
 		Manifold m3 = new Manifold();
 		m3.set(m);
 		
-		TestCase.assertNotNull(m3.normal);
-		TestCase.assertNotNull(m3.points);
-		TestCase.assertEquals(1.0, m3.normal.x);
-		TestCase.assertEquals(1.0, m3.normal.y);
-		TestCase.assertEquals(1, m3.points.size());
-		TestCase.assertSame(m3.points.get(0).id, m.points.get(0).id);
-		TestCase.assertEquals(1.0, m3.points.get(0).point.x);
-		TestCase.assertEquals(1.0, m3.points.get(0).point.y);
-		TestCase.assertEquals(1.0, m3.points.get(0).depth);
+		Assertions.assertNotNull(m3.normal);
+		Assertions.assertNotNull(m3.points);
+		Assertions.assertEquals(1.0, m3.normal.x);
+		Assertions.assertEquals(1.0, m3.normal.y);
+		Assertions.assertEquals(1, m3.points.size());
+		Assertions.assertSame(m3.points.get(0).id, m.points.get(0).id);
+		Assertions.assertEquals(1.0, m3.points.get(0).point.x);
+		Assertions.assertEquals(1.0, m3.points.get(0).point.y);
+		Assertions.assertEquals(1.0, m3.points.get(0).depth);
 		
 		// test copy by value
-		TestCase.assertNotSame(m.normal, m3.normal);
-		TestCase.assertNotSame(m.points, m3.points);
-		TestCase.assertNotSame(m.points.get(0), m3.points.get(0));
-		TestCase.assertNotSame(m.points.get(0).point, m3.points.get(0).point);
+		Assertions.assertNotSame(m.normal, m3.normal);
+		Assertions.assertNotSame(m.points, m3.points);
+		Assertions.assertNotSame(m.points.get(0), m3.points.get(0));
+		Assertions.assertNotSame(m.points.get(0).point, m3.points.get(0).point);
 	}
 	
 	/**
@@ -142,17 +142,17 @@ public class ManifoldTest {
 	public void getSetNormal() {
 		Manifold m = new Manifold();
 		
-		TestCase.assertNotNull(m.getNormal());
-		TestCase.assertEquals(0.0, m.getNormal().x);
-		TestCase.assertEquals(0.0, m.getNormal().y);
+		Assertions.assertNotNull(m.getNormal());
+		Assertions.assertEquals(0.0, m.getNormal().x);
+		Assertions.assertEquals(0.0, m.getNormal().y);
 		
 		Vector2 v = new Vector2(1.0, 2.0);
 		m.setNormal(v);
 		
-		TestCase.assertNotNull(m.getNormal());
-		TestCase.assertNotSame(v, m.getNormal());
-		TestCase.assertEquals(1.0, m.getNormal().x);
-		TestCase.assertEquals(2.0, m.getNormal().y);
+		Assertions.assertNotNull(m.getNormal());
+		Assertions.assertNotSame(v, m.getNormal());
+		Assertions.assertEquals(1.0, m.getNormal().x);
+		Assertions.assertEquals(2.0, m.getNormal().y);
 	}
 	
 	/**
@@ -162,23 +162,23 @@ public class ManifoldTest {
 	public void getSetPoints() {
 		Manifold m = new Manifold();
 		
-		TestCase.assertNotNull(m.getPoints());
-		TestCase.assertEquals(0, m.points.size());
+		Assertions.assertNotNull(m.getPoints());
+		Assertions.assertEquals(0, m.points.size());
 		
 		List<ManifoldPoint> pts = new ArrayList<ManifoldPoint>();
 		pts.add(new ManifoldPoint(ManifoldPointId.DISTANCE, new Vector2(2.0, 3.0), 5.0));
 		m.setPoints(pts);
 		
-		TestCase.assertNotNull(m.getPoints());
-		TestCase.assertNotSame(pts, m.getPoints());
-		TestCase.assertEquals(1, m.getPoints().size());
-		TestCase.assertEquals(2.0, m.getPoints().get(0).point.x);
-		TestCase.assertEquals(3.0, m.getPoints().get(0).point.y);
-		TestCase.assertEquals(5.0, m.getPoints().get(0).depth);
+		Assertions.assertNotNull(m.getPoints());
+		Assertions.assertNotSame(pts, m.getPoints());
+		Assertions.assertEquals(1, m.getPoints().size());
+		Assertions.assertEquals(2.0, m.getPoints().get(0).point.x);
+		Assertions.assertEquals(3.0, m.getPoints().get(0).point.y);
+		Assertions.assertEquals(5.0, m.getPoints().get(0).depth);
 		
 		// test copy by value
-		TestCase.assertNotSame(pts.get(0), m.getPoints().get(0));
-		TestCase.assertNotSame(pts.get(0).point, m.getPoints().get(0).point);
+		Assertions.assertNotSame(pts.get(0), m.getPoints().get(0));
+		Assertions.assertNotSame(pts.get(0).point, m.getPoints().get(0).point);
 	}
 	
 	/**
@@ -188,7 +188,7 @@ public class ManifoldTest {
 	public void tostring() {
 		Manifold m = new Manifold();
 		
-		TestCase.assertNotNull(m.toString());
+		Assertions.assertNotNull(m.toString());
 		
 		// test with some points
 		m.getNormal().x = 1.0;
@@ -196,7 +196,7 @@ public class ManifoldTest {
 		m.getPoints().add(new ManifoldPoint(ManifoldPointId.DISTANCE, new Vector2(1.0, 1.0),  1.0));
 		m.getPoints().add(new ManifoldPoint(ManifoldPointId.DISTANCE, new Vector2(2.0, 3.0),  0.5));
 		
-		TestCase.assertNotNull(m.toString());
+		Assertions.assertNotNull(m.toString());
 	}
 	
 	/**
@@ -209,26 +209,26 @@ public class ManifoldTest {
 		m.getNormal().y = 1.0;
 		m.getPoints().add(new ManifoldPoint(ManifoldPointId.DISTANCE, new Vector2(1.0, 1.0),  1.0));
 		
-		TestCase.assertNotNull(m.normal);
-		TestCase.assertNotNull(m.points);
-		TestCase.assertEquals(1.0, m.normal.x);
-		TestCase.assertEquals(1.0, m.normal.y);
-		TestCase.assertEquals(1, m.points.size());
-		TestCase.assertEquals(1.0, m.points.get(0).point.x);
-		TestCase.assertEquals(1.0, m.points.get(0).point.y);
-		TestCase.assertEquals(1.0, m.points.get(0).depth);
+		Assertions.assertNotNull(m.normal);
+		Assertions.assertNotNull(m.points);
+		Assertions.assertEquals(1.0, m.normal.x);
+		Assertions.assertEquals(1.0, m.normal.y);
+		Assertions.assertEquals(1, m.points.size());
+		Assertions.assertEquals(1.0, m.points.get(0).point.x);
+		Assertions.assertEquals(1.0, m.points.get(0).point.y);
+		Assertions.assertEquals(1.0, m.points.get(0).depth);
 		
 		// only the points should change
 		
 		m.shift(new Vector2(2.0, -1.0));
 		
-		TestCase.assertNotNull(m.normal);
-		TestCase.assertNotNull(m.points);
-		TestCase.assertEquals(1.0, m.normal.x);
-		TestCase.assertEquals(1.0, m.normal.y);
-		TestCase.assertEquals(1, m.points.size());
-		TestCase.assertEquals(3.0, m.points.get(0).point.x);
-		TestCase.assertEquals(0.0, m.points.get(0).point.y);
-		TestCase.assertEquals(1.0, m.points.get(0).depth);
+		Assertions.assertNotNull(m.normal);
+		Assertions.assertNotNull(m.points);
+		Assertions.assertEquals(1.0, m.normal.x);
+		Assertions.assertEquals(1.0, m.normal.y);
+		Assertions.assertEquals(1, m.points.size());
+		Assertions.assertEquals(3.0, m.points.get(0).point.x);
+		Assertions.assertEquals(0.0, m.points.get(0).point.y);
+		Assertions.assertEquals(1.0, m.points.get(0).depth);
 	}
 }

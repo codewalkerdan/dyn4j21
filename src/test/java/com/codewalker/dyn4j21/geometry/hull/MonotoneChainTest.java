@@ -29,9 +29,9 @@ import java.util.Random;
 import com.codewalker.dyn4j21.geometry.Polygon;
 import com.codewalker.dyn4j21.geometry.RobustGeometryTest;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link MonotoneChain} algorithm.
@@ -77,7 +77,7 @@ public class MonotoneChainTest {
 		for (int i = 0; i < cloud.length; i++) {
 			Vector2 p = cloud[i];
 			if (!RobustGeometryTest.robustPolygonContains(poly.getVertices(), p)) {
-				TestCase.fail("Hull does not contain all points.");
+				Assertions.fail("Hull does not contain all points.");
 			}
 		}
 	}
@@ -133,7 +133,7 @@ public class MonotoneChainTest {
 	/**
 	 * Tests the Monotone Chain class against a failure case.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void mono2() {
 		Vector2[] cloud = new Vector2[] {
 			new Vector2(23.854242711277, 1.0),
@@ -142,7 +142,7 @@ public class MonotoneChainTest {
 			new Vector2(27.918475169266998, 1.0)
 		};
 
-		this.testCloud(cloud);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> this.testCloud(cloud));
 	}
 	
 	/**

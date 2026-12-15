@@ -26,9 +26,9 @@ package com.codewalker.dyn4j21.dynamics.joint;
 
 import com.codewalker.dyn4j21.dynamics.Body;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Used to test the {@link PulleyJoint} class.
@@ -49,89 +49,89 @@ public class PulleyJointTest extends BaseJointTest {
 		
 		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, pa1, pa2, a1, a2);
 		
-		TestCase.assertEquals(pa1, pj.getPulleyAnchor1());
-		TestCase.assertEquals(pa2, pj.getPulleyAnchor2());
-		TestCase.assertNotSame(pa1, pj.getPulleyAnchor1());
-		TestCase.assertNotSame(pa2, pj.getPulleyAnchor2());
+		Assertions.assertEquals(pa1, pj.getPulleyAnchor1());
+		Assertions.assertEquals(pa2, pj.getPulleyAnchor2());
+		Assertions.assertNotSame(pa1, pj.getPulleyAnchor1());
+		Assertions.assertNotSame(pa2, pj.getPulleyAnchor2());
 
-		TestCase.assertEquals(a1, pj.getAnchor1());
-		TestCase.assertEquals(a2, pj.getAnchor2());
-		TestCase.assertNotSame(a1, pj.getAnchor1());
-		TestCase.assertNotSame(a2, pj.getAnchor2());
+		Assertions.assertEquals(a1, pj.getAnchor1());
+		Assertions.assertEquals(a2, pj.getAnchor2());
+		Assertions.assertNotSame(a1, pj.getAnchor1());
+		Assertions.assertNotSame(a2, pj.getAnchor2());
 		
-		TestCase.assertEquals(pa1.distance(a1) + pa2.distance(a2), pj.getLength());
-		TestCase.assertEquals(pa1.distance(a1), pj.getCurrentLength1());
-		TestCase.assertEquals(pa2.distance(a2), pj.getCurrentLength2());
+		Assertions.assertEquals(pa1.distance(a1) + pa2.distance(a2), pj.getLength());
+		Assertions.assertEquals(pa1.distance(a1), pj.getCurrentLength1());
+		Assertions.assertEquals(pa2.distance(a2), pj.getCurrentLength2());
 		
-		TestCase.assertEquals(1.0, pj.getRatio());
+		Assertions.assertEquals(1.0, pj.getRatio());
 		
-		TestCase.assertEquals(b1, pj.getBody1());
-		TestCase.assertEquals(b2, pj.getBody2());
+		Assertions.assertEquals(b1, pj.getBody1());
+		Assertions.assertEquals(b2, pj.getBody2());
 		
-		TestCase.assertEquals(null, pj.getOwner());
-		TestCase.assertEquals(null, pj.getUserData());
-		TestCase.assertEquals(b2, pj.getOtherBody(b1));
+		Assertions.assertEquals(null, pj.getOwner());
+		Assertions.assertEquals(null, pj.getUserData());
+		Assertions.assertEquals(b2, pj.getOtherBody(b1));
 		
-		TestCase.assertEquals(false, pj.isCollisionAllowed());
-		TestCase.assertEquals(false, pj.isSlackEnabled());
+		Assertions.assertEquals(false, pj.isCollisionAllowed());
+		Assertions.assertEquals(false, pj.isSlackEnabled());
 		
-		TestCase.assertNotNull(pj.toString());
+		Assertions.assertNotNull(pj.toString());
 	}
 
 	/**
 	 * Tests the create method passing a null body1.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createWithNullBody1() {
-		new PulleyJoint<Body>(null, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
+		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<Body>(null, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2()));
 	}
 
 	/**
 	 * Tests the create method passing a null body2.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createWithNullBody2() {
-		new PulleyJoint<Body>(b1, null, new Vector2(), new Vector2(), new Vector2(), new Vector2());
+		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<Body>(b1, null, new Vector2(), new Vector2(), new Vector2(), new Vector2()));
 	}
 	
 	/**
 	 * Tests the create method passing a null anchor.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createWithNullAnchor1() {
-		new PulleyJoint<Body>(b1, b2, null, new Vector2(), new Vector2(), new Vector2());
+		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<Body>(b1, b2, null, new Vector2(), new Vector2(), new Vector2()));
 	}
 	
 	/**
 	 * Tests the create method passing a null anchor.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createWithNullAnchor2() {
-		new PulleyJoint<Body>(b1, b2, new Vector2(), null, new Vector2(), new Vector2());
+		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<Body>(b1, b2, new Vector2(), null, new Vector2(), new Vector2()));
 	}
 	
 	/**
 	 * Tests the create method passing a null anchor.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createWithNullAnchor3() {
-		new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), null, new Vector2());
+		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), null, new Vector2()));
 	}
 	
 	/**
 	 * Tests the create method passing a null anchor.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createWithNullAnchor4() {
-		new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), null);
+		Assertions.assertThrows(NullPointerException.class, () -> new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), null));
 	}
 	
 	/**
 	 * Tests the create method passing the same body.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createWithSameBody() {
-		new PulleyJoint<Body>(b1, b1, new Vector2(), new Vector2(), new Vector2(), new Vector2());
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new PulleyJoint<Body>(b1, b1, new Vector2(), new Vector2(), new Vector2(), new Vector2()));
 	}
 	
 	/**
@@ -142,27 +142,27 @@ public class PulleyJointTest extends BaseJointTest {
 		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		pj.setRatio(2.0);
-		TestCase.assertEquals(2.0, pj.getRatio());
+		Assertions.assertEquals(2.0, pj.getRatio());
 	}
 	
 	/**
 	 * Tests the setRatio method passing a negative value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setRatioNegative() {
 		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
-		pj.setRatio(-1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setRatio(-1.0));
 	}
 	
 	/**
 	 * Tests the setRatio method passing a zero value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setRatioZero() {
 		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
-		pj.setRatio(0.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setRatio(0.0));
 	}
 	
 	/**
@@ -173,22 +173,22 @@ public class PulleyJointTest extends BaseJointTest {
 		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		double ratio = pj.getRatio();
-		TestCase.assertEquals(1.0, ratio);
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(1.0, ratio);
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 		
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		
 		pj.setRatio(ratio);
-		TestCase.assertEquals(ratio, pj.getRatio());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(ratio, pj.getRatio());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 		
 		pj.setRatio(2.0);
-		TestCase.assertEquals(2.0, pj.getRatio());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(2.0, pj.getRatio());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 	}
 	
 	/**
@@ -198,13 +198,13 @@ public class PulleyJointTest extends BaseJointTest {
 	public void setSlackEnabled() {
 		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
-		TestCase.assertFalse(pj.isSlackEnabled());
+		Assertions.assertFalse(pj.isSlackEnabled());
 		
 		pj.setSlackEnabled(true);
-		TestCase.assertTrue(pj.isSlackEnabled());
+		Assertions.assertTrue(pj.isSlackEnabled());
 		
 		pj.setSlackEnabled(false);
-		TestCase.assertFalse(pj.isSlackEnabled());
+		Assertions.assertFalse(pj.isSlackEnabled());
 	}
 	
 	/**
@@ -215,17 +215,17 @@ public class PulleyJointTest extends BaseJointTest {
 		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		pj.setLength(2.0);
-		TestCase.assertEquals(2.0, pj.getLength());
+		Assertions.assertEquals(2.0, pj.getLength());
 	}
 	
 	/**
 	 * Tests the setLength method passing a negative value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setLengthNegative() {
 		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
-		pj.setLength(-1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setLength(-1.0));
 	}
 	
 	/**
@@ -236,22 +236,22 @@ public class PulleyJointTest extends BaseJointTest {
 		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(), new Vector2(), new Vector2(), new Vector2());
 		
 		double length = pj.getLength();
-		TestCase.assertEquals(0.0, length);
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(0.0, length);
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 		
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		
 		pj.setLength(length);
-		TestCase.assertEquals(length, pj.getLength());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(length, pj.getLength());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 		
 		pj.setLength(2.0);
-		TestCase.assertEquals(2.0, pj.getLength());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(2.0, pj.getLength());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 	}
 	
 	/**
@@ -264,10 +264,10 @@ public class PulleyJointTest extends BaseJointTest {
 		
 		pj.shift(new Vector2(-1.0, 2.0));
 		
-		TestCase.assertEquals( 0.0, pj.getPulleyAnchor1().x, 1.0e-3);
-		TestCase.assertEquals( 2.0, pj.getPulleyAnchor1().y, 1.0e-3);
-		TestCase.assertEquals(-2.0, pj.getPulleyAnchor2().x, 1.0e-3);
-		TestCase.assertEquals( 3.0, pj.getPulleyAnchor2().y, 1.0e-3);
+		Assertions.assertEquals( 0.0, pj.getPulleyAnchor1().x, 1.0e-3);
+		Assertions.assertEquals( 2.0, pj.getPulleyAnchor1().y, 1.0e-3);
+		Assertions.assertEquals(-2.0, pj.getPulleyAnchor2().x, 1.0e-3);
+		Assertions.assertEquals( 3.0, pj.getPulleyAnchor2().y, 1.0e-3);
 	}
 
 	/**
@@ -290,85 +290,85 @@ public class PulleyJointTest extends BaseJointTest {
 		
 		PulleyJoint<Body> pjc = pj.copy();
 		
-		TestCase.assertNotSame(pj, pjc);
-		TestCase.assertNotSame(pj.bodies, pjc.bodies);
-		TestCase.assertNotSame(pj.body1, pjc.body1);
-		TestCase.assertNotSame(pj.body2, pjc.body2);
-		TestCase.assertNotSame(pj.localAnchor1, pjc.localAnchor1);
-		TestCase.assertNotSame(pj.localAnchor2, pjc.localAnchor2);
-		TestCase.assertNotSame(pj.n1, pjc.n1);
-		TestCase.assertNotSame(pj.n2, pjc.n2);
-		TestCase.assertSame(pjc.body1, pjc.bodies.get(0));
-		TestCase.assertSame(pjc.body2, pjc.bodies.get(1));
-		TestCase.assertEquals(pj.bodies.size(), pjc.bodies.size());
-		TestCase.assertEquals(pj.pulleyAnchor1.x, pjc.pulleyAnchor1.x);
-		TestCase.assertEquals(pj.pulleyAnchor1.y, pjc.pulleyAnchor1.y);
-		TestCase.assertEquals(pj.pulleyAnchor2.x, pjc.pulleyAnchor2.x);
-		TestCase.assertEquals(pj.pulleyAnchor2.y, pjc.pulleyAnchor2.y);
-		TestCase.assertEquals(pj.localAnchor1.x, pjc.localAnchor1.x);
-		TestCase.assertEquals(pj.localAnchor1.y, pjc.localAnchor1.y);
-		TestCase.assertEquals(pj.localAnchor2.x, pjc.localAnchor2.x);
-		TestCase.assertEquals(pj.localAnchor2.y, pjc.localAnchor2.y);
-		TestCase.assertEquals(pj.n1.x, pjc.n1.x);
-		TestCase.assertEquals(pj.n1.y, pjc.n1.y);
-		TestCase.assertEquals(pj.n2.x, pjc.n2.x);
-		TestCase.assertEquals(pj.n2.y, pjc.n2.y);
+		Assertions.assertNotSame(pj, pjc);
+		Assertions.assertNotSame(pj.bodies, pjc.bodies);
+		Assertions.assertNotSame(pj.body1, pjc.body1);
+		Assertions.assertNotSame(pj.body2, pjc.body2);
+		Assertions.assertNotSame(pj.localAnchor1, pjc.localAnchor1);
+		Assertions.assertNotSame(pj.localAnchor2, pjc.localAnchor2);
+		Assertions.assertNotSame(pj.n1, pjc.n1);
+		Assertions.assertNotSame(pj.n2, pjc.n2);
+		Assertions.assertSame(pjc.body1, pjc.bodies.get(0));
+		Assertions.assertSame(pjc.body2, pjc.bodies.get(1));
+		Assertions.assertEquals(pj.bodies.size(), pjc.bodies.size());
+		Assertions.assertEquals(pj.pulleyAnchor1.x, pjc.pulleyAnchor1.x);
+		Assertions.assertEquals(pj.pulleyAnchor1.y, pjc.pulleyAnchor1.y);
+		Assertions.assertEquals(pj.pulleyAnchor2.x, pjc.pulleyAnchor2.x);
+		Assertions.assertEquals(pj.pulleyAnchor2.y, pjc.pulleyAnchor2.y);
+		Assertions.assertEquals(pj.localAnchor1.x, pjc.localAnchor1.x);
+		Assertions.assertEquals(pj.localAnchor1.y, pjc.localAnchor1.y);
+		Assertions.assertEquals(pj.localAnchor2.x, pjc.localAnchor2.x);
+		Assertions.assertEquals(pj.localAnchor2.y, pjc.localAnchor2.y);
+		Assertions.assertEquals(pj.n1.x, pjc.n1.x);
+		Assertions.assertEquals(pj.n1.y, pjc.n1.y);
+		Assertions.assertEquals(pj.n2.x, pjc.n2.x);
+		Assertions.assertEquals(pj.n2.y, pjc.n2.y);
 		
-		TestCase.assertNull(pjc.owner);
-		TestCase.assertNull(pjc.userData);
+		Assertions.assertNull(pjc.owner);
+		Assertions.assertNull(pjc.userData);
 		
-		TestCase.assertEquals(pj.collisionAllowed, pjc.collisionAllowed);
-		TestCase.assertEquals(pj.impulse, pjc.impulse);
-		TestCase.assertEquals(pj.invK, pjc.invK);
-		TestCase.assertEquals(pj.length, pjc.length);
-		TestCase.assertEquals(pj.overLength, pjc.overLength);
-		TestCase.assertEquals(pj.ratio, pjc.ratio);
-		TestCase.assertEquals(pj.slackEnabled, pjc.slackEnabled);
+		Assertions.assertEquals(pj.collisionAllowed, pjc.collisionAllowed);
+		Assertions.assertEquals(pj.impulse, pjc.impulse);
+		Assertions.assertEquals(pj.invK, pjc.invK);
+		Assertions.assertEquals(pj.length, pjc.length);
+		Assertions.assertEquals(pj.overLength, pjc.overLength);
+		Assertions.assertEquals(pj.ratio, pjc.ratio);
+		Assertions.assertEquals(pj.slackEnabled, pjc.slackEnabled);
 		
 		// test overriding the bodies
 		pjc = pj.copy(b1, b2);
 		
-		TestCase.assertNotSame(pj, pjc);
-		TestCase.assertNotSame(pj.bodies, pjc.bodies);
-		TestCase.assertSame(pj.body1, pjc.body1);
-		TestCase.assertSame(pj.body2, pjc.body2);
-		TestCase.assertSame(pjc.body1, pjc.bodies.get(0));
-		TestCase.assertSame(pjc.body2, pjc.bodies.get(1));
-		TestCase.assertEquals(pj.bodies.size(), pjc.bodies.size());
+		Assertions.assertNotSame(pj, pjc);
+		Assertions.assertNotSame(pj.bodies, pjc.bodies);
+		Assertions.assertSame(pj.body1, pjc.body1);
+		Assertions.assertSame(pj.body2, pjc.body2);
+		Assertions.assertSame(pjc.body1, pjc.bodies.get(0));
+		Assertions.assertSame(pjc.body2, pjc.bodies.get(1));
+		Assertions.assertEquals(pj.bodies.size(), pjc.bodies.size());
 		
 		// test overriding body1
 		pjc = pj.copy(b1, null);
 		
-		TestCase.assertNotSame(pj, pjc);
-		TestCase.assertNotSame(pj.bodies, pjc.bodies);
-		TestCase.assertSame(pj.body1, pjc.body1);
-		TestCase.assertNotSame(pj.body2, pjc.body2);
-		TestCase.assertSame(pjc.body1, pjc.bodies.get(0));
-		TestCase.assertSame(pjc.body2, pjc.bodies.get(1));
-		TestCase.assertEquals(pj.bodies.size(), pjc.bodies.size());
+		Assertions.assertNotSame(pj, pjc);
+		Assertions.assertNotSame(pj.bodies, pjc.bodies);
+		Assertions.assertSame(pj.body1, pjc.body1);
+		Assertions.assertNotSame(pj.body2, pjc.body2);
+		Assertions.assertSame(pjc.body1, pjc.bodies.get(0));
+		Assertions.assertSame(pjc.body2, pjc.bodies.get(1));
+		Assertions.assertEquals(pj.bodies.size(), pjc.bodies.size());
 
 		// test overriding body2
 		pjc = pj.copy(null, b2);
 		
-		TestCase.assertNotSame(pj, pjc);
-		TestCase.assertNotSame(pj.bodies, pjc.bodies);
-		TestCase.assertNotSame(pj.body1, pjc.body1);
-		TestCase.assertSame(pj.body2, pjc.body2);
-		TestCase.assertSame(pjc.body1, pjc.bodies.get(0));
-		TestCase.assertSame(pjc.body2, pjc.bodies.get(1));
-		TestCase.assertEquals(pj.bodies.size(), pjc.bodies.size());
+		Assertions.assertNotSame(pj, pjc);
+		Assertions.assertNotSame(pj.bodies, pjc.bodies);
+		Assertions.assertNotSame(pj.body1, pjc.body1);
+		Assertions.assertSame(pj.body2, pjc.body2);
+		Assertions.assertSame(pjc.body1, pjc.bodies.get(0));
+		Assertions.assertSame(pjc.body2, pjc.bodies.get(1));
+		Assertions.assertEquals(pj.bodies.size(), pjc.bodies.size());
 	}
 	
 	/**
 	 * Test the copy fail fast.
 	 */
-	@Test(expected = ClassCastException.class)
+	@Test
 	public void copyFailed() {
 		TestBody b1 = new TestBody();
 		TestBody b2 = new TestBody();
 		
 		PulleyJoint<Body> pj = new PulleyJoint<Body>(b1, b2, new Vector2(1.0, 0.0), new Vector2(-1.0, 1.0), new Vector2(), new Vector2());
 		
-		pj.copy();
+		Assertions.assertThrows(ClassCastException.class, () -> pj.copy());
 	}
 }

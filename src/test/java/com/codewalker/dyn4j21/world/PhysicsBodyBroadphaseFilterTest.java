@@ -32,9 +32,9 @@ import com.codewalker.dyn4j21.dynamics.joint.DistanceJoint;
 import com.codewalker.dyn4j21.dynamics.joint.Joint;
 import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link PhysicsBodyBroadphaseCollisionDataFilter} class.
@@ -62,17 +62,17 @@ public class PhysicsBodyBroadphaseFilterTest {
 		world.addBody(b1);
 		world.addBody(b2);
 		
-		TestCase.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
 		
 		b1.setEnabled(false);
-		TestCase.assertFalse(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertFalse(filter.isAllowed(b1, b1f1, b2, b2f1));
 		
 		b2.setEnabled(false);
-		TestCase.assertFalse(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertFalse(filter.isAllowed(b1, b1f1, b2, b2f1));
 		
 		b1.setEnabled(true);
 		b2.setEnabled(true);
-		TestCase.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
 	}
 	
 	/**
@@ -104,23 +104,23 @@ public class PhysicsBodyBroadphaseFilterTest {
 		
 		b1f1.setFilter(cf1);
 		b2f1.setFilter(cf1);
-		TestCase.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
 		
 		b1f1.setFilter(cf1);
 		b2f1.setFilter(cf2);
-		TestCase.assertFalse(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertFalse(filter.isAllowed(b1, b1f1, b2, b2f1));
 		
 		b1f1.setFilter(cf1);
 		b2f1.setFilter(cf3);
-		TestCase.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
 		
 		b1f1.setFilter(Filter.DEFAULT_FILTER);
 		b2f1.setFilter(cf3);
-		TestCase.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
 		
 		b1f1.setFilter(cf2);
 		b2f1.setFilter(cf3);
-		TestCase.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
+		Assertions.assertTrue(filter.isAllowed(b1, b1f1, b2, b2f1));
 	}
 	
 	/**
@@ -143,24 +143,24 @@ public class PhysicsBodyBroadphaseFilterTest {
 		world.addBody(b2);
 		
 		// INFINITE-NORMAL should be allowed
-		TestCase.assertTrue(filter.isAllowed(b1, f1, b2, f2));
+		Assertions.assertTrue(filter.isAllowed(b1, f1, b2, f2));
 		
 		// INFINITE-INFINITE should be not be allowed
 		b2.setMassType(MassType.INFINITE);
-		TestCase.assertFalse(filter.isAllowed(b1, f1, b2, f2));
+		Assertions.assertFalse(filter.isAllowed(b1, f1, b2, f2));
 
 		// INFINITE-INFINITE+sensor should be allowed
 		f2.setSensor(true);
-		TestCase.assertTrue(filter.isAllowed(b1, f1, b2, f2));
+		Assertions.assertTrue(filter.isAllowed(b1, f1, b2, f2));
 
 		// INFINITE+sensor-INFINITE+sensor should be allowed
 		f1.setSensor(true);
-		TestCase.assertTrue(filter.isAllowed(b1, f1, b2, f2));
+		Assertions.assertTrue(filter.isAllowed(b1, f1, b2, f2));
 		
 		// NORMAL+sensor-NORMAL+sensor should be allowed
 		b1.setMassType(MassType.NORMAL);
 		b2.setMassType(MassType.NORMAL);
-		TestCase.assertTrue(filter.isAllowed(b1, f1, b2, f2));
+		Assertions.assertTrue(filter.isAllowed(b1, f1, b2, f2));
 	}
 	
 	/**
@@ -187,26 +187,26 @@ public class PhysicsBodyBroadphaseFilterTest {
 		
 		// test joint collision allowed
 		joint.setCollisionAllowed(true);
-		TestCase.assertTrue(filter.isAllowed(b1, f1, b2, f2));
+		Assertions.assertTrue(filter.isAllowed(b1, f1, b2, f2));
 
 		// test joint collision NOT allowed
 		joint.setCollisionAllowed(false);
-		TestCase.assertFalse(filter.isAllowed(b1, f1, b2, f2));
+		Assertions.assertFalse(filter.isAllowed(b1, f1, b2, f2));
 		
 		Joint<Body> joint2 = new DistanceJoint<Body>(b1, b2, b1.getWorldCenter(), b2.getWorldCenter());
 		world.addJoint(joint2);
 
 		// test at least one joint collision allowed
 		joint2.setCollisionAllowed(true);
-		TestCase.assertTrue(filter.isAllowed(b1, f1, b2, f2));
+		Assertions.assertTrue(filter.isAllowed(b1, f1, b2, f2));
 
 		// test multiple joint collision allowed
 		joint.setCollisionAllowed(true);
-		TestCase.assertTrue(filter.isAllowed(b1, f1, b2, f2));
+		Assertions.assertTrue(filter.isAllowed(b1, f1, b2, f2));
 		
 		// test all joint collision NOT allowed
 		joint.setCollisionAllowed(false);
 		joint2.setCollisionAllowed(false);
-		TestCase.assertFalse(filter.isAllowed(b1, f1, b2, f2));
+		Assertions.assertFalse(filter.isAllowed(b1, f1, b2, f2));
 	}
 }

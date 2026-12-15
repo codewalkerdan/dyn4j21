@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.collision.manifold;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link ManifoldPointId} interface.
@@ -41,7 +41,7 @@ public class ManifoldPointIdTest {
 	@Test
 	public void create() {
 		ManifoldPointId id = ManifoldPointId.DISTANCE;
-		TestCase.assertNotNull(id.toString());
+		Assertions.assertNotNull(id.toString());
 	}
 	
 	/**
@@ -51,6 +51,6 @@ public class ManifoldPointIdTest {
 	public void copy() {
 		ManifoldPointId id = ManifoldPointId.DISTANCE;
 		ManifoldPointId copy = id.copy();
-		TestCase.assertSame(id, copy);
+		Assertions.assertSame(id, copy);
 	}
 }

@@ -27,7 +27,7 @@ package com.codewalker.dyn4j21.dynamics.joint;
 import com.codewalker.dyn4j21.dynamics.Body;
 import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 
 /**
  * Base class for Joint test cases.
@@ -45,7 +45,7 @@ public abstract class BaseJointTest {
 	/**
 	 * Sets up the test.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		this.b1 = new Body();
 		this.b1.addFixture(Geometry.createCircle(1.0), 1.0, 0.2, 0.0);

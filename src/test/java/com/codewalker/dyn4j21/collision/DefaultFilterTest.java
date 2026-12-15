@@ -24,10 +24,10 @@
  */
 package com.codewalker.dyn4j21.collision;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test case for the default filter.
@@ -47,9 +47,9 @@ public class DefaultFilterTest {
 		Fixture f1 = new Fixture(Geometry.createCircle(1.0));
 		Fixture f2 = new Fixture(Geometry.createRectangle(1.0, 1.0));
 		f2.setFilter(new CategoryFilter());
-		TestCase.assertTrue(f1.filter.isAllowed(f2.filter));
+		Assertions.assertTrue(f1.filter.isAllowed(f2.filter));
 		f2.setFilter(new TypeFilter() {});
-		TestCase.assertTrue(f1.filter.isAllowed(f2.filter));
+		Assertions.assertTrue(f1.filter.isAllowed(f2.filter));
 	}
 	
 	/**
@@ -57,7 +57,7 @@ public class DefaultFilterTest {
 	 */
 	@Test
 	public void tostring() {
-		TestCase.assertNotNull(Filter.DEFAULT_FILTER.toString());
+		Assertions.assertNotNull(Filter.DEFAULT_FILTER.toString());
 	}
 	
 	/**
@@ -67,6 +67,6 @@ public class DefaultFilterTest {
 	public void copy() {
 		Filter filter = Filter.DEFAULT_FILTER.copy();
 		
-		TestCase.assertSame(filter, Filter.DEFAULT_FILTER);
+		Assertions.assertSame(filter, Filter.DEFAULT_FILTER);
 	}
 }

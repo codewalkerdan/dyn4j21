@@ -28,9 +28,9 @@ import com.codewalker.dyn4j21.collision.CollisionItem;
 import com.codewalker.dyn4j21.collision.Fixture;
 import com.codewalker.dyn4j21.collision.TestCollisionBody;
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * A collection of broadphase tests that are specific to the implementations.
@@ -50,16 +50,16 @@ public class AssortedBroadphaseTest {
 		BroadphaseDetector<CollisionItem<TestCollisionBody, Fixture>> bp = new DynamicAABBTree<CollisionItem<TestCollisionBody, Fixture>>(bf, p, e);
 		CollisionItemBroadphaseDetector<TestCollisionBody, Fixture> cibd = new CollisionItemBroadphaseDetectorAdapter<TestCollisionBody, Fixture>(bp);
 		
-		TestCase.assertNotNull(cibd);
-		TestCase.assertNotNull(cibd.getBroadphaseFilter());
-		TestCase.assertNotNull(cibd.getAABBProducer());
-		TestCase.assertNotNull(cibd.getAABBExpansionMethod());
-		TestCase.assertNotNull(cibd.getDecoratedBroadphaseDetector());
+		Assertions.assertNotNull(cibd);
+		Assertions.assertNotNull(cibd.getBroadphaseFilter());
+		Assertions.assertNotNull(cibd.getAABBProducer());
+		Assertions.assertNotNull(cibd.getAABBExpansionMethod());
+		Assertions.assertNotNull(cibd.getDecoratedBroadphaseDetector());
 		
-		TestCase.assertEquals(bf, cibd.getBroadphaseFilter());
-		TestCase.assertEquals(p, cibd.getAABBProducer());
-		TestCase.assertEquals(e, cibd.getAABBExpansionMethod());
-		TestCase.assertEquals(bp, cibd.getDecoratedBroadphaseDetector());
+		Assertions.assertEquals(bf, cibd.getBroadphaseFilter());
+		Assertions.assertEquals(p, cibd.getAABBProducer());
+		Assertions.assertEquals(e, cibd.getAABBExpansionMethod());
+		Assertions.assertEquals(bp, cibd.getDecoratedBroadphaseDetector());
 	}
 	
 	/**
@@ -76,25 +76,25 @@ public class AssortedBroadphaseTest {
 				aabbProducer,
 				aabbExpansionMethod);
 		
-		TestCase.assertTrue(broadphase.isValid());
-		TestCase.assertEquals(0, broadphase.getHeight());
-		TestCase.assertEquals(0.0, broadphase.getPerimeterRatio());
+		Assertions.assertTrue(broadphase.isValid());
+		Assertions.assertEquals(0, broadphase.getHeight());
+		Assertions.assertEquals(0.0, broadphase.getPerimeterRatio());
 		
 		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		broadphase.add(new BroadphaseItem<TestCollisionBody, Fixture>(ct1, ct1.getFixture(0)));
 		
-		TestCase.assertTrue(broadphase.isValid());
-		TestCase.assertEquals(0, broadphase.getHeight());
-		TestCase.assertTrue(broadphase.getPerimeterRatio() > 0);
+		Assertions.assertTrue(broadphase.isValid());
+		Assertions.assertEquals(0, broadphase.getHeight());
+		Assertions.assertTrue(broadphase.getPerimeterRatio() > 0);
 		
 		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct2.addFixture(Geometry.createCircle(0.5));
 		broadphase.add(new BroadphaseItem<TestCollisionBody, Fixture>(ct2, ct2.getFixture(0)));
 		broadphase.add(new BroadphaseItem<TestCollisionBody, Fixture>(ct2, ct2.getFixture(1)));
 		
-		TestCase.assertTrue(broadphase.isValid());
-		TestCase.assertTrue(broadphase.getHeight() > 0);
-		TestCase.assertTrue(broadphase.getPerimeterRatio() > 0);
+		Assertions.assertTrue(broadphase.isValid());
+		Assertions.assertTrue(broadphase.getHeight() > 0);
+		Assertions.assertTrue(broadphase.getPerimeterRatio() > 0);
 		
 		TestCollisionBody ct3 = new TestCollisionBody(Geometry.createRectangle(1.0, 0.5));
 		TestCollisionBody ct4 = new TestCollisionBody(Geometry.createVerticalSegment(2.0));
@@ -112,7 +112,7 @@ public class AssortedBroadphaseTest {
 		broadphase.add(new BroadphaseItem<TestCollisionBody, Fixture>(ct5, ct5.getFixture(0)));
 		broadphase.add(new BroadphaseItem<TestCollisionBody, Fixture>(ct6, ct6.getFixture(0)));
 		
-		TestCase.assertTrue(broadphase.isValid());
+		Assertions.assertTrue(broadphase.isValid());
 	}
 	
 	/**
@@ -125,20 +125,20 @@ public class AssortedBroadphaseTest {
     	
 		BruteForceBroadphase<CollisionItem<TestCollisionBody, Fixture>> bp = new BruteForceBroadphase<CollisionItem<TestCollisionBody, Fixture>>(bf, p);
 		
-		TestCase.assertNotNull(bp);
-		TestCase.assertNotNull(bp.getBroadphaseFilter());
-		TestCase.assertNotNull(bp.getAABBProducer());
-		TestCase.assertNotNull(bp.getAABBExpansionMethod());
-		TestCase.assertEquals(NullAABBExpansionMethod.class, bp.getAABBExpansionMethod().getClass());
+		Assertions.assertNotNull(bp);
+		Assertions.assertNotNull(bp.getBroadphaseFilter());
+		Assertions.assertNotNull(bp.getAABBProducer());
+		Assertions.assertNotNull(bp.getAABBExpansionMethod());
+		Assertions.assertEquals(NullAABBExpansionMethod.class, bp.getAABBExpansionMethod().getClass());
 		
-		TestCase.assertEquals(bf, bp.getBroadphaseFilter());
-		TestCase.assertEquals(p, bp.getAABBProducer());
+		Assertions.assertEquals(bf, bp.getBroadphaseFilter());
+		Assertions.assertEquals(p, bp.getAABBProducer());
 		
-		TestCase.assertFalse(bp.isUpdateTrackingEnabled());
-		TestCase.assertFalse(bp.isUpdateTrackingSupported());
+		Assertions.assertFalse(bp.isUpdateTrackingEnabled());
+		Assertions.assertFalse(bp.isUpdateTrackingSupported());
 		
 		bp.setUpdateTrackingEnabled(true);
-		TestCase.assertFalse(bp.isUpdateTrackingEnabled());
+		Assertions.assertFalse(bp.isUpdateTrackingEnabled());
 	}
 	
 	/**
@@ -147,13 +147,13 @@ public class AssortedBroadphaseTest {
 	@Test
 	public void helpers() {
 		DynamicAABBTreeLeaf<TestCollisionBody> leaf = new DynamicAABBTreeLeaf<TestCollisionBody>(new TestCollisionBody());
-		TestCase.assertTrue(leaf.isLeaf());
-		TestCase.assertNotNull(leaf.toString());
+		Assertions.assertTrue(leaf.isLeaf());
+		Assertions.assertNotNull(leaf.toString());
 		
 		DynamicAABBTreeNode node = new DynamicAABBTreeNode();
 		node.left = new DynamicAABBTreeNode();
 		node.right = new DynamicAABBTreeNode();
-		TestCase.assertFalse(node.isLeaf());
-		TestCase.assertNotNull(node.toString());
+		Assertions.assertFalse(node.isLeaf());
+		Assertions.assertNotNull(node.toString());
 	}
 }

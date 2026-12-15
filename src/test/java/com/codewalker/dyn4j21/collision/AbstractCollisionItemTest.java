@@ -27,10 +27,10 @@ package com.codewalker.dyn4j21.collision;
 import java.util.HashMap;
 
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test cases for pair hashcode/equals.
@@ -53,7 +53,7 @@ public class AbstractCollisionItemTest {
 	/**
 	 * Sets up the test.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		this.f1a = new Fixture(Geometry.createCircle(1.0));
 		this.f1b = new Fixture(Geometry.createCircle(1.0));
@@ -77,22 +77,22 @@ public class AbstractCollisionItemTest {
 		int h1 = AbstractCollisionItem.getHashCode(this.cb1, this.f1a);
 		int h2 = AbstractCollisionItem.getHashCode(this.cb1, this.f1a);
 		
-		TestCase.assertEquals(h1, h2);
+		Assertions.assertEquals(h1, h2);
 		
 		h1 = AbstractCollisionItem.getHashCode(this.cb2, this.f1b);
 		h2 = AbstractCollisionItem.getHashCode(this.cb2, this.f1b);
 		
-		TestCase.assertEquals(h1, h2);
+		Assertions.assertEquals(h1, h2);
 		
 		h1 = AbstractCollisionItem.getHashCode(this.cb1, this.f1a);
 		h2 = AbstractCollisionItem.getHashCode(this.cb1, this.f1b);
 		
-		TestCase.assertFalse(h1 == h2);
+		Assertions.assertFalse(h1 == h2);
 		
 		h1 = AbstractCollisionItem.getHashCode(this.cb1, this.f1a);
 		h2 = AbstractCollisionItem.getHashCode(this.cb2, this.f2);
 		
-		TestCase.assertFalse(h1 == h2);
+		Assertions.assertFalse(h1 == h2);
 	}
 	
 	/**
@@ -100,24 +100,24 @@ public class AbstractCollisionItemTest {
 	 */
 	@Test
 	public void equalsTest() {
-		TestCase.assertTrue(AbstractCollisionItem.equals(this.item1a, this.item1a));
-		TestCase.assertTrue(AbstractCollisionItem.equals(this.item1b, this.item1b));
-		TestCase.assertTrue(AbstractCollisionItem.equals(this.item2, this.item2));
+		Assertions.assertTrue(AbstractCollisionItem.equals(this.item1a, this.item1a));
+		Assertions.assertTrue(AbstractCollisionItem.equals(this.item1b, this.item1b));
+		Assertions.assertTrue(AbstractCollisionItem.equals(this.item2, this.item2));
 		
-		TestCase.assertFalse(AbstractCollisionItem.equals(this.item1a, this.item1b));
-		TestCase.assertFalse(AbstractCollisionItem.equals(this.item1a, this.item2));
-		TestCase.assertFalse(AbstractCollisionItem.equals(this.item1b, this.item2));
+		Assertions.assertFalse(AbstractCollisionItem.equals(this.item1a, this.item1b));
+		Assertions.assertFalse(AbstractCollisionItem.equals(this.item1a, this.item2));
+		Assertions.assertFalse(AbstractCollisionItem.equals(this.item1b, this.item2));
 		
-		TestCase.assertFalse(AbstractCollisionItem.equals(this.item1b, this.item1a));
-		TestCase.assertFalse(AbstractCollisionItem.equals(this.item2, this.item1a));
-		TestCase.assertFalse(AbstractCollisionItem.equals(this.item2, this.item1b));
+		Assertions.assertFalse(AbstractCollisionItem.equals(this.item1b, this.item1a));
+		Assertions.assertFalse(AbstractCollisionItem.equals(this.item2, this.item1a));
+		Assertions.assertFalse(AbstractCollisionItem.equals(this.item2, this.item1b));
 		
-		TestCase.assertFalse(AbstractCollisionItem.equals(this.item2, null));
-		TestCase.assertFalse(AbstractCollisionItem.equals(null, this.item2));
-		TestCase.assertTrue(AbstractCollisionItem.equals(null, null));
+		Assertions.assertFalse(AbstractCollisionItem.equals(this.item2, null));
+		Assertions.assertFalse(AbstractCollisionItem.equals(null, this.item2));
+		Assertions.assertTrue(AbstractCollisionItem.equals(null, null));
 		
-		TestCase.assertFalse(AbstractCollisionItem.equals(this.item2, new Object()));
-		TestCase.assertFalse(AbstractCollisionItem.equals(null, new Object()));
+		Assertions.assertFalse(AbstractCollisionItem.equals(this.item2, new Object()));
+		Assertions.assertFalse(AbstractCollisionItem.equals(null, new Object()));
 	}
 	
 	/**
@@ -136,12 +136,12 @@ public class AbstractCollisionItemTest {
 		map.put(this.item2, o3);
 		
 		Object test = map.get(this.item1a);
-		TestCase.assertEquals(o1, test);
+		Assertions.assertEquals(o1, test);
 		
 		test = map.get(this.item1b);
-		TestCase.assertEquals(o2, test);
+		Assertions.assertEquals(o2, test);
 		
 		test = map.get(this.item2);
-		TestCase.assertEquals(o3, test);
+		Assertions.assertEquals(o3, test);
 	}
 }

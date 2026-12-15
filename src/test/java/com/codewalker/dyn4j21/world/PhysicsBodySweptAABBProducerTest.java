@@ -28,9 +28,9 @@ import com.codewalker.dyn4j21.dynamics.Body;
 import com.codewalker.dyn4j21.geometry.AABB;
 import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link PhysicsBodySweptAABBProducer} class.
@@ -53,29 +53,29 @@ public class PhysicsBodySweptAABBProducerTest {
 		
 		AABB aabb = aabbProducer.compute(b1);
 		
-		TestCase.assertNotNull(aabb);
-		TestCase.assertEquals(-0.5, aabb.getMinX());
-		TestCase.assertEquals(-0.5, aabb.getMinY());
-		TestCase.assertEquals(1.5, aabb.getMaxX());
-		TestCase.assertEquals(0.5, aabb.getMaxY());
+		Assertions.assertNotNull(aabb);
+		Assertions.assertEquals(-0.5, aabb.getMinX());
+		Assertions.assertEquals(-0.5, aabb.getMinY());
+		Assertions.assertEquals(1.5, aabb.getMaxX());
+		Assertions.assertEquals(0.5, aabb.getMaxY());
 		
 		b1.translate(1.0, 1.0);
 		aabb = aabbProducer.compute(b1);
 		
-		TestCase.assertNotNull(aabb);
-		TestCase.assertEquals(-0.5, aabb.getMinX());
-		TestCase.assertEquals(-0.5, aabb.getMinY());
-		TestCase.assertEquals(2.5, aabb.getMaxX());
-		TestCase.assertEquals(1.5, aabb.getMaxY());
+		Assertions.assertNotNull(aabb);
+		Assertions.assertEquals(-0.5, aabb.getMinX());
+		Assertions.assertEquals(-0.5, aabb.getMinY());
+		Assertions.assertEquals(2.5, aabb.getMaxX());
+		Assertions.assertEquals(1.5, aabb.getMaxY());
 		
 		b1.getPreviousTransform().set(b1.getTransform());
 		aabb = aabbProducer.compute(b1);
 		
-		TestCase.assertNotNull(aabb);
-		TestCase.assertEquals(1.5, aabb.getMinX());
-		TestCase.assertEquals(0.5, aabb.getMinY());
-		TestCase.assertEquals(2.5, aabb.getMaxX());
-		TestCase.assertEquals(1.5, aabb.getMaxY());
+		Assertions.assertNotNull(aabb);
+		Assertions.assertEquals(1.5, aabb.getMinX());
+		Assertions.assertEquals(0.5, aabb.getMinY());
+		Assertions.assertEquals(2.5, aabb.getMaxX());
+		Assertions.assertEquals(1.5, aabb.getMaxY());
 	}
 	
 	/**
@@ -94,26 +94,26 @@ public class PhysicsBodySweptAABBProducerTest {
 		
 		aabbProducer.compute(b1, aabb);
 		
-		TestCase.assertEquals(-0.5, aabb.getMinX());
-		TestCase.assertEquals(-0.5, aabb.getMinY());
-		TestCase.assertEquals(1.5, aabb.getMaxX());
-		TestCase.assertEquals(0.5, aabb.getMaxY());
+		Assertions.assertEquals(-0.5, aabb.getMinX());
+		Assertions.assertEquals(-0.5, aabb.getMinY());
+		Assertions.assertEquals(1.5, aabb.getMaxX());
+		Assertions.assertEquals(0.5, aabb.getMaxY());
 		
 		b1.translate(1.0, 1.0);
 		aabbProducer.compute(b1, aabb);
 		
-		TestCase.assertEquals(-0.5, aabb.getMinX());
-		TestCase.assertEquals(-0.5, aabb.getMinY());
-		TestCase.assertEquals(2.5, aabb.getMaxX());
-		TestCase.assertEquals(1.5, aabb.getMaxY());
+		Assertions.assertEquals(-0.5, aabb.getMinX());
+		Assertions.assertEquals(-0.5, aabb.getMinY());
+		Assertions.assertEquals(2.5, aabb.getMaxX());
+		Assertions.assertEquals(1.5, aabb.getMaxY());
 		
 		b1.getPreviousTransform().set(b1.getTransform());
 		aabbProducer.compute(b1, aabb);
 		
-		TestCase.assertEquals(1.5, aabb.getMinX());
-		TestCase.assertEquals(0.5, aabb.getMinY());
-		TestCase.assertEquals(2.5, aabb.getMaxX());
-		TestCase.assertEquals(1.5, aabb.getMaxY());
+		Assertions.assertEquals(1.5, aabb.getMinX());
+		Assertions.assertEquals(0.5, aabb.getMinY());
+		Assertions.assertEquals(2.5, aabb.getMaxX());
+		Assertions.assertEquals(1.5, aabb.getMaxY());
 	}
 	
 	/**
@@ -129,11 +129,11 @@ public class PhysicsBodySweptAABBProducerTest {
 		
 		AABB aabb = aabbProducer.compute(b1);
 		
-		TestCase.assertNotNull(aabb);
-		TestCase.assertEquals(-0.5, aabb.getMinX());
-		TestCase.assertEquals(-0.5, aabb.getMinY());
-		TestCase.assertEquals(0.5, aabb.getMaxX());
-		TestCase.assertEquals(0.5, aabb.getMaxY());
+		Assertions.assertNotNull(aabb);
+		Assertions.assertEquals(-0.5, aabb.getMinX());
+		Assertions.assertEquals(-0.5, aabb.getMinY());
+		Assertions.assertEquals(0.5, aabb.getMaxX());
+		Assertions.assertEquals(0.5, aabb.getMaxY());
 	}
 	
 	/**
@@ -147,10 +147,10 @@ public class PhysicsBodySweptAABBProducerTest {
 		
 		AABB aabb = aabbProducer.compute(b1);
 		
-		TestCase.assertNotNull(aabb);
-		TestCase.assertEquals(0.0, aabb.getMinX());
-		TestCase.assertEquals(0.0, aabb.getMinY());
-		TestCase.assertEquals(0.0, aabb.getMaxX());
-		TestCase.assertEquals(0.0, aabb.getMaxY());
+		Assertions.assertNotNull(aabb);
+		Assertions.assertEquals(0.0, aabb.getMinX());
+		Assertions.assertEquals(0.0, aabb.getMinY());
+		Assertions.assertEquals(0.0, aabb.getMaxX());
+		Assertions.assertEquals(0.0, aabb.getMaxY());
 	}
 }

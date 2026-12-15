@@ -25,9 +25,9 @@
 package com.codewalker.dyn4j21.dynamics;
 
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Class used to test the {@link Force} class.
@@ -43,24 +43,24 @@ public class ForceTest {
 	public void createSuccess() {
 		Force f = new Force();
 		f = new Force(0.3, 2.0);
-		TestCase.assertEquals(0.3, f.force.x);
-		TestCase.assertEquals(2.0, f.force.y);
-		TestCase.assertEquals(0.3, f.getForce().x);
-		TestCase.assertEquals(2.0, f.getForce().y);
+		Assertions.assertEquals(0.3, f.force.x);
+		Assertions.assertEquals(2.0, f.force.y);
+		Assertions.assertEquals(0.3, f.getForce().x);
+		Assertions.assertEquals(2.0, f.getForce().y);
 		
 		Force f2 = new Force(f);
-		TestCase.assertEquals(0.3, f2.force.x);
-		TestCase.assertEquals(2.0, f2.force.y);
-		TestCase.assertNotSame(f.force, f2.force);
-		TestCase.assertEquals(0.3, f2.getForce().x);
-		TestCase.assertEquals(2.0, f2.getForce().y);
-		TestCase.assertNotSame(f.getForce(), f2.getForce());
+		Assertions.assertEquals(0.3, f2.force.x);
+		Assertions.assertEquals(2.0, f2.force.y);
+		Assertions.assertNotSame(f.force, f2.force);
+		Assertions.assertEquals(0.3, f2.getForce().x);
+		Assertions.assertEquals(2.0, f2.getForce().y);
+		Assertions.assertNotSame(f.getForce(), f2.getForce());
 		
 		f = new Force(new Vector2(2.0, 1.0));
-		TestCase.assertEquals(2.0, f.force.x);
-		TestCase.assertEquals(1.0, f.force.y);
-		TestCase.assertEquals(2.0, f.getForce().x);
-		TestCase.assertEquals(1.0, f.getForce().y);
+		Assertions.assertEquals(2.0, f.force.x);
+		Assertions.assertEquals(1.0, f.force.y);
+		Assertions.assertEquals(2.0, f.getForce().x);
+		Assertions.assertEquals(1.0, f.getForce().y);
 	}
 	
 	/**
@@ -70,52 +70,52 @@ public class ForceTest {
 	public void setSuccess() {
 		Force f = new Force();
 		f.set(3.0, -2.0);
-		TestCase.assertEquals(3.0, f.force.x);
-		TestCase.assertEquals(-2.0, f.force.y);
+		Assertions.assertEquals(3.0, f.force.x);
+		Assertions.assertEquals(-2.0, f.force.y);
 		
 		f.set(new Vector2(2.0, 1.0));
-		TestCase.assertEquals(2.0, f.force.x);
-		TestCase.assertEquals(1.0, f.force.y);
+		Assertions.assertEquals(2.0, f.force.x);
+		Assertions.assertEquals(1.0, f.force.y);
 		
 		Force f2 = new Force(0.5, -2.0);
 		f.set(f2);
-		TestCase.assertEquals(0.5, f.force.x);
-		TestCase.assertEquals(-2.0, f.force.y);
-		TestCase.assertNotSame(f.force, f2.force);
+		Assertions.assertEquals(0.5, f.force.x);
+		Assertions.assertEquals(-2.0, f.force.y);
+		Assertions.assertNotSame(f.force, f2.force);
 	}
 	
 	/**
 	 * Tests creation using a null force.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullForce() {
-		new Force((Force) null);
+		Assertions.assertThrows(NullPointerException.class, () -> new Force((Force) null));
 	}
 	
 	/**
 	 * Tests creation using a null force vector.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullVector() {
-		new Force((Vector2) null);
+		Assertions.assertThrows(NullPointerException.class, () -> new Force((Vector2) null));
 	}
 	
 	/**
 	 * Tests setting the force using a null force.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullForce() {
 		Force f = new Force();
-		f.set((Force) null);
+		Assertions.assertThrows(NullPointerException.class, () -> f.set((Force) null));
 	}
 	
 	/**
 	 * Tests setting the force using a null force vector.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullVector() {
 		Force f = new Force();
-		f.set((Vector2) null);
+		Assertions.assertThrows(NullPointerException.class, () -> f.set((Vector2) null));
 	}
 	
 	/**
@@ -125,10 +125,10 @@ public class ForceTest {
 	public void tostring() {
 		Force f = new Force();
 		
-		TestCase.assertNotNull(f.toString());
+		Assertions.assertNotNull(f.toString());
 		
 		f.set(2.0, 0.4);
-		TestCase.assertNotNull(f.toString());
+		Assertions.assertNotNull(f.toString());
 	}
 	
 	/**
@@ -139,7 +139,7 @@ public class ForceTest {
 		Force f = new Force();
 		
 		// by default it should be true
-		TestCase.assertTrue(f.isComplete(0.0));
+		Assertions.assertTrue(f.isComplete(0.0));
 	}
 	
 	/**
@@ -150,9 +150,9 @@ public class ForceTest {
 		Force fo = new Force(new Vector2(1, 1));
 		Force fc = fo.copy();
 		
-		TestCase.assertNotSame(fo, fc);
-		TestCase.assertNotSame(fo.force, fc.force);
-		TestCase.assertEquals(fo.force.x, fc.force.x);
-		TestCase.assertEquals(fo.force.y, fc.force.y);
+		Assertions.assertNotSame(fo, fc);
+		Assertions.assertNotSame(fo.force, fc.force);
+		Assertions.assertEquals(fo.force.x, fc.force.x);
+		Assertions.assertEquals(fo.force.y, fc.force.y);
 	}
 }

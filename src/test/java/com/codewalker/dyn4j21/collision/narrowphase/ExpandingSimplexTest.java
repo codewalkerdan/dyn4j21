@@ -28,9 +28,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Tests the {@link ExpandingSimplex} class.
@@ -51,20 +51,20 @@ public class ExpandingSimplexTest {
 		
 		ExpandingSimplex es = new ExpandingSimplex(simplex);
 		
-		TestCase.assertEquals(1, es.getWinding());
-		TestCase.assertEquals(3, es.size());
+		Assertions.assertEquals(1, es.getWinding());
+		Assertions.assertEquals(3, es.size());
 		
 		ExpandingSimplexEdge edge = es.getClosestEdge();
-		TestCase.assertNotNull(edge);
+		Assertions.assertNotNull(edge);
 		
-		TestCase.assertEquals(0.0, edge.point1.x, 1e-3);
-		TestCase.assertEquals(2.0, edge.point1.y, 1e-3);
-		TestCase.assertEquals(-1.0, edge.point2.x, 1e-3);
-		TestCase.assertEquals(-1.0, edge.point2.y, 1e-3);
-		TestCase.assertEquals(0.632, edge.distance, 1e-3);
-		TestCase.assertEquals(-0.948, edge.normal.x, 1e-3);
-		TestCase.assertEquals(0.316, edge.normal.y, 1e-3);
-		TestCase.assertNotNull(es.toString());
+		Assertions.assertEquals(0.0, edge.point1.x, 1e-3);
+		Assertions.assertEquals(2.0, edge.point1.y, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point2.x, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point2.y, 1e-3);
+		Assertions.assertEquals(0.632, edge.distance, 1e-3);
+		Assertions.assertEquals(-0.948, edge.normal.x, 1e-3);
+		Assertions.assertEquals(0.316, edge.normal.y, 1e-3);
+		Assertions.assertNotNull(es.toString());
 	}
 	
 	/**
@@ -79,8 +79,8 @@ public class ExpandingSimplexTest {
 		
 		ExpandingSimplex es = new ExpandingSimplex(simplex);
 		
-		TestCase.assertEquals(1, es.getWinding());
-		TestCase.assertEquals(3, es.size());
+		Assertions.assertEquals(1, es.getWinding());
+		Assertions.assertEquals(3, es.size());
 		
 		simplex = new ArrayList<Vector2>();
 		simplex.add(new Vector2(0.0, 2.0));
@@ -89,8 +89,8 @@ public class ExpandingSimplexTest {
 		
 		es = new ExpandingSimplex(simplex);
 		
-		TestCase.assertEquals(-1, es.getWinding());
-		TestCase.assertEquals(3, es.size());
+		Assertions.assertEquals(-1, es.getWinding());
+		Assertions.assertEquals(3, es.size());
 		
 		simplex = new ArrayList<Vector2>();
 		simplex.add(new Vector2(0.0, 2.0));
@@ -98,7 +98,7 @@ public class ExpandingSimplexTest {
 		
 		es = new ExpandingSimplex(simplex);
 		
-		TestCase.assertEquals(-1, es.getWinding());
+		Assertions.assertEquals(-1, es.getWinding());
 		
 		simplex = new ArrayList<Vector2>();
 		simplex.add(new Vector2(2.0, -1.0));
@@ -106,8 +106,8 @@ public class ExpandingSimplexTest {
 		
 		es = new ExpandingSimplex(simplex);
 		
-		TestCase.assertEquals(1, es.getWinding());
-		TestCase.assertEquals(2, es.size());
+		Assertions.assertEquals(1, es.getWinding());
+		Assertions.assertEquals(2, es.size());
 		
 		// one point
 		simplex = new ArrayList<Vector2>();
@@ -115,8 +115,8 @@ public class ExpandingSimplexTest {
 		
 		es = new ExpandingSimplex(simplex);
 		
-		TestCase.assertEquals(0, es.getWinding());
-		TestCase.assertEquals(1, es.size());
+		Assertions.assertEquals(0, es.getWinding());
+		Assertions.assertEquals(1, es.size());
 		
 		// same point
 		simplex = new ArrayList<Vector2>();
@@ -125,8 +125,8 @@ public class ExpandingSimplexTest {
 		
 		es = new ExpandingSimplex(simplex);
 		
-		TestCase.assertEquals(0, es.getWinding());
-		TestCase.assertEquals(2, es.size());
+		Assertions.assertEquals(0, es.getWinding());
+		Assertions.assertEquals(2, es.size());
 	}
 	
 	/**
@@ -141,48 +141,48 @@ public class ExpandingSimplexTest {
 		
 		ExpandingSimplex es = new ExpandingSimplex(simplex);
 		
-		TestCase.assertEquals(1, es.getWinding());
-		TestCase.assertEquals(3, es.size());
+		Assertions.assertEquals(1, es.getWinding());
+		Assertions.assertEquals(3, es.size());
 		
 		ExpandingSimplexEdge edge = es.getClosestEdge();
-		TestCase.assertNotNull(edge);
+		Assertions.assertNotNull(edge);
 		
-		TestCase.assertEquals(0.0, edge.point1.x, 1e-3);
-		TestCase.assertEquals(2.0, edge.point1.y, 1e-3);
-		TestCase.assertEquals(-1.0, edge.point2.x, 1e-3);
-		TestCase.assertEquals(-1.0, edge.point2.y, 1e-3);
-		TestCase.assertEquals(0.632, edge.distance, 1e-3);
-		TestCase.assertEquals(-0.948, edge.normal.x, 1e-3);
-		TestCase.assertEquals(0.316, edge.normal.y, 1e-3);
+		Assertions.assertEquals(0.0, edge.point1.x, 1e-3);
+		Assertions.assertEquals(2.0, edge.point1.y, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point2.x, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point2.y, 1e-3);
+		Assertions.assertEquals(0.632, edge.distance, 1e-3);
+		Assertions.assertEquals(-0.948, edge.normal.x, 1e-3);
+		Assertions.assertEquals(0.316, edge.normal.y, 1e-3);
 		
 		es.expand(new Vector2(-1.0, 1.0));
 		
-		TestCase.assertEquals(4, es.size());
+		Assertions.assertEquals(4, es.size());
 		
 		edge = es.getClosestEdge();
-		TestCase.assertNotNull(edge);
+		Assertions.assertNotNull(edge);
 		
-		TestCase.assertEquals(-1.0, edge.point1.x, 1e-3);
-		TestCase.assertEquals(-1.0, edge.point1.y, 1e-3);
-		TestCase.assertEquals(2.0, edge.point2.x, 1e-3);
-		TestCase.assertEquals(-1.0, edge.point2.y, 1e-3);
-		TestCase.assertEquals(1.0, edge.distance, 1e-3);
-		TestCase.assertEquals(0.0, edge.normal.x, 1e-3);
-		TestCase.assertEquals(-1.0, edge.normal.y, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point1.x, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point1.y, 1e-3);
+		Assertions.assertEquals(2.0, edge.point2.x, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point2.y, 1e-3);
+		Assertions.assertEquals(1.0, edge.distance, 1e-3);
+		Assertions.assertEquals(0.0, edge.normal.x, 1e-3);
+		Assertions.assertEquals(-1.0, edge.normal.y, 1e-3);
 		
 		es.expand(new Vector2(1.0, -2.0));
 		
-		TestCase.assertEquals(5, es.size());
+		Assertions.assertEquals(5, es.size());
 		
 		edge = es.getClosestEdge();
-		TestCase.assertNotNull(edge);
+		Assertions.assertNotNull(edge);
 		
-		TestCase.assertEquals(-1.0, edge.point1.x, 1e-3);
-		TestCase.assertEquals(1.0, edge.point1.y, 1e-3);
-		TestCase.assertEquals(-1.0, edge.point2.x, 1e-3);
-		TestCase.assertEquals(-1.0, edge.point2.y, 1e-3);
-		TestCase.assertEquals(1.0, edge.distance, 1e-3);
-		TestCase.assertEquals(-1.0, edge.normal.x, 1e-3);
-		TestCase.assertEquals(0.0, edge.normal.y, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point1.x, 1e-3);
+		Assertions.assertEquals(1.0, edge.point1.y, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point2.x, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point2.y, 1e-3);
+		Assertions.assertEquals(1.0, edge.distance, 1e-3);
+		Assertions.assertEquals(-1.0, edge.normal.x, 1e-3);
+		Assertions.assertEquals(0.0, edge.normal.y, 1e-3);
 	}
 }

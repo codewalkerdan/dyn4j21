@@ -32,9 +32,9 @@ import com.codewalker.dyn4j21.geometry.AABB;
 import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.Ray;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Class used to test the {@link AbstractBroadphaseDetector} class.
@@ -94,25 +94,25 @@ public class AbstractBroadphaseDetectorTest {
 	/**
 	 * Tests the constructor with a null filter.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullFilter() {
-		new BP(null, this.aabbProducer, this.aabbExpansionMethod);
+		Assertions.assertThrows(NullPointerException.class, () -> new BP(null, this.aabbProducer, this.aabbExpansionMethod));
 	}
 
 	/**
 	 * Tests the constructor with a null AABB producer.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullAABBProducer() {
-		new BP(this.broadphaseFilter, null, this.aabbExpansionMethod);
+		Assertions.assertThrows(NullPointerException.class, () -> new BP(this.broadphaseFilter, null, this.aabbExpansionMethod));
 	}
 
 	/**
 	 * Tests the constructor with a null AABB expansion method.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullAABBExpansionMethod() {
-		new BP(this.broadphaseFilter, this.aabbProducer, null);
+		Assertions.assertThrows(NullPointerException.class, () -> new BP(this.broadphaseFilter, this.aabbProducer, null));
 	}
 	
 	/**
@@ -122,10 +122,10 @@ public class AbstractBroadphaseDetectorTest {
 	public void createSuccess() {
 		BP bp = new BP(this.broadphaseFilter, this.aabbProducer, this.aabbExpansionMethod);
 		
-		TestCase.assertFalse(bp.isUpdateTrackingEnabled());
-		TestCase.assertEquals(this.broadphaseFilter, bp.getBroadphaseFilter());
-		TestCase.assertEquals(this.aabbProducer, bp.getAABBProducer());
-		TestCase.assertEquals(this.aabbExpansionMethod, bp.getAABBExpansionMethod());
+		Assertions.assertFalse(bp.isUpdateTrackingEnabled());
+		Assertions.assertEquals(this.broadphaseFilter, bp.getBroadphaseFilter());
+		Assertions.assertEquals(this.aabbProducer, bp.getAABBProducer());
+		Assertions.assertEquals(this.aabbExpansionMethod, bp.getAABBExpansionMethod());
 	}
 	
 	/**
@@ -135,13 +135,13 @@ public class AbstractBroadphaseDetectorTest {
 	public void updateTracking() {
 		BP bp = new BP(this.broadphaseFilter, this.aabbProducer, this.aabbExpansionMethod);
 		
-		TestCase.assertFalse(bp.isUpdateTrackingEnabled());
+		Assertions.assertFalse(bp.isUpdateTrackingEnabled());
 		
 		bp.setUpdateTrackingEnabled(true);
-		TestCase.assertTrue(bp.isUpdateTrackingEnabled());
+		Assertions.assertTrue(bp.isUpdateTrackingEnabled());
 		
 		bp.setUpdateTrackingEnabled(false);
-		TestCase.assertFalse(bp.isUpdateTrackingEnabled());
+		Assertions.assertFalse(bp.isUpdateTrackingEnabled());
 	}
 
 	/**
@@ -156,11 +156,11 @@ public class AbstractBroadphaseDetectorTest {
 		ct1.translate(-2.0, 0.0);
 		ct2.translate(-1.0, 1.0);
 		
-		TestCase.assertTrue(bp.detect(ct1, ct2));
-		TestCase.assertTrue(bp.detect(ct1.getFixture(0).getShape(), ct1.getTransform(), ct2.getFixture(0).getShape(), ct2.getTransform()));
+		Assertions.assertTrue(bp.detect(ct1, ct2));
+		Assertions.assertTrue(bp.detect(ct1.getFixture(0).getShape(), ct1.getTransform(), ct2.getFixture(0).getShape(), ct2.getTransform()));
 		
 		ct1.translate(-1.0, 0.0);
-		TestCase.assertFalse(bp.detect(ct1, ct2));
-		TestCase.assertFalse(bp.detect(ct1.getFixture(0).getShape(), ct1.getTransform(), ct2.getFixture(0).getShape(), ct2.getTransform()));
+		Assertions.assertFalse(bp.detect(ct1, ct2));
+		Assertions.assertFalse(bp.detect(ct1.getFixture(0).getShape(), ct1.getTransform(), ct2.getFixture(0).getShape(), ct2.getTransform()));
 	}
 }

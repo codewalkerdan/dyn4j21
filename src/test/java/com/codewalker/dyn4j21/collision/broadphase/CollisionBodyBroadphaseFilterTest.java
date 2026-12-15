@@ -26,9 +26,9 @@ package com.codewalker.dyn4j21.collision.broadphase;
 
 import com.codewalker.dyn4j21.collision.TestCollisionBody;
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Class used to test the {@link CollisionBodyBroadphaseFilter} class.
@@ -44,18 +44,18 @@ public class CollisionBodyBroadphaseFilterTest {
 	public void isAllowed() {
 		CollisionBodyBroadphaseFilter<TestCollisionBody> filter = new CollisionBodyBroadphaseFilter<TestCollisionBody>();
 		
-		TestCase.assertFalse(filter.isAllowed(null, null));
-		TestCase.assertTrue(filter.isAllowed(null, new TestCollisionBody()));
-		TestCase.assertTrue(filter.isAllowed(new TestCollisionBody(), null));
-		TestCase.assertTrue(filter.isAllowed(new TestCollisionBody(), new TestCollisionBody()));
+		Assertions.assertFalse(filter.isAllowed(null, null));
+		Assertions.assertTrue(filter.isAllowed(null, new TestCollisionBody()));
+		Assertions.assertTrue(filter.isAllowed(new TestCollisionBody(), null));
+		Assertions.assertTrue(filter.isAllowed(new TestCollisionBody(), new TestCollisionBody()));
 		
 		TestCollisionBody ct1 = new TestCollisionBody(Geometry.createCircle(1.0));
 		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		
-		TestCase.assertTrue(filter.isAllowed(ct1, ct2));
-		TestCase.assertTrue(filter.isAllowed(ct2, ct1));
+		Assertions.assertTrue(filter.isAllowed(ct1, ct2));
+		Assertions.assertTrue(filter.isAllowed(ct2, ct1));
 		
-		TestCase.assertFalse(filter.isAllowed(ct1, ct1));
-		TestCase.assertFalse(filter.isAllowed(ct2, ct2));
+		Assertions.assertFalse(filter.isAllowed(ct1, ct1));
+		Assertions.assertFalse(filter.isAllowed(ct2, ct2));
 	}
 }

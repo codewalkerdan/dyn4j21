@@ -31,9 +31,9 @@ import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.geometry.Vector2;
 import com.codewalker.dyn4j21.world.World;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Used to test the {@link WeldJoint} class in simulation.
@@ -78,10 +78,10 @@ public class WeldJointSimulationTest {
 		// because the allowed axis is the x-axis and the position of the axis is at body2's world center
 		// gravity is applied but has no effect
 		Vector2 v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.0, v2.x);
-		TestCase.assertEquals(2.0, v2.y);
-		TestCase.assertEquals(0.0, b.getAngularVelocity());
-		TestCase.assertEquals(4.9000, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
+		Assertions.assertEquals(0.0, v2.x);
+		Assertions.assertEquals(2.0, v2.y);
+		Assertions.assertEquals(0.0, b.getAngularVelocity());
+		Assertions.assertEquals(4.9000, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
 		
 		// apply some velocity along the y-axis
 		b.setLinearVelocity(0.0, 1.0);
@@ -89,10 +89,10 @@ public class WeldJointSimulationTest {
 		
 		// still nothing should happen
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.0, v2.x);
-		TestCase.assertEquals(2.0, v2.y);
-		TestCase.assertEquals(0.0, b.getAngularVelocity());
-		TestCase.assertEquals(4.9000, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
+		Assertions.assertEquals(0.0, v2.x);
+		Assertions.assertEquals(2.0, v2.y);
+		Assertions.assertEquals(0.0, b.getAngularVelocity());
+		Assertions.assertEquals(4.9000, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
 		
 		// now apply some velocity along the x-axis
 		b.setLinearVelocity(1.0, 1.0);
@@ -100,22 +100,22 @@ public class WeldJointSimulationTest {
 		
 		// still nothing should happen
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.0, v2.x);
-		TestCase.assertEquals(2.0, v2.y);
-		TestCase.assertEquals(0.0, b.getAngularVelocity());
-		TestCase.assertEquals(4.9000, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
+		Assertions.assertEquals(0.0, v2.x);
+		Assertions.assertEquals(2.0, v2.y);
+		Assertions.assertEquals(0.0, b.getAngularVelocity());
+		Assertions.assertEquals(4.9000, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
 		
 		b.applyTorque(Math.toRadians(30));
 		w.step(1);
 		
 		// still nothing should happen
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.0, v2.x);
-		TestCase.assertEquals(2.0, v2.y);
-		TestCase.assertEquals(0.0, b.getAngularVelocity());
-		TestCase.assertEquals(0.0, b.getTransform().getRotationAngle(), 1e-5);
-		TestCase.assertEquals(-0.52359, wj.getReactionTorque(invdt), 1e-5);
-		TestCase.assertEquals(4.9000, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
+		Assertions.assertEquals(0.0, v2.x);
+		Assertions.assertEquals(2.0, v2.y);
+		Assertions.assertEquals(0.0, b.getAngularVelocity());
+		Assertions.assertEquals(0.0, b.getTransform().getRotationAngle(), 1e-5);
+		Assertions.assertEquals(-0.52359, wj.getReactionTorque(invdt), 1e-5);
+		Assertions.assertEquals(4.9000, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
 	}
 	
 	/**
@@ -155,8 +155,8 @@ public class WeldJointSimulationTest {
 		wj.setSpringFrequency(8.0);
 		w.addJoint(wj);
 		
-		TestCase.assertEquals(0.0, b.getAngularVelocity());
-		TestCase.assertEquals(0.0, b.getTransform().getRotationAngle(), 1e-5);
+		Assertions.assertEquals(0.0, b.getAngularVelocity());
+		Assertions.assertEquals(0.0, b.getTransform().getRotationAngle(), 1e-5);
 
 		// do one simulation step, this should cause body2 to drop due to the soft constraint
 		// and have a negative torque
@@ -164,20 +164,20 @@ public class WeldJointSimulationTest {
 		
 		double invdt = w.getTimeStep().getInverseDeltaTime();
 		
-		TestCase.assertEquals(-0.17027, b.getAngularVelocity(), 1e-3);
-		TestCase.assertEquals(-0.00283, b.getTransform().getRotationAngle(), 1e-3);
-		TestCase.assertEquals( 0.63542, wj.getSpringTorque(invdt), 1e-3);
-		TestCase.assertEquals( 0.63542, wj.getReactionTorque(invdt), 1e-3);
-		TestCase.assertEquals( 2.33825, wj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(-0.17027, b.getAngularVelocity(), 1e-3);
+		Assertions.assertEquals(-0.00283, b.getTransform().getRotationAngle(), 1e-3);
+		Assertions.assertEquals( 0.63542, wj.getSpringTorque(invdt), 1e-3);
+		Assertions.assertEquals( 0.63542, wj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals( 2.33825, wj.getReactionForce(invdt).getMagnitude(), 1e-3);
 		
 		// after a few more simulations it should stabilize with rotation below the x-axis
 		w.step(20);
 		
-		TestCase.assertEquals(-0.01919, b.getAngularVelocity(), 1e-5);
-		TestCase.assertEquals(-0.01884, b.getTransform().getRotationAngle(), 1e-5);
-		TestCase.assertEquals( 2.50980, wj.getSpringTorque(invdt), 1e-5);
-		TestCase.assertEquals( 2.50980, wj.getReactionTorque(invdt), 1e-5);
-		TestCase.assertEquals( 4.98500, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
+		Assertions.assertEquals(-0.01919, b.getAngularVelocity(), 1e-5);
+		Assertions.assertEquals(-0.01884, b.getTransform().getRotationAngle(), 1e-5);
+		Assertions.assertEquals( 2.50980, wj.getSpringTorque(invdt), 1e-5);
+		Assertions.assertEquals( 2.50980, wj.getReactionTorque(invdt), 1e-5);
+		Assertions.assertEquals( 4.98500, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
 		
 		// test the maximum torque setting
 		wj.setMaximumSpringTorque(5);
@@ -185,11 +185,11 @@ public class WeldJointSimulationTest {
 		b.applyForce(new Vector2(0.0, -10.0), new Vector2(0.5, 2.0));
 		w.step(1);
 		
-		TestCase.assertEquals(-0.72033, b.getAngularVelocity(), 1e-5);
-		TestCase.assertEquals(-0.03084, b.getTransform().getRotationAngle(), 1e-5);
-		TestCase.assertEquals( 5.00000, wj.getSpringTorque(invdt), 1e-5);
-		TestCase.assertEquals( 5.00000, wj.getReactionTorque(invdt), 1e-5);
-		TestCase.assertEquals( 4.38931, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
+		Assertions.assertEquals(-0.72033, b.getAngularVelocity(), 1e-5);
+		Assertions.assertEquals(-0.03084, b.getTransform().getRotationAngle(), 1e-5);
+		Assertions.assertEquals( 5.00000, wj.getSpringTorque(invdt), 1e-5);
+		Assertions.assertEquals( 5.00000, wj.getReactionTorque(invdt), 1e-5);
+		Assertions.assertEquals( 4.38931, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
 	}
 
 	/**
@@ -233,8 +233,8 @@ public class WeldJointSimulationTest {
 		
 		w.addJoint(wj);
 		
-		TestCase.assertEquals(0.0, b.getAngularVelocity());
-		TestCase.assertEquals(0.0, b.getTransform().getRotationAngle(), 1e-5);
+		Assertions.assertEquals(0.0, b.getAngularVelocity());
+		Assertions.assertEquals(0.0, b.getTransform().getRotationAngle(), 1e-5);
 
 		double invdt = w.getTimeStep().getInverseDeltaTime();
 		
@@ -244,11 +244,11 @@ public class WeldJointSimulationTest {
 //		b.applyForce(new Vector2(0.0, -10.0), new Vector2(0.5, 2.0));
 		w.step(50);
 		
-		TestCase.assertEquals( 0.00000, b.getAngularVelocity(), 1e-5);
-		TestCase.assertEquals(-lim, b.getTransform().getRotationAngle(), 1e-3);
-		TestCase.assertEquals( 1.00000, wj.getSpringTorque(invdt), 1e-5);
-		TestCase.assertEquals( 1.98177, wj.getReactionTorque(invdt), 1e-5);
-		TestCase.assertEquals( 4.90000, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
+		Assertions.assertEquals( 0.00000, b.getAngularVelocity(), 1e-5);
+		Assertions.assertEquals(-lim, b.getTransform().getRotationAngle(), 1e-3);
+		Assertions.assertEquals( 1.00000, wj.getSpringTorque(invdt), 1e-5);
+		Assertions.assertEquals( 1.98177, wj.getReactionTorque(invdt), 1e-5);
+		Assertions.assertEquals( 4.90000, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
 	}
 	
 	/**
@@ -292,8 +292,8 @@ public class WeldJointSimulationTest {
 		
 		w.addJoint(wj);
 		
-		TestCase.assertEquals(0.0, b.getAngularVelocity());
-		TestCase.assertEquals(0.0, b.getTransform().getRotationAngle(), 1e-5);
+		Assertions.assertEquals(0.0, b.getAngularVelocity());
+		Assertions.assertEquals(0.0, b.getTransform().getRotationAngle(), 1e-5);
 
 		double invdt = w.getTimeStep().getInverseDeltaTime();
 		
@@ -303,10 +303,10 @@ public class WeldJointSimulationTest {
 		b.applyForce(new Vector2(0.0, -10.0), new Vector2(-0.5, 2.0));
 		w.step(50);
 		
-		TestCase.assertEquals( 0.00000, b.getAngularVelocity(), 1e-5);
-		TestCase.assertEquals( lim, b.getTransform().getRotationAngle(), 1e-3);
-		TestCase.assertEquals(-1.00000, wj.getSpringTorque(invdt), 1e-5);
-		TestCase.assertEquals(-1.98177, wj.getReactionTorque(invdt), 1e-5);
-		TestCase.assertEquals( 4.90000, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
+		Assertions.assertEquals( 0.00000, b.getAngularVelocity(), 1e-5);
+		Assertions.assertEquals( lim, b.getTransform().getRotationAngle(), 1e-3);
+		Assertions.assertEquals(-1.00000, wj.getSpringTorque(invdt), 1e-5);
+		Assertions.assertEquals(-1.98177, wj.getReactionTorque(invdt), 1e-5);
+		Assertions.assertEquals( 4.90000, wj.getReactionForce(invdt).getMagnitude(), 1e-5);
 	}
 }

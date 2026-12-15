@@ -30,9 +30,9 @@ import com.codewalker.dyn4j21.collision.narrowphase.Raycast;
 import com.codewalker.dyn4j21.dynamics.Body;
 import com.codewalker.dyn4j21.dynamics.BodyFixture;
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test cases for the static detection result classes.
@@ -54,20 +54,20 @@ public class DetectResultTest {
 		// the body-fixture will be null
 		// but the other detail is final and non-null
 		
-		TestCase.assertNull(dr.getBody());
-		TestCase.assertNull(dr.getFixture());
+		Assertions.assertNull(dr.getBody());
+		Assertions.assertNull(dr.getFixture());
 		
-		TestCase.assertNull(ccr.getBody());
-		TestCase.assertNull(ccr.getFixture());
-		TestCase.assertNotNull(ccr.getTimeOfImpact());
+		Assertions.assertNull(ccr.getBody());
+		Assertions.assertNull(ccr.getFixture());
+		Assertions.assertNotNull(ccr.getTimeOfImpact());
 		
-		TestCase.assertNull(cdr.getBody());
-		TestCase.assertNull(cdr.getFixture());
-		TestCase.assertNotNull(cdr.getPenetration());
+		Assertions.assertNull(cdr.getBody());
+		Assertions.assertNull(cdr.getFixture());
+		Assertions.assertNotNull(cdr.getPenetration());
 		
-		TestCase.assertNull(rr.getBody());
-		TestCase.assertNull(rr.getFixture());
-		TestCase.assertNotNull(rr.getRaycast());
+		Assertions.assertNull(rr.getBody());
+		Assertions.assertNull(rr.getFixture());
+		Assertions.assertNotNull(rr.getRaycast());
 	}
 	
 	/**
@@ -105,20 +105,20 @@ public class DetectResultTest {
 		rr.setFixture(bf);
 		rr.setRaycast(ray);
 		
-		TestCase.assertEquals(dr.getBody(), body);
-		TestCase.assertEquals(dr.getFixture(), bf);
+		Assertions.assertEquals(dr.getBody(), body);
+		Assertions.assertEquals(dr.getFixture(), bf);
 		
-		TestCase.assertEquals(ccr.getBody(), body);
-		TestCase.assertEquals(ccr.getFixture(), bf);
-		TestCase.assertEquals(ccr.getTimeOfImpact().getTime(), toi.getTime());
+		Assertions.assertEquals(ccr.getBody(), body);
+		Assertions.assertEquals(ccr.getFixture(), bf);
+		Assertions.assertEquals(ccr.getTimeOfImpact().getTime(), toi.getTime());
 		
-		TestCase.assertEquals(cdr.getBody(), body);
-		TestCase.assertEquals(cdr.getFixture(), bf);
-		TestCase.assertEquals(cdr.getPenetration().getDepth(), pen.getDepth());
+		Assertions.assertEquals(cdr.getBody(), body);
+		Assertions.assertEquals(cdr.getFixture(), bf);
+		Assertions.assertEquals(cdr.getPenetration().getDepth(), pen.getDepth());
 		
-		TestCase.assertEquals(rr.getBody(), body);
-		TestCase.assertEquals(rr.getFixture(), bf);
-		TestCase.assertEquals(rr.getRaycast().getDistance(), ray.getDistance());
+		Assertions.assertEquals(rr.getBody(), body);
+		Assertions.assertEquals(rr.getFixture(), bf);
+		Assertions.assertEquals(rr.getRaycast().getDistance(), ray.getDistance());
 	}
 
 	/**
@@ -163,23 +163,23 @@ public class DetectResultTest {
 		ConvexDetectResult<Body, BodyFixture> cdr2 = cdr.copy();
 		RaycastResult<Body, BodyFixture> rr2 = rr.copy();
 		
-		TestCase.assertEquals(dr2.getBody(), body);
-		TestCase.assertEquals(dr2.getFixture(), bf);
+		Assertions.assertEquals(dr2.getBody(), body);
+		Assertions.assertEquals(dr2.getFixture(), bf);
 		
-		TestCase.assertEquals(ccr2.getBody(), body);
-		TestCase.assertEquals(ccr2.getFixture(), bf);
-		TestCase.assertEquals(ccr2.getTimeOfImpact().getTime(), toi.getTime());
-		TestCase.assertTrue(ccr2.getTimeOfImpact() != toi);
+		Assertions.assertEquals(ccr2.getBody(), body);
+		Assertions.assertEquals(ccr2.getFixture(), bf);
+		Assertions.assertEquals(ccr2.getTimeOfImpact().getTime(), toi.getTime());
+		Assertions.assertTrue(ccr2.getTimeOfImpact() != toi);
 		
-		TestCase.assertEquals(cdr2.getBody(), body);
-		TestCase.assertEquals(cdr2.getFixture(), bf);
-		TestCase.assertEquals(cdr2.getPenetration().getDepth(), pen.getDepth());
-		TestCase.assertTrue(cdr2.getPenetration() != pen);
+		Assertions.assertEquals(cdr2.getBody(), body);
+		Assertions.assertEquals(cdr2.getFixture(), bf);
+		Assertions.assertEquals(cdr2.getPenetration().getDepth(), pen.getDepth());
+		Assertions.assertTrue(cdr2.getPenetration() != pen);
 		
-		TestCase.assertEquals(rr2.getBody(), body);
-		TestCase.assertEquals(rr2.getFixture(), bf);
-		TestCase.assertEquals(rr2.getRaycast().getDistance(), ray.getDistance());
-		TestCase.assertTrue(rr2.getRaycast() != ray);
+		Assertions.assertEquals(rr2.getBody(), body);
+		Assertions.assertEquals(rr2.getFixture(), bf);
+		Assertions.assertEquals(rr2.getRaycast().getDistance(), ray.getDistance());
+		Assertions.assertTrue(rr2.getRaycast() != ray);
 		
 		// test updates to the copy don't update the original
 
@@ -187,9 +187,9 @@ public class DetectResultTest {
 		cdr.getPenetration().setDepth(1.0);
 		rr.getRaycast().setDistance(2.0);
 		
-		TestCase.assertEquals(ccr2.getTimeOfImpact().getTime(), toi.getTime());
-		TestCase.assertEquals(cdr2.getPenetration().getDepth(), pen.getDepth());
-		TestCase.assertEquals(rr2.getRaycast().getDistance(), ray.getDistance());
+		Assertions.assertEquals(ccr2.getTimeOfImpact().getTime(), toi.getTime());
+		Assertions.assertEquals(cdr2.getPenetration().getDepth(), pen.getDepth());
+		Assertions.assertEquals(rr2.getRaycast().getDistance(), ray.getDistance());
 		
 		// test copy(other)
 		
@@ -203,23 +203,23 @@ public class DetectResultTest {
 		cdr2.set(cdr);
 		rr2.set(rr);
 		
-		TestCase.assertEquals(dr2.getBody(), body);
-		TestCase.assertEquals(dr2.getFixture(), bf);
+		Assertions.assertEquals(dr2.getBody(), body);
+		Assertions.assertEquals(dr2.getFixture(), bf);
 		
-		TestCase.assertEquals(ccr2.getBody(), body);
-		TestCase.assertEquals(ccr2.getFixture(), bf);
-		TestCase.assertEquals(ccr2.getTimeOfImpact().getTime(), ccr.getTimeOfImpact().getTime());
-		TestCase.assertTrue(ccr2.getTimeOfImpact() != ccr.getTimeOfImpact());
+		Assertions.assertEquals(ccr2.getBody(), body);
+		Assertions.assertEquals(ccr2.getFixture(), bf);
+		Assertions.assertEquals(ccr2.getTimeOfImpact().getTime(), ccr.getTimeOfImpact().getTime());
+		Assertions.assertTrue(ccr2.getTimeOfImpact() != ccr.getTimeOfImpact());
 		
-		TestCase.assertEquals(cdr2.getBody(), body);
-		TestCase.assertEquals(cdr2.getFixture(), bf);
-		TestCase.assertEquals(cdr2.getPenetration().getDepth(), cdr.getPenetration().getDepth());
-		TestCase.assertTrue(cdr2.getPenetration() != cdr.getPenetration());
+		Assertions.assertEquals(cdr2.getBody(), body);
+		Assertions.assertEquals(cdr2.getFixture(), bf);
+		Assertions.assertEquals(cdr2.getPenetration().getDepth(), cdr.getPenetration().getDepth());
+		Assertions.assertTrue(cdr2.getPenetration() != cdr.getPenetration());
 		
-		TestCase.assertEquals(rr2.getBody(), body);
-		TestCase.assertEquals(rr2.getFixture(), bf);
-		TestCase.assertEquals(rr2.getRaycast().getDistance(), rr.getRaycast().getDistance());
-		TestCase.assertTrue(rr2.getRaycast() != rr.getRaycast());
+		Assertions.assertEquals(rr2.getBody(), body);
+		Assertions.assertEquals(rr2.getFixture(), bf);
+		Assertions.assertEquals(rr2.getRaycast().getDistance(), rr.getRaycast().getDistance());
+		Assertions.assertTrue(rr2.getRaycast() != rr.getRaycast());
 	}
 	
 	/**
@@ -252,7 +252,7 @@ public class DetectResultTest {
 		ccr2.getTimeOfImpact().setTime(6.0);
 		rr2.getRaycast().setDistance(2.0);
 		
-		TestCase.assertTrue(ccr.compareTo(ccr2) < 0);
-		TestCase.assertTrue(rr.compareTo(rr2) > 0);
+		Assertions.assertTrue(ccr.compareTo(ccr2) < 0);
+		Assertions.assertTrue(rr.compareTo(rr2) > 0);
 	}
 }

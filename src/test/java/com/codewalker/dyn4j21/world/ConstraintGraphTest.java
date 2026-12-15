@@ -51,9 +51,9 @@ import com.codewalker.dyn4j21.geometry.Convex;
 import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Tests the {@link ConstraintGraph} class.
@@ -85,36 +85,36 @@ public class ConstraintGraphTest {
 		
 		g.addBody(b1);
 		
-		TestCase.assertTrue(g.containsBody(b1));
+		Assertions.assertTrue(g.containsBody(b1));
 		
 		ConstraintGraphNode<Body> node = g.getNode(b1);
-		TestCase.assertNotNull(node);
-		TestCase.assertEquals(node.body, b1);
-		TestCase.assertNotNull(node.joints);
-		TestCase.assertNotNull(node.jointsUnmodifiable);
-		TestCase.assertNotNull(node.contactConstraints);
-		TestCase.assertNotNull(node.contactConstraintsUnmodifiable);
+		Assertions.assertNotNull(node);
+		Assertions.assertEquals(node.body, b1);
+		Assertions.assertNotNull(node.joints);
+		Assertions.assertNotNull(node.jointsUnmodifiable);
+		Assertions.assertNotNull(node.contactConstraints);
+		Assertions.assertNotNull(node.contactConstraintsUnmodifiable);
 		
-		TestCase.assertEquals(node.getBody(), b1);
-		TestCase.assertNotNull(node.getJoints());
-		TestCase.assertNotNull(node.getContactConstraints());
+		Assertions.assertEquals(node.getBody(), b1);
+		Assertions.assertNotNull(node.getJoints());
+		Assertions.assertNotNull(node.getContactConstraints());
 		
 		// test adding again (no error, but no side effect either)
 		g.addBody(b1);
 		
-		TestCase.assertTrue(g.containsBody(b1));
+		Assertions.assertTrue(g.containsBody(b1));
 		
 		node = g.getNode(b1);
-		TestCase.assertNotNull(node);
-		TestCase.assertEquals(node.body, b1);
-		TestCase.assertNotNull(node.joints);
-		TestCase.assertNotNull(node.jointsUnmodifiable);
-		TestCase.assertNotNull(node.contactConstraints);
-		TestCase.assertNotNull(node.contactConstraintsUnmodifiable);
+		Assertions.assertNotNull(node);
+		Assertions.assertEquals(node.body, b1);
+		Assertions.assertNotNull(node.joints);
+		Assertions.assertNotNull(node.jointsUnmodifiable);
+		Assertions.assertNotNull(node.contactConstraints);
+		Assertions.assertNotNull(node.contactConstraintsUnmodifiable);
 		
-		TestCase.assertEquals(node.getBody(), b1);
-		TestCase.assertNotNull(node.getJoints());
-		TestCase.assertNotNull(node.getContactConstraints());		
+		Assertions.assertEquals(node.getBody(), b1);
+		Assertions.assertNotNull(node.getJoints());
+		Assertions.assertNotNull(node.getContactConstraints());		
 	}
 	
 	/**
@@ -140,22 +140,22 @@ public class ConstraintGraphTest {
 				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
 		g.addContactConstraint(cc);
 		
-		TestCase.assertTrue(g.isInContact(b1, b2));
-		TestCase.assertTrue(g.containsContactConstraint(cc));
+		Assertions.assertTrue(g.isInContact(b1, b2));
+		Assertions.assertTrue(g.containsContactConstraint(cc));
 		
 		ConstraintGraphNode<Body> n1 = g.getNode(b1);
-		TestCase.assertEquals(1, n1.contactConstraints.size());
-		TestCase.assertEquals(cc, n1.contactConstraints.get(0));
+		Assertions.assertEquals(1, n1.contactConstraints.size());
+		Assertions.assertEquals(cc, n1.contactConstraints.get(0));
 		
 		ConstraintGraphNode<Body> n2 = g.getNode(b2);
-		TestCase.assertEquals(1, n2.contactConstraints.size());
-		TestCase.assertEquals(cc, n2.contactConstraints.get(0));
+		Assertions.assertEquals(1, n2.contactConstraints.size());
+		Assertions.assertEquals(cc, n2.contactConstraints.get(0));
 		
 		// it's reference equals, so check that
 		cc = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
 				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
 				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
-		TestCase.assertFalse(g.containsContactConstraint(cc));
+		Assertions.assertFalse(g.containsContactConstraint(cc));
 	}
 	
 	/**
@@ -178,16 +178,16 @@ public class ConstraintGraphTest {
 				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
 		g.addContactConstraint(cc);
 		
-		TestCase.assertTrue(g.isInContact(b1, b2));
-		TestCase.assertTrue(g.containsContactConstraint(cc));
+		Assertions.assertTrue(g.isInContact(b1, b2));
+		Assertions.assertTrue(g.containsContactConstraint(cc));
 		
 		ConstraintGraphNode<Body> n1 = g.getNode(b1);
-		TestCase.assertEquals(1, n1.contactConstraints.size());
-		TestCase.assertEquals(cc, n1.contactConstraints.get(0));
+		Assertions.assertEquals(1, n1.contactConstraints.size());
+		Assertions.assertEquals(cc, n1.contactConstraints.get(0));
 		
 		ConstraintGraphNode<Body> n2 = g.getNode(b2);
-		TestCase.assertEquals(1, n2.contactConstraints.size());
-		TestCase.assertEquals(cc, n2.contactConstraints.get(0));
+		Assertions.assertEquals(1, n2.contactConstraints.size());
+		Assertions.assertEquals(cc, n2.contactConstraints.get(0));
 	}
 	
 	/**
@@ -207,21 +207,21 @@ public class ConstraintGraphTest {
 		g.addJoint(j);
 
 		ConstraintGraphNode<Body> n1 = g.getNode(b1);
-		TestCase.assertNotNull(n1);
-		TestCase.assertEquals(1, n1.joints.size());
-		TestCase.assertEquals(j, n1.joints.get(0));
+		Assertions.assertNotNull(n1);
+		Assertions.assertEquals(1, n1.joints.size());
+		Assertions.assertEquals(j, n1.joints.get(0));
 		
 		ConstraintGraphNode<Body> n2 = g.getNode(b2);
-		TestCase.assertNotNull(n2);
-		TestCase.assertEquals(1, n2.joints.size());
-		TestCase.assertEquals(j, n2.joints.get(0));
+		Assertions.assertNotNull(n2);
+		Assertions.assertEquals(1, n2.joints.size());
+		Assertions.assertEquals(j, n2.joints.get(0));
 
-		TestCase.assertTrue(g.isJoined(b1, b2));
-		TestCase.assertTrue(g.containsJoint(j));
+		Assertions.assertTrue(g.isJoined(b1, b2));
+		Assertions.assertTrue(g.containsJoint(j));
 		
 		// it's reference equals, so check that
 		j = new AngleJoint<Body>(b1, b2);
-		TestCase.assertFalse(g.containsJoint(j));
+		Assertions.assertFalse(g.containsJoint(j));
 	}
 	
 	/**
@@ -238,21 +238,21 @@ public class ConstraintGraphTest {
 		g.addJoint(j);
 
 		ConstraintGraphNode<Body> n1 = g.getNode(b1);
-		TestCase.assertNotNull(n1);
-		TestCase.assertEquals(1, n1.joints.size());
-		TestCase.assertEquals(j, n1.joints.get(0));
+		Assertions.assertNotNull(n1);
+		Assertions.assertEquals(1, n1.joints.size());
+		Assertions.assertEquals(j, n1.joints.get(0));
 		
 		ConstraintGraphNode<Body> n2 = g.getNode(b2);
-		TestCase.assertNotNull(n2);
-		TestCase.assertEquals(1, n2.joints.size());
-		TestCase.assertEquals(j, n2.joints.get(0));
+		Assertions.assertNotNull(n2);
+		Assertions.assertEquals(1, n2.joints.size());
+		Assertions.assertEquals(j, n2.joints.get(0));
 
-		TestCase.assertTrue(g.isJoined(b1, b2));
-		TestCase.assertTrue(g.containsJoint(j));
+		Assertions.assertTrue(g.isJoined(b1, b2));
+		Assertions.assertTrue(g.containsJoint(j));
 		
 		// it's reference equals, so check that
 		j = new AngleJoint<Body>(b1, b2);
-		TestCase.assertFalse(g.containsJoint(j));
+		Assertions.assertFalse(g.containsJoint(j));
 	}
 	
 	/**
@@ -284,32 +284,32 @@ public class ConstraintGraphTest {
 		g.addContactConstraint(cc2);
 
 		ConstraintGraphNode<Body> n1 = g.getNode(b1);
-		TestCase.assertEquals(2, n1.contactConstraints.size());
-		TestCase.assertEquals(cc1, n1.contactConstraints.get(0));
-		TestCase.assertEquals(cc2, n1.contactConstraints.get(1));
+		Assertions.assertEquals(2, n1.contactConstraints.size());
+		Assertions.assertEquals(cc1, n1.contactConstraints.get(0));
+		Assertions.assertEquals(cc2, n1.contactConstraints.get(1));
 		
 		ConstraintGraphNode<Body> n2 = g.getNode(b2);
-		TestCase.assertEquals(2, n2.contactConstraints.size());
-		TestCase.assertEquals(cc1, n2.contactConstraints.get(0));
-		TestCase.assertEquals(cc2, n2.contactConstraints.get(1));
+		Assertions.assertEquals(2, n2.contactConstraints.size());
+		Assertions.assertEquals(cc1, n2.contactConstraints.get(0));
+		Assertions.assertEquals(cc2, n2.contactConstraints.get(1));
 		
-		TestCase.assertTrue(g.isInContact(b1, b2));
-		TestCase.assertTrue(g.containsContactConstraint(cc1));
-		TestCase.assertTrue(g.containsContactConstraint(cc2));
+		Assertions.assertTrue(g.isInContact(b1, b2));
+		Assertions.assertTrue(g.containsContactConstraint(cc1));
+		Assertions.assertTrue(g.containsContactConstraint(cc2));
 		
 		g.removeAllContactConstraints();
 
 		n1 = g.getNode(b1);
-		TestCase.assertEquals(0, n1.contactConstraints.size());
+		Assertions.assertEquals(0, n1.contactConstraints.size());
 		
 		n2 = g.getNode(b2);
-		TestCase.assertEquals(0, n2.contactConstraints.size());
+		Assertions.assertEquals(0, n2.contactConstraints.size());
 		
-		TestCase.assertFalse(g.isInContact(b1, b2));
-		TestCase.assertFalse(g.containsContactConstraint(cc1));
-		TestCase.assertFalse(g.containsContactConstraint(cc2));
-		TestCase.assertTrue(g.containsBody(b1));
-		TestCase.assertTrue(g.containsBody(b2));
+		Assertions.assertFalse(g.isInContact(b1, b2));
+		Assertions.assertFalse(g.containsContactConstraint(cc1));
+		Assertions.assertFalse(g.containsContactConstraint(cc2));
+		Assertions.assertTrue(g.containsBody(b1));
+		Assertions.assertTrue(g.containsBody(b2));
 	}
 	
 	/**
@@ -332,32 +332,32 @@ public class ConstraintGraphTest {
 		g.addJoint(j2);
 		
 		ConstraintGraphNode<Body> n1 = g.getNode(b1);
-		TestCase.assertEquals(2, n1.joints.size());
-		TestCase.assertEquals(j1, n1.joints.get(0));
-		TestCase.assertEquals(j2, n1.joints.get(1));
+		Assertions.assertEquals(2, n1.joints.size());
+		Assertions.assertEquals(j1, n1.joints.get(0));
+		Assertions.assertEquals(j2, n1.joints.get(1));
 		
 		ConstraintGraphNode<Body> n2 = g.getNode(b2);
-		TestCase.assertEquals(2, n2.joints.size());
-		TestCase.assertEquals(j1, n2.joints.get(0));
-		TestCase.assertEquals(j2, n2.joints.get(1));
+		Assertions.assertEquals(2, n2.joints.size());
+		Assertions.assertEquals(j1, n2.joints.get(0));
+		Assertions.assertEquals(j2, n2.joints.get(1));
 		
-		TestCase.assertTrue(g.isJoined(b1, b2));
-		TestCase.assertTrue(g.containsJoint(j1));
-		TestCase.assertTrue(g.containsJoint(j2));
+		Assertions.assertTrue(g.isJoined(b1, b2));
+		Assertions.assertTrue(g.containsJoint(j1));
+		Assertions.assertTrue(g.containsJoint(j2));
 		
 		g.removeAllJoints();
 		
 		n1 = g.getNode(b1);
-		TestCase.assertEquals(0, n1.joints.size());
+		Assertions.assertEquals(0, n1.joints.size());
 		
 		n2 = g.getNode(b2);
-		TestCase.assertEquals(0, n2.joints.size());
+		Assertions.assertEquals(0, n2.joints.size());
 		
-		TestCase.assertFalse(g.isJoined(b1, b2));
-		TestCase.assertFalse(g.containsJoint(j1));
-		TestCase.assertFalse(g.containsJoint(j2));
-		TestCase.assertTrue(g.containsBody(b1));
-		TestCase.assertTrue(g.containsBody(b2));
+		Assertions.assertFalse(g.isJoined(b1, b2));
+		Assertions.assertFalse(g.containsJoint(j1));
+		Assertions.assertFalse(g.containsJoint(j2));
+		Assertions.assertTrue(g.containsBody(b1));
+		Assertions.assertTrue(g.containsBody(b2));
 	}
 	
 	/**
@@ -405,71 +405,71 @@ public class ConstraintGraphTest {
 		g.addContactConstraint(cc3);
 
 		ConstraintGraphNode<Body> n1 = g.getNode(b1);
-		TestCase.assertEquals(2, n1.contactConstraints.size());
-		TestCase.assertEquals(cc1, n1.contactConstraints.get(0));
-		TestCase.assertEquals(cc2, n1.contactConstraints.get(1));
-		TestCase.assertEquals(2, n1.joints.size());
-		TestCase.assertEquals(j1, n1.joints.get(0));
-		TestCase.assertEquals(j2, n1.joints.get(1));
+		Assertions.assertEquals(2, n1.contactConstraints.size());
+		Assertions.assertEquals(cc1, n1.contactConstraints.get(0));
+		Assertions.assertEquals(cc2, n1.contactConstraints.get(1));
+		Assertions.assertEquals(2, n1.joints.size());
+		Assertions.assertEquals(j1, n1.joints.get(0));
+		Assertions.assertEquals(j2, n1.joints.get(1));
 		
 		ConstraintGraphNode<Body> n2 = g.getNode(b2);
-		TestCase.assertEquals(2, n2.contactConstraints.size());
-		TestCase.assertEquals(cc1, n2.contactConstraints.get(0));
-		TestCase.assertEquals(cc3, n2.contactConstraints.get(1));
-		TestCase.assertEquals(2, n2.joints.size());
-		TestCase.assertEquals(j1, n2.joints.get(0));
-		TestCase.assertEquals(j3, n2.joints.get(1));
+		Assertions.assertEquals(2, n2.contactConstraints.size());
+		Assertions.assertEquals(cc1, n2.contactConstraints.get(0));
+		Assertions.assertEquals(cc3, n2.contactConstraints.get(1));
+		Assertions.assertEquals(2, n2.joints.size());
+		Assertions.assertEquals(j1, n2.joints.get(0));
+		Assertions.assertEquals(j3, n2.joints.get(1));
 		
 		ConstraintGraphNode<Body> n3 = g.getNode(b3);
-		TestCase.assertEquals(2, n3.contactConstraints.size());
-		TestCase.assertEquals(cc2, n3.contactConstraints.get(0));
-		TestCase.assertEquals(cc3, n3.contactConstraints.get(1));
-		TestCase.assertEquals(2, n3.joints.size());
-		TestCase.assertEquals(j2, n3.joints.get(0));
-		TestCase.assertEquals(j3, n3.joints.get(1));
+		Assertions.assertEquals(2, n3.contactConstraints.size());
+		Assertions.assertEquals(cc2, n3.contactConstraints.get(0));
+		Assertions.assertEquals(cc3, n3.contactConstraints.get(1));
+		Assertions.assertEquals(2, n3.joints.size());
+		Assertions.assertEquals(j2, n3.joints.get(0));
+		Assertions.assertEquals(j3, n3.joints.get(1));
 		
-		TestCase.assertTrue(g.isInContact(b1, b2));
-		TestCase.assertTrue(g.isInContact(b1, b3));
-		TestCase.assertTrue(g.isInContact(b2, b3));
-		TestCase.assertTrue(g.containsContactConstraint(cc1));
-		TestCase.assertTrue(g.containsContactConstraint(cc2));
-		TestCase.assertTrue(g.containsContactConstraint(cc3));
-		TestCase.assertTrue(g.isJoined(b1, b2));
-		TestCase.assertTrue(g.isJoined(b1, b3));
-		TestCase.assertTrue(g.isJoined(b2, b3));
-		TestCase.assertTrue(g.containsJoint(j1));
-		TestCase.assertTrue(g.containsJoint(j2));
-		TestCase.assertTrue(g.containsJoint(j3));
+		Assertions.assertTrue(g.isInContact(b1, b2));
+		Assertions.assertTrue(g.isInContact(b1, b3));
+		Assertions.assertTrue(g.isInContact(b2, b3));
+		Assertions.assertTrue(g.containsContactConstraint(cc1));
+		Assertions.assertTrue(g.containsContactConstraint(cc2));
+		Assertions.assertTrue(g.containsContactConstraint(cc3));
+		Assertions.assertTrue(g.isJoined(b1, b2));
+		Assertions.assertTrue(g.isJoined(b1, b3));
+		Assertions.assertTrue(g.isJoined(b2, b3));
+		Assertions.assertTrue(g.containsJoint(j1));
+		Assertions.assertTrue(g.containsJoint(j2));
+		Assertions.assertTrue(g.containsJoint(j3));
 		
 		g.removeBody(b1);
 
-		TestCase.assertNull(g.getNode(b1));
-		TestCase.assertFalse(g.containsBody(b1));
+		Assertions.assertNull(g.getNode(b1));
+		Assertions.assertFalse(g.containsBody(b1));
 		
 		n2 = g.getNode(b2);
-		TestCase.assertEquals(1, n2.contactConstraints.size());
-		TestCase.assertEquals(cc3, n2.contactConstraints.get(0));
-		TestCase.assertEquals(1, n2.joints.size());
-		TestCase.assertEquals(j3, n2.joints.get(0));
+		Assertions.assertEquals(1, n2.contactConstraints.size());
+		Assertions.assertEquals(cc3, n2.contactConstraints.get(0));
+		Assertions.assertEquals(1, n2.joints.size());
+		Assertions.assertEquals(j3, n2.joints.get(0));
 		
 		n3 = g.getNode(b3);
-		TestCase.assertEquals(1, n3.contactConstraints.size());
-		TestCase.assertEquals(cc3, n3.contactConstraints.get(0));
-		TestCase.assertEquals(1, n3.joints.size());
-		TestCase.assertEquals(j3, n3.joints.get(0));
+		Assertions.assertEquals(1, n3.contactConstraints.size());
+		Assertions.assertEquals(cc3, n3.contactConstraints.get(0));
+		Assertions.assertEquals(1, n3.joints.size());
+		Assertions.assertEquals(j3, n3.joints.get(0));
 		
-		TestCase.assertFalse(g.isInContact(b1, b2));
-		TestCase.assertFalse(g.isInContact(b1, b3));
-		TestCase.assertTrue(g.isInContact(b2, b3));
-		TestCase.assertFalse(g.containsContactConstraint(cc1));
-		TestCase.assertFalse(g.containsContactConstraint(cc2));
-		TestCase.assertTrue(g.containsContactConstraint(cc3));
-		TestCase.assertFalse(g.isJoined(b1, b2));
-		TestCase.assertFalse(g.isJoined(b1, b3));
-		TestCase.assertTrue(g.isJoined(b2, b3));
-		TestCase.assertFalse(g.containsJoint(j1));
-		TestCase.assertFalse(g.containsJoint(j2));
-		TestCase.assertTrue(g.containsJoint(j3));
+		Assertions.assertFalse(g.isInContact(b1, b2));
+		Assertions.assertFalse(g.isInContact(b1, b3));
+		Assertions.assertTrue(g.isInContact(b2, b3));
+		Assertions.assertFalse(g.containsContactConstraint(cc1));
+		Assertions.assertFalse(g.containsContactConstraint(cc2));
+		Assertions.assertTrue(g.containsContactConstraint(cc3));
+		Assertions.assertFalse(g.isJoined(b1, b2));
+		Assertions.assertFalse(g.isJoined(b1, b3));
+		Assertions.assertTrue(g.isJoined(b2, b3));
+		Assertions.assertFalse(g.containsJoint(j1));
+		Assertions.assertFalse(g.containsJoint(j2));
+		Assertions.assertTrue(g.containsJoint(j3));
 	}
 	
 	/**
@@ -516,37 +516,37 @@ public class ConstraintGraphTest {
 		g.addContactConstraint(cc2);
 		g.addContactConstraint(cc3);
 		
-		TestCase.assertTrue(g.isInContact(b1, b2));
-		TestCase.assertTrue(g.isInContact(b1, b3));
-		TestCase.assertTrue(g.isInContact(b2, b3));
-		TestCase.assertTrue(g.containsContactConstraint(cc1));
-		TestCase.assertTrue(g.containsContactConstraint(cc2));
-		TestCase.assertTrue(g.containsContactConstraint(cc3));
-		TestCase.assertTrue(g.isJoined(b1, b2));
-		TestCase.assertTrue(g.isJoined(b1, b3));
-		TestCase.assertTrue(g.isJoined(b2, b3));
-		TestCase.assertTrue(g.containsJoint(j1));
-		TestCase.assertTrue(g.containsJoint(j2));
-		TestCase.assertTrue(g.containsJoint(j3));
+		Assertions.assertTrue(g.isInContact(b1, b2));
+		Assertions.assertTrue(g.isInContact(b1, b3));
+		Assertions.assertTrue(g.isInContact(b2, b3));
+		Assertions.assertTrue(g.containsContactConstraint(cc1));
+		Assertions.assertTrue(g.containsContactConstraint(cc2));
+		Assertions.assertTrue(g.containsContactConstraint(cc3));
+		Assertions.assertTrue(g.isJoined(b1, b2));
+		Assertions.assertTrue(g.isJoined(b1, b3));
+		Assertions.assertTrue(g.isJoined(b2, b3));
+		Assertions.assertTrue(g.containsJoint(j1));
+		Assertions.assertTrue(g.containsJoint(j2));
+		Assertions.assertTrue(g.containsJoint(j3));
 		
 		g.clear();
 		
-		TestCase.assertNull(g.getNode(b1));
-		TestCase.assertNull(g.getNode(b2));
-		TestCase.assertNull(g.getNode(b3));
+		Assertions.assertNull(g.getNode(b1));
+		Assertions.assertNull(g.getNode(b2));
+		Assertions.assertNull(g.getNode(b3));
 		
-		TestCase.assertFalse(g.isInContact(b1, b2));
-		TestCase.assertFalse(g.isInContact(b1, b3));
-		TestCase.assertFalse(g.isInContact(b2, b3));
-		TestCase.assertFalse(g.containsContactConstraint(cc1));
-		TestCase.assertFalse(g.containsContactConstraint(cc2));
-		TestCase.assertFalse(g.containsContactConstraint(cc3));
-		TestCase.assertFalse(g.isJoined(b1, b2));
-		TestCase.assertFalse(g.isJoined(b1, b3));
-		TestCase.assertFalse(g.isJoined(b2, b3));
-		TestCase.assertFalse(g.containsJoint(j1));
-		TestCase.assertFalse(g.containsJoint(j2));
-		TestCase.assertFalse(g.containsJoint(j3));
+		Assertions.assertFalse(g.isInContact(b1, b2));
+		Assertions.assertFalse(g.isInContact(b1, b3));
+		Assertions.assertFalse(g.isInContact(b2, b3));
+		Assertions.assertFalse(g.containsContactConstraint(cc1));
+		Assertions.assertFalse(g.containsContactConstraint(cc2));
+		Assertions.assertFalse(g.containsContactConstraint(cc3));
+		Assertions.assertFalse(g.isJoined(b1, b2));
+		Assertions.assertFalse(g.isJoined(b1, b3));
+		Assertions.assertFalse(g.isJoined(b2, b3));
+		Assertions.assertFalse(g.containsJoint(j1));
+		Assertions.assertFalse(g.containsJoint(j2));
+		Assertions.assertFalse(g.containsJoint(j3));
 	}
 	
 	/**
@@ -568,25 +568,25 @@ public class ConstraintGraphTest {
 		g.addJoint(j1);
 		g.addJoint(j2);
 		
-		TestCase.assertTrue(g.isJoined(b1, b2));
-		TestCase.assertTrue(g.containsJoint(j1));
-		TestCase.assertTrue(g.containsJoint(j2));
+		Assertions.assertTrue(g.isJoined(b1, b2));
+		Assertions.assertTrue(g.containsJoint(j1));
+		Assertions.assertTrue(g.containsJoint(j2));
 		
 		g.removeJoint(j1);
 		
-		TestCase.assertTrue(g.isJoined(b1, b2));
-		TestCase.assertFalse(g.containsJoint(j1));
-		TestCase.assertTrue(g.containsJoint(j2));
-		TestCase.assertTrue(g.containsBody(b1));
-		TestCase.assertTrue(g.containsBody(b2));
+		Assertions.assertTrue(g.isJoined(b1, b2));
+		Assertions.assertFalse(g.containsJoint(j1));
+		Assertions.assertTrue(g.containsJoint(j2));
+		Assertions.assertTrue(g.containsBody(b1));
+		Assertions.assertTrue(g.containsBody(b2));
 		
 		ConstraintGraphNode<Body> n1 = g.getNode(b1);
-		TestCase.assertEquals(1, n1.joints.size());
-		TestCase.assertEquals(j2, n1.joints.get(0));
+		Assertions.assertEquals(1, n1.joints.size());
+		Assertions.assertEquals(j2, n1.joints.get(0));
 		
 		ConstraintGraphNode<Body> n2 = g.getNode(b2);
-		TestCase.assertEquals(1, n2.joints.size());
-		TestCase.assertEquals(j2, n2.joints.get(0));
+		Assertions.assertEquals(1, n2.joints.size());
+		Assertions.assertEquals(j2, n2.joints.get(0));
 	}
 	
 	/**
@@ -618,35 +618,35 @@ public class ConstraintGraphTest {
 		g.addContactConstraint(cc2);
 		
 		ConstraintGraphNode<Body> n1 = g.getNode(b1);
-		TestCase.assertEquals(2, n1.contactConstraints.size());
-		TestCase.assertEquals(cc1, n1.contactConstraints.get(0));
-		TestCase.assertEquals(cc2, n1.contactConstraints.get(1));
+		Assertions.assertEquals(2, n1.contactConstraints.size());
+		Assertions.assertEquals(cc1, n1.contactConstraints.get(0));
+		Assertions.assertEquals(cc2, n1.contactConstraints.get(1));
 		
 		ConstraintGraphNode<Body> n2 = g.getNode(b2);
-		TestCase.assertEquals(2, n2.contactConstraints.size());
-		TestCase.assertEquals(cc1, n2.contactConstraints.get(0));
-		TestCase.assertEquals(cc2, n2.contactConstraints.get(1));
+		Assertions.assertEquals(2, n2.contactConstraints.size());
+		Assertions.assertEquals(cc1, n2.contactConstraints.get(0));
+		Assertions.assertEquals(cc2, n2.contactConstraints.get(1));
 		
-		TestCase.assertTrue(g.isInContact(b1, b2));
-		TestCase.assertTrue(g.containsContactConstraint(cc1));
-		TestCase.assertTrue(g.containsContactConstraint(cc2));
+		Assertions.assertTrue(g.isInContact(b1, b2));
+		Assertions.assertTrue(g.containsContactConstraint(cc1));
+		Assertions.assertTrue(g.containsContactConstraint(cc2));
 		
 		g.removeContactConstraint(cc1);
 
-		TestCase.assertFalse(g.containsContactConstraint(cc1));
-		TestCase.assertTrue(g.containsContactConstraint(cc2));
+		Assertions.assertFalse(g.containsContactConstraint(cc1));
+		Assertions.assertTrue(g.containsContactConstraint(cc2));
 
 		n1 = g.getNode(b1);
-		TestCase.assertEquals(1, n1.contactConstraints.size());
-		TestCase.assertEquals(cc2, n1.contactConstraints.get(0));
+		Assertions.assertEquals(1, n1.contactConstraints.size());
+		Assertions.assertEquals(cc2, n1.contactConstraints.get(0));
 		
 		n2 = g.getNode(b2);
-		TestCase.assertEquals(1, n2.contactConstraints.size());
-		TestCase.assertEquals(cc2, n2.contactConstraints.get(0));
+		Assertions.assertEquals(1, n2.contactConstraints.size());
+		Assertions.assertEquals(cc2, n2.contactConstraints.get(0));
 		
-		TestCase.assertTrue(g.isInContact(b1, b2));
-		TestCase.assertFalse(g.containsContactConstraint(cc1));
-		TestCase.assertTrue(g.containsContactConstraint(cc2));
+		Assertions.assertTrue(g.isInContact(b1, b2));
+		Assertions.assertFalse(g.containsContactConstraint(cc1));
+		Assertions.assertTrue(g.containsContactConstraint(cc2));
 	}
 	
 	/**
@@ -693,23 +693,23 @@ public class ConstraintGraphTest {
 		g.addContactConstraint(cc2);
 		g.addContactConstraint(cc3);
 		
-		TestCase.assertEquals(3, g.size());
+		Assertions.assertEquals(3, g.size());
 
 		g.removeBody(b1);
 
-		TestCase.assertEquals(2, g.size());
+		Assertions.assertEquals(2, g.size());
 		
 		g.removeContactConstraint(cc3);
 		
-		TestCase.assertEquals(2, g.size());
+		Assertions.assertEquals(2, g.size());
 		
 		g.removeJoint(j3);
 		
-		TestCase.assertEquals(2, g.size());
+		Assertions.assertEquals(2, g.size());
 		
 		g.clear();
 		
-		TestCase.assertEquals(0, g.size());
+		Assertions.assertEquals(0, g.size());
 	}
 	
 	/**
@@ -728,20 +728,20 @@ public class ConstraintGraphTest {
 		g.addBody(b3);
 		
 		// test null test
-		TestCase.assertFalse(g.isJoined(b1, null));
+		Assertions.assertFalse(g.isJoined(b1, null));
 		
 		// test no connections
-		TestCase.assertFalse(g.isJoined(b1, b2));
+		Assertions.assertFalse(g.isJoined(b1, b2));
 				
 		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
 		
 		g.addJoint(j);
 		
 		// test no connection to b3
-		TestCase.assertFalse(g.isJoined(b1, b3));
+		Assertions.assertFalse(g.isJoined(b1, b3));
 		
 		// test that they are connected
-		TestCase.assertTrue(g.isJoined(b1, b2));
+		Assertions.assertTrue(g.isJoined(b1, b2));
 	}
 	
 	/**
@@ -767,23 +767,23 @@ public class ConstraintGraphTest {
 		g.addJoint(aj);
 		
 		// test both with no collision
-		TestCase.assertFalse(g.isJointCollisionAllowed(b1, b2));
+		Assertions.assertFalse(g.isJointCollisionAllowed(b1, b2));
 		
 		// set one joint to allow collision
 		aj.setCollisionAllowed(true);
 		
-		TestCase.assertTrue(g.isJointCollisionAllowed(b1, b2));
+		Assertions.assertTrue(g.isJointCollisionAllowed(b1, b2));
 		
-		TestCase.assertFalse(g.isJointCollisionAllowed(b1, null));
-		TestCase.assertFalse(g.isJointCollisionAllowed(null, b2));
-		TestCase.assertFalse(g.isJointCollisionAllowed(null, null));
-		TestCase.assertFalse(g.isJointCollisionAllowed(b1, new Body()));
-		TestCase.assertFalse(g.isJointCollisionAllowed(new Body(), b2));
+		Assertions.assertFalse(g.isJointCollisionAllowed(b1, null));
+		Assertions.assertFalse(g.isJointCollisionAllowed(null, b2));
+		Assertions.assertFalse(g.isJointCollisionAllowed(null, null));
+		Assertions.assertFalse(g.isJointCollisionAllowed(b1, new Body()));
+		Assertions.assertFalse(g.isJointCollisionAllowed(new Body(), b2));
 		
 		Body b3 = new Body();
 		
 		g.addBody(b3);
-		TestCase.assertTrue(g.isJointCollisionAllowed(b3, b1));
+		Assertions.assertTrue(g.isJointCollisionAllowed(b3, b1));
 	}
 
 	/**
@@ -800,17 +800,17 @@ public class ConstraintGraphTest {
 		g.addBody(b2);
 		
 		List<Body> bodies = g.getJoinedBodies(b1);
-		TestCase.assertNotNull(bodies);
-		TestCase.assertTrue(bodies.isEmpty());
+		Assertions.assertNotNull(bodies);
+		Assertions.assertTrue(bodies.isEmpty());
 		
 		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
 		
 		g.addJoint(j);
 		
 		bodies = g.getJoinedBodies(b1);
-		TestCase.assertNotNull(bodies);
-		TestCase.assertFalse(bodies.isEmpty());
-		TestCase.assertSame(b2, bodies.get(0));
+		Assertions.assertNotNull(bodies);
+		Assertions.assertFalse(bodies.isEmpty());
+		Assertions.assertSame(b2, bodies.get(0));
 	}
 	
 	/**
@@ -827,21 +827,21 @@ public class ConstraintGraphTest {
 		g.addBody(b2);
 		
 		List<Joint<Body>> joints = g.getJoints(b1);
-		TestCase.assertNotNull(joints);
-		TestCase.assertTrue(joints.isEmpty());
+		Assertions.assertNotNull(joints);
+		Assertions.assertTrue(joints.isEmpty());
 		
 		Joint<Body> j = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2());
 		
 		g.addJoint(j);
 		
 		joints = g.getJoints(b1);
-		TestCase.assertNotNull(joints);
-		TestCase.assertFalse(joints.isEmpty());
-		TestCase.assertSame(j, joints.get(0));
+		Assertions.assertNotNull(joints);
+		Assertions.assertFalse(joints.isEmpty());
+		Assertions.assertSame(j, joints.get(0));
 		
 		joints = g.getJoints(null);
-		TestCase.assertNotNull(joints);
-		TestCase.assertTrue(joints.isEmpty());
+		Assertions.assertNotNull(joints);
+		Assertions.assertTrue(joints.isEmpty());
 	}
 	
 	/**
@@ -866,11 +866,11 @@ public class ConstraintGraphTest {
 		g.addBody(b2);
 		
 		List<Body> bodies = g.getInContactBodies(b1, false);
-		TestCase.assertNotNull(bodies);
-		TestCase.assertTrue(bodies.isEmpty());
+		Assertions.assertNotNull(bodies);
+		Assertions.assertTrue(bodies.isEmpty());
 		bodies = g.getInContactBodies(b1, true);
-		TestCase.assertNotNull(bodies);
-		TestCase.assertTrue(bodies.isEmpty());
+		Assertions.assertNotNull(bodies);
+		Assertions.assertTrue(bodies.isEmpty());
 		
 		Settings settings = new Settings();
 		ContactConstraint<Body> cc = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
@@ -879,9 +879,9 @@ public class ConstraintGraphTest {
 		g.addContactConstraint(cc);
 		
 		bodies = g.getInContactBodies(b1, false);
-		TestCase.assertNotNull(bodies);
-		TestCase.assertFalse(bodies.isEmpty());
-		TestCase.assertSame(b2, bodies.get(0));
+		Assertions.assertNotNull(bodies);
+		Assertions.assertFalse(bodies.isEmpty());
+		Assertions.assertSame(b2, bodies.get(0));
 		
 		f1.setSensor(true);
 		cc.update(new Manifold(), settings, new ContactUpdateHandler() {
@@ -900,13 +900,13 @@ public class ConstraintGraphTest {
 		});
 		
 		bodies = g.getInContactBodies(b1, false);
-		TestCase.assertNotNull(bodies);
-		TestCase.assertTrue(bodies.isEmpty());
+		Assertions.assertNotNull(bodies);
+		Assertions.assertTrue(bodies.isEmpty());
 		
 		bodies = g.getInContactBodies(b1, true);
-		TestCase.assertNotNull(bodies);
-		TestCase.assertFalse(bodies.isEmpty());
-		TestCase.assertSame(b2, bodies.get(0));
+		Assertions.assertNotNull(bodies);
+		Assertions.assertFalse(bodies.isEmpty());
+		Assertions.assertSame(b2, bodies.get(0));
 	}
 	
 	/**
@@ -931,8 +931,8 @@ public class ConstraintGraphTest {
 		g.addBody(b2);
 		
 		List<ContactConstraint<Body>> contacts = g.getContacts(b1);
-		TestCase.assertNotNull(contacts);
-		TestCase.assertTrue(contacts.isEmpty());
+		Assertions.assertNotNull(contacts);
+		Assertions.assertTrue(contacts.isEmpty());
 		
 		ContactConstraint<Body> cc = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
 				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
@@ -940,12 +940,12 @@ public class ConstraintGraphTest {
 		g.addContactConstraint(cc);
 		
 		contacts = g.getContacts(b1);
-		TestCase.assertNotNull(contacts);
-		TestCase.assertFalse(contacts.isEmpty());
+		Assertions.assertNotNull(contacts);
+		Assertions.assertFalse(contacts.isEmpty());
 		
 		contacts = g.getContacts(null);
-		TestCase.assertNotNull(contacts);
-		TestCase.assertTrue(contacts.isEmpty());
+		Assertions.assertNotNull(contacts);
+		Assertions.assertTrue(contacts.isEmpty());
 	}
 
 	/**
@@ -969,14 +969,14 @@ public class ConstraintGraphTest {
 		g.addBody(b1);
 		g.addBody(b2);
 		
-		TestCase.assertFalse(g.isInContact(b1, b2));
+		Assertions.assertFalse(g.isInContact(b1, b2));
 		
 		ContactConstraint<Body> cc = new ContactConstraint<Body>(new BasicCollisionPair<CollisionItem<Body, BodyFixture>>(
 				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
 				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
 		g.addContactConstraint(cc);
 		
-		TestCase.assertTrue(g.isInContact(b1, b2));
+		Assertions.assertTrue(g.isInContact(b1, b2));
 	}
 	
 	/**
@@ -1001,7 +1001,7 @@ public class ConstraintGraphTest {
 		g.addJoint(j2);
 		
 		List<Body> jbs = g.getJoinedBodies(b1);
-		TestCase.assertEquals(1, jbs.size());
+		Assertions.assertEquals(1, jbs.size());
 	}
 	
 	/**
@@ -1039,7 +1039,7 @@ public class ConstraintGraphTest {
 		g.addContactConstraint(cc2);
 		
 		List<Body> cbs = g.getInContactBodies(b1, false);
-		TestCase.assertEquals(1, cbs.size());
+		Assertions.assertEquals(1, cbs.size());
 	}
 	
 	private final class TestBody extends Body {
@@ -1136,13 +1136,13 @@ public class ConstraintGraphTest {
 		Joint<Body> j1 = new PinJoint<Body>(b1, b1.getWorldCenter());
 		g.addJoint(j1);
 		
-		TestCase.assertTrue(g.containsBody(b1));
-		TestCase.assertTrue(g.containsJoint(j1));
+		Assertions.assertTrue(g.containsBody(b1));
+		Assertions.assertTrue(g.containsJoint(j1));
 		
 		g.removeBody(b1);
 		
-		TestCase.assertFalse(g.containsBody(b1));
-		TestCase.assertFalse(g.containsJoint(j1));
+		Assertions.assertFalse(g.containsBody(b1));
+		Assertions.assertFalse(g.containsJoint(j1));
 	}
 	
 	// a temporary class for testing multi-body joints
@@ -1189,40 +1189,40 @@ public class ConstraintGraphTest {
 		g.addJoint(j);
 		
 		// verify everything is added correctly
-		TestCase.assertTrue(g.containsBody(b1));
-		TestCase.assertTrue(g.containsBody(b2));
-		TestCase.assertTrue(g.containsBody(b3));
-		TestCase.assertTrue(g.containsBody(b4));
-		TestCase.assertTrue(g.containsJoint(j));
+		Assertions.assertTrue(g.containsBody(b1));
+		Assertions.assertTrue(g.containsBody(b2));
+		Assertions.assertTrue(g.containsBody(b3));
+		Assertions.assertTrue(g.containsBody(b4));
+		Assertions.assertTrue(g.containsJoint(j));
 		
 		// remove one of the bodies, the joint
 		// should get implicitly removed along
 		// with the body that was removed
 		g.removeBody(b3);
 		
-		TestCase.assertTrue(g.containsBody(b1));
-		TestCase.assertTrue(g.containsBody(b2));
-		TestCase.assertFalse(g.containsBody(b3));
-		TestCase.assertTrue(g.containsBody(b4));
-		TestCase.assertFalse(g.containsJoint(j));
+		Assertions.assertTrue(g.containsBody(b1));
+		Assertions.assertTrue(g.containsBody(b2));
+		Assertions.assertFalse(g.containsBody(b3));
+		Assertions.assertTrue(g.containsBody(b4));
+		Assertions.assertFalse(g.containsJoint(j));
 		
 		// add them back, and check the joint
 		// removal
 		g.addBody(b3);
 		g.addJoint(j);
 		
-		TestCase.assertTrue(g.containsBody(b1));
-		TestCase.assertTrue(g.containsBody(b2));
-		TestCase.assertTrue(g.containsBody(b3));
-		TestCase.assertTrue(g.containsBody(b4));
-		TestCase.assertTrue(g.containsJoint(j));
+		Assertions.assertTrue(g.containsBody(b1));
+		Assertions.assertTrue(g.containsBody(b2));
+		Assertions.assertTrue(g.containsBody(b3));
+		Assertions.assertTrue(g.containsBody(b4));
+		Assertions.assertTrue(g.containsJoint(j));
 		
 		g.removeJoint(j);
 		
-		TestCase.assertTrue(g.containsBody(b1));
-		TestCase.assertTrue(g.containsBody(b2));
-		TestCase.assertTrue(g.containsBody(b3));
-		TestCase.assertTrue(g.containsBody(b4));
-		TestCase.assertFalse(g.containsJoint(j));
+		Assertions.assertTrue(g.containsBody(b1));
+		Assertions.assertTrue(g.containsBody(b2));
+		Assertions.assertTrue(g.containsBody(b3));
+		Assertions.assertTrue(g.containsBody(b4));
+		Assertions.assertFalse(g.containsJoint(j));
 	}
 }

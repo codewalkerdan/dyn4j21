@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.collision;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test case for the {@link TypeFilter} class.
@@ -87,37 +87,37 @@ public class TypeFilterTest {
 	@Test
 	public void filter() {
 		// all should let all of them work
-		TestCase.assertTrue(ALL.isAllowed(ALL));
-		TestCase.assertTrue(ALL.isAllowed(CATEGORY_1));
-		TestCase.assertTrue(ALL.isAllowed(CATEGORY_2));
-		TestCase.assertTrue(ALL.isAllowed(CATEGORY_3));
-		TestCase.assertTrue(ALL.isAllowed(CATEGORY_4));
-		TestCase.assertTrue(CATEGORY_1.isAllowed(ALL));
-		TestCase.assertTrue(CATEGORY_2.isAllowed(ALL));
-		TestCase.assertTrue(CATEGORY_3.isAllowed(ALL));
-		TestCase.assertTrue(CATEGORY_4.isAllowed(ALL));
+		Assertions.assertTrue(ALL.isAllowed(ALL));
+		Assertions.assertTrue(ALL.isAllowed(CATEGORY_1));
+		Assertions.assertTrue(ALL.isAllowed(CATEGORY_2));
+		Assertions.assertTrue(ALL.isAllowed(CATEGORY_3));
+		Assertions.assertTrue(ALL.isAllowed(CATEGORY_4));
+		Assertions.assertTrue(CATEGORY_1.isAllowed(ALL));
+		Assertions.assertTrue(CATEGORY_2.isAllowed(ALL));
+		Assertions.assertTrue(CATEGORY_3.isAllowed(ALL));
+		Assertions.assertTrue(CATEGORY_4.isAllowed(ALL));
 		
 		// since these are not in the same branch they should not be allowed
-		TestCase.assertFalse(CATEGORY_1.isAllowed(CATEGORY_2));
-		TestCase.assertFalse(CATEGORY_3.isAllowed(CATEGORY_2));
-		TestCase.assertFalse(CATEGORY_4.isAllowed(CATEGORY_2));
-		TestCase.assertFalse(CATEGORY_3.isAllowed(CATEGORY_4));
+		Assertions.assertFalse(CATEGORY_1.isAllowed(CATEGORY_2));
+		Assertions.assertFalse(CATEGORY_3.isAllowed(CATEGORY_2));
+		Assertions.assertFalse(CATEGORY_4.isAllowed(CATEGORY_2));
+		Assertions.assertFalse(CATEGORY_3.isAllowed(CATEGORY_4));
 		// try the reverse
-		TestCase.assertFalse(CATEGORY_2.isAllowed(CATEGORY_1));
-		TestCase.assertFalse(CATEGORY_2.isAllowed(CATEGORY_3));
-		TestCase.assertFalse(CATEGORY_2.isAllowed(CATEGORY_4));
-		TestCase.assertFalse(CATEGORY_4.isAllowed(CATEGORY_3));
+		Assertions.assertFalse(CATEGORY_2.isAllowed(CATEGORY_1));
+		Assertions.assertFalse(CATEGORY_2.isAllowed(CATEGORY_3));
+		Assertions.assertFalse(CATEGORY_2.isAllowed(CATEGORY_4));
+		Assertions.assertFalse(CATEGORY_4.isAllowed(CATEGORY_3));
 		
-		TestCase.assertTrue(CATEGORY_1.isAllowed(CATEGORY_3));
-		TestCase.assertTrue(CATEGORY_1.isAllowed(CATEGORY_4));
-		TestCase.assertTrue(CATEGORY_3.isAllowed(CATEGORY_1));
-		TestCase.assertTrue(CATEGORY_4.isAllowed(CATEGORY_1));
+		Assertions.assertTrue(CATEGORY_1.isAllowed(CATEGORY_3));
+		Assertions.assertTrue(CATEGORY_1.isAllowed(CATEGORY_4));
+		Assertions.assertTrue(CATEGORY_3.isAllowed(CATEGORY_1));
+		Assertions.assertTrue(CATEGORY_4.isAllowed(CATEGORY_1));
 		
 		// null and any other type should return false
-		TestCase.assertFalse(ALL.isAllowed(null));
-		TestCase.assertFalse(ALL.isAllowed(new CategoryFilter()));
+		Assertions.assertFalse(ALL.isAllowed(null));
+		Assertions.assertFalse(ALL.isAllowed(new CategoryFilter()));
 		
-		TestCase.assertNotNull(ALL.toString());
+		Assertions.assertNotNull(ALL.toString());
 	}
 	
 	/**
@@ -126,9 +126,9 @@ public class TypeFilterTest {
 	@Test
 	public void copy() {
 		TypeFilter copy = ALL.copy();
-		TestCase.assertSame(ALL, copy);
+		Assertions.assertSame(ALL, copy);
 		
 		copy = CATEGORY_3.copy();
-		TestCase.assertSame(CATEGORY_3, copy);
+		Assertions.assertSame(CATEGORY_3, copy);
 	}
 }

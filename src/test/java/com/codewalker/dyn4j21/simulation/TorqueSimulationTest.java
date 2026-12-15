@@ -29,9 +29,9 @@ import com.codewalker.dyn4j21.dynamics.Torque;
 import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.world.World;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Class used to test the {@link Torque} class.
@@ -67,10 +67,10 @@ public class TorqueSimulationTest {
 		w.step(1);
 		
 		// make sure the torque is still there
-		TestCase.assertEquals(1.0, b.getAccumulatedTorque());
+		Assertions.assertEquals(1.0, b.getAccumulatedTorque());
 		
 		w.step(1);
 		
-		TestCase.assertEquals(0.0, b.getAccumulatedTorque());
+		Assertions.assertEquals(0.0, b.getAccumulatedTorque());
 	}
 }

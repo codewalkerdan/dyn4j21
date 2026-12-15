@@ -27,9 +27,9 @@ package com.codewalker.dyn4j21.collision.broadphase;
 import com.codewalker.dyn4j21.collision.Fixture;
 import com.codewalker.dyn4j21.collision.TestCollisionBody;
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link BroadphaseItem} class.
@@ -47,10 +47,10 @@ public class BroadphaseItemTest {
 		Fixture fixture = new Fixture(Geometry.createCircle(0.5));
 		BroadphaseItem<TestCollisionBody, Fixture> item = new BroadphaseItem<TestCollisionBody, Fixture>(body, fixture);
 		
-		TestCase.assertEquals(body, item.getBody());
-		TestCase.assertEquals(fixture, item.getFixture());
+		Assertions.assertEquals(body, item.getBody());
+		Assertions.assertEquals(fixture, item.getFixture());
 		
-		TestCase.assertFalse(0 == item.hashCode());
+		Assertions.assertFalse(0 == item.hashCode());
 	}
 	
 	/**
@@ -64,11 +64,11 @@ public class BroadphaseItemTest {
 		
 		BroadphaseItem<TestCollisionBody, Fixture> copy = item.copy();
 		
-		TestCase.assertEquals(item.getBody(), copy.getBody());
-		TestCase.assertEquals(item.getFixture(), copy.getFixture());
-		TestCase.assertEquals(item.hashCode(), copy.hashCode());
-		TestCase.assertFalse(item == copy);
-		TestCase.assertTrue(item.equals(copy));
+		Assertions.assertEquals(item.getBody(), copy.getBody());
+		Assertions.assertEquals(item.getFixture(), copy.getFixture());
+		Assertions.assertEquals(item.hashCode(), copy.hashCode());
+		Assertions.assertFalse(item == copy);
+		Assertions.assertTrue(item.equals(copy));
 	}
 	
 	/**
@@ -80,6 +80,6 @@ public class BroadphaseItemTest {
 		Fixture fixture = new Fixture(Geometry.createCircle(0.5));
 		BroadphaseItem<TestCollisionBody, Fixture> item = new BroadphaseItem<TestCollisionBody, Fixture>(body, fixture);
 		
-		TestCase.assertNotNull(item.toString());
+		Assertions.assertNotNull(item.toString());
 	}
 }

@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.collision.narrowphase;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test cases for the {@link Epa} class (NOTE: testing of the getPenetration method is
@@ -43,58 +43,58 @@ public class EpaTest {
 	public void createGetSet() {
 		Epa epa = new Epa();
 		
-		TestCase.assertEquals(Epa.DEFAULT_DISTANCE_EPSILON, epa.getDistanceEpsilon());
-		TestCase.assertEquals(Epa.DEFAULT_MAX_ITERATIONS, epa.getMaxIterations());
+		Assertions.assertEquals(Epa.DEFAULT_DISTANCE_EPSILON, epa.getDistanceEpsilon());
+		Assertions.assertEquals(Epa.DEFAULT_MAX_ITERATIONS, epa.getMaxIterations());
 		
 		epa.setDistanceEpsilon(0.1);
 		epa.setMaxIterations(20);
 		
-		TestCase.assertEquals(0.1, epa.getDistanceEpsilon());
-		TestCase.assertEquals(20, epa.getMaxIterations());
+		Assertions.assertEquals(0.1, epa.getDistanceEpsilon());
+		Assertions.assertEquals(20, epa.getMaxIterations());
 	}
 	
 	/**
 	 * Tests setting too small max iterations.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setSmallMaxIterations() {
 		Epa epa = new Epa();
-		epa.setMaxIterations(3);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> epa.setMaxIterations(3));
 	}
 	
 	/**
 	 * Tests setting zero max iterations.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setZeroMaxIterations() {
 		Epa epa = new Epa();
-		epa.setMaxIterations(0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> epa.setMaxIterations(0));
 	}
 	
 	/**
 	 * Tests setting negative max iterations.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeMaxIterations() {
 		Epa epa = new Epa();
-		epa.setMaxIterations(-3);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> epa.setMaxIterations(-3));
 	}
 	
 	/**
 	 * Tests setting zero distance epsilon.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setZeroDistanceEpsilon() {
 		Epa epa = new Epa();
-		epa.setDistanceEpsilon(0.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> epa.setDistanceEpsilon(0.0));
 	}
 	
 	/**
 	 * Tests setting negative distance epsilon.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeDistanceEpsilon() {
 		Epa epa = new Epa();
-		epa.setDistanceEpsilon(-0.11);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> epa.setDistanceEpsilon(-0.11));
 	}
 }

@@ -31,9 +31,9 @@ import com.codewalker.dyn4j21.dynamics.Settings;
 import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Tests the methods of the {@link ForceCollisionTimeOfImpactSolver} class.
@@ -72,10 +72,10 @@ public class ForceCollisionTimeOfImpactSolverTest {
 		
 		solver.solve(body1, body2, toi, settings);
 		
-		TestCase.assertEquals(0.2, body1.getTransform().getTranslationX());
-		TestCase.assertEquals(0.0, body1.getTransform().getTranslationY());
-		TestCase.assertEquals(2.5, body2.getTransform().getTranslationX());
-		TestCase.assertEquals(0.0, body2.getTransform().getTranslationY());
+		Assertions.assertEquals(0.2, body1.getTransform().getTranslationX());
+		Assertions.assertEquals(0.0, body1.getTransform().getTranslationY());
+		Assertions.assertEquals(2.5, body2.getTransform().getTranslationX());
+		Assertions.assertEquals(0.0, body2.getTransform().getTranslationY());
 	}
 	
 	/**
@@ -109,9 +109,9 @@ public class ForceCollisionTimeOfImpactSolverTest {
 		solver.solve(body1, body2, toi, settings);
 		
 		double d = (0.0001 + settings.getLinearTolerance()) * 0.5;
-		TestCase.assertEquals(d, body1.getTransform().getTranslationX());
-		TestCase.assertEquals(0.0, body1.getTransform().getTranslationY());
-		TestCase.assertEquals(2.0001 - d, body2.getTransform().getTranslationX());
-		TestCase.assertEquals(0.0, body2.getTransform().getTranslationY());
+		Assertions.assertEquals(d, body1.getTransform().getTranslationX());
+		Assertions.assertEquals(0.0, body1.getTransform().getTranslationY());
+		Assertions.assertEquals(2.0001 - d, body2.getTransform().getTranslationX());
+		Assertions.assertEquals(0.0, body2.getTransform().getTranslationY());
 	}
 }

@@ -25,9 +25,9 @@
 package com.codewalker.dyn4j21.collision.manifold;
 
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link ManifoldPoint} class.
@@ -43,26 +43,26 @@ public class ManifoldPointTest {
 	public void create() {
 		ManifoldPoint mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		
-		TestCase.assertNotNull(mp.point);
-		TestCase.assertEquals(0.0, mp.depth);
-		TestCase.assertEquals(ManifoldPointId.DISTANCE, mp.id);
+		Assertions.assertNotNull(mp.point);
+		Assertions.assertEquals(0.0, mp.depth);
+		Assertions.assertEquals(ManifoldPointId.DISTANCE, mp.id);
 		
 		Vector2 pt = new Vector2(1.0, 2.0);
 		ManifoldPoint mp2 = new ManifoldPoint(ManifoldPointId.DISTANCE, pt, 1.0);
 		
-		TestCase.assertEquals(ManifoldPointId.DISTANCE, mp2.id);
-		TestCase.assertNotNull(mp2.point);
-		TestCase.assertNotSame(pt, mp2.point);
-		TestCase.assertEquals(pt.x, mp2.point.x);
-		TestCase.assertEquals(pt.y, mp2.point.y);
-		TestCase.assertEquals(1.0, mp2.depth);
+		Assertions.assertEquals(ManifoldPointId.DISTANCE, mp2.id);
+		Assertions.assertNotNull(mp2.point);
+		Assertions.assertNotSame(pt, mp2.point);
+		Assertions.assertEquals(pt.x, mp2.point.x);
+		Assertions.assertEquals(pt.y, mp2.point.y);
+		Assertions.assertEquals(1.0, mp2.depth);
 		
 		// create with null id
 		ManifoldPoint mp3 = new ManifoldPoint((ManifoldPointId)null);
 		
-		TestCase.assertNotNull(mp3.point);
-		TestCase.assertEquals(0.0, mp3.depth);
-		TestCase.assertEquals(ManifoldPointId.DISTANCE, mp3.id);
+		Assertions.assertNotNull(mp3.point);
+		Assertions.assertEquals(0.0, mp3.depth);
+		Assertions.assertEquals(ManifoldPointId.DISTANCE, mp3.id);
 	}
 	
 	/**
@@ -75,37 +75,37 @@ public class ManifoldPointTest {
 		
 		ManifoldPoint mp2 = mp.copy();
 		
-		TestCase.assertEquals(ManifoldPointId.DISTANCE, mp2.id);
-		TestCase.assertNotNull(mp2.point);
-		TestCase.assertNotSame(mp.point, mp2.point);
-		TestCase.assertSame(mp.id, mp2.id);
-		TestCase.assertEquals(pt.x, mp2.point.x);
-		TestCase.assertEquals(pt.y, mp2.point.y);
-		TestCase.assertEquals(1.0, mp2.depth);
+		Assertions.assertEquals(ManifoldPointId.DISTANCE, mp2.id);
+		Assertions.assertNotNull(mp2.point);
+		Assertions.assertNotSame(mp.point, mp2.point);
+		Assertions.assertSame(mp.id, mp2.id);
+		Assertions.assertEquals(pt.x, mp2.point.x);
+		Assertions.assertEquals(pt.y, mp2.point.y);
+		Assertions.assertEquals(1.0, mp2.depth);
 		
 		ManifoldPoint mp3 = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		mp3.set(mp);
 		
-		TestCase.assertEquals(ManifoldPointId.DISTANCE, mp3.id);
-		TestCase.assertNotNull(mp3.point);
-		TestCase.assertSame(mp.id, mp3.id);
-		TestCase.assertNotSame(mp.point, mp3.point);
-		TestCase.assertEquals(pt.x, mp3.point.x);
-		TestCase.assertEquals(pt.y, mp3.point.y);
-		TestCase.assertEquals(1.0, mp3.depth);
+		Assertions.assertEquals(ManifoldPointId.DISTANCE, mp3.id);
+		Assertions.assertNotNull(mp3.point);
+		Assertions.assertSame(mp.id, mp3.id);
+		Assertions.assertNotSame(mp.point, mp3.point);
+		Assertions.assertEquals(pt.x, mp3.point.x);
+		Assertions.assertEquals(pt.y, mp3.point.y);
+		Assertions.assertEquals(1.0, mp3.depth);
 		
 		IndexedManifoldPointId mpid = new IndexedManifoldPointId(1, 2, 3, true);
 		ManifoldPoint mp4 = new ManifoldPoint(mpid, new Vector2(3, 4), 2);
 		
 		ManifoldPoint mp5 = mp4.copy();
 		
-		TestCase.assertNotSame(mp4, mp5);
-		TestCase.assertNotSame(mp4.id, mp5.id);
-		TestCase.assertEquals(mp4.depth, mp5.depth);
-		TestCase.assertNotNull(mp5.point);
-		TestCase.assertNotSame(mp4.point, mp5.point);
-		TestCase.assertEquals(mp4.point.x, mp5.point.x);
-		TestCase.assertEquals(mp4.point.y, mp5.point.y);
+		Assertions.assertNotSame(mp4, mp5);
+		Assertions.assertNotSame(mp4.id, mp5.id);
+		Assertions.assertEquals(mp4.depth, mp5.depth);
+		Assertions.assertNotNull(mp5.point);
+		Assertions.assertNotSame(mp4.point, mp5.point);
+		Assertions.assertEquals(mp4.point.x, mp5.point.x);
+		Assertions.assertEquals(mp4.point.y, mp5.point.y);
 	}
 	
 	/**
@@ -115,21 +115,21 @@ public class ManifoldPointTest {
 	public void getSetPoint() {
 		ManifoldPoint mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		
-		TestCase.assertNotNull(mp.getPoint());
-		TestCase.assertEquals(0.0, mp.getDepth());
-		TestCase.assertEquals(0.0, mp.getPoint().x);
-		TestCase.assertEquals(0.0, mp.getPoint().y);
-		TestCase.assertEquals(ManifoldPointId.DISTANCE, mp.getId());
+		Assertions.assertNotNull(mp.getPoint());
+		Assertions.assertEquals(0.0, mp.getDepth());
+		Assertions.assertEquals(0.0, mp.getPoint().x);
+		Assertions.assertEquals(0.0, mp.getPoint().y);
+		Assertions.assertEquals(ManifoldPointId.DISTANCE, mp.getId());
 		
 		Vector2 pt = new Vector2(-2.0, 1.0);
 		mp.setPoint(pt);
 		
-		TestCase.assertNotNull(mp.getPoint());
-		TestCase.assertNotSame(pt, mp.getPoint());
-		TestCase.assertEquals(0.0, mp.getDepth());
-		TestCase.assertEquals(-2.0, mp.getPoint().x);
-		TestCase.assertEquals(1.0, mp.getPoint().y);
-		TestCase.assertEquals(ManifoldPointId.DISTANCE, mp.getId());
+		Assertions.assertNotNull(mp.getPoint());
+		Assertions.assertNotSame(pt, mp.getPoint());
+		Assertions.assertEquals(0.0, mp.getDepth());
+		Assertions.assertEquals(-2.0, mp.getPoint().x);
+		Assertions.assertEquals(1.0, mp.getPoint().y);
+		Assertions.assertEquals(ManifoldPointId.DISTANCE, mp.getId());
 	}
 	
 	/**
@@ -139,19 +139,19 @@ public class ManifoldPointTest {
 	public void getSetDepth() {
 		ManifoldPoint mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		
-		TestCase.assertNotNull(mp.getPoint());
-		TestCase.assertEquals(0.0, mp.getDepth());
-		TestCase.assertEquals(0.0, mp.getPoint().x);
-		TestCase.assertEquals(0.0, mp.getPoint().y);
-		TestCase.assertEquals(ManifoldPointId.DISTANCE, mp.getId());
+		Assertions.assertNotNull(mp.getPoint());
+		Assertions.assertEquals(0.0, mp.getDepth());
+		Assertions.assertEquals(0.0, mp.getPoint().x);
+		Assertions.assertEquals(0.0, mp.getPoint().y);
+		Assertions.assertEquals(ManifoldPointId.DISTANCE, mp.getId());
 		
 		mp.setDepth(5.0);
 		
-		TestCase.assertNotNull(mp.getPoint());
-		TestCase.assertEquals(5.0, mp.getDepth());
-		TestCase.assertEquals(0.0, mp.getPoint().x);
-		TestCase.assertEquals(0.0, mp.getPoint().y);
-		TestCase.assertEquals(ManifoldPointId.DISTANCE, mp.getId());
+		Assertions.assertNotNull(mp.getPoint());
+		Assertions.assertEquals(5.0, mp.getDepth());
+		Assertions.assertEquals(0.0, mp.getPoint().x);
+		Assertions.assertEquals(0.0, mp.getPoint().y);
+		Assertions.assertEquals(ManifoldPointId.DISTANCE, mp.getId());
 	}
 	
 	/**
@@ -161,7 +161,7 @@ public class ManifoldPointTest {
 	public void tostring() {
 		ManifoldPoint mp = new ManifoldPoint(ManifoldPointId.DISTANCE);
 		
-		TestCase.assertNotNull(mp.toString());
+		Assertions.assertNotNull(mp.toString());
 	}
 	
 	/**
@@ -174,20 +174,20 @@ public class ManifoldPointTest {
 		mp.getPoint().x = 1.0;
 		mp.getPoint().y = -1.0;
 		
-		TestCase.assertNotNull(mp.getPoint());
-		TestCase.assertEquals(4.0, mp.getDepth());
-		TestCase.assertEquals(1.0, mp.getPoint().x);
-		TestCase.assertEquals(-1.0, mp.getPoint().y);
-		TestCase.assertEquals(ManifoldPointId.DISTANCE, mp.getId());
+		Assertions.assertNotNull(mp.getPoint());
+		Assertions.assertEquals(4.0, mp.getDepth());
+		Assertions.assertEquals(1.0, mp.getPoint().x);
+		Assertions.assertEquals(-1.0, mp.getPoint().y);
+		Assertions.assertEquals(ManifoldPointId.DISTANCE, mp.getId());
 		
 		// only the point should change
 		
 		mp.shift(new Vector2(2.0, -1.0));
 		
-		TestCase.assertNotNull(mp.getPoint());
-		TestCase.assertEquals(4.0, mp.getDepth());
-		TestCase.assertEquals(3.0, mp.getPoint().x);
-		TestCase.assertEquals(-2.0, mp.getPoint().y);
-		TestCase.assertEquals(ManifoldPointId.DISTANCE, mp.getId());
+		Assertions.assertNotNull(mp.getPoint());
+		Assertions.assertEquals(4.0, mp.getDepth());
+		Assertions.assertEquals(3.0, mp.getPoint().x);
+		Assertions.assertEquals(-2.0, mp.getPoint().y);
+		Assertions.assertEquals(ManifoldPointId.DISTANCE, mp.getId());
 	}
 }

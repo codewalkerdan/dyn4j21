@@ -30,9 +30,9 @@ import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.geometry.Vector2;
 import com.codewalker.dyn4j21.world.World;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Used to test the {@link PinJoint} class.
@@ -63,10 +63,10 @@ public class PinJointSimulationTest {
 		double invdt = w.getTimeStep().getInverseDeltaTime();
 		w.step(1);
 		
-		TestCase.assertTrue(pj.getReactionForce(invdt).getMagnitude() > 0);
-		TestCase.assertTrue(pj.getSpringForce(invdt) > 0.0);
-		TestCase.assertTrue(body.getTransform().getRotationAngle() != 0.0);
-		TestCase.assertEquals(0.0, pj.getReactionTorque(invdt));
+		Assertions.assertTrue(pj.getReactionForce(invdt).getMagnitude() > 0);
+		Assertions.assertTrue(pj.getSpringForce(invdt) > 0.0);
+		Assertions.assertTrue(body.getTransform().getRotationAngle() != 0.0);
+		Assertions.assertEquals(0.0, pj.getReactionTorque(invdt));
 	}
 	
 	/**
@@ -81,8 +81,8 @@ public class PinJointSimulationTest {
 		body.setMass(MassType.NORMAL);
 		w.addBody(body);
 		
-		TestCase.assertEquals(0.0, body.getWorldCenter().x);
-		TestCase.assertEquals(0.0, body.getWorldCenter().y);
+		Assertions.assertEquals(0.0, body.getWorldCenter().x);
+		Assertions.assertEquals(0.0, body.getWorldCenter().y);
 		
 		PinJoint<Body> pj = new PinJoint<Body>(body, new Vector2(0.0, 0.0));
 		pj.setSpringEnabled(false);
@@ -93,17 +93,17 @@ public class PinJointSimulationTest {
 		
 		pj.setTarget(new Vector2(0.7, 0.5));
 		
-		TestCase.assertEquals(0.0, body.getWorldCenter().x);
-		TestCase.assertEquals(0.0, body.getWorldCenter().y);
+		Assertions.assertEquals(0.0, body.getWorldCenter().x);
+		Assertions.assertEquals(0.0, body.getWorldCenter().y);
 		
 		double invdt = w.getTimeStep().getInverseDeltaTime();
 		w.step(30);
 		
-		TestCase.assertTrue(pj.getReactionForce(invdt).getMagnitude() > 0);
-		TestCase.assertEquals( 0.0, pj.getReactionTorque(invdt));
-		TestCase.assertEquals( 0.0, pj.getSpringForce(invdt));
-		TestCase.assertEquals(30.754, pj.getCorrectionForce(invdt), 1e-3);
-		TestCase.assertEquals( 0.699, body.getWorldCenter().x, 1e-3);
-		TestCase.assertEquals( 0.499, body.getWorldCenter().y, 1e-3);
+		Assertions.assertTrue(pj.getReactionForce(invdt).getMagnitude() > 0);
+		Assertions.assertEquals( 0.0, pj.getReactionTorque(invdt));
+		Assertions.assertEquals( 0.0, pj.getSpringForce(invdt));
+		Assertions.assertEquals(30.754, pj.getCorrectionForce(invdt), 1e-3);
+		Assertions.assertEquals( 0.699, body.getWorldCenter().x, 1e-3);
+		Assertions.assertEquals( 0.499, body.getWorldCenter().y, 1e-3);
 	}
 }

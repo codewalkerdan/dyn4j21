@@ -28,9 +28,9 @@ import com.codewalker.dyn4j21.collision.CollisionItem;
 import com.codewalker.dyn4j21.collision.Fixture;
 import com.codewalker.dyn4j21.collision.TestCollisionBody;
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link BroadphasePair} class.
@@ -53,12 +53,12 @@ public class CollisionItemBroadphasePairTest {
 				new BroadphaseItem<TestCollisionBody, Fixture>(body1, fixture1), 
 				new BroadphaseItem<TestCollisionBody, Fixture>(body2, fixture2));
 		
-		TestCase.assertEquals(body1, pair.getFirst().getBody());
-		TestCase.assertEquals(fixture1, pair.getFirst().getFixture());
-		TestCase.assertEquals(body2, pair.getSecond().getBody());
-		TestCase.assertEquals(fixture2, pair.getSecond().getFixture());
+		Assertions.assertEquals(body1, pair.getFirst().getBody());
+		Assertions.assertEquals(fixture1, pair.getFirst().getFixture());
+		Assertions.assertEquals(body2, pair.getSecond().getBody());
+		Assertions.assertEquals(fixture2, pair.getSecond().getFixture());
 		
-		TestCase.assertFalse(0 == pair.hashCode());
+		Assertions.assertFalse(0 == pair.hashCode());
 	}
 	
 	/**
@@ -83,11 +83,11 @@ public class CollisionItemBroadphasePairTest {
 				new BroadphaseItem<TestCollisionBody, Fixture>(body1, fixture1), 
 				new BroadphaseItem<TestCollisionBody, Fixture>(body1, fixture1));
 		
-		TestCase.assertEquals(pair1.hashCode(), pair2.hashCode());
-		TestCase.assertTrue(pair1.equals(pair1));
-		TestCase.assertTrue(pair1.equals(pair2));
-		TestCase.assertFalse(pair1.equals(pair3));
-		TestCase.assertFalse(pair3.hashCode() == pair2.hashCode());
+		Assertions.assertEquals(pair1.hashCode(), pair2.hashCode());
+		Assertions.assertTrue(pair1.equals(pair1));
+		Assertions.assertTrue(pair1.equals(pair2));
+		Assertions.assertFalse(pair1.equals(pair3));
+		Assertions.assertFalse(pair3.hashCode() == pair2.hashCode());
 	}
 	
 	/**
@@ -106,18 +106,18 @@ public class CollisionItemBroadphasePairTest {
 		
 		BroadphasePair<CollisionItem<TestCollisionBody, Fixture>> copy = pair.copy();
 		
-		TestCase.assertEquals(body1, pair.getFirst().getBody());
-		TestCase.assertEquals(fixture1, pair.getFirst().getFixture());
-		TestCase.assertEquals(body2, pair.getSecond().getBody());
-		TestCase.assertEquals(fixture2, pair.getSecond().getFixture());
+		Assertions.assertEquals(body1, pair.getFirst().getBody());
+		Assertions.assertEquals(fixture1, pair.getFirst().getFixture());
+		Assertions.assertEquals(body2, pair.getSecond().getBody());
+		Assertions.assertEquals(fixture2, pair.getSecond().getFixture());
 		
-		TestCase.assertEquals(pair.getFirst().getBody(), copy.getFirst().getBody());
-		TestCase.assertEquals(pair.getFirst().getFixture(), copy.getFirst().getFixture());
-		TestCase.assertEquals(pair.getSecond().getBody(), copy.getSecond().getBody());
-		TestCase.assertEquals(pair.getSecond().getFixture(), copy.getSecond().getFixture());
-		TestCase.assertEquals(pair.hashCode(), copy.hashCode());
-		TestCase.assertFalse(pair == copy);
-		TestCase.assertTrue(pair.equals(copy));
+		Assertions.assertEquals(pair.getFirst().getBody(), copy.getFirst().getBody());
+		Assertions.assertEquals(pair.getFirst().getFixture(), copy.getFirst().getFixture());
+		Assertions.assertEquals(pair.getSecond().getBody(), copy.getSecond().getBody());
+		Assertions.assertEquals(pair.getSecond().getFixture(), copy.getSecond().getFixture());
+		Assertions.assertEquals(pair.hashCode(), copy.hashCode());
+		Assertions.assertFalse(pair == copy);
+		Assertions.assertTrue(pair.equals(copy));
 	}
 	
 	/**
@@ -134,6 +134,6 @@ public class CollisionItemBroadphasePairTest {
 				new BroadphaseItem<TestCollisionBody, Fixture>(body1, fixture1), 
 				new BroadphaseItem<TestCollisionBody, Fixture>(body2, fixture2));
 		
-		TestCase.assertNotNull(pair.toString());
+		Assertions.assertNotNull(pair.toString());
 	}
 }

@@ -26,9 +26,9 @@ package com.codewalker.dyn4j21.dynamics.joint;
 
 import com.codewalker.dyn4j21.dynamics.Body;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link AngleJoint} class.
@@ -44,24 +44,24 @@ public class AngleJointTest extends BaseJointTest {
 	public void create() {
 		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
 		
-		TestCase.assertEquals(0.0, aj.getAngularTranslation());
-		TestCase.assertEquals(1.0, aj.getRatio());
+		Assertions.assertEquals(0.0, aj.getAngularTranslation());
+		Assertions.assertEquals(1.0, aj.getRatio());
 		
-		TestCase.assertEquals(0.0, aj.getLimitsReferenceAngle());
-		TestCase.assertEquals(0.0, aj.getLowerLimit());
-		TestCase.assertEquals(0.0, aj.getUpperLimit());
+		Assertions.assertEquals(0.0, aj.getLimitsReferenceAngle());
+		Assertions.assertEquals(0.0, aj.getLowerLimit());
+		Assertions.assertEquals(0.0, aj.getUpperLimit());
 		
-		TestCase.assertEquals(b1, aj.getBody1());
-		TestCase.assertEquals(b2, aj.getBody2());
+		Assertions.assertEquals(b1, aj.getBody1());
+		Assertions.assertEquals(b2, aj.getBody2());
 		
-		TestCase.assertEquals(null, aj.getOwner());
-		TestCase.assertEquals(null, aj.getUserData());
-		TestCase.assertEquals(b2, aj.getOtherBody(b1));
+		Assertions.assertEquals(null, aj.getOwner());
+		Assertions.assertEquals(null, aj.getUserData());
+		Assertions.assertEquals(b2, aj.getOtherBody(b1));
 		
-		TestCase.assertEquals(false, aj.isCollisionAllowed());
-		TestCase.assertEquals(true, aj.isLimitsEnabled());
+		Assertions.assertEquals(false, aj.isCollisionAllowed());
+		Assertions.assertEquals(true, aj.isLimitsEnabled());
 		
-		TestCase.assertNotNull(aj.toString());
+		Assertions.assertNotNull(aj.toString());
 	}
 	
 	/**
@@ -72,7 +72,7 @@ public class AngleJointTest extends BaseJointTest {
 		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
 		aj.setUpperLimit(Math.toRadians(10));
 		
-		TestCase.assertEquals(Math.toRadians(10), aj.getUpperLimit(), 1e-6);
+		Assertions.assertEquals(Math.toRadians(10), aj.getUpperLimit(), 1e-6);
 	}
 	
 	/**
@@ -83,7 +83,7 @@ public class AngleJointTest extends BaseJointTest {
 		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
 		aj.setLowerLimit(Math.toRadians(-10));
 		
-		TestCase.assertEquals(Math.toRadians(-10), aj.getLowerLimit(), 1e-6);
+		Assertions.assertEquals(Math.toRadians(-10), aj.getLowerLimit(), 1e-6);
 	}
 	
 	/**
@@ -94,8 +94,8 @@ public class AngleJointTest extends BaseJointTest {
 		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
 		aj.setLimits(Math.toRadians(-30), Math.toRadians(20));
 		
-		TestCase.assertEquals(Math.toRadians(-30), aj.getLowerLimit(), 1e-6);
-		TestCase.assertEquals(Math.toRadians(20), aj.getUpperLimit(), 1e-6);
+		Assertions.assertEquals(Math.toRadians(-30), aj.getLowerLimit(), 1e-6);
+		Assertions.assertEquals(Math.toRadians(20), aj.getUpperLimit(), 1e-6);
 	}
 	
 	/**
@@ -106,8 +106,8 @@ public class AngleJointTest extends BaseJointTest {
 		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
 		aj.setLimits(Math.toRadians(30));
 		
-		TestCase.assertEquals(Math.toRadians(30), aj.getLowerLimit(), 1e-6);
-		TestCase.assertEquals(Math.toRadians(30), aj.getUpperLimit(), 1e-6);
+		Assertions.assertEquals(Math.toRadians(30), aj.getLowerLimit(), 1e-6);
+		Assertions.assertEquals(Math.toRadians(30), aj.getUpperLimit(), 1e-6);
 	}
 
 	/**
@@ -117,11 +117,11 @@ public class AngleJointTest extends BaseJointTest {
 	public void setLimitsReferenceAngle() {
 		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
 		
-		TestCase.assertEquals(0.0, aj.getLimitsReferenceAngle());
+		Assertions.assertEquals(0.0, aj.getLimitsReferenceAngle());
 	
 		aj.setLimitsReferenceAngle(Math.toRadians(30.0));
 		
-		TestCase.assertEquals(Math.toRadians(30.0), aj.getLimitsReferenceAngle());
+		Assertions.assertEquals(Math.toRadians(30.0), aj.getLimitsReferenceAngle());
 	}
 
 	/**
@@ -131,24 +131,24 @@ public class AngleJointTest extends BaseJointTest {
 	public void setRatio() {
 		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
 		
-		TestCase.assertEquals(1.0, aj.getRatio());
+		Assertions.assertEquals(1.0, aj.getRatio());
 	
 		aj.setRatio(1.5);
 		
-		TestCase.assertEquals(1.5, aj.getRatio());
+		Assertions.assertEquals(1.5, aj.getRatio());
 		
 		aj.setRatio(-1.0);
 		
-		TestCase.assertEquals(-1.0, aj.getRatio());
+		Assertions.assertEquals(-1.0, aj.getRatio());
 	}
 	
 	/**
 	 * Tests the scenario where the ratio is zero.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setRatioZero() {
 		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
-		aj.setRatio(0.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> aj.setRatio(0.0));
 	}
 
 	/**
@@ -159,13 +159,13 @@ public class AngleJointTest extends BaseJointTest {
 		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
-		TestCase.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertTrue(aj.isLimitsEnabled());
 		
 		// lets disable it first and ensure that the bodies are awake
 		aj.setLimitsEnabled(false);
-		TestCase.assertFalse(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 		
 		// then put the bodies to sleep
 		b1.setAtRest(true);
@@ -173,30 +173,30 @@ public class AngleJointTest extends BaseJointTest {
 		
 		// if we disable it again, the bodies should not wake
 		aj.setLimitsEnabled(false);
-		TestCase.assertFalse(aj.isLimitsEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertFalse(aj.isLimitsEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 		
 		// when we enable it, we should awake the bodies
 		aj.setLimitsEnabled(true);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 		
 		// if we enable it when it's already enabled and the bodies are asleep
 		// it should not wake the bodies
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		aj.setLimitsEnabled(true);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 		
 		// if we disable the limit, then the bodies should be reawakened
 		aj.setLimitsEnabled(false);
-		TestCase.assertFalse(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 	}
 	
 	/**
@@ -207,16 +207,16 @@ public class AngleJointTest extends BaseJointTest {
 		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
-		TestCase.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertTrue(aj.isLimitsEnabled());
 		
 		// the default upper and lower limits should be equal
 		double defaultLowerLimit = aj.getLowerLimit();
 		double defaultUpperLimit = aj.getUpperLimit();
-		TestCase.assertEquals(defaultLowerLimit, defaultUpperLimit);
+		Assertions.assertEquals(defaultLowerLimit, defaultUpperLimit);
 
 		// the bodies should be initially awake
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 
 		// then put the bodies to sleep
 		b1.setAtRest(true);
@@ -225,45 +225,45 @@ public class AngleJointTest extends BaseJointTest {
 		// set the limits to the current value - since the value hasn't changed
 		// the bodies should remain asleep
 		aj.setLimits(defaultLowerLimit);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, aj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, aj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, aj.getUpperLimit());
 		
 		// set the limits to a different value - the bodies should wake up
 		aj.setLimits(Math.PI);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(Math.PI, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(Math.PI, aj.getUpperLimit());
 		
 		// test the scenario where only the lower limit value changes
 		aj.setLowerLimit(-Math.PI);
-		TestCase.assertEquals(-Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(-Math.PI, aj.getLowerLimit());
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		
 		aj.setLimits(Math.PI);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(Math.PI, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(Math.PI, aj.getUpperLimit());
 		
 		// test the scenario where only the upper limit value changes
 		aj.setUpperLimit(2*Math.PI);
-		TestCase.assertEquals(2*Math.PI, aj.getUpperLimit());
+		Assertions.assertEquals(2*Math.PI, aj.getUpperLimit());
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		
 		aj.setLimits(Math.PI);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(Math.PI, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(Math.PI, aj.getUpperLimit());
 		
 		// now disable the limit, and the limits should change
 		// but the bodies should not wake
@@ -272,11 +272,11 @@ public class AngleJointTest extends BaseJointTest {
 		b2.setAtRest(true);
 		
 		aj.setLimits(-Math.PI);
-		TestCase.assertFalse(aj.isLimitsEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(-Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(-Math.PI, aj.getUpperLimit());
+		Assertions.assertFalse(aj.isLimitsEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(-Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(-Math.PI, aj.getUpperLimit());
 	}
 	
 	/**
@@ -287,16 +287,16 @@ public class AngleJointTest extends BaseJointTest {
 		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
-		TestCase.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertTrue(aj.isLimitsEnabled());
 		
 		// the default upper and lower limits should be equal
 		double defaultLowerLimit = aj.getLowerLimit();
 		double defaultUpperLimit = aj.getUpperLimit();
-		TestCase.assertEquals(defaultLowerLimit, defaultUpperLimit);
+		Assertions.assertEquals(defaultLowerLimit, defaultUpperLimit);
 
 		// the bodies should be initially awake
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 
 		// then put the bodies to sleep
 		b1.setAtRest(true);
@@ -305,45 +305,45 @@ public class AngleJointTest extends BaseJointTest {
 		// set the limits to the current value - since the value hasn't changed
 		// the bodies should remain asleep
 		aj.setLimits(defaultLowerLimit, defaultUpperLimit);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, aj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, aj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, aj.getUpperLimit());
 		
 		// set the limits to a different value - the bodies should wake up
 		aj.setLimits(-Math.PI, Math.PI);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(-Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(Math.PI, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(-Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(Math.PI, aj.getUpperLimit());
 		
 		// test the scenario where only the lower limit value changes
 		aj.setLowerLimit(-2*Math.PI);
-		TestCase.assertEquals(-2*Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(-2*Math.PI, aj.getLowerLimit());
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		
 		aj.setLimits(-Math.PI, Math.PI);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(-Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(Math.PI, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(-Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(Math.PI, aj.getUpperLimit());
 		
 		// test the scenario where only the upper limit value changes
 		aj.setUpperLimit(2*Math.PI);
-		TestCase.assertEquals(2*Math.PI, aj.getUpperLimit());
+		Assertions.assertEquals(2*Math.PI, aj.getUpperLimit());
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		
 		aj.setLimits(-Math.PI, Math.PI);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(-Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(Math.PI, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(-Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(Math.PI, aj.getUpperLimit());
 		
 		// now disable the limit, and the limits should change
 		// but the bodies should not wake
@@ -352,11 +352,11 @@ public class AngleJointTest extends BaseJointTest {
 		b2.setAtRest(true);
 		
 		aj.setLimits(Math.PI, 2*Math.PI);
-		TestCase.assertFalse(aj.isLimitsEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(2*Math.PI, aj.getUpperLimit());
+		Assertions.assertFalse(aj.isLimitsEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(2*Math.PI, aj.getUpperLimit());
 	}
 	
 	/**
@@ -367,15 +367,15 @@ public class AngleJointTest extends BaseJointTest {
 		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
-		TestCase.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertTrue(aj.isLimitsEnabled());
 		
 		// the default upper and lower limits should be equal
 		double defaultLowerLimit = aj.getLowerLimit();
 		double defaultUpperLimit = aj.getUpperLimit();
 
 		// the bodies should be initially awake
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 
 		// then put the bodies to sleep
 		b1.setAtRest(true);
@@ -384,19 +384,19 @@ public class AngleJointTest extends BaseJointTest {
 		// set the lower limit to the current value - since the value hasn't changed
 		// the bodies should remain asleep
 		aj.setLowerLimit(defaultLowerLimit);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, aj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, aj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, aj.getUpperLimit());
 		
 		// set the limit to a different value - the bodies should wake up
 		aj.setLowerLimit(-Math.PI);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(-Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(-Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, aj.getUpperLimit());
 		
 		// now disable the limit, and the lower limit should change
 		// but the bodies should not wake
@@ -405,10 +405,10 @@ public class AngleJointTest extends BaseJointTest {
 		b2.setAtRest(true);
 		
 		aj.setLowerLimit(-2*Math.PI);
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(-2*Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, aj.getUpperLimit());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(-2*Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, aj.getUpperLimit());
 	}
 
 	/**
@@ -419,15 +419,15 @@ public class AngleJointTest extends BaseJointTest {
 		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
-		TestCase.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertTrue(aj.isLimitsEnabled());
 		
 		// the default upper and lower limits should be equal
 		double defaultLowerLimit = aj.getLowerLimit();
 		double defaultUpperLimit = aj.getUpperLimit();
 
 		// the bodies should be initially awake
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 
 		// then put the bodies to sleep
 		b1.setAtRest(true);
@@ -436,19 +436,19 @@ public class AngleJointTest extends BaseJointTest {
 		// set the upper limit to the current value - since the value hasn't changed
 		// the bodies should remain asleep
 		aj.setUpperLimit(defaultUpperLimit);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, aj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, aj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, aj.getUpperLimit());
 		
 		// set the limit to a different value - the bodies should wake up
 		aj.setUpperLimit(Math.PI);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, aj.getLowerLimit());
-		TestCase.assertEquals(Math.PI, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, aj.getLowerLimit());
+		Assertions.assertEquals(Math.PI, aj.getUpperLimit());
 		
 		// now disable the limit, and the upper limit should change
 		// but the bodies should not wake
@@ -457,10 +457,10 @@ public class AngleJointTest extends BaseJointTest {
 		b2.setAtRest(true);
 		
 		aj.setUpperLimit(2*Math.PI);
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, aj.getLowerLimit());
-		TestCase.assertEquals(2*Math.PI, aj.getUpperLimit());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, aj.getLowerLimit());
+		Assertions.assertEquals(2*Math.PI, aj.getUpperLimit());
 	}
 	
 	/**
@@ -471,16 +471,16 @@ public class AngleJointTest extends BaseJointTest {
 		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
-		TestCase.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertTrue(aj.isLimitsEnabled());
 		
 		// the default upper and lower limits should be equal
 		double defaultLowerLimit = aj.getLowerLimit();
 		double defaultUpperLimit = aj.getUpperLimit();
-		TestCase.assertEquals(defaultLowerLimit, defaultUpperLimit);
+		Assertions.assertEquals(defaultLowerLimit, defaultUpperLimit);
 
 		// the bodies should be initially awake
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 
 		// then put the bodies to sleep
 		b1.setAtRest(true);
@@ -489,20 +489,20 @@ public class AngleJointTest extends BaseJointTest {
 		// the limit should already be enabled and the value isn't changing
 		// so the bodies should not wake
 		aj.setLimitsEnabled(defaultLowerLimit);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, aj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, aj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, aj.getUpperLimit());
 		
 		// the limit should already be enabled and the value is changing
 		// so the bodies should wake
 		aj.setLimitsEnabled(Math.PI);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(Math.PI, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(Math.PI, aj.getUpperLimit());
 		
 		b1.setAtRest(true);
 		b2.setAtRest(true);
@@ -511,11 +511,11 @@ public class AngleJointTest extends BaseJointTest {
 		// the limit is not enabled but the value isn't changing
 		// so the bodies should still wake
 		aj.setLimitsEnabled(Math.PI);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(Math.PI, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(Math.PI, aj.getUpperLimit());
 	}
 
 	/**
@@ -526,16 +526,16 @@ public class AngleJointTest extends BaseJointTest {
 		AngleJoint<Body> aj = new AngleJoint<Body>(b1, b2);
 		
 		// by default the limit is enabled
-		TestCase.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertTrue(aj.isLimitsEnabled());
 		
 		// the default upper and lower limits should be equal
 		double defaultLowerLimit = aj.getLowerLimit();
 		double defaultUpperLimit = aj.getUpperLimit();
-		TestCase.assertEquals(defaultLowerLimit, defaultUpperLimit);
+		Assertions.assertEquals(defaultLowerLimit, defaultUpperLimit);
 
 		// the bodies should be initially awake
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 
 		// then put the bodies to sleep
 		b1.setAtRest(true);
@@ -544,45 +544,45 @@ public class AngleJointTest extends BaseJointTest {
 		// set the limits to the current value - since the value hasn't changed
 		// and the limit is already enabled the bodies should remain asleep
 		aj.setLimitsEnabled(defaultLowerLimit, defaultUpperLimit);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, aj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, aj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, aj.getUpperLimit());
 		
 		// set the limits to a different value - the bodies should wake up
 		aj.setLimitsEnabled(-Math.PI, Math.PI);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(-Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(Math.PI, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(-Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(Math.PI, aj.getUpperLimit());
 		
 		// test the scenario where only the lower limit value changes
 		aj.setLowerLimit(-2*Math.PI);
-		TestCase.assertEquals(-2*Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(-2*Math.PI, aj.getLowerLimit());
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		
 		aj.setLimitsEnabled(-Math.PI, Math.PI);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(-Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(Math.PI, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(-Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(Math.PI, aj.getUpperLimit());
 		
 		// test the scenario where only the upper limit value changes
 		aj.setUpperLimit(2*Math.PI);
-		TestCase.assertEquals(2*Math.PI, aj.getUpperLimit());
+		Assertions.assertEquals(2*Math.PI, aj.getUpperLimit());
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		
 		aj.setLimitsEnabled(-Math.PI, Math.PI);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(-Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(Math.PI, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(-Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(Math.PI, aj.getUpperLimit());
 		
 		// now disable the limit and make sure they wake
 		// even though the limits don't change
@@ -591,11 +591,11 @@ public class AngleJointTest extends BaseJointTest {
 		b2.setAtRest(true);
 		
 		aj.setLimitsEnabled(-Math.PI, Math.PI);
-		TestCase.assertTrue(aj.isLimitsEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(-Math.PI, aj.getLowerLimit());
-		TestCase.assertEquals(Math.PI, aj.getUpperLimit());
+		Assertions.assertTrue(aj.isLimitsEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(-Math.PI, aj.getLowerLimit());
+		Assertions.assertEquals(Math.PI, aj.getUpperLimit());
 	}
 	
 	/**
@@ -611,8 +611,8 @@ public class AngleJointTest extends BaseJointTest {
 		aj.shift(new Vector2(1, 2));
 		
 		// there's nothing to check...
-		TestCase.assertEquals(p1, b1.getWorldCenter());
-		TestCase.assertEquals(p2, b2.getWorldCenter());
+		Assertions.assertEquals(p1, b1.getWorldCenter());
+		Assertions.assertEquals(p2, b2.getWorldCenter());
 	}
 	
 	/**
@@ -630,74 +630,74 @@ public class AngleJointTest extends BaseJointTest {
 		
 		AngleJoint<Body> ajc = aj.copy();
 		
-		TestCase.assertNotSame(aj, ajc);
-		TestCase.assertNotSame(aj.bodies, ajc.bodies);
-		TestCase.assertNotSame(aj.body1, ajc.body1);
-		TestCase.assertNotSame(aj.body2, ajc.body2);
-		TestCase.assertSame(ajc.body1, ajc.bodies.get(0));
-		TestCase.assertSame(ajc.body2, ajc.bodies.get(1));
-		TestCase.assertEquals(aj.bodies.size(), ajc.bodies.size());
+		Assertions.assertNotSame(aj, ajc);
+		Assertions.assertNotSame(aj.bodies, ajc.bodies);
+		Assertions.assertNotSame(aj.body1, ajc.body1);
+		Assertions.assertNotSame(aj.body2, ajc.body2);
+		Assertions.assertSame(ajc.body1, ajc.bodies.get(0));
+		Assertions.assertSame(ajc.body2, ajc.bodies.get(1));
+		Assertions.assertEquals(aj.bodies.size(), ajc.bodies.size());
 		
-		TestCase.assertNull(ajc.owner);
-		TestCase.assertNull(ajc.userData);
+		Assertions.assertNull(ajc.owner);
+		Assertions.assertNull(ajc.userData);
 		
-		TestCase.assertEquals(aj.angle, ajc.angle);
-		TestCase.assertEquals(aj.axialMass, ajc.axialMass);
-		TestCase.assertEquals(aj.collisionAllowed, ajc.collisionAllowed);
-		TestCase.assertEquals(aj.fixedRotation, ajc.fixedRotation);
-		TestCase.assertEquals(aj.impulse, ajc.impulse);
-		TestCase.assertEquals(aj.limitsEnabled, ajc.limitsEnabled);
-		TestCase.assertEquals(aj.lowerLimitImpulse, ajc.lowerLimitImpulse);
-		TestCase.assertEquals(aj.lowerLimit, ajc.lowerLimit);
-		TestCase.assertEquals(aj.ratio, ajc.ratio);
-		TestCase.assertEquals(aj.referenceAngle, ajc.referenceAngle);
-		TestCase.assertEquals(aj.upperLimitImpulse, ajc.upperLimitImpulse);
-		TestCase.assertEquals(aj.upperLimit, ajc.upperLimit);
+		Assertions.assertEquals(aj.angle, ajc.angle);
+		Assertions.assertEquals(aj.axialMass, ajc.axialMass);
+		Assertions.assertEquals(aj.collisionAllowed, ajc.collisionAllowed);
+		Assertions.assertEquals(aj.fixedRotation, ajc.fixedRotation);
+		Assertions.assertEquals(aj.impulse, ajc.impulse);
+		Assertions.assertEquals(aj.limitsEnabled, ajc.limitsEnabled);
+		Assertions.assertEquals(aj.lowerLimitImpulse, ajc.lowerLimitImpulse);
+		Assertions.assertEquals(aj.lowerLimit, ajc.lowerLimit);
+		Assertions.assertEquals(aj.ratio, ajc.ratio);
+		Assertions.assertEquals(aj.referenceAngle, ajc.referenceAngle);
+		Assertions.assertEquals(aj.upperLimitImpulse, ajc.upperLimitImpulse);
+		Assertions.assertEquals(aj.upperLimit, ajc.upperLimit);
 		
 		// test overriding the bodies
 		ajc = aj.copy(b1, b2);
 		
-		TestCase.assertNotSame(aj, ajc);
-		TestCase.assertNotSame(aj.bodies, ajc.bodies);
-		TestCase.assertSame(aj.body1, ajc.body1);
-		TestCase.assertSame(aj.body2, ajc.body2);
-		TestCase.assertSame(ajc.body1, ajc.bodies.get(0));
-		TestCase.assertSame(ajc.body2, ajc.bodies.get(1));
-		TestCase.assertEquals(aj.bodies.size(), ajc.bodies.size());
+		Assertions.assertNotSame(aj, ajc);
+		Assertions.assertNotSame(aj.bodies, ajc.bodies);
+		Assertions.assertSame(aj.body1, ajc.body1);
+		Assertions.assertSame(aj.body2, ajc.body2);
+		Assertions.assertSame(ajc.body1, ajc.bodies.get(0));
+		Assertions.assertSame(ajc.body2, ajc.bodies.get(1));
+		Assertions.assertEquals(aj.bodies.size(), ajc.bodies.size());
 		
 		// test overriding body1
 		ajc = aj.copy(b1, null);
 		
-		TestCase.assertNotSame(aj, ajc);
-		TestCase.assertNotSame(aj.bodies, ajc.bodies);
-		TestCase.assertSame(aj.body1, ajc.body1);
-		TestCase.assertNotSame(aj.body2, ajc.body2);
-		TestCase.assertSame(ajc.body1, ajc.bodies.get(0));
-		TestCase.assertSame(ajc.body2, ajc.bodies.get(1));
-		TestCase.assertEquals(aj.bodies.size(), ajc.bodies.size());
+		Assertions.assertNotSame(aj, ajc);
+		Assertions.assertNotSame(aj.bodies, ajc.bodies);
+		Assertions.assertSame(aj.body1, ajc.body1);
+		Assertions.assertNotSame(aj.body2, ajc.body2);
+		Assertions.assertSame(ajc.body1, ajc.bodies.get(0));
+		Assertions.assertSame(ajc.body2, ajc.bodies.get(1));
+		Assertions.assertEquals(aj.bodies.size(), ajc.bodies.size());
 
 		// test overriding body2
 		ajc = aj.copy(null, b2);
 		
-		TestCase.assertNotSame(aj, ajc);
-		TestCase.assertNotSame(aj.bodies, ajc.bodies);
-		TestCase.assertNotSame(aj.body1, ajc.body1);
-		TestCase.assertSame(aj.body2, ajc.body2);
-		TestCase.assertSame(ajc.body1, ajc.bodies.get(0));
-		TestCase.assertSame(ajc.body2, ajc.bodies.get(1));
-		TestCase.assertEquals(aj.bodies.size(), ajc.bodies.size());
+		Assertions.assertNotSame(aj, ajc);
+		Assertions.assertNotSame(aj.bodies, ajc.bodies);
+		Assertions.assertNotSame(aj.body1, ajc.body1);
+		Assertions.assertSame(aj.body2, ajc.body2);
+		Assertions.assertSame(ajc.body1, ajc.bodies.get(0));
+		Assertions.assertSame(ajc.body2, ajc.bodies.get(1));
+		Assertions.assertEquals(aj.bodies.size(), ajc.bodies.size());
 	}
 	
 	/**
 	 * Test the copy fail fast.
 	 */
-	@Test(expected = ClassCastException.class)
+	@Test
 	public void copyFailed() {
 		TestBody b1 = new TestBody();
 		TestBody b2 = new TestBody();
 		
 		AngleJoint<TestBody> aj = new AngleJoint<TestBody>(b1, b2);
 		
-		aj.copy();
+		Assertions.assertThrows(ClassCastException.class, () -> aj.copy());
 	}
 }

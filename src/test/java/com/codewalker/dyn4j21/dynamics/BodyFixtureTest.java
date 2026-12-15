@@ -29,10 +29,10 @@ import com.codewalker.dyn4j21.geometry.Convex;
 import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.Mass;
 import com.codewalker.dyn4j21.geometry.MassType;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Tests the methods of the {@link BodyFixture} and {@link Fixture} classes.
@@ -49,7 +49,7 @@ public class BodyFixtureTest {
 	/**
 	 * Sets up the test.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		fixture = new BodyFixture(Geometry.createUnitCirclePolygon(5, 0.5));
 	}
@@ -57,9 +57,9 @@ public class BodyFixtureTest {
 	/**
 	 * Tests the creation of a fixture with a null shape.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullShape() {
-		new BodyFixture((Convex)null);
+		Assertions.assertThrows(NullPointerException.class, () -> new BodyFixture((Convex)null));
 	}
 	
 	/**
@@ -76,24 +76,24 @@ public class BodyFixtureTest {
 	 */
 	@Test
 	public void getSetDensity() {
-		TestCase.assertEquals(BodyFixture.DEFAULT_DENSITY, fixture.getDensity());
+		Assertions.assertEquals(BodyFixture.DEFAULT_DENSITY, fixture.getDensity());
 		
 		fixture.setDensity(1.0);
-		TestCase.assertEquals(1.0, fixture.getDensity());
+		Assertions.assertEquals(1.0, fixture.getDensity());
 		
 		fixture.setDensity(0.001);
-		TestCase.assertEquals(0.001, fixture.getDensity());
+		Assertions.assertEquals(0.001, fixture.getDensity());
 		
 		fixture.setDensity(1000);
-		TestCase.assertEquals(1000.0, fixture.getDensity());
+		Assertions.assertEquals(1000.0, fixture.getDensity());
 	}
 
 	/**
 	 * Tests setting the density to a negative value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeDensity() {
-		fixture.setDensity(-1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> fixture.setDensity(-1.0));
 	}
 	
 	/**
@@ -109,27 +109,27 @@ public class BodyFixtureTest {
 	 */
 	@Test
 	public void getSetFriction() {
-		TestCase.assertEquals(BodyFixture.DEFAULT_FRICTION, fixture.getFriction());
+		Assertions.assertEquals(BodyFixture.DEFAULT_FRICTION, fixture.getFriction());
 		
 		fixture.setFriction(1.0);
-		TestCase.assertEquals(1.0, fixture.getFriction());
+		Assertions.assertEquals(1.0, fixture.getFriction());
 		
 		fixture.setFriction(0.001);
-		TestCase.assertEquals(0.001, fixture.getFriction());
+		Assertions.assertEquals(0.001, fixture.getFriction());
 		
 		fixture.setFriction(0.0);
-		TestCase.assertEquals(0.0, fixture.getFriction());
+		Assertions.assertEquals(0.0, fixture.getFriction());
 		
 		fixture.setFriction(5);
-		TestCase.assertEquals(5.0, fixture.getFriction());
+		Assertions.assertEquals(5.0, fixture.getFriction());
 	}
 
 	/**
 	 * Tests setting friction to a negative value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeFriction() {
-		fixture.setFriction(-2.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> fixture.setFriction(-2.0));
 	}
 	
 	/**
@@ -137,27 +137,27 @@ public class BodyFixtureTest {
 	 */
 	@Test
 	public void getSetRestitution() {
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION, fixture.getRestitution());
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION, fixture.getRestitution());
 		
 		fixture.setRestitution(1.0);
-		TestCase.assertEquals(1.0, fixture.getRestitution());
+		Assertions.assertEquals(1.0, fixture.getRestitution());
 		
 		fixture.setRestitution(0.001);
-		TestCase.assertEquals(0.001, fixture.getRestitution());
+		Assertions.assertEquals(0.001, fixture.getRestitution());
 		
 		fixture.setRestitution(0.0);
-		TestCase.assertEquals(0.0, fixture.getRestitution());
+		Assertions.assertEquals(0.0, fixture.getRestitution());
 		
 		fixture.setRestitution(5);
-		TestCase.assertEquals(5.0, fixture.getRestitution());
+		Assertions.assertEquals(5.0, fixture.getRestitution());
 	}
 
 	/**
 	 * Tests setting the restitution to a negative value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeRestitution() {
-		fixture.setRestitution(-1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> fixture.setRestitution(-1.0));
 	}
 	
 	/**
@@ -165,7 +165,7 @@ public class BodyFixtureTest {
 	 */
 	@Test
 	public void tostring() {
-		TestCase.assertNotNull(fixture.toString());
+		Assertions.assertNotNull(fixture.toString());
 	}
 	
 	/**
@@ -174,17 +174,17 @@ public class BodyFixtureTest {
 	@Test
 	public void createMass() {
 		Mass mass = fixture.createMass();
-		TestCase.assertNotNull(mass);
-		TestCase.assertEquals(MassType.NORMAL, mass.getType());
-		TestCase.assertTrue(mass.getInertia() > 0);
-		TestCase.assertTrue(mass.getMass() > 0);
+		Assertions.assertNotNull(mass);
+		Assertions.assertEquals(MassType.NORMAL, mass.getType());
+		Assertions.assertTrue(mass.getInertia() > 0);
+		Assertions.assertTrue(mass.getMass() > 0);
 		
 		fixture.setDensity(0);
 		mass = fixture.createMass();
-		TestCase.assertNotNull(mass);
-		TestCase.assertEquals(MassType.INFINITE, mass.getType());
-		TestCase.assertEquals(0.0, mass.getInertia());
-		TestCase.assertEquals(0.0, mass.getMass());
+		Assertions.assertNotNull(mass);
+		Assertions.assertEquals(MassType.INFINITE, mass.getType());
+		Assertions.assertEquals(0.0, mass.getInertia());
+		Assertions.assertEquals(0.0, mass.getMass());
 	}
 	
 	/**
@@ -192,18 +192,18 @@ public class BodyFixtureTest {
 	 */
 	@Test
 	public void getSetRestitutionVelocity() {
-		TestCase.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, fixture.getRestitutionVelocity());
+		Assertions.assertEquals(BodyFixture.DEFAULT_RESTITUTION_VELOCITY, fixture.getRestitutionVelocity());
 		
 		fixture.setRestitutionVelocity(0.0001);
-		TestCase.assertEquals(0.0001, fixture.getRestitutionVelocity());
+		Assertions.assertEquals(0.0001, fixture.getRestitutionVelocity());
 		
 		fixture.setRestitutionVelocity(5.0);
-		TestCase.assertEquals(5.0, fixture.getRestitutionVelocity());
+		Assertions.assertEquals(5.0, fixture.getRestitutionVelocity());
 		
 		fixture.setRestitutionVelocity(0.0);
-		TestCase.assertEquals(0.0, fixture.getRestitutionVelocity());
+		Assertions.assertEquals(0.0, fixture.getRestitutionVelocity());
 		
 		fixture.setRestitutionVelocity(-1.0);
-		TestCase.assertEquals(-1.0, fixture.getRestitutionVelocity());
+		Assertions.assertEquals(-1.0, fixture.getRestitutionVelocity());
 	}
 }

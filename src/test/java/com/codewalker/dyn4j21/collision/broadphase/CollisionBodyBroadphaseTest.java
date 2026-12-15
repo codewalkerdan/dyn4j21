@@ -42,13 +42,12 @@ import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.Ray;
 import com.codewalker.dyn4j21.geometry.Rectangle;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
-import org.junit.runners.Parameterized.Parameters;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedClass;
+import org.junit.jupiter.params.provider.MethodSource;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Class used to test the {@link BroadphaseDetector} methods.
@@ -56,7 +55,8 @@ import junit.framework.TestCase;
  * @version 4.1.0
  * @since 3.0.0
  */
-@RunWith(Parameterized.class)
+@ParameterizedClass(name = "{0}")
+@MethodSource("data")
 public class CollisionBodyBroadphaseTest {
 	private static final double EXPANSION = 0.2;
 	
@@ -64,7 +64,6 @@ public class CollisionBodyBroadphaseTest {
 	 * We will be testing all broadphases one by one
 	 * @return Collection&lt;Object[]&gt;
 	 */
-	@Parameters(name = "{0}")
     public static Collection<Object[]> data() {
     	
     	BroadphaseFilter<TestCollisionBody> broadphaseFilter = new CollisionBodyBroadphaseFilter<TestCollisionBody>();
@@ -112,7 +111,7 @@ public class CollisionBodyBroadphaseTest {
 	/**
 	 * Sets up for each test method.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		this.broadphase.clear();
 	}
@@ -125,15 +124,15 @@ public class CollisionBodyBroadphaseTest {
 		TestCollisionBody ct = new TestCollisionBody(Geometry.createCircle(1.0));
 		
 		// make sure its not there first
-		TestCase.assertEquals(0, this.broadphase.size());
-		TestCase.assertFalse(this.broadphase.contains(ct));
+		Assertions.assertEquals(0, this.broadphase.size());
+		Assertions.assertFalse(this.broadphase.contains(ct));
 		
 		// add the item to the broadphases
 		this.broadphase.add(ct);
 		
 		// make sure they are there
-		TestCase.assertEquals(1, this.broadphase.size());
-		TestCase.assertTrue(this.broadphase.contains(ct));
+		Assertions.assertEquals(1, this.broadphase.size());
+		Assertions.assertTrue(this.broadphase.contains(ct));
 		
 		ct.addFixture(Geometry.createCircle(0.5));
 		
@@ -141,20 +140,20 @@ public class CollisionBodyBroadphaseTest {
 		this.broadphase.add(ct);
 		
 		// make sure they are there
-		TestCase.assertEquals(1, this.broadphase.size());
-		TestCase.assertTrue(this.broadphase.contains(ct));
+		Assertions.assertEquals(1, this.broadphase.size());
+		Assertions.assertTrue(this.broadphase.contains(ct));
 		
 		// test the contains method with an empty body
-		TestCase.assertFalse(this.broadphase.contains(new TestCollisionBody()));
+		Assertions.assertFalse(this.broadphase.contains(new TestCollisionBody()));
 		
 		// test adding another
 		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		this.broadphase.add(ct2);
 		
 		// make sure they are there
-		TestCase.assertEquals(2, this.broadphase.size());
-		TestCase.assertTrue(this.broadphase.contains(ct));
-		TestCase.assertTrue(this.broadphase.contains(ct2));
+		Assertions.assertEquals(2, this.broadphase.size());
+		Assertions.assertTrue(this.broadphase.contains(ct));
+		Assertions.assertTrue(this.broadphase.contains(ct2));
 	}
 	
 	/**
@@ -169,15 +168,15 @@ public class CollisionBodyBroadphaseTest {
 		this.broadphase.add(ct1);
 		this.broadphase.add(ct2);
 		
-		TestCase.assertEquals(2, this.broadphase.size());
-		TestCase.assertTrue(this.broadphase.contains(ct1));
-		TestCase.assertTrue(this.broadphase.contains(ct2));
+		Assertions.assertEquals(2, this.broadphase.size());
+		Assertions.assertTrue(this.broadphase.contains(ct1));
+		Assertions.assertTrue(this.broadphase.contains(ct2));
 		
 		// clear all the broadphases
 		this.broadphase.clear();
 		
 		// check for the aabb
-		TestCase.assertEquals(0, this.broadphase.size());
+		Assertions.assertEquals(0, this.broadphase.size());
 	}
 	
 	/**
@@ -194,19 +193,19 @@ public class CollisionBodyBroadphaseTest {
 		this.broadphase.add(ct2);
 		
 		// this should always be true even if the broadphase doesn't support update tracking
-		TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-		TestCase.assertTrue(this.broadphase.isUpdated(ct2));
+		Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+		Assertions.assertTrue(this.broadphase.isUpdated(ct2));
 		
 		// clear all the updates
 		this.broadphase.clearUpdates();
 		
 		if (this.broadphase.isUpdateTrackingEnabled()) {
 			// the state will be cleared for those that have it enabled/support it
-			TestCase.assertFalse(this.broadphase.isUpdated(ct1));
-			TestCase.assertFalse(this.broadphase.isUpdated(ct2));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct1));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct2));
 		} else {
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertTrue(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct2));
 		}
 		
 		// test updating only part of a collidable
@@ -216,11 +215,11 @@ public class CollisionBodyBroadphaseTest {
 		
 		if (this.broadphase.isUpdateTrackingEnabled()) {
 			// the state will be cleared for those that have it enabled/support it
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertFalse(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct2));
 		} else {
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertTrue(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct2));
 		}
 		
 		// clear all the updates
@@ -228,11 +227,11 @@ public class CollisionBodyBroadphaseTest {
 		
 		if (this.broadphase.isUpdateTrackingEnabled()) {
 			// the state will be cleared for those that have it enabled/support it
-			TestCase.assertFalse(this.broadphase.isUpdated(ct1));
-			TestCase.assertFalse(this.broadphase.isUpdated(ct2));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct1));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct2));
 		} else {
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertTrue(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct2));
 		}
 		
 		// normal update
@@ -241,17 +240,17 @@ public class CollisionBodyBroadphaseTest {
 
 		if (this.broadphase.isUpdateTrackingEnabled()) {
 			// the state will be cleared for those that have it enabled/support it
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertFalse(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct2));
 		} else {
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertTrue(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct2));
 		}
 		
 		this.broadphase.clearUpdates();
 		
 		// test isUpdated for a body with no fixtures
-		TestCase.assertFalse(this.broadphase.isUpdated(new TestCollisionBody()));
+		Assertions.assertFalse(this.broadphase.isUpdated(new TestCollisionBody()));
 	}
 	
 	/**
@@ -268,19 +267,19 @@ public class CollisionBodyBroadphaseTest {
 		this.broadphase.add(ct2);
 		
 		// this should always be true even if the broadphase doesn't support update tracking
-		TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-		TestCase.assertTrue(this.broadphase.isUpdated(ct2));
+		Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+		Assertions.assertTrue(this.broadphase.isUpdated(ct2));
 		
 		// clear all the updates
 		this.broadphase.clearUpdates();
 		
 		if (this.broadphase.isUpdateTrackingEnabled()) {
 			// the state will be cleared for those that have it enabled/support it
-			TestCase.assertFalse(this.broadphase.isUpdated(ct1));
-			TestCase.assertFalse(this.broadphase.isUpdated(ct2));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct1));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct2));
 		} else {
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertTrue(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct2));
 		}
 		
 		// test updating only part of a collidable
@@ -290,11 +289,11 @@ public class CollisionBodyBroadphaseTest {
 		
 		if (this.broadphase.isUpdateTrackingEnabled()) {
 			// the state will be cleared for those that have it enabled/support it
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertFalse(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct2));
 		} else {
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertTrue(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct2));
 		}
 		
 		// clear all the updates
@@ -302,11 +301,11 @@ public class CollisionBodyBroadphaseTest {
 		
 		if (this.broadphase.isUpdateTrackingEnabled()) {
 			// the state will be cleared for those that have it enabled/support it
-			TestCase.assertFalse(this.broadphase.isUpdated(ct1));
-			TestCase.assertFalse(this.broadphase.isUpdated(ct2));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct1));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct2));
 		} else {
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertTrue(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct2));
 		}
 		
 		// normal update
@@ -315,17 +314,17 @@ public class CollisionBodyBroadphaseTest {
 
 		if (this.broadphase.isUpdateTrackingEnabled()) {
 			// the state will be cleared for those that have it enabled/support it
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertFalse(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct2));
 		} else {
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertTrue(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct2));
 		}
 		
 		this.broadphase.clearUpdates();
 		
 		// test isUpdated for a body with no fixtures
-		TestCase.assertFalse(this.broadphase.isUpdated(new TestCollisionBody()));
+		Assertions.assertFalse(this.broadphase.isUpdated(new TestCollisionBody()));
 	}
 	
 	/**
@@ -342,31 +341,31 @@ public class CollisionBodyBroadphaseTest {
 		this.broadphase.add(ct2);
 		
 		// make sure they are there
-		TestCase.assertTrue(this.broadphase.contains(ct1));
-		TestCase.assertTrue(this.broadphase.contains(ct2));
+		Assertions.assertTrue(this.broadphase.contains(ct1));
+		Assertions.assertTrue(this.broadphase.contains(ct2));
 		
 		// then remove them from the broadphases
 		this.broadphase.remove(ct2);
 		
 		// make sure they aren't there any more
-		TestCase.assertTrue(this.broadphase.contains(ct1));
-		TestCase.assertFalse(this.broadphase.contains(ct2));
+		Assertions.assertTrue(this.broadphase.contains(ct1));
+		Assertions.assertFalse(this.broadphase.contains(ct2));
 
 		// test remove with no fixtures (shouldn't throw or do anything really)
 		this.broadphase.remove(new TestCollisionBody());
 		
-		TestCase.assertTrue(this.broadphase.contains(ct1));
-		TestCase.assertFalse(this.broadphase.contains(ct2));
+		Assertions.assertTrue(this.broadphase.contains(ct1));
+		Assertions.assertFalse(this.broadphase.contains(ct2));
 		
 		// then remove them from the broadphases
 		this.broadphase.remove(ct1);
 		
-		TestCase.assertFalse(this.broadphase.contains(ct1));
-		TestCase.assertFalse(this.broadphase.contains(ct2));
+		Assertions.assertFalse(this.broadphase.contains(ct1));
+		Assertions.assertFalse(this.broadphase.contains(ct2));
 		
 		// remove non-existing
 		
-		TestCase.assertFalse(this.broadphase.remove(new TestCollisionBody(Geometry.createCircle(1.0))));
+		Assertions.assertFalse(this.broadphase.remove(new TestCollisionBody(Geometry.createCircle(1.0))));
 	}
 	
 	/**
@@ -384,35 +383,35 @@ public class CollisionBodyBroadphaseTest {
 		
 		// test by body
 		AABB bpAABB = this.broadphase.getAABB(ct);
-		TestCase.assertNotNull(bpAABB);
+		Assertions.assertNotNull(bpAABB);
 		
 		// account for expansion
 		AABB expectedAABB = aabbProducer.compute(ct);
 		aabbExpansionMethod.expand(ct, expectedAABB);
 		
-		TestCase.assertEquals(expectedAABB, bpAABB);
+		Assertions.assertEquals(expectedAABB, bpAABB);
 		
 		// getAABB of no fixture body
 		bpAABB = this.broadphase.getAABB(new TestCollisionBody());
-		TestCase.assertNotNull(bpAABB);
-		TestCase.assertTrue(bpAABB.isDegenerate());
-		TestCase.assertEquals(0.0, bpAABB.getMaxX());
-		TestCase.assertEquals(0.0, bpAABB.getMinX());
-		TestCase.assertEquals(0.0, bpAABB.getMaxY());
-		TestCase.assertEquals(0.0, bpAABB.getMinY());
+		Assertions.assertNotNull(bpAABB);
+		Assertions.assertTrue(bpAABB.isDegenerate());
+		Assertions.assertEquals(0.0, bpAABB.getMaxX());
+		Assertions.assertEquals(0.0, bpAABB.getMinX());
+		Assertions.assertEquals(0.0, bpAABB.getMaxY());
+		Assertions.assertEquals(0.0, bpAABB.getMinY());
 		
 		// getAABB of a multifixture body at the body level (not added)
 		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		ct2.addFixture(Geometry.createCircle(0.5));
 		
 		bpAABB = this.broadphase.getAABB(ct2);
-		TestCase.assertNotNull(bpAABB);
+		Assertions.assertNotNull(bpAABB);
 		
 		// account for expansion
 		expectedAABB = aabbProducer.compute(ct2);
 		aabbExpansionMethod.expand(ct2, expectedAABB);
 		
-		TestCase.assertEquals(expectedAABB, bpAABB);
+		Assertions.assertEquals(expectedAABB, bpAABB);
 	}
 
 	/**
@@ -421,7 +420,7 @@ public class CollisionBodyBroadphaseTest {
 	@Test
 	public void getAABBExpansionMethod() {
 		AABBExpansionMethod<TestCollisionBody> method = this.broadphase.getAABBExpansionMethod();
-		TestCase.assertNotNull(method);
+		Assertions.assertNotNull(method);
 	}
 	
 	/**
@@ -451,11 +450,11 @@ public class CollisionBodyBroadphaseTest {
 			this.broadphase.update(ct);
 			
 			// the aabbs should not have been updated because of the expansion code
-			TestCase.assertEquals(aabb, this.broadphase.getAABB(ct));
+			Assertions.assertEquals(aabb, this.broadphase.getAABB(ct));
 			
 			// check for update
 			if (this.broadphase.isUpdateTrackingEnabled()) {
-				TestCase.assertFalse(this.broadphase.isUpdated(ct));
+				Assertions.assertFalse(this.broadphase.isUpdated(ct));
 			}
 		}
 	}
@@ -484,11 +483,11 @@ public class CollisionBodyBroadphaseTest {
 		this.broadphase.update(ct);
 		
 		// the aabbs should have been updated because the translation was large enough
-		TestCase.assertFalse(aabb.equals(this.broadphase.getAABB(ct)));
+		Assertions.assertFalse(aabb.equals(this.broadphase.getAABB(ct)));
 		
 		// this will always return true for some detectors, but for those that
 		// it doesn't, it should return true because of the update above
-		TestCase.assertTrue(this.broadphase.isUpdated(ct));
+		Assertions.assertTrue(this.broadphase.isUpdated(ct));
 	}
 
 	/**
@@ -499,13 +498,13 @@ public class CollisionBodyBroadphaseTest {
 		if (this.broadphase.isUpdateTrackingSupported()) {
 			this.broadphase.setUpdateTrackingEnabled(true);
 			this.broadphase.setUpdateTrackingEnabled(false);
-			TestCase.assertFalse(this.broadphase.isUpdateTrackingEnabled());
+			Assertions.assertFalse(this.broadphase.isUpdateTrackingEnabled());
 			this.broadphase.setUpdateTrackingEnabled(true);
-			TestCase.assertTrue(this.broadphase.isUpdateTrackingEnabled());
+			Assertions.assertTrue(this.broadphase.isUpdateTrackingEnabled());
 		} else {
-			TestCase.assertFalse(this.broadphase.isUpdateTrackingEnabled());
+			Assertions.assertFalse(this.broadphase.isUpdateTrackingEnabled());
 			this.broadphase.setUpdateTrackingEnabled(true);
-			TestCase.assertFalse(this.broadphase.isUpdateTrackingEnabled());
+			Assertions.assertFalse(this.broadphase.isUpdateTrackingEnabled());
 		}
 	}
 
@@ -517,9 +516,9 @@ public class CollisionBodyBroadphaseTest {
 		BroadphaseDetector<TestCollisionBody> detector = this.broadphase;
 		if (detector instanceof DynamicAABBTree ||
 			detector instanceof Sap) {
-			TestCase.assertTrue(this.broadphase.isUpdateTrackingSupported());
+			Assertions.assertTrue(this.broadphase.isUpdateTrackingSupported());
 		} else {
-			TestCase.assertFalse(this.broadphase.isUpdateTrackingSupported());
+			Assertions.assertFalse(this.broadphase.isUpdateTrackingSupported());
 		}
 	}
 	
@@ -557,24 +556,24 @@ public class CollisionBodyBroadphaseTest {
 			this.broadphase.add(ct2);
 			
 			// this should always be true even if the broadphase doesn't support update tracking
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertTrue(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct2));
 			
 			this.broadphase.clearUpdates();
 			
-			TestCase.assertFalse(this.broadphase.isUpdated(ct1));
-			TestCase.assertFalse(this.broadphase.isUpdated(ct2));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct1));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct2));
 			
 			this.broadphase.setUpdated(ct1);
 			
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertFalse(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct2));
 			
 			this.broadphase.clearUpdates();
 			this.broadphase.setUpdated(ct2);
 			
-			TestCase.assertFalse(this.broadphase.isUpdated(ct1));
-			TestCase.assertTrue(this.broadphase.isUpdated(ct2));
+			Assertions.assertFalse(this.broadphase.isUpdated(ct1));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct2));
 		} else {
 			// if it doesn't support update tracking then these methods should be no-ops
 			
@@ -587,17 +586,17 @@ public class CollisionBodyBroadphaseTest {
 			this.broadphase.add(ct2);
 			
 			// this should always be true even if the broadphase doesn't support update tracking
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertTrue(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct2));
 			
 			this.broadphase.clearUpdates();
 			this.broadphase.setUpdated(ct1);
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
 			
 			// even if we clear all the updates, both should report that they were updated
 			this.broadphase.clearUpdates();
-			TestCase.assertTrue(this.broadphase.isUpdated(ct1));
-			TestCase.assertTrue(this.broadphase.isUpdated(ct2));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct1));
+			Assertions.assertTrue(this.broadphase.isUpdated(ct2));
 		}
 	}
 	
@@ -610,22 +609,22 @@ public class CollisionBodyBroadphaseTest {
 		ct1.addFixture(Geometry.createCircle(0.5));
 		TestCollisionBody ct2 = new TestCollisionBody(Geometry.createCircle(1.0));
 		
-		TestCase.assertEquals(0, this.broadphase.size());
+		Assertions.assertEquals(0, this.broadphase.size());
 		
 		// add the item to the broadphases
 		this.broadphase.add(ct1);
 		this.broadphase.add(ct2);
 		
 		// the size is a function of the number of fixtures
-		TestCase.assertEquals(2, this.broadphase.size());
+		Assertions.assertEquals(2, this.broadphase.size());
 		
 		this.broadphase.remove(ct1);
 
-		TestCase.assertEquals(1, this.broadphase.size());
+		Assertions.assertEquals(1, this.broadphase.size());
 		
 		this.broadphase.clear();
 		
-		TestCase.assertEquals(0, this.broadphase.size());
+		Assertions.assertEquals(0, this.broadphase.size());
 	}
 	
 	/**
@@ -639,12 +638,12 @@ public class CollisionBodyBroadphaseTest {
 		ct1.translate(-2.0, 0.0);
 		ct2.translate(-1.0, 1.0);
 		
-		TestCase.assertTrue(this.broadphase.detect(ct1, ct2));
-		TestCase.assertTrue(this.broadphase.detect(ct1.getFixture(0).getShape(), ct1.getTransform(), ct2.getFixture(0).getShape(), ct2.getTransform()));
+		Assertions.assertTrue(this.broadphase.detect(ct1, ct2));
+		Assertions.assertTrue(this.broadphase.detect(ct1.getFixture(0).getShape(), ct1.getTransform(), ct2.getFixture(0).getShape(), ct2.getTransform()));
 		
 		ct1.translate(-1.0, 0.0);
-		TestCase.assertFalse(this.broadphase.detect(ct1, ct2));
-		TestCase.assertFalse(this.broadphase.detect(ct1.getFixture(0).getShape(), ct1.getTransform(), ct2.getFixture(0).getShape(), ct2.getTransform()));
+		Assertions.assertFalse(this.broadphase.detect(ct1, ct2));
+		Assertions.assertFalse(this.broadphase.detect(ct1.getFixture(0).getShape(), ct1.getTransform(), ct2.getFixture(0).getShape(), ct2.getTransform()));
 	}
 
 	/**
@@ -670,14 +669,14 @@ public class CollisionBodyBroadphaseTest {
 		this.broadphase.add(ct4);
 		
 		Iterator<CollisionPair<TestCollisionBody>> it = this.broadphase.detectIterator(false);
-		TestCase.assertTrue(it.hasNext());
+		Assertions.assertTrue(it.hasNext());
 		try {
 			it.next();
 			it.next();
-			TestCase.fail();
+			Assertions.fail();
 		} catch (NoSuchElementException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		it = this.broadphase.detectIterator(false);
@@ -686,7 +685,7 @@ public class CollisionBodyBroadphaseTest {
 			it.remove();
 		} catch (UnsupportedOperationException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 	}
 	
@@ -714,14 +713,14 @@ public class CollisionBodyBroadphaseTest {
 		
 		Ray ray = new Ray(new Vector2(-2.0, -2.0), (new Vector2(1.0, 1.0).getNormalized()));
 		Iterator<TestCollisionBody> it = this.broadphase.raycastIterator(ray, 3.0);
-		TestCase.assertTrue(it.hasNext());
+		Assertions.assertTrue(it.hasNext());
 		try {
 			it.next();
 			it.next();
-			TestCase.fail();
+			Assertions.fail();
 		} catch (NoSuchElementException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		it = this.broadphase.raycastIterator(ray, 0.0);
@@ -730,7 +729,7 @@ public class CollisionBodyBroadphaseTest {
 			it.remove();
 		} catch (UnsupportedOperationException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 	}
 
@@ -761,15 +760,15 @@ public class CollisionBodyBroadphaseTest {
 		
 		Iterator<TestCollisionBody> it = this.broadphase.detectIterator(aabb);
 		
-		TestCase.assertTrue(it.hasNext());
+		Assertions.assertTrue(it.hasNext());
 		try {
 			it.next();
 			it.next();
 			it.next();
-			TestCase.fail();
+			Assertions.fail();
 		} catch (NoSuchElementException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		it = this.broadphase.detectIterator(aabb);
@@ -778,7 +777,7 @@ public class CollisionBodyBroadphaseTest {
 			it.remove();
 		} catch (UnsupportedOperationException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 	}
 	
@@ -789,20 +788,20 @@ public class CollisionBodyBroadphaseTest {
 	public void detectEmptyIterator() {
 		// normal detection
 		Iterator<CollisionPair<TestCollisionBody>> itPairs = this.broadphase.detectIterator(true);
-		TestCase.assertNotNull(itPairs);
-		TestCase.assertFalse(itPairs.hasNext());
+		Assertions.assertNotNull(itPairs);
+		Assertions.assertFalse(itPairs.hasNext());
 		
 		// aabb
 		AABB aabb = new AABB(0.0, -2.0, 1.0, 1.0);
 		Iterator<TestCollisionBody> itAABB = this.broadphase.detectIterator(aabb);
-		TestCase.assertNotNull(itAABB);
-		TestCase.assertFalse(itAABB.hasNext());
+		Assertions.assertNotNull(itAABB);
+		Assertions.assertFalse(itAABB.hasNext());
 		
 		// raycast
 		Ray ray = new Ray(new Vector2(-2.0, -2.0), (new Vector2(1.0, 1.0).getNormalized()));
 		Iterator<TestCollisionBody> itRaycast = this.broadphase.raycastIterator(ray, 3.0);
-		TestCase.assertNotNull(itRaycast);
-		TestCase.assertFalse(itRaycast.hasNext());
+		Assertions.assertNotNull(itRaycast);
+		Assertions.assertFalse(itRaycast.hasNext());
 	}
 	
 	/**
@@ -825,7 +824,7 @@ public class CollisionBodyBroadphaseTest {
 		this.broadphase.add(ct1); this.broadphase.add(ct2); this.broadphase.add(ct3); this.broadphase.add(ct4);
 		
 		List<CollisionPair<TestCollisionBody>> pairs = this.broadphase.detect();
-		TestCase.assertEquals(1, pairs.size());
+		Assertions.assertEquals(1, pairs.size());
 	}
 	
 	/**
@@ -852,19 +851,19 @@ public class CollisionBodyBroadphaseTest {
 		List<TestCollisionBody> list;
 		
 		list = this.broadphase.detect(aabb);
-		TestCase.assertEquals(2, list.size());
-		TestCase.assertTrue(this.containsItem(ct3, list));
-		TestCase.assertTrue(this.containsItem(ct4, list));
+		Assertions.assertEquals(2, list.size());
+		Assertions.assertTrue(this.containsItem(ct3, list));
+		Assertions.assertTrue(this.containsItem(ct4, list));
 		
 		// should include:
 		// ct2, ct3, and ct4
 		aabb = new AABB(-0.75, -3.0, 2.0, 1.0);
 		
 		list = this.broadphase.detect(aabb);
-		TestCase.assertEquals(3, list.size());
-		TestCase.assertTrue(this.containsItem(ct2, list));
-		TestCase.assertTrue(this.containsItem(ct3, list));
-		TestCase.assertTrue(this.containsItem(ct4, list));
+		Assertions.assertEquals(3, list.size());
+		Assertions.assertTrue(this.containsItem(ct2, list));
+		Assertions.assertTrue(this.containsItem(ct3, list));
+		Assertions.assertTrue(this.containsItem(ct4, list));
 	}
 	
 	/**
@@ -896,34 +895,34 @@ public class CollisionBodyBroadphaseTest {
 		double l = 0.0;
 		
 		list = this.broadphase.raycast(r, l);
-		TestCase.assertEquals(0, list.size());
+		Assertions.assertEquals(0, list.size());
 		
 		// try a different ray
 		r = new Ray(new Vector2(-3.0, 0.75), new Vector2(1.0, 0.0));
 		list = this.broadphase.raycast(r, l);
-		TestCase.assertEquals(3, list.size());
-		TestCase.assertTrue(this.containsItem(ct1, list));
-		TestCase.assertTrue(this.containsItem(ct2, list));
-		TestCase.assertTrue(this.containsItem(ct4, list));
+		Assertions.assertEquals(3, list.size());
+		Assertions.assertTrue(this.containsItem(ct1, list));
+		Assertions.assertTrue(this.containsItem(ct2, list));
+		Assertions.assertTrue(this.containsItem(ct4, list));
 		
 		// try one more ray
 		r = new Ray(new Vector2(-3.0, -2.0), new Vector2(1.0, 2.0).getNormalized());
 		list = this.broadphase.raycast(r, l);
-		TestCase.assertEquals(2, list.size());
-		TestCase.assertTrue(this.containsItem(ct1, list));
-		TestCase.assertTrue(this.containsItem(ct2, list));
+		Assertions.assertEquals(2, list.size());
+		Assertions.assertTrue(this.containsItem(ct1, list));
+		Assertions.assertTrue(this.containsItem(ct2, list));
 		
 		// try a shorter ray
 		l = 0.4;
 		r = new Ray(new Vector2(-2.0, -1.5), new Vector2(1.0, 1.0).getNormalized());
 		list = this.broadphase.raycast(r, l);
-		TestCase.assertEquals(0, list.size());
+		Assertions.assertEquals(0, list.size());
 		
 		// try in the opposite direction
 		l = 0.0;
 		r = new Ray(new Vector2(-5.0, -3.0), new Vector2(-1.0, -2.0).getNormalized());
 		list = this.broadphase.raycast(r, l);
-		TestCase.assertEquals(0, list.size());
+		Assertions.assertEquals(0, list.size());
 	}
 	
 	/**
@@ -946,7 +945,7 @@ public class CollisionBodyBroadphaseTest {
 		
 		// perform a detect on the whole broadphase
 		List<CollisionPair<TestCollisionBody>> pairs = this.broadphase.detect();
-		TestCase.assertEquals(1, pairs.size());
+		Assertions.assertEquals(1, pairs.size());
 		
 		// shift the broadphases
 		Vector2 shift = new Vector2(1.0, -2.0);
@@ -954,7 +953,7 @@ public class CollisionBodyBroadphaseTest {
 		
 		// the number of pairs detected should be identical
 		pairs = this.broadphase.detect();
-		TestCase.assertEquals(1, pairs.size());
+		Assertions.assertEquals(1, pairs.size());
 	}
 	
 	/**
@@ -963,7 +962,7 @@ public class CollisionBodyBroadphaseTest {
 	@Test
 	public void getBroadphaseFilter() {
 		BroadphaseFilter<TestCollisionBody> filter = this.broadphase.getBroadphaseFilter();
-		TestCase.assertNotNull(filter);
+		Assertions.assertNotNull(filter);
 	}
 	
 	/** Seed for the randomized test. Can be any value */
@@ -1024,7 +1023,7 @@ public class CollisionBodyBroadphaseTest {
 			for (CollisionPair<TestCollisionBody> pair : referenceDetect) {
 				// Be careful to have correct pair equality here. See pairExists
 				if (!containsPair(pair, otherDetect)) {
-					TestCase.fail("detect() is missing pairs");
+					Assertions.fail("detect() is missing pairs");
 				}
 			}
 			
@@ -1045,7 +1044,7 @@ public class CollisionBodyBroadphaseTest {
 				for (TestCollisionBody item : referenceAABBDetect) {
 					// Since we don't have pairs here we can rely on BroadphaseItem#equals
 					if (!otherAABBDetect.contains(item)) {
-						TestCase.fail("detect(AABB) is missing items");
+						Assertions.fail("detect(AABB) is missing items");
 					}
 				}
 			}
@@ -1064,7 +1063,7 @@ public class CollisionBodyBroadphaseTest {
 				
 				for (TestCollisionBody item : referenceRaycast) {
 					if (!otherRaycast.contains(item)) {
-						TestCase.fail("raycast() is missing items");
+						Assertions.fail("raycast() is missing items");
 					}
 				}
 			}

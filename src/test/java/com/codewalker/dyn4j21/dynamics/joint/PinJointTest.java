@@ -26,9 +26,9 @@ package com.codewalker.dyn4j21.dynamics.joint;
 
 import com.codewalker.dyn4j21.dynamics.Body;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Used to test the {@link PinJoint} class.
@@ -45,42 +45,42 @@ public class PinJointTest extends BaseJointTest {
 		Vector2 p = new Vector2(1.0, -1.0);
 		PinJoint<Body> pj = new PinJoint<Body>(b1, p);
 		
-		TestCase.assertEquals(p, pj.getAnchor());
-		TestCase.assertNotSame(p, pj.getAnchor());
+		Assertions.assertEquals(p, pj.getAnchor());
+		Assertions.assertNotSame(p, pj.getAnchor());
 		
-		TestCase.assertEquals(0.3, pj.getSpringDampingRatio());
-		TestCase.assertEquals(8.0, pj.getSpringFrequency());
-		TestCase.assertEquals(1000.0, pj.getMaximumSpringForce());
-		TestCase.assertTrue(pj.isSpringDamperEnabled());
-		TestCase.assertTrue(pj.isSpringEnabled());
-		TestCase.assertTrue(pj.isMaximumSpringForceEnabled());
-		TestCase.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
+		Assertions.assertEquals(0.3, pj.getSpringDampingRatio());
+		Assertions.assertEquals(8.0, pj.getSpringFrequency());
+		Assertions.assertEquals(1000.0, pj.getMaximumSpringForce());
+		Assertions.assertTrue(pj.isSpringDamperEnabled());
+		Assertions.assertTrue(pj.isSpringEnabled());
+		Assertions.assertTrue(pj.isMaximumSpringForceEnabled());
+		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
 		
-		TestCase.assertEquals(b1, pj.getBody());
+		Assertions.assertEquals(b1, pj.getBody());
 		
-		TestCase.assertEquals(null, pj.getOwner());
-		TestCase.assertEquals(null, pj.getUserData());
+		Assertions.assertEquals(null, pj.getOwner());
+		Assertions.assertEquals(null, pj.getUserData());
 		
-		TestCase.assertEquals(false, pj.isCollisionAllowed());
-		TestCase.assertEquals(p, pj.getTarget());
+		Assertions.assertEquals(false, pj.isCollisionAllowed());
+		Assertions.assertEquals(p, pj.getTarget());
 		
-		TestCase.assertNotNull(pj.toString());
+		Assertions.assertNotNull(pj.toString());
 	}
 	
 	/**
 	 * Tests the create method passing a null body.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createWithNullBody() {
-		new PinJoint<Body>(null, new Vector2());
+		Assertions.assertThrows(NullPointerException.class, () -> new PinJoint<Body>(null, new Vector2()));
 	}
 	
 	/**
 	 * Tests the create method passing a null target point.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createWithNullTarget() {
-		new PinJoint<Body>(b1, null);
+		Assertions.assertThrows(NullPointerException.class, () -> new PinJoint<Body>(b1, null));
 	}
 	
 	/**
@@ -92,20 +92,20 @@ public class PinJointTest extends BaseJointTest {
 		
 		Vector2 v1 = new Vector2();
 		pj.setTarget(v1);
-		TestCase.assertTrue(v1.equals(pj.getTarget()));
+		Assertions.assertTrue(v1.equals(pj.getTarget()));
 		
 		Vector2 v2 = new Vector2(2.0, 1.032);
 		pj.setTarget(v2);
-		TestCase.assertTrue(v2.equals(pj.getTarget()));
+		Assertions.assertTrue(v2.equals(pj.getTarget()));
 	}
 	
 	/**
 	 * Tests setting a null target.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullTarget() {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
-		pj.setTarget(null);
+		Assertions.assertThrows(NullPointerException.class, () -> pj.setTarget(null));
 	}
 	
 
@@ -115,23 +115,23 @@ public class PinJointTest extends BaseJointTest {
 	@Test
 	public void isSpringEnabled() {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
-		TestCase.assertTrue(pj.isSpringEnabled());
+		Assertions.assertTrue(pj.isSpringEnabled());
 		
 		pj.setSpringEnabled(false);
 		
-		TestCase.assertFalse(pj.isSpringEnabled());
+		Assertions.assertFalse(pj.isSpringEnabled());
 		
 		pj.setSpringFrequency(1.0);
-		TestCase.assertFalse(pj.isSpringEnabled());
+		Assertions.assertFalse(pj.isSpringEnabled());
 		
 		pj.setSpringFrequency(100.0);
-		TestCase.assertFalse(pj.isSpringEnabled());
+		Assertions.assertFalse(pj.isSpringEnabled());
 		
 		pj.setSpringEnabled(true);
-		TestCase.assertTrue(pj.isSpringEnabled());
+		Assertions.assertTrue(pj.isSpringEnabled());
 		
 		pj.setSpringEnabled(false);
-		TestCase.assertFalse(pj.isSpringEnabled());
+		Assertions.assertFalse(pj.isSpringEnabled());
 	}
 
 	/**
@@ -140,38 +140,38 @@ public class PinJointTest extends BaseJointTest {
 	@Test
 	public void isSpringDamperEnabled() {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
-		TestCase.assertTrue(pj.isSpringEnabled());
-		TestCase.assertTrue(pj.isSpringDamperEnabled());
+		Assertions.assertTrue(pj.isSpringEnabled());
+		Assertions.assertTrue(pj.isSpringDamperEnabled());
 		
 		pj.setSpringEnabled(false);
 		pj.setSpringDamperEnabled(false);
 		
-		TestCase.assertFalse(pj.isSpringEnabled());
-		TestCase.assertFalse(pj.isSpringDamperEnabled());
+		Assertions.assertFalse(pj.isSpringEnabled());
+		Assertions.assertFalse(pj.isSpringDamperEnabled());
 		
 		pj.setSpringFrequency(1.0);
-		TestCase.assertFalse(pj.isSpringDamperEnabled());
+		Assertions.assertFalse(pj.isSpringDamperEnabled());
 		
 		pj.setSpringFrequency(100.0);
-		TestCase.assertFalse(pj.isSpringDamperEnabled());
+		Assertions.assertFalse(pj.isSpringDamperEnabled());
 		
 		pj.setSpringDampingRatio(0.4);
-		TestCase.assertFalse(pj.isSpringDamperEnabled());
+		Assertions.assertFalse(pj.isSpringDamperEnabled());
 		
 		pj.setSpringDampingRatio(1.0);
-		TestCase.assertFalse(pj.isSpringDamperEnabled());
+		Assertions.assertFalse(pj.isSpringDamperEnabled());
 		
 		pj.setSpringEnabled(false);
 		pj.setSpringDamperEnabled(true);
-		TestCase.assertTrue(pj.isSpringDamperEnabled());
+		Assertions.assertTrue(pj.isSpringDamperEnabled());
 		
 		pj.setSpringEnabled(true);
 		pj.setSpringDamperEnabled(true);
-		TestCase.assertTrue(pj.isSpringDamperEnabled());
+		Assertions.assertTrue(pj.isSpringDamperEnabled());
 		
 		pj.setSpringEnabled(true);
 		pj.setSpringDamperEnabled(false);
-		TestCase.assertFalse(pj.isSpringDamperEnabled());
+		Assertions.assertFalse(pj.isSpringDamperEnabled());
 	}
 	
 	/**
@@ -182,16 +182,16 @@ public class PinJointTest extends BaseJointTest {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
 		
 		pj.setSpringDampingRatio(0.0);
-		TestCase.assertEquals(0.0, pj.getSpringDampingRatio());
+		Assertions.assertEquals(0.0, pj.getSpringDampingRatio());
 		
 		pj.setSpringDampingRatio(0.001);
-		TestCase.assertEquals(0.001, pj.getSpringDampingRatio());
+		Assertions.assertEquals(0.001, pj.getSpringDampingRatio());
 		
 		pj.setSpringDampingRatio(1.0);
-		TestCase.assertEquals(1.0, pj.getSpringDampingRatio());
+		Assertions.assertEquals(1.0, pj.getSpringDampingRatio());
 		
 		pj.setSpringDampingRatio(0.2);
-		TestCase.assertEquals(0.2, pj.getSpringDampingRatio());
+		Assertions.assertEquals(0.2, pj.getSpringDampingRatio());
 
 		pj.setSpringEnabled(false);
 		
@@ -199,11 +199,11 @@ public class PinJointTest extends BaseJointTest {
 		
 		// this won't wake them because its not enabled
 		pj.setSpringDampingRatio(0.5);
-		TestCase.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
 
 		// this won't wake the bodies because the spring isn't enabled
 		pj.setSpringDamperEnabled(true);
-		TestCase.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
 
 		// enable the spring
 		pj.setSpringEnabled(true);
@@ -211,29 +211,29 @@ public class PinJointTest extends BaseJointTest {
 		
 		// this won't wake the bodies because it's the same value
 		pj.setSpringDampingRatio(0.5);
-		TestCase.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
 		
 		// this should wake them
 		pj.setSpringDampingRatio(0.6);
-		TestCase.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
 	}
 	
 	/**
 	 * Tests a negative damping ratio value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeDampingRatio() {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
-		pj.setSpringDampingRatio(-1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setSpringDampingRatio(-1.0));
 	}
 	
 	/**
 	 * Tests a greater than one damping ratio value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setDampingRatioGreaterThan1() {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
-		pj.setSpringDampingRatio(2.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setSpringDampingRatio(2.0));
 	}
 	
 	/**
@@ -244,17 +244,17 @@ public class PinJointTest extends BaseJointTest {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
 		
 		pj.setSpringFrequency(0.0);
-		TestCase.assertEquals(0.0, pj.getSpringFrequency());
+		Assertions.assertEquals(0.0, pj.getSpringFrequency());
 		
 		pj.setSpringFrequency(0.001);
-		TestCase.assertEquals(0.001, pj.getSpringFrequency());
-		TestCase.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
+		Assertions.assertEquals(0.001, pj.getSpringFrequency());
+		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
 		
 		pj.setSpringFrequency(1.0);
-		TestCase.assertEquals(1.0, pj.getSpringFrequency());
+		Assertions.assertEquals(1.0, pj.getSpringFrequency());
 		
 		pj.setSpringFrequency(29.0);
-		TestCase.assertEquals(29.0, pj.getSpringFrequency());
+		Assertions.assertEquals(29.0, pj.getSpringFrequency());
 		
 		// at rest testing
 		pj.setSpringEnabled(false);
@@ -263,28 +263,28 @@ public class PinJointTest extends BaseJointTest {
 		
 		// the spring isn't enabled so it shouldn't wake the bodies
 		pj.setSpringFrequency(3.0);
-		TestCase.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
 		
 		// enabling the spring should wake the bodies
 		pj.setSpringEnabled(true);
-		TestCase.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
 
 		this.b1.setAtRest(true);
 
 		// if the spring frequency doesn't change, then the bodies should
 		// state at rest
 		pj.setSpringFrequency(3.0);
-		TestCase.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
 		
 		// the frequency is changing, they should wake
 		pj.setSpringFrequency(5.0);
-		TestCase.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
 		
 		this.b1.setAtRest(true);
 
 		// this should wake the bodies
 		pj.setSpringDamperEnabled(true);
-		TestCase.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
 	}
 	
 	/**
@@ -294,20 +294,20 @@ public class PinJointTest extends BaseJointTest {
 	public void setSpringMode() {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
 		// test mode swapping
-		TestCase.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
+		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
 		pj.setSpringStiffness(0.3);
-		TestCase.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, pj.getSpringMode());
+		Assertions.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, pj.getSpringMode());
 		pj.setSpringFrequency(0.5);
-		TestCase.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
+		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
 	}
 	
 	/**
 	 * Tests a negative stiffness value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setSpringStiffnessNegative() {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
-		pj.setSpringStiffness(-0.3);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setSpringStiffness(-0.3));
 	}
 
 	/**
@@ -318,16 +318,16 @@ public class PinJointTest extends BaseJointTest {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
 		
 		pj.setSpringStiffness(0.0);
-		TestCase.assertEquals(0.0, pj.getSpringStiffness());
+		Assertions.assertEquals(0.0, pj.getSpringStiffness());
 		
 		pj.setSpringStiffness(0.001);
-		TestCase.assertEquals(0.001, pj.getSpringStiffness());
+		Assertions.assertEquals(0.001, pj.getSpringStiffness());
 		
 		pj.setSpringStiffness(1.0);
-		TestCase.assertEquals(1.0, pj.getSpringStiffness());
+		Assertions.assertEquals(1.0, pj.getSpringStiffness());
 		
 		pj.setSpringStiffness(29.0);
-		TestCase.assertEquals(29.0, pj.getSpringStiffness());
+		Assertions.assertEquals(29.0, pj.getSpringStiffness());
 		
 		// at rest testing
 		pj.setSpringEnabled(false);
@@ -337,46 +337,46 @@ public class PinJointTest extends BaseJointTest {
 		
 		// the spring isn't enabled so it shouldn't wake the bodies
 		pj.setSpringStiffness(3.0);
-		TestCase.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
 		
 		// enabling the spring should wake the bodies
 		pj.setSpringEnabled(true);
-		TestCase.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
 
 		this.b1.setAtRest(true);
 
 		// if the spring frequency doesn't change, then the bodies should
 		// state at rest
 		pj.setSpringStiffness(3.0);
-		TestCase.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
 		
 		// the frequency is changing, they should wake
 		pj.setSpringStiffness(5.0);
-		TestCase.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
 		
 		this.b1.setAtRest(true);
 		
 		// this should wake the bodies
 		pj.setSpringDamperEnabled(true);
-		TestCase.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
 	}
 	
 	/**
 	 * Tests a negative frequency value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setSpringFrequencyNegative() {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
-		pj.setSpringFrequency(-0.3);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setSpringFrequency(-0.3));
 	}
 
 	/**
 	 * Tests setting a negative maximum force.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setSpringMaximumForceNegative() {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
-		pj.setMaximumSpringForce(-1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setMaximumSpringForce(-1.0));
 	}
 	
 	/**
@@ -387,16 +387,16 @@ public class PinJointTest extends BaseJointTest {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
 		
 		pj.setMaximumSpringForce(0.0);
-		TestCase.assertEquals(0.0, pj.getMaximumSpringForce());
+		Assertions.assertEquals(0.0, pj.getMaximumSpringForce());
 		
 		pj.setMaximumSpringForce(0.001);
-		TestCase.assertEquals(0.001, pj.getMaximumSpringForce());
+		Assertions.assertEquals(0.001, pj.getMaximumSpringForce());
 		
 		pj.setMaximumSpringForce(1.0);
-		TestCase.assertEquals(1.0, pj.getMaximumSpringForce());
+		Assertions.assertEquals(1.0, pj.getMaximumSpringForce());
 		
 		pj.setMaximumSpringForce(1000);
-		TestCase.assertEquals(1000.0, pj.getMaximumSpringForce());
+		Assertions.assertEquals(1000.0, pj.getMaximumSpringForce());
 
 		pj.setSpringEnabled(false);
 		
@@ -404,11 +404,11 @@ public class PinJointTest extends BaseJointTest {
 		
 		// this won't wake them because its not enabled
 		pj.setMaximumSpringForce(0.5);
-		TestCase.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
 
 		// this won't wake the bodies because the spring isn't enabled
 		pj.setMaximumSpringForceEnabled(true);
-		TestCase.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
 
 		// enable the spring
 		pj.setSpringEnabled(true);
@@ -416,17 +416,17 @@ public class PinJointTest extends BaseJointTest {
 		
 		// this won't wake the bodies because it's the same value
 		pj.setMaximumSpringForce(0.5);
-		TestCase.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
 		
 		// this should wake them
 		pj.setMaximumSpringForce(0.6);
-		TestCase.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
 		
 		this.b1.setAtRest(true);
 		
 		// this should wake them
 		pj.setMaximumSpringForceEnabled(false);
-		TestCase.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
 	}
 
 	/**
@@ -442,18 +442,18 @@ public class PinJointTest extends BaseJointTest {
 		
 		pj.updateSpringCoefficients();
 		
-		TestCase.assertEquals(8.0, pj.springFrequency);
-		TestCase.assertEquals(0.5, pj.springDampingRatio);
-		TestCase.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
-		TestCase.assertEquals(7937.606, pj.springStiffness, 1e-3);
+		Assertions.assertEquals(8.0, pj.springFrequency);
+		Assertions.assertEquals(0.5, pj.springDampingRatio);
+		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, pj.getSpringMode());
+		Assertions.assertEquals(7937.606, pj.springStiffness, 1e-3);
 		
 		pj.setSpringStiffness(1000.0);
 		pj.updateSpringCoefficients();
 		
-		TestCase.assertEquals(2.839, pj.springFrequency, 1e-3);
-		TestCase.assertEquals(0.5, pj.springDampingRatio);
-		TestCase.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, pj.getSpringMode());
-		TestCase.assertEquals(1000.0, pj.springStiffness, 1e-3);
+		Assertions.assertEquals(2.839, pj.springFrequency, 1e-3);
+		Assertions.assertEquals(0.5, pj.springDampingRatio);
+		Assertions.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, pj.getSpringMode());
+		Assertions.assertEquals(1000.0, pj.springStiffness, 1e-3);
 	}
 	
 	/**
@@ -467,8 +467,8 @@ public class PinJointTest extends BaseJointTest {
 		
 		pj.shift(new Vector2(-1.0, 2.0));
 		
-		TestCase.assertEquals(0.0, pj.getTarget().x, 1.0e-3);
-		TestCase.assertEquals(1.0, pj.getTarget().y, 1.0e-3);
+		Assertions.assertEquals(0.0, pj.getTarget().x, 1.0e-3);
+		Assertions.assertEquals(1.0, pj.getTarget().y, 1.0e-3);
 	}
 	
 	/**
@@ -480,28 +480,28 @@ public class PinJointTest extends BaseJointTest {
 		
 		Vector2 defaultTarget = pj.getTarget();
 		
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertTrue(defaultTarget.equals(pj.getTarget()));
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertTrue(defaultTarget.equals(pj.getTarget()));
 		
 		b1.setAtRest(true);
 		
 		// set the target to the same value
 		pj.setTarget(defaultTarget);
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(defaultTarget.equals(pj.getTarget()));
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(defaultTarget.equals(pj.getTarget()));
 		
 		// set the target to a different value and make
 		// sure the bodies are awakened
 		Vector2 target = new Vector2(1.0, 1.0);
 		pj.setTarget(target);
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertTrue(target.equals(pj.getTarget()));
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertTrue(target.equals(pj.getTarget()));
 		
 		// set the target to the same value
 		b1.setAtRest(true);
 		pj.setTarget(target);
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(target.equals(pj.getTarget()));
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(target.equals(pj.getTarget()));
 	}
 	
 	/**
@@ -510,43 +510,43 @@ public class PinJointTest extends BaseJointTest {
 	@Test
 	public void getSetCorrectionFactor() {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
-		TestCase.assertEquals(0.3, pj.getCorrectionFactor());
+		Assertions.assertEquals(0.3, pj.getCorrectionFactor());
 		
 		pj.setCorrectionFactor(0.0);
-		TestCase.assertEquals(0.0, pj.getCorrectionFactor());
+		Assertions.assertEquals(0.0, pj.getCorrectionFactor());
 		
 		pj.setCorrectionFactor(0.3);
-		TestCase.assertEquals(0.3, pj.getCorrectionFactor());
+		Assertions.assertEquals(0.3, pj.getCorrectionFactor());
 		
 		pj.setCorrectionFactor(1.0);
-		TestCase.assertEquals(1.0, pj.getCorrectionFactor());
+		Assertions.assertEquals(1.0, pj.getCorrectionFactor());
 	}
 
 	/**
 	 * Tests a negative correction factor.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeCorrectionFactor() {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
-		pj.setCorrectionFactor(-1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setCorrectionFactor(-1.0));
 	}
 	
 	/**
 	 * Tests a correction factor greater than 1.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setGreaterThan1CorrectionFactor() {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
-		pj.setCorrectionFactor(5.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setCorrectionFactor(5.0));
 	}
 
 	/**
 	 * Tests a correction factor greater than 1.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setLessThanZeroCorrectionMaximumForce() {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
-		pj.setMaximumCorrectionForce(-1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> pj.setMaximumCorrectionForce(-1.0));
 	}
 
 	/**
@@ -555,16 +555,16 @@ public class PinJointTest extends BaseJointTest {
 	@Test
 	public void getSetCorrectionMaximumForce() {
 		PinJoint<Body> pj = new PinJoint<Body>(b1, new Vector2());
-		TestCase.assertEquals(1000.0, pj.getMaximumCorrectionForce());
+		Assertions.assertEquals(1000.0, pj.getMaximumCorrectionForce());
 		
 		pj.setMaximumCorrectionForce(0.0);
-		TestCase.assertEquals(0.0, pj.getMaximumCorrectionForce());
+		Assertions.assertEquals(0.0, pj.getMaximumCorrectionForce());
 		
 		pj.setMaximumCorrectionForce(0.3);
-		TestCase.assertEquals(0.3, pj.getMaximumCorrectionForce());
+		Assertions.assertEquals(0.3, pj.getMaximumCorrectionForce());
 		
 		pj.setMaximumCorrectionForce(100.0);
-		TestCase.assertEquals(100.0, pj.getMaximumCorrectionForce());
+		Assertions.assertEquals(100.0, pj.getMaximumCorrectionForce());
 	}
 
 	/**
@@ -598,81 +598,81 @@ public class PinJointTest extends BaseJointTest {
 		
 		PinJoint<Body> pjc = pj.copy();
 		
-		TestCase.assertNotSame(pj, pjc);
-		TestCase.assertNotSame(pj.bodies, pjc.bodies);
-		TestCase.assertNotSame(pj.body, pjc.body);
-		TestCase.assertNotSame(pj.localAnchor, pjc.localAnchor);
-		TestCase.assertNotSame(pj.bias, pjc.bias);
-		TestCase.assertNotSame(pj.impulse, pjc.impulse);
-		TestCase.assertNotSame(pj.K, pjc.K);
-		TestCase.assertNotSame(pj.linearError, pjc.linearError);
-		TestCase.assertNotSame(pj.r, pjc.r);
-		TestCase.assertNotSame(pj.target, pjc.target);
-		TestCase.assertSame(pjc.body, pjc.bodies.get(0));
-		TestCase.assertEquals(pj.bodies.size(), pjc.bodies.size());
-		TestCase.assertEquals(pj.localAnchor.x, pjc.localAnchor.x);
-		TestCase.assertEquals(pj.localAnchor.y, pjc.localAnchor.y);
-		TestCase.assertEquals(pj.target.x, pjc.target.x);
-		TestCase.assertEquals(pj.target.y, pjc.target.y);
-		TestCase.assertEquals(pj.K.m00, pjc.K.m00);
-		TestCase.assertEquals(pj.K.m01, pjc.K.m01);
-		TestCase.assertEquals(pj.K.m10, pjc.K.m10);
-		TestCase.assertEquals(pj.K.m11, pjc.K.m11);
-		TestCase.assertEquals(pj.bias.x, pjc.bias.x);
-		TestCase.assertEquals(pj.bias.y, pjc.bias.y);
-		TestCase.assertEquals(pj.impulse.x, pjc.impulse.x);
-		TestCase.assertEquals(pj.impulse.y, pjc.impulse.y);
-		TestCase.assertEquals(pj.linearError.x, pjc.linearError.x);
-		TestCase.assertEquals(pj.linearError.y, pjc.linearError.y);
-		TestCase.assertEquals(pj.r.x, pjc.r.x);
-		TestCase.assertEquals(pj.r.y, pjc.r.y);
+		Assertions.assertNotSame(pj, pjc);
+		Assertions.assertNotSame(pj.bodies, pjc.bodies);
+		Assertions.assertNotSame(pj.body, pjc.body);
+		Assertions.assertNotSame(pj.localAnchor, pjc.localAnchor);
+		Assertions.assertNotSame(pj.bias, pjc.bias);
+		Assertions.assertNotSame(pj.impulse, pjc.impulse);
+		Assertions.assertNotSame(pj.K, pjc.K);
+		Assertions.assertNotSame(pj.linearError, pjc.linearError);
+		Assertions.assertNotSame(pj.r, pjc.r);
+		Assertions.assertNotSame(pj.target, pjc.target);
+		Assertions.assertSame(pjc.body, pjc.bodies.get(0));
+		Assertions.assertEquals(pj.bodies.size(), pjc.bodies.size());
+		Assertions.assertEquals(pj.localAnchor.x, pjc.localAnchor.x);
+		Assertions.assertEquals(pj.localAnchor.y, pjc.localAnchor.y);
+		Assertions.assertEquals(pj.target.x, pjc.target.x);
+		Assertions.assertEquals(pj.target.y, pjc.target.y);
+		Assertions.assertEquals(pj.K.m00, pjc.K.m00);
+		Assertions.assertEquals(pj.K.m01, pjc.K.m01);
+		Assertions.assertEquals(pj.K.m10, pjc.K.m10);
+		Assertions.assertEquals(pj.K.m11, pjc.K.m11);
+		Assertions.assertEquals(pj.bias.x, pjc.bias.x);
+		Assertions.assertEquals(pj.bias.y, pjc.bias.y);
+		Assertions.assertEquals(pj.impulse.x, pjc.impulse.x);
+		Assertions.assertEquals(pj.impulse.y, pjc.impulse.y);
+		Assertions.assertEquals(pj.linearError.x, pjc.linearError.x);
+		Assertions.assertEquals(pj.linearError.y, pjc.linearError.y);
+		Assertions.assertEquals(pj.r.x, pjc.r.x);
+		Assertions.assertEquals(pj.r.y, pjc.r.y);
 		
-		TestCase.assertNull(pjc.owner);
-		TestCase.assertNull(pjc.userData);
+		Assertions.assertNull(pjc.owner);
+		Assertions.assertNull(pjc.userData);
 		
-		TestCase.assertEquals(pj.collisionAllowed, pjc.collisionAllowed);
-		TestCase.assertEquals(pj.correctionFactor, pjc.correctionFactor);
-		TestCase.assertEquals(pj.correctionMaximumForce, pjc.correctionMaximumForce);
-		TestCase.assertEquals(pj.damping, pjc.damping);
-		TestCase.assertEquals(pj.gamma, pjc.gamma);
-		TestCase.assertEquals(pj.springDamperEnabled, pjc.springDamperEnabled);
-		TestCase.assertEquals(pj.springDampingRatio, pjc.springDampingRatio);
-		TestCase.assertEquals(pj.springEnabled, pjc.springEnabled);
-		TestCase.assertEquals(pj.springFrequency, pjc.springFrequency);
-		TestCase.assertEquals(pj.springMaximumForce, pjc.springMaximumForce);
-		TestCase.assertEquals(pj.springMaximumForceEnabled, pjc.springMaximumForceEnabled);
-		TestCase.assertEquals(pj.springMode, pjc.springMode);
-		TestCase.assertEquals(pj.springStiffness, pjc.springStiffness);
+		Assertions.assertEquals(pj.collisionAllowed, pjc.collisionAllowed);
+		Assertions.assertEquals(pj.correctionFactor, pjc.correctionFactor);
+		Assertions.assertEquals(pj.correctionMaximumForce, pjc.correctionMaximumForce);
+		Assertions.assertEquals(pj.damping, pjc.damping);
+		Assertions.assertEquals(pj.gamma, pjc.gamma);
+		Assertions.assertEquals(pj.springDamperEnabled, pjc.springDamperEnabled);
+		Assertions.assertEquals(pj.springDampingRatio, pjc.springDampingRatio);
+		Assertions.assertEquals(pj.springEnabled, pjc.springEnabled);
+		Assertions.assertEquals(pj.springFrequency, pjc.springFrequency);
+		Assertions.assertEquals(pj.springMaximumForce, pjc.springMaximumForce);
+		Assertions.assertEquals(pj.springMaximumForceEnabled, pjc.springMaximumForceEnabled);
+		Assertions.assertEquals(pj.springMode, pjc.springMode);
+		Assertions.assertEquals(pj.springStiffness, pjc.springStiffness);
 		
 		// test overriding the body
 		pjc = pj.copy(b1);
 		
-		TestCase.assertNotSame(pj, pjc);
-		TestCase.assertNotSame(pj.bodies, pjc.bodies);
-		TestCase.assertSame(pj.body, pjc.body);
-		TestCase.assertSame(pjc.body, pjc.bodies.get(0));
-		TestCase.assertEquals(pj.bodies.size(), pjc.bodies.size());
+		Assertions.assertNotSame(pj, pjc);
+		Assertions.assertNotSame(pj.bodies, pjc.bodies);
+		Assertions.assertSame(pj.body, pjc.body);
+		Assertions.assertSame(pjc.body, pjc.bodies.get(0));
+		Assertions.assertEquals(pj.bodies.size(), pjc.bodies.size());
 		
 		// test not overriding the body
 		pjc = pj.copy(null);
 		
-		TestCase.assertNotSame(pj, pjc);
-		TestCase.assertNotSame(pj.bodies, pjc.bodies);
-		TestCase.assertNotSame(pj.body, pjc.body);
-		TestCase.assertSame(pjc.body, pjc.bodies.get(0));
-		TestCase.assertEquals(pj.bodies.size(), pjc.bodies.size());
+		Assertions.assertNotSame(pj, pjc);
+		Assertions.assertNotSame(pj.bodies, pjc.bodies);
+		Assertions.assertNotSame(pj.body, pjc.body);
+		Assertions.assertSame(pjc.body, pjc.bodies.get(0));
+		Assertions.assertEquals(pj.bodies.size(), pjc.bodies.size());
 	}
 	
 	/**
 	 * Test the copy fail fast.
 	 */
-	@Test(expected = ClassCastException.class)
+	@Test
 	public void copyFailed() {
 		TestBody b1 = new TestBody();
 		TestBody b2 = new TestBody();
 		
 		DistanceJoint<Body> dj = new DistanceJoint<Body>(b1, b2, new Vector2(), new Vector2(0.0, 1.0));
 		
-		dj.copy();
+		Assertions.assertThrows(ClassCastException.class, () -> dj.copy());
 	}
 }

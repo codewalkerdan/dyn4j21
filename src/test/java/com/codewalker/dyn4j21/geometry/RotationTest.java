@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.geometry;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link Rotation} class.
@@ -43,81 +43,81 @@ public class RotationTest {
 	public void create() {
 		Rotation r1 = new Rotation();
 		// should default to zero angle
-		TestCase.assertEquals(1.0, r1.cost, 1.0e-6);
-		TestCase.assertEquals(0.0, r1.sint, 1.0e-6);
-		TestCase.assertNotNull(r1.toString());
+		Assertions.assertEquals(1.0, r1.cost, 1.0e-6);
+		Assertions.assertEquals(0.0, r1.sint, 1.0e-6);
+		Assertions.assertNotNull(r1.toString());
 		
 		Rotation r2 = new Rotation(Math.PI);
-		TestCase.assertEquals(-1.0, r2.cost, 1.0e-6);
-		TestCase.assertEquals(0.0, r2.sint, 1.0e-6);
+		Assertions.assertEquals(-1.0, r2.cost, 1.0e-6);
+		Assertions.assertEquals(0.0, r2.sint, 1.0e-6);
 		
 		Rotation r3 = new Rotation(-1.0, 0.0);
-		TestCase.assertEquals(-1.0, r3.cost);
-		TestCase.assertEquals(0.0, r3.sint);
+		Assertions.assertEquals(-1.0, r3.cost);
+		Assertions.assertEquals(0.0, r3.sint);
 		
 		Rotation r4 = new Rotation(1.0);
-		TestCase.assertEquals(Math.cos(1.0), r4.cost, 1.0e-6);
-		TestCase.assertEquals(Math.sin(1.0), r4.sint, 1.0e-6);
+		Assertions.assertEquals(Math.cos(1.0), r4.cost, 1.0e-6);
+		Assertions.assertEquals(Math.sin(1.0), r4.sint, 1.0e-6);
 		
 		Rotation r5 = new Rotation(r4);
-		TestCase.assertEquals(Math.cos(1.0), r5.cost, 1.0e-6);
-		TestCase.assertEquals(Math.sin(1.0), r5.sint, 1.0e-6);
+		Assertions.assertEquals(Math.cos(1.0), r5.cost, 1.0e-6);
+		Assertions.assertEquals(Math.sin(1.0), r5.sint, 1.0e-6);
 
 		Rotation r6 = Rotation.of(2.5);
-		TestCase.assertEquals(Math.cos(2.5), r6.cost, 1.0e-6);
-		TestCase.assertEquals(Math.sin(2.5), r6.sint, 1.0e-6);
+		Assertions.assertEquals(Math.cos(2.5), r6.cost, 1.0e-6);
+		Assertions.assertEquals(Math.sin(2.5), r6.sint, 1.0e-6);
 		
 		Rotation r9 = Rotation.of(new Vector2());
-		TestCase.assertEquals(1.0, r9.cost, 1.0e-6);
-		TestCase.assertEquals(0.0, r9.sint, 1.0e-6);
+		Assertions.assertEquals(1.0, r9.cost, 1.0e-6);
+		Assertions.assertEquals(0.0, r9.sint, 1.0e-6);
 		
 		Vector2 v1 = new Vector2(5, -5);
 		
 		Rotation r7 = Rotation.of(v1);
-		TestCase.assertEquals(Math.cos(Math.toRadians(-45)), r7.cost, 1.0e-6);
-		TestCase.assertEquals(Math.sin(Math.toRadians(-45)), r7.sint, 1.0e-6);
+		Assertions.assertEquals(Math.cos(Math.toRadians(-45)), r7.cost, 1.0e-6);
+		Assertions.assertEquals(Math.sin(Math.toRadians(-45)), r7.sint, 1.0e-6);
 		
 		Transform t1 = new Transform();
 		t1.setRotation(-1.0);
 		t1.translate(-10, -20); // translation should not affect the result
 		
 		Rotation r8 = Rotation.of(t1);
-		TestCase.assertEquals(Math.cos(-1.0), r8.cost, 1.0e-6);
-		TestCase.assertEquals(Math.sin(-1.0), r8.sint, 1.0e-6);
+		Assertions.assertEquals(Math.cos(-1.0), r8.cost, 1.0e-6);
+		Assertions.assertEquals(Math.sin(-1.0), r8.sint, 1.0e-6);
 		
 		// test static methods for creation of common angles
 		
 		Rotation r0 = Rotation.rotation0();
-		TestCase.assertEquals(Math.cos(Math.toRadians(0.0)), r0.cost, 1.0e-6);
-		TestCase.assertEquals(Math.sin(Math.toRadians(0.0)), r0.sint, 1.0e-6);
+		Assertions.assertEquals(Math.cos(Math.toRadians(0.0)), r0.cost, 1.0e-6);
+		Assertions.assertEquals(Math.sin(Math.toRadians(0.0)), r0.sint, 1.0e-6);
 
 		Rotation r90 = Rotation.rotation90();
-		TestCase.assertEquals(Math.cos(Math.toRadians(90.0)), r90.cost, 1.0e-6);
-		TestCase.assertEquals(Math.sin(Math.toRadians(90.0)), r90.sint, 1.0e-6);
+		Assertions.assertEquals(Math.cos(Math.toRadians(90.0)), r90.cost, 1.0e-6);
+		Assertions.assertEquals(Math.sin(Math.toRadians(90.0)), r90.sint, 1.0e-6);
 
 		Rotation r180 = Rotation.rotation180();
-		TestCase.assertEquals(Math.cos(Math.toRadians(180.0)), r180.cost, 1.0e-6);
-		TestCase.assertEquals(Math.sin(Math.toRadians(180.0)), r180.sint, 1.0e-6);
+		Assertions.assertEquals(Math.cos(Math.toRadians(180.0)), r180.cost, 1.0e-6);
+		Assertions.assertEquals(Math.sin(Math.toRadians(180.0)), r180.sint, 1.0e-6);
 
 		Rotation r270 = Rotation.rotation270();
-		TestCase.assertEquals(Math.cos(Math.toRadians(270.0)), r270.cost, 1.0e-6);
-		TestCase.assertEquals(Math.sin(Math.toRadians(270.0)), r270.sint, 1.0e-6);
+		Assertions.assertEquals(Math.cos(Math.toRadians(270.0)), r270.cost, 1.0e-6);
+		Assertions.assertEquals(Math.sin(Math.toRadians(270.0)), r270.sint, 1.0e-6);
 		
 		Rotation r45 = Rotation.rotation45();
-		TestCase.assertEquals(Math.cos(Math.toRadians(45.0)), r45.cost, 1.0e-6);
-		TestCase.assertEquals(Math.sin(Math.toRadians(45.0)), r45.sint, 1.0e-6);
+		Assertions.assertEquals(Math.cos(Math.toRadians(45.0)), r45.cost, 1.0e-6);
+		Assertions.assertEquals(Math.sin(Math.toRadians(45.0)), r45.sint, 1.0e-6);
 
 		Rotation r135 = Rotation.rotation135();
-		TestCase.assertEquals(Math.cos(Math.toRadians(135.0)), r135.cost, 1.0e-6);
-		TestCase.assertEquals(Math.sin(Math.toRadians(135.0)), r135.sint, 1.0e-6);
+		Assertions.assertEquals(Math.cos(Math.toRadians(135.0)), r135.cost, 1.0e-6);
+		Assertions.assertEquals(Math.sin(Math.toRadians(135.0)), r135.sint, 1.0e-6);
 
 		Rotation r225 = Rotation.rotation225();
-		TestCase.assertEquals(Math.cos(Math.toRadians(225.0)), r225.cost, 1.0e-6);
-		TestCase.assertEquals(Math.sin(Math.toRadians(225.0)), r225.sint, 1.0e-6);
+		Assertions.assertEquals(Math.cos(Math.toRadians(225.0)), r225.cost, 1.0e-6);
+		Assertions.assertEquals(Math.sin(Math.toRadians(225.0)), r225.sint, 1.0e-6);
 
 		Rotation r315 = Rotation.rotation315();
-		TestCase.assertEquals(Math.cos(Math.toRadians(315.0)), r315.cost, 1.0e-6);
-		TestCase.assertEquals(Math.sin(Math.toRadians(315.0)), r315.sint, 1.0e-6);
+		Assertions.assertEquals(Math.cos(Math.toRadians(315.0)), r315.cost, 1.0e-6);
+		Assertions.assertEquals(Math.sin(Math.toRadians(315.0)), r315.sint, 1.0e-6);
 	}
 	
 	/**
@@ -128,7 +128,7 @@ public class RotationTest {
 		// For any angle, the corresponding {@link Rotation} is always a unit vector
 		for (int i=0;i<1000;i++) {
 			Rotation r = new Rotation(Math.toRadians(i));
-			TestCase.assertEquals(1.0, r.dot(r), 1.0e-6);
+			Assertions.assertEquals(1.0, r.dot(r), 1.0e-6);
 		}
 	}
 	
@@ -140,9 +140,9 @@ public class RotationTest {
 		Rotation r = new Rotation(1.0, 3.0);
 		Rotation rc = r.copy();
 		
-		TestCase.assertFalse(r == rc);
-		TestCase.assertEquals(r.cost, rc.cost);
-		TestCase.assertEquals(r.sint, rc.sint);
+		Assertions.assertFalse(r == rc);
+		Assertions.assertEquals(r.cost, rc.cost);
+		Assertions.assertEquals(r.sint, rc.sint);
 	}
 	
 	/**
@@ -152,28 +152,28 @@ public class RotationTest {
 	public void equals() {
 		Rotation r = new Rotation(2.0);
 		
-		TestCase.assertTrue(r.equals(r));
-		TestCase.assertTrue(r.equals(r.copy()));
-		TestCase.assertTrue(r.equals(new Rotation(2.0)));
+		Assertions.assertTrue(r.equals(r));
+		Assertions.assertTrue(r.equals(r.copy()));
+		Assertions.assertTrue(r.equals(new Rotation(2.0)));
 		
-		TestCase.assertFalse(r.equals(new Rotation(1.0)));
-		TestCase.assertFalse(r.equals(new Object()));
-		TestCase.assertFalse(r.equals(null));
+		Assertions.assertFalse(r.equals(new Rotation(1.0)));
+		Assertions.assertFalse(r.equals(new Object()));
+		Assertions.assertFalse(r.equals(null));
 		
-		TestCase.assertFalse(r.equals((Object)new Rotation(1.0)));
-		TestCase.assertFalse(r.equals((Object)null));
+		Assertions.assertFalse(r.equals((Object)new Rotation(1.0)));
+		Assertions.assertFalse(r.equals((Object)null));
 		
-		TestCase.assertTrue(r.equals(r, 1.0e-4));
+		Assertions.assertTrue(r.equals(r, 1.0e-4));
 		Rotation r2 = r.copy().rotate(5).rotate(-5);
-		TestCase.assertTrue(r.equals(r2, 1.0e-4));
+		Assertions.assertTrue(r.equals(r2, 1.0e-4));
 		
-		TestCase.assertFalse(r.equals(new Rotation(1.0), 1.0e-4));
+		Assertions.assertFalse(r.equals(new Rotation(1.0), 1.0e-4));
 
-		TestCase.assertTrue(r.equals(2.0));
-		TestCase.assertTrue(r.equals(2.0 + 1.0e-6, 1.0e-4));
+		Assertions.assertTrue(r.equals(2.0));
+		Assertions.assertTrue(r.equals(2.0 + 1.0e-6, 1.0e-4));
 		
-		TestCase.assertFalse(r.equals(1.0));
-		TestCase.assertFalse(r.equals(2.0 + 1.0e-2, 1.0e-4));
+		Assertions.assertFalse(r.equals(1.0));
+		Assertions.assertFalse(r.equals(2.0 + 1.0e-2, 1.0e-4));
 	}
 	
 	/**
@@ -186,19 +186,19 @@ public class RotationTest {
 		Rotation r2 = new Rotation(3.0);
 		r.set(r2);
 		
-		TestCase.assertFalse(r == r2);
-		TestCase.assertEquals(Math.cos(3.0), r.cost, 1.0e-6);
-		TestCase.assertEquals(Math.sin(3.0), r.sint, 1.0e-6);
-		TestCase.assertEquals(r2.cost, r.cost);
-		TestCase.assertEquals(r2.sint, r.sint);
+		Assertions.assertFalse(r == r2);
+		Assertions.assertEquals(Math.cos(3.0), r.cost, 1.0e-6);
+		Assertions.assertEquals(Math.sin(3.0), r.sint, 1.0e-6);
+		Assertions.assertEquals(r2.cost, r.cost);
+		Assertions.assertEquals(r2.sint, r.sint);
 		
 		r.set(-1.0);
-		TestCase.assertEquals(Math.cos(-1.0), r.cost, 1.0e-6);
-		TestCase.assertEquals(Math.sin(-1.0), r.sint, 1.0e-6);
+		Assertions.assertEquals(Math.cos(-1.0), r.cost, 1.0e-6);
+		Assertions.assertEquals(Math.sin(-1.0), r.sint, 1.0e-6);
 		
 		r.setIdentity();
-		TestCase.assertEquals(1.0, r.cost, 1.0e-6);
-		TestCase.assertEquals(0.0, r.sint, 1.0e-6);
+		Assertions.assertEquals(1.0, r.cost, 1.0e-6);
+		Assertions.assertEquals(0.0, r.sint, 1.0e-6);
 	}
 
 	/**
@@ -208,8 +208,8 @@ public class RotationTest {
 	public void get() {
 		Rotation r = new Rotation(1.5);
 		
-		TestCase.assertEquals(Math.cos(1.5), r.getCost());
-		TestCase.assertEquals(Math.sin(1.5), r.getSint());
+		Assertions.assertEquals(Math.cos(1.5), r.getCost());
+		Assertions.assertEquals(Math.sin(1.5), r.getSint());
 	}
 
 	/**
@@ -219,13 +219,13 @@ public class RotationTest {
 	public void toAngle() {
 		Rotation r = new Rotation(0.0, -1.0);
 		
-		TestCase.assertEquals(-Math.PI / 2, r.toRadians(), 1.0e-6);
-		TestCase.assertEquals(-90, r.toDegrees(), 1.0e-6);
+		Assertions.assertEquals(-Math.PI / 2, r.toRadians(), 1.0e-6);
+		Assertions.assertEquals(-90, r.toDegrees(), 1.0e-6);
 		
 		r.rotate135();
 		
-		TestCase.assertEquals(Math.PI / 4, r.toRadians(), 1.0e-6);
-		TestCase.assertEquals(45, r.toDegrees(), 1.0e-6);
+		Assertions.assertEquals(Math.PI / 4, r.toRadians(), 1.0e-6);
+		Assertions.assertEquals(45, r.toDegrees(), 1.0e-6);
 	}
 	
 	/**
@@ -237,11 +237,11 @@ public class RotationTest {
 		Vector2 v1 = r.toVector();
 		Vector2 v2 = r.toVector(2.5);
 		
-		TestCase.assertEquals(r.toRadians(), v1.getDirection(), 1.0e-6);
-		TestCase.assertEquals(r.toRadians(), v2.getDirection(), 1.0e-6);
+		Assertions.assertEquals(r.toRadians(), v1.getDirection(), 1.0e-6);
+		Assertions.assertEquals(r.toRadians(), v2.getDirection(), 1.0e-6);
 		
-		TestCase.assertEquals(1.0, v1.getMagnitude(), 1.0e-6);
-		TestCase.assertEquals(2.5, v2.getMagnitude(), 1.0e-6);
+		Assertions.assertEquals(1.0, v1.getMagnitude(), 1.0e-6);
+		Assertions.assertEquals(2.5, v2.getMagnitude(), 1.0e-6);
 	}
 	
 	/**
@@ -253,13 +253,13 @@ public class RotationTest {
 		Rotation r2 = new Rotation(0.0, 1.0);
 		Vector2 v = new Vector2(0.0, -5.0);
 		
-		TestCase.assertEquals(0.0, r1.dot(r2), 1.0e-6);
-		TestCase.assertEquals(-1.0, r1.dot(r2.getRotated90()), 1.0e-6);
-		TestCase.assertEquals(0.0, r1.dot(v), 1.0e-6);
+		Assertions.assertEquals(0.0, r1.dot(r2), 1.0e-6);
+		Assertions.assertEquals(-1.0, r1.dot(r2.getRotated90()), 1.0e-6);
+		Assertions.assertEquals(0.0, r1.dot(v), 1.0e-6);
 		
 		// all Rotation objects are unit vectors
-		TestCase.assertEquals(1.0, r1.dot(r1), 1.0e-6);
-		TestCase.assertEquals(1.0, r2.dot(r2), 1.0e-6);
+		Assertions.assertEquals(1.0, r1.dot(r1), 1.0e-6);
+		Assertions.assertEquals(1.0, r2.dot(r2), 1.0e-6);
 	}
 	
 	/**
@@ -271,12 +271,12 @@ public class RotationTest {
 		Rotation r2 = new Rotation(0.0, 1.0);
 		Vector2 v = new Vector2(-5.0, 0.0);
 		
-		TestCase.assertEquals(1.0, r1.cross(r2), 1.0e-6);
-		TestCase.assertEquals(0.0, r1.cross(r2.getRotated90()), 1.0e-6);
-		TestCase.assertEquals(0.0, r1.cross(v), 1.0e-6);
+		Assertions.assertEquals(1.0, r1.cross(r2), 1.0e-6);
+		Assertions.assertEquals(0.0, r1.cross(r2.getRotated90()), 1.0e-6);
+		Assertions.assertEquals(0.0, r1.cross(v), 1.0e-6);
 		
-		TestCase.assertEquals(0.0, r1.cross(r1), 1.0e-6);
-		TestCase.assertEquals(0.0, r2.cross(r2), 1.0e-6);
+		Assertions.assertEquals(0.0, r1.cross(r1), 1.0e-6);
+		Assertions.assertEquals(0.0, r2.cross(r2), 1.0e-6);
 	}
 	
 	/**
@@ -286,16 +286,16 @@ public class RotationTest {
 	public void isIdentity() {
 		Rotation r = new Rotation();
 		
-		TestCase.assertTrue(r.isIdentity());
-		TestCase.assertTrue(r.isIdentity(1.0e-6));
+		Assertions.assertTrue(r.isIdentity());
+		Assertions.assertTrue(r.isIdentity(1.0e-6));
 		
 		r.set(1.0);
-		TestCase.assertFalse(r.isIdentity());
-		TestCase.assertFalse(r.isIdentity(1.0e-6));
+		Assertions.assertFalse(r.isIdentity());
+		Assertions.assertFalse(r.isIdentity(1.0e-6));
 		
 		r.set(1.0e-6);
-		TestCase.assertFalse(r.isIdentity());
-		TestCase.assertTrue(r.isIdentity(1.0e-4));
+		Assertions.assertFalse(r.isIdentity());
+		Assertions.assertTrue(r.isIdentity(1.0e-4));
 	}
 	
 	/**
@@ -306,24 +306,24 @@ public class RotationTest {
 		Rotation r1 = new Rotation(0.0);
 
 		r1.inverse();
-		TestCase.assertEquals(1.0, r1.cost, 1.0e-6);
-		TestCase.assertEquals(0.0, r1.sint, 1.0e-6);
+		Assertions.assertEquals(1.0, r1.cost, 1.0e-6);
+		Assertions.assertEquals(0.0, r1.sint, 1.0e-6);
 		
 		Rotation r2 = new Rotation(Math.PI / 2.0);
 		Rotation r3 = r2.copy();
 		
 		r2.inverse();
-		TestCase.assertEquals(0.0, r2.cost, 1.0e-6);
-		TestCase.assertEquals(-1.0, r2.sint, 1.0e-6);
+		Assertions.assertEquals(0.0, r2.cost, 1.0e-6);
+		Assertions.assertEquals(-1.0, r2.sint, 1.0e-6);
 		
 		r2.inverse();
-		TestCase.assertEquals(r3, r2);
+		Assertions.assertEquals(r3, r2);
 		
 		Rotation temp = r2.getInversed();
-		TestCase.assertEquals(0.0, temp.cost, 1.0e-6);
-		TestCase.assertEquals(-1.0, temp.sint, 1.0e-6);
+		Assertions.assertEquals(0.0, temp.cost, 1.0e-6);
+		Assertions.assertEquals(-1.0, temp.sint, 1.0e-6);
 		
-		TestCase.assertEquals(r3, r2);
+		Assertions.assertEquals(r3, r2);
 	}
 	
 	/**
@@ -334,63 +334,63 @@ public class RotationTest {
 		Rotation r1 = new Rotation(Math.toRadians(0));
 		
 		r1.rotate(Math.toRadians(90));
-		TestCase.assertEquals(0.0, r1.cost, 1.0e-6);
-		TestCase.assertEquals(1.0, r1.sint, 1.0e-6);
+		Assertions.assertEquals(0.0, r1.cost, 1.0e-6);
+		Assertions.assertEquals(1.0, r1.sint, 1.0e-6);
 		
 		r1.rotate(new Rotation(Math.toRadians(90)));
-		TestCase.assertEquals(-1.0, r1.cost, 1.0e-6);
-		TestCase.assertEquals( 0.0, r1.sint, 1.0e-6);
+		Assertions.assertEquals(-1.0, r1.cost, 1.0e-6);
+		Assertions.assertEquals( 0.0, r1.sint, 1.0e-6);
 		
 		Rotation r2 = new Rotation(Math.toRadians(45));
 		
 		r2.rotate(Math.toRadians(63));
-		TestCase.assertEquals(-0.309, r2.cost, 1.0e-3);
-		TestCase.assertEquals( 0.951, r2.sint, 1.0e-3);
+		Assertions.assertEquals(-0.309, r2.cost, 1.0e-3);
+		Assertions.assertEquals( 0.951, r2.sint, 1.0e-3);
 		
 		r2.rotate(new Rotation(Math.toRadians(29)));
-		TestCase.assertEquals(-0.731, r2.cost, 1.0e-3);
-		TestCase.assertEquals( 0.682, r2.sint, 1.0e-3);
+		Assertions.assertEquals(-0.731, r2.cost, 1.0e-3);
+		Assertions.assertEquals( 0.682, r2.sint, 1.0e-3);
 		
 		Rotation r3 = new Rotation(Math.toRadians(60));
 		
-		TestCase.assertEquals(0.500, r3.cost, 1.0e-3);
-		TestCase.assertEquals(0.866, r3.sint, 1.0e-3);
+		Assertions.assertEquals(0.500, r3.cost, 1.0e-3);
+		Assertions.assertEquals(0.866, r3.sint, 1.0e-3);
 		
 		r3.rotate90();
-		TestCase.assertEquals(-0.866, r3.cost, 1.0e-3);
-		TestCase.assertEquals( 0.500, r3.sint, 1.0e-3);
+		Assertions.assertEquals(-0.866, r3.cost, 1.0e-3);
+		Assertions.assertEquals( 0.500, r3.sint, 1.0e-3);
 		
 		r3.rotate180();
-		TestCase.assertEquals( 0.866, r3.cost, 1.0e-3);
-		TestCase.assertEquals(-0.500, r3.sint, 1.0e-3);
+		Assertions.assertEquals( 0.866, r3.cost, 1.0e-3);
+		Assertions.assertEquals(-0.500, r3.sint, 1.0e-3);
 		
 		r3.rotate270();
-		TestCase.assertEquals(-0.500, r3.cost, 1.0e-3);
-		TestCase.assertEquals(-0.866, r3.sint, 1.0e-3);
+		Assertions.assertEquals(-0.500, r3.cost, 1.0e-3);
+		Assertions.assertEquals(-0.866, r3.sint, 1.0e-3);
 		
 		r3.rotate90();
-		TestCase.assertEquals( 0.866, r3.cost, 1.0e-3);
-		TestCase.assertEquals(-0.500, r3.sint, 1.0e-3);
+		Assertions.assertEquals( 0.866, r3.cost, 1.0e-3);
+		Assertions.assertEquals(-0.500, r3.sint, 1.0e-3);
 		
 		r3.rotate45();
-		TestCase.assertEquals(0.966, r3.cost, 1.0e-3);
-		TestCase.assertEquals(0.259, r3.sint, 1.0e-3);
+		Assertions.assertEquals(0.966, r3.cost, 1.0e-3);
+		Assertions.assertEquals(0.259, r3.sint, 1.0e-3);
 		
 		r3.rotate45();
-		TestCase.assertEquals(0.500, r3.cost, 1.0e-3);
-		TestCase.assertEquals(0.866, r3.sint, 1.0e-3);
+		Assertions.assertEquals(0.500, r3.cost, 1.0e-3);
+		Assertions.assertEquals(0.866, r3.sint, 1.0e-3);
 		
 		r3.rotate135();
-		TestCase.assertEquals(-0.966, r3.cost, 1.0e-3);
-		TestCase.assertEquals(-0.259, r3.sint, 1.0e-3);
+		Assertions.assertEquals(-0.966, r3.cost, 1.0e-3);
+		Assertions.assertEquals(-0.259, r3.sint, 1.0e-3);
 		
 		r3.rotate225();
-		TestCase.assertEquals(0.500, r3.cost, 1.0e-3);
-		TestCase.assertEquals(0.866, r3.sint, 1.0e-3);
+		Assertions.assertEquals(0.500, r3.cost, 1.0e-3);
+		Assertions.assertEquals(0.866, r3.sint, 1.0e-3);
 		
 		r3.rotate315();
-		TestCase.assertEquals(0.966, r3.cost, 1.0e-3);
-		TestCase.assertEquals(0.259, r3.sint, 1.0e-3);
+		Assertions.assertEquals(0.966, r3.cost, 1.0e-3);
+		Assertions.assertEquals(0.259, r3.sint, 1.0e-3);
 	}
 	
 	/**
@@ -402,55 +402,55 @@ public class RotationTest {
 		Rotation r1 = new Rotation(Math.toRadians(0));
 		
 		temp = r1.getRotated(Math.toRadians(90));
-		TestCase.assertEquals(0.0, temp.cost, 1.0e-6);
-		TestCase.assertEquals(1.0, temp.sint, 1.0e-6);
+		Assertions.assertEquals(0.0, temp.cost, 1.0e-6);
+		Assertions.assertEquals(1.0, temp.sint, 1.0e-6);
 		
 		temp = r1.getRotated(new Rotation(Math.toRadians(180)));
-		TestCase.assertEquals(-1.0, temp.cost, 1.0e-6);
-		TestCase.assertEquals( 0.0, temp.sint, 1.0e-6);
+		Assertions.assertEquals(-1.0, temp.cost, 1.0e-6);
+		Assertions.assertEquals( 0.0, temp.sint, 1.0e-6);
 		
 		Rotation r2 = new Rotation(Math.toRadians(45));
 		
 		temp = r2.getRotated(Math.toRadians(63));
-		TestCase.assertEquals(-0.309, temp.cost, 1.0e-3);
-		TestCase.assertEquals( 0.951, temp.sint, 1.0e-3);
+		Assertions.assertEquals(-0.309, temp.cost, 1.0e-3);
+		Assertions.assertEquals( 0.951, temp.sint, 1.0e-3);
 		
 		temp = r2.getRotated(new Rotation(Math.toRadians(29)));
-		TestCase.assertEquals(0.276, temp.cost, 1.0e-3);
-		TestCase.assertEquals(0.961, temp.sint, 1.0e-3);
+		Assertions.assertEquals(0.276, temp.cost, 1.0e-3);
+		Assertions.assertEquals(0.961, temp.sint, 1.0e-3);
 		
 		Rotation r3 = new Rotation(Math.toRadians(60));
 		
-		TestCase.assertEquals(0.500, r3.cost, 1.0e-3);
-		TestCase.assertEquals(0.866, r3.sint, 1.0e-3);
+		Assertions.assertEquals(0.500, r3.cost, 1.0e-3);
+		Assertions.assertEquals(0.866, r3.sint, 1.0e-3);
 		
 		temp = r3.getRotated90();
-		TestCase.assertEquals(-0.866, temp.cost, 1.0e-3);
-		TestCase.assertEquals( 0.500, temp.sint, 1.0e-3);
+		Assertions.assertEquals(-0.866, temp.cost, 1.0e-3);
+		Assertions.assertEquals( 0.500, temp.sint, 1.0e-3);
 		
 		temp = r3.getRotated180();
-		TestCase.assertEquals(-0.500, temp.cost, 1.0e-3);
-		TestCase.assertEquals(-0.866, temp.sint, 1.0e-3);
+		Assertions.assertEquals(-0.500, temp.cost, 1.0e-3);
+		Assertions.assertEquals(-0.866, temp.sint, 1.0e-3);
 		
 		temp = r3.getRotated270();
-		TestCase.assertEquals( 0.866, temp.cost, 1.0e-3);
-		TestCase.assertEquals(-0.500, temp.sint, 1.0e-3);
+		Assertions.assertEquals( 0.866, temp.cost, 1.0e-3);
+		Assertions.assertEquals(-0.500, temp.sint, 1.0e-3);
 		
 		temp = r3.getRotated45();
-		TestCase.assertEquals(-0.259, temp.cost, 1.0e-3);
-		TestCase.assertEquals( 0.966, temp.sint, 1.0e-3);
+		Assertions.assertEquals(-0.259, temp.cost, 1.0e-3);
+		Assertions.assertEquals( 0.966, temp.sint, 1.0e-3);
 		
 		temp = r3.getRotated135();
-		TestCase.assertEquals(-0.966, temp.cost, 1.0e-3);
-		TestCase.assertEquals(-0.259, temp.sint, 1.0e-3);
+		Assertions.assertEquals(-0.966, temp.cost, 1.0e-3);
+		Assertions.assertEquals(-0.259, temp.sint, 1.0e-3);
 		
 		temp = r3.getRotated225();
-		TestCase.assertEquals( 0.259, temp.cost, 1.0e-3);
-		TestCase.assertEquals(-0.966, temp.sint, 1.0e-3);
+		Assertions.assertEquals( 0.259, temp.cost, 1.0e-3);
+		Assertions.assertEquals(-0.966, temp.sint, 1.0e-3);
 		
 		temp = r3.getRotated315();
-		TestCase.assertEquals(0.966, temp.cost, 1.0e-3);
-		TestCase.assertEquals(0.259, temp.sint, 1.0e-3);
+		Assertions.assertEquals(0.966, temp.cost, 1.0e-3);
+		Assertions.assertEquals(0.259, temp.sint, 1.0e-3);
 	}
 	
 	/**
@@ -469,20 +469,20 @@ public class RotationTest {
 		v1.multiply(4.5);
 		v2.multiply(0.75);
 		
-		TestCase.assertEquals(0, r1.compare(r1));
-		TestCase.assertEquals(r1.hashCode(), r1.hashCode());
+		Assertions.assertEquals(0, r1.compare(r1));
+		Assertions.assertEquals(r1.hashCode(), r1.hashCode());
 		
-		TestCase.assertEquals(0, r2.compare(r3));
-		TestCase.assertEquals(r2.hashCode(), r3.hashCode());
-		TestCase.assertEquals(1, r1.compare(r2));
-		TestCase.assertFalse(r1.hashCode() == r2.hashCode());
-		TestCase.assertEquals(1, r3.compare(r5));
-		TestCase.assertFalse(r3.hashCode() == r5.hashCode());
-		TestCase.assertEquals(-1, r1.compare(r4));
-		TestCase.assertFalse(r1.hashCode() == r4.hashCode());
+		Assertions.assertEquals(0, r2.compare(r3));
+		Assertions.assertEquals(r2.hashCode(), r3.hashCode());
+		Assertions.assertEquals(1, r1.compare(r2));
+		Assertions.assertFalse(r1.hashCode() == r2.hashCode());
+		Assertions.assertEquals(1, r3.compare(r5));
+		Assertions.assertFalse(r3.hashCode() == r5.hashCode());
+		Assertions.assertEquals(-1, r1.compare(r4));
+		Assertions.assertFalse(r1.hashCode() == r4.hashCode());
 		
-		TestCase.assertEquals(1, r3.compare(v2));
-		TestCase.assertEquals(-1, r4.compare(v1));
+		Assertions.assertEquals(1, r3.compare(v2));
+		Assertions.assertEquals(-1, r4.compare(v1));
 	}
 	
 	/**
@@ -501,14 +501,14 @@ public class RotationTest {
 		v1.multiply(4.5);
 		v2.multiply(0.75);
 		
-		TestCase.assertEquals(Math.toRadians(0), r1.getRotationBetween(r1).toRadians(), 1.0e-6);
-		TestCase.assertEquals(Math.toRadians(0), r2.getRotationBetween(r3).toRadians(), 1.0e-6);
-		TestCase.assertEquals(Math.toRadians(90), r1.getRotationBetween(r2).toRadians(), 1.0e-6);
-		TestCase.assertEquals(Math.toRadians(-60), r1.getRotationBetween(r4).toRadians(), 1.0e-6);
-		TestCase.assertEquals(Math.toRadians(10), r3.getRotationBetween(r5).toRadians(), 1.0e-6);
+		Assertions.assertEquals(Math.toRadians(0), r1.getRotationBetween(r1).toRadians(), 1.0e-6);
+		Assertions.assertEquals(Math.toRadians(0), r2.getRotationBetween(r3).toRadians(), 1.0e-6);
+		Assertions.assertEquals(Math.toRadians(90), r1.getRotationBetween(r2).toRadians(), 1.0e-6);
+		Assertions.assertEquals(Math.toRadians(-60), r1.getRotationBetween(r4).toRadians(), 1.0e-6);
+		Assertions.assertEquals(Math.toRadians(10), r3.getRotationBetween(r5).toRadians(), 1.0e-6);
 		
-		TestCase.assertEquals(Math.toRadians(20), r3.getRotationBetween(v2).toRadians(), 1.0e-6);
-		TestCase.assertEquals(Math.toRadians(-15), r4.getRotationBetween(v1).toRadians(), 1.0e-6);
+		Assertions.assertEquals(Math.toRadians(20), r3.getRotationBetween(v2).toRadians(), 1.0e-6);
+		Assertions.assertEquals(Math.toRadians(-15), r4.getRotationBetween(v1).toRadians(), 1.0e-6);
 	}
 	
 	/**
@@ -542,7 +542,7 @@ public class RotationTest {
             double input = testCase[0];
             double expected = testCase[1];
             
-            TestCase.assertEquals(expected, Rotation.getNormalizedAngle(input), 1e-9);
+            Assertions.assertEquals(expected, Rotation.getNormalizedAngle(input), 1e-9);
         }
 	}
 	
@@ -582,7 +582,7 @@ public class RotationTest {
             double angle2 = testCase[1];
             double expected = testCase[2];
             
-            TestCase.assertEquals(expected, Rotation.getShortestDistance(angle1, angle2), 1e-9);
+            Assertions.assertEquals(expected, Rotation.getShortestDistance(angle1, angle2), 1e-9);
         }
     }
 	
@@ -635,7 +635,7 @@ public class RotationTest {
 			double a = Math.toRadians(data[i][2]);
 			boolean outcome = expectedOutcome[i];
 			
-			TestCase.assertEquals(Math.toDegrees(a1) + " <= " + Math.toDegrees(a) + " <= " + Math.toDegrees(a2), outcome, Rotation.isAngleBetween(a, a1, a2));
+			Assertions.assertEquals(outcome, Rotation.isAngleBetween(a, a1, a2), Math.toDegrees(a1) + " <= " + Math.toDegrees(a) + " <= " + Math.toDegrees(a2));
 		}
 	}
 }

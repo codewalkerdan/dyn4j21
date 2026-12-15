@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.collision.manifold;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link IndexedManifoldPointId} class.
@@ -42,27 +42,27 @@ public class IndexedManifoldPointIdTest {
 	public void create() {
 		IndexedManifoldPointId id = new IndexedManifoldPointId(0, 1, 0);
 		
-		TestCase.assertEquals(0, id.referenceEdgeIndex);
-		TestCase.assertEquals(1, id.incidentEdgeIndex);
-		TestCase.assertEquals(0, id.incidentVertexIndex);
-		TestCase.assertEquals(false, id.flipped);
+		Assertions.assertEquals(0, id.referenceEdgeIndex);
+		Assertions.assertEquals(1, id.incidentEdgeIndex);
+		Assertions.assertEquals(0, id.incidentVertexIndex);
+		Assertions.assertEquals(false, id.flipped);
 		
-		TestCase.assertEquals(0, id.getReferenceEdgeIndex());
-		TestCase.assertEquals(1, id.getIncidentEdgeIndex());
-		TestCase.assertEquals(0, id.getIncidentVertexIndex());
-		TestCase.assertEquals(false, id.isFlipped());
+		Assertions.assertEquals(0, id.getReferenceEdgeIndex());
+		Assertions.assertEquals(1, id.getIncidentEdgeIndex());
+		Assertions.assertEquals(0, id.getIncidentVertexIndex());
+		Assertions.assertEquals(false, id.isFlipped());
 		
 		id = new IndexedManifoldPointId(1, 2, 3, true);
 		
-		TestCase.assertEquals(1, id.referenceEdgeIndex);
-		TestCase.assertEquals(2, id.incidentEdgeIndex);
-		TestCase.assertEquals(3, id.incidentVertexIndex);
-		TestCase.assertEquals(true, id.flipped);
+		Assertions.assertEquals(1, id.referenceEdgeIndex);
+		Assertions.assertEquals(2, id.incidentEdgeIndex);
+		Assertions.assertEquals(3, id.incidentVertexIndex);
+		Assertions.assertEquals(true, id.flipped);
 		
-		TestCase.assertEquals(1, id.getReferenceEdgeIndex());
-		TestCase.assertEquals(2, id.getIncidentEdgeIndex());
-		TestCase.assertEquals(3, id.getIncidentVertexIndex());
-		TestCase.assertEquals(true, id.isFlipped());
+		Assertions.assertEquals(1, id.getReferenceEdgeIndex());
+		Assertions.assertEquals(2, id.getIncidentEdgeIndex());
+		Assertions.assertEquals(3, id.getIncidentVertexIndex());
+		Assertions.assertEquals(true, id.isFlipped());
 	}
 	
 	/**
@@ -73,31 +73,31 @@ public class IndexedManifoldPointIdTest {
 		IndexedManifoldPointId id1 = new IndexedManifoldPointId(0, 1, 0);
 		IndexedManifoldPointId id2 = new IndexedManifoldPointId(0, 1, 0);
 		
-		TestCase.assertEquals(id1, id1);
-		TestCase.assertEquals(id1, id2);
-		TestCase.assertNotSame(id1, id2);
+		Assertions.assertEquals(id1, id1);
+		Assertions.assertEquals(id1, id2);
+		Assertions.assertNotSame(id1, id2);
 		
 		IndexedManifoldPointId id3 = new IndexedManifoldPointId(0, 1, 2);
 		
-		TestCase.assertFalse(id3.equals(id2));
+		Assertions.assertFalse(id3.equals(id2));
 		
 		IndexedManifoldPointId id4 = new IndexedManifoldPointId(0, 0, 0);
 		
-		TestCase.assertFalse(id4.equals(id2));
+		Assertions.assertFalse(id4.equals(id2));
 		
 		IndexedManifoldPointId id5 = new IndexedManifoldPointId(1, 0, 0);
 		
-		TestCase.assertFalse(id5.equals(id2));
+		Assertions.assertFalse(id5.equals(id2));
 		
 		IndexedManifoldPointId id6 = new IndexedManifoldPointId(0, 1, 0, true);
 		
-		TestCase.assertFalse(id6.equals(id2));
+		Assertions.assertFalse(id6.equals(id2));
 		
 		// test null
-		TestCase.assertFalse(id1.equals(null));
+		Assertions.assertFalse(id1.equals(null));
 		
 		// test different object type
-		TestCase.assertFalse(id1.equals(new Object()));
+		Assertions.assertFalse(id1.equals(new Object()));
 	}
 	
 	/**
@@ -108,15 +108,15 @@ public class IndexedManifoldPointIdTest {
 		IndexedManifoldPointId id1 = new IndexedManifoldPointId(0, 1, 0);
 		IndexedManifoldPointId id2 = new IndexedManifoldPointId(0, 1, 0);
 		
-		TestCase.assertEquals(id1.hashCode(), id2.hashCode());
+		Assertions.assertEquals(id1.hashCode(), id2.hashCode());
 		
 		IndexedManifoldPointId id3 = new IndexedManifoldPointId(0, 1, 2);
 		
-		TestCase.assertFalse(id3.hashCode() == id1.hashCode());
+		Assertions.assertFalse(id3.hashCode() == id1.hashCode());
 		
 		IndexedManifoldPointId id4 = new IndexedManifoldPointId(0, 1, 0, true);
 		
-		TestCase.assertFalse(id4.hashCode() == id1.hashCode());
+		Assertions.assertFalse(id4.hashCode() == id1.hashCode());
 	}
 	
 	/**
@@ -125,7 +125,7 @@ public class IndexedManifoldPointIdTest {
 	@Test
 	public void tostring() {
 		IndexedManifoldPointId id = new IndexedManifoldPointId(0, 1, 0);
-		TestCase.assertNotNull(id.toString());
+		Assertions.assertNotNull(id.toString());
 	}
 	
 	/**
@@ -136,9 +136,9 @@ public class IndexedManifoldPointIdTest {
 		IndexedManifoldPointId id = new IndexedManifoldPointId(0, 1, 0);
 		IndexedManifoldPointId copy = id.copy();
 		
-		TestCase.assertEquals(id.incidentEdgeIndex, copy.incidentEdgeIndex);
-		TestCase.assertEquals(id.incidentVertexIndex, copy.incidentVertexIndex);
-		TestCase.assertEquals(id.referenceEdgeIndex, copy.referenceEdgeIndex);
-		TestCase.assertEquals(id.flipped, copy.flipped);
+		Assertions.assertEquals(id.incidentEdgeIndex, copy.incidentEdgeIndex);
+		Assertions.assertEquals(id.incidentVertexIndex, copy.incidentVertexIndex);
+		Assertions.assertEquals(id.referenceEdgeIndex, copy.referenceEdgeIndex);
+		Assertions.assertEquals(id.flipped, copy.flipped);
 	}
 }

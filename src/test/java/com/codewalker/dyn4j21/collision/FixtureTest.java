@@ -24,11 +24,11 @@
  */
 package com.codewalker.dyn4j21.collision;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 import com.codewalker.dyn4j21.geometry.Convex;
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test case for the {@link Fixture} class.
@@ -49,9 +49,9 @@ public class FixtureTest {
 	 * Tests the failed creation of a fixture by passing a null
 	 * shape.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullFixture() {
-		new Fixture((Convex)null);
+		Assertions.assertThrows(NullPointerException.class, () -> new Fixture((Convex)null));
 	}
 	
 	/**
@@ -62,8 +62,8 @@ public class FixtureTest {
 		Convex c = Geometry.createCircle(1.0);
 		Fixture f = new Fixture(c);
 		
-		TestCase.assertNotNull(f.getShape());
-		TestCase.assertEquals(c, f.getShape());
+		Assertions.assertNotNull(f.getShape());
+		Assertions.assertEquals(c, f.getShape());
 	}
 
 	/**
@@ -74,7 +74,7 @@ public class FixtureTest {
 		Convex c = Geometry.createCircle(1.0);
 		Fixture f = new Fixture(c);
 		
-		TestCase.assertNotNull(f.toString());
+		Assertions.assertNotNull(f.toString());
 	}
 	
 	/**
@@ -85,16 +85,16 @@ public class FixtureTest {
 		Fixture fixture = new Fixture(Geometry.createCircle(1.0));
 		Filter f = new CategoryFilter();
 		fixture.setFilter(f);
-		TestCase.assertEquals(f, fixture.getFilter());
+		Assertions.assertEquals(f, fixture.getFilter());
 	}
 
 	/**
 	 * Tests setting a null filter.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullFilter() {
 		Fixture fixture = new Fixture(Geometry.createCircle(1.0));
-		fixture.setFilter(null);
+		Assertions.assertThrows(NullPointerException.class, () -> fixture.setFilter(null));
 	}
 	
 	/**
@@ -104,13 +104,13 @@ public class FixtureTest {
 	public void getSetSensor() {
 		Fixture fixture = new Fixture(Geometry.createCircle(1.0));
 		// by default it should be false
-		TestCase.assertFalse(fixture.isSensor());
+		Assertions.assertFalse(fixture.isSensor());
 		
 		fixture.setSensor(true);
-		TestCase.assertTrue(fixture.isSensor());
+		Assertions.assertTrue(fixture.isSensor());
 		
 		fixture.setSensor(false);
-		TestCase.assertFalse(fixture.isSensor());
+		Assertions.assertFalse(fixture.isSensor());
 	}
 	
 	/**
@@ -120,15 +120,15 @@ public class FixtureTest {
 	public void getSetUserData() {
 		Fixture fixture = new Fixture(Geometry.createCircle(1.0));
 		// should be initial null
-		TestCase.assertNull(fixture.getUserData());
+		Assertions.assertNull(fixture.getUserData());
 		
 		String obj = "hello";
 		fixture.setUserData(obj);
-		TestCase.assertNotNull(fixture.getUserData());
-		TestCase.assertSame(obj, fixture.getUserData());
+		Assertions.assertNotNull(fixture.getUserData());
+		Assertions.assertSame(obj, fixture.getUserData());
 		
 		fixture.setUserData(null);
-		TestCase.assertNull(fixture.getUserData());
+		Assertions.assertNull(fixture.getUserData());
 	}
 
 	/**
@@ -143,14 +143,14 @@ public class FixtureTest {
 		
 		Fixture copy = fixture.copy();
 		
-		TestCase.assertNotSame(fixture, copy);
-		TestCase.assertNotSame(fixture.shape, copy.shape);
-		TestCase.assertNotSame(fixture.filter, copy.filter);
-		TestCase.assertNull(copy.userData);
-		TestCase.assertEquals(fixture.sensor, copy.sensor);
-		TestCase.assertNotSame(fixture.shape.getCenter(), copy.shape.getCenter());
-		TestCase.assertEquals(fixture.shape.getCenter().x, copy.shape.getCenter().x);
-		TestCase.assertEquals(fixture.shape.getCenter().y, copy.shape.getCenter().y);
-		TestCase.assertEquals(fixture.shape.getRadius(), copy.shape.getRadius());
+		Assertions.assertNotSame(fixture, copy);
+		Assertions.assertNotSame(fixture.shape, copy.shape);
+		Assertions.assertNotSame(fixture.filter, copy.filter);
+		Assertions.assertNull(copy.userData);
+		Assertions.assertEquals(fixture.sensor, copy.sensor);
+		Assertions.assertNotSame(fixture.shape.getCenter(), copy.shape.getCenter());
+		Assertions.assertEquals(fixture.shape.getCenter().x, copy.shape.getCenter().x);
+		Assertions.assertEquals(fixture.shape.getCenter().y, copy.shape.getCenter().y);
+		Assertions.assertEquals(fixture.shape.getRadius(), copy.shape.getRadius());
 	}
 }

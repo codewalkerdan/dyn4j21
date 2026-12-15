@@ -43,9 +43,9 @@ import com.codewalker.dyn4j21.world.ManifoldCollisionData;
 import com.codewalker.dyn4j21.world.NarrowphaseCollisionData;
 import com.codewalker.dyn4j21.world.World;
 import com.codewalker.dyn4j21.world.WorldCollisionData;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link WorldEventListener} adapter classes.
@@ -78,14 +78,14 @@ public class ListenerAdaptersTest {
 						new BasicCollisionItem<Body, BodyFixture>(null, null), 
 						new BasicCollisionItem<Body, BodyFixture>(null, null)));
 		
-		TestCase.assertTrue(cla.collision((BroadphaseCollisionData<Body, BodyFixture>)null));
-		TestCase.assertTrue(cla.collision((BroadphaseCollisionData<Body, BodyFixture>)data));
+		Assertions.assertTrue(cla.collision((BroadphaseCollisionData<Body, BodyFixture>)null));
+		Assertions.assertTrue(cla.collision((BroadphaseCollisionData<Body, BodyFixture>)data));
 		
-		TestCase.assertTrue(cla.collision((NarrowphaseCollisionData<Body, BodyFixture>)null));
-		TestCase.assertTrue(cla.collision((NarrowphaseCollisionData<Body, BodyFixture>)data));
+		Assertions.assertTrue(cla.collision((NarrowphaseCollisionData<Body, BodyFixture>)null));
+		Assertions.assertTrue(cla.collision((NarrowphaseCollisionData<Body, BodyFixture>)data));
 		
-		TestCase.assertTrue(cla.collision((ManifoldCollisionData<Body, BodyFixture>)null));
-		TestCase.assertTrue(cla.collision((ManifoldCollisionData<Body, BodyFixture>)data));
+		Assertions.assertTrue(cla.collision((ManifoldCollisionData<Body, BodyFixture>)null));
+		Assertions.assertTrue(cla.collision((ManifoldCollisionData<Body, BodyFixture>)data));
 	}
 	
 	/**
@@ -203,10 +203,10 @@ public class ListenerAdaptersTest {
 		Body b = new Body();
 		BodyFixture f = new BodyFixture(Geometry.createCircle(0.5));
 		
-		TestCase.assertTrue(sla.collision(null, null));
-		TestCase.assertTrue(sla.collision(null, null, null, null));
-		TestCase.assertTrue(sla.collision(null, null, null, null, null));
-		TestCase.assertTrue(sla.collision(b, f, b, f, new TimeOfImpact()));
-		TestCase.assertTrue(sla.collision(b, b, new TimeOfImpact()));
+		Assertions.assertTrue(sla.collision(null, null));
+		Assertions.assertTrue(sla.collision(null, null, null, null));
+		Assertions.assertTrue(sla.collision(null, null, null, null, null));
+		Assertions.assertTrue(sla.collision(b, f, b, f, new TimeOfImpact()));
+		Assertions.assertTrue(sla.collision(b, b, new TimeOfImpact()));
 	}
 }

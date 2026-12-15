@@ -28,9 +28,9 @@ import java.math.BigDecimal;
 import java.util.Random;
 
 import com.codewalker.dyn4j21.Epsilon;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test cases and randomized versions for the methods in {@link RobustGeometry} class.
@@ -76,7 +76,7 @@ public class RobustGeometryTest {
 						double exact = getLocationExact(pcOffset, pa, pb);
 						double robust = RobustGeometry.getLocation(pcOffset, pa, pb);
 						
-						TestCase.assertEquals(Math.signum(exact), Math.signum(robust));
+						Assertions.assertEquals(Math.signum(exact), Math.signum(robust));
 						
 						pcOffset.x = xUp? Math.nextUp(pcOffset.x) : Math.nextDown(pcOffset.x);
 					}
@@ -107,7 +107,7 @@ public class RobustGeometryTest {
 			double exact = getLocationExact(pc, pa, pb);
 			double robust = RobustGeometry.getLocation(pc, pa, pb);
 			
-			TestCase.assertEquals(Math.signum(exact), Math.signum(robust));
+			Assertions.assertEquals(Math.signum(exact), Math.signum(robust));
 		}
 	}
 	

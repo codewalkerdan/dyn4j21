@@ -30,9 +30,9 @@ import com.codewalker.dyn4j21.collision.CollisionItem;
 import com.codewalker.dyn4j21.dynamics.Body;
 import com.codewalker.dyn4j21.dynamics.BodyFixture;
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Contains the test cases for the {@link World} class.
@@ -56,17 +56,17 @@ public class WorldTest {
 				new BasicCollisionItem<Body, BodyFixture>(b1, f1),
 				new BasicCollisionItem<Body, BodyFixture>(b2, f2)));
 		
-		TestCase.assertEquals(b1, data.getBody1());
-		TestCase.assertEquals(b2, data.getBody2());
-		TestCase.assertEquals(f1, data.getFixture1());
-		TestCase.assertEquals(f2, data.getFixture2());
-		TestCase.assertNotNull(data.getPair());
-		TestCase.assertNotNull(data.getPenetration());
-		TestCase.assertNotNull(data.getManifold());
-		TestCase.assertNotNull(data.getContactConstraint());
-		TestCase.assertFalse(data.isBroadphaseCollision());
-		TestCase.assertFalse(data.isManifoldCollision());
-		TestCase.assertFalse(data.isNarrowphaseCollision());
-		TestCase.assertFalse(data.isContactConstraintCollision());
+		Assertions.assertEquals(b1, data.getBody1());
+		Assertions.assertEquals(b2, data.getBody2());
+		Assertions.assertEquals(f1, data.getFixture1());
+		Assertions.assertEquals(f2, data.getFixture2());
+		Assertions.assertNotNull(data.getPair());
+		Assertions.assertNotNull(data.getPenetration());
+		Assertions.assertNotNull(data.getManifold());
+		Assertions.assertNotNull(data.getContactConstraint());
+		Assertions.assertFalse(data.isBroadphaseCollision());
+		Assertions.assertFalse(data.isManifoldCollision());
+		Assertions.assertFalse(data.isNarrowphaseCollision());
+		Assertions.assertFalse(data.isContactConstraintCollision());
 	}
 }

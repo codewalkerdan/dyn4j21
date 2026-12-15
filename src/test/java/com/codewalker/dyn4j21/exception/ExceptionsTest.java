@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.exception;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the custom exceptions.
@@ -41,8 +41,8 @@ public class ExceptionsTest {
 	@Test
 	public void newCannotBeEqualException() {
 		Exception ex = new ValueOutOfRangeException("test", 0.0);
-		TestCase.assertNotNull(ex);
-		TestCase.assertEquals("test cannot be 0.000000", ex.getMessage());
+		Assertions.assertNotNull(ex);
+		Assertions.assertEquals("test cannot be 0.000000", ex.getMessage());
 	}
 	
 	/**
@@ -51,8 +51,8 @@ public class ExceptionsTest {
 	@Test
 	public void newCannotBeEqualException2() {
 		Exception ex = new ValueOutOfRangeException("test", 2);
-		TestCase.assertNotNull(ex);
-		TestCase.assertEquals("test cannot be 2", ex.getMessage());
+		Assertions.assertNotNull(ex);
+		Assertions.assertEquals("test cannot be 2", ex.getMessage());
 	}
 	
 	/**
@@ -61,8 +61,8 @@ public class ExceptionsTest {
 	@Test
 	public void newEmptyCollectionException() {
 		Exception ex = new EmptyCollectionException("test");
-		TestCase.assertNotNull(ex);
-		TestCase.assertEquals("test cannot be empty", ex.getMessage());
+		Assertions.assertNotNull(ex);
+		Assertions.assertEquals("test cannot be empty", ex.getMessage());
 	}
 	
 	/**
@@ -71,8 +71,8 @@ public class ExceptionsTest {
 	@Test
 	public void newGreaterThanException() {
 		Exception ex = new ValueOutOfRangeException("test", -1.0, ValueOutOfRangeException.MUST_BE_GREATER_THAN, 0.0);
-		TestCase.assertNotNull(ex);
-		TestCase.assertEquals("-1.000000 was supplied for test: test must be greater than 0.000000", ex.getMessage());
+		Assertions.assertNotNull(ex);
+		Assertions.assertEquals("-1.000000 was supplied for test: test must be greater than 0.000000", ex.getMessage());
 	}
 	
 	/**
@@ -81,8 +81,8 @@ public class ExceptionsTest {
 	@Test
 	public void newGreaterThanOrEqualException() {
 		Exception ex = new ValueOutOfRangeException("test", -1.0, ValueOutOfRangeException.MUST_BE_GREATER_THAN_OR_EQUAL_TO, 0.0);
-		TestCase.assertNotNull(ex);
-		TestCase.assertEquals("-1.000000 was supplied for test: test must be greater than or equal to 0.000000", ex.getMessage());
+		Assertions.assertNotNull(ex);
+		Assertions.assertEquals("-1.000000 was supplied for test: test must be greater than or equal to 0.000000", ex.getMessage());
 	}
 	
 	/**
@@ -91,8 +91,8 @@ public class ExceptionsTest {
 	@Test
 	public void newIndexOutOfBoundsException() {
 		Exception ex = new InvalidIndexException(5);
-		TestCase.assertNotNull(ex);
-		TestCase.assertEquals("The index 5 is out of bounds", ex.getMessage());
+		Assertions.assertNotNull(ex);
+		Assertions.assertEquals("The index 5 is out of bounds", ex.getMessage());
 	}
 	
 	/**
@@ -101,8 +101,8 @@ public class ExceptionsTest {
 	@Test
 	public void newLessThanException() {
 		Exception ex = new ValueOutOfRangeException("test", 5.0, ValueOutOfRangeException.MUST_BE_LESS_THAN, 3.0);
-		TestCase.assertNotNull(ex);
-		TestCase.assertEquals("5.000000 was supplied for test: test must be less than 3.000000", ex.getMessage());
+		Assertions.assertNotNull(ex);
+		Assertions.assertEquals("5.000000 was supplied for test: test must be less than 3.000000", ex.getMessage());
 	}
 	
 	/**
@@ -111,8 +111,8 @@ public class ExceptionsTest {
 	@Test
 	public void newLessThanOrEqualException() {
 		Exception ex = new ValueOutOfRangeException("test", 5.0, ValueOutOfRangeException.MUST_BE_LESS_THAN_OR_EQUAL_TO, 0.0);
-		TestCase.assertNotNull(ex);
-		TestCase.assertEquals("5.000000 was supplied for test: test must be less than or equal to 0.000000", ex.getMessage());
+		Assertions.assertNotNull(ex);
+		Assertions.assertEquals("5.000000 was supplied for test: test must be less than or equal to 0.000000", ex.getMessage());
 	}
 	
 	/**
@@ -121,8 +121,8 @@ public class ExceptionsTest {
 	@Test
 	public void newNullElementException() {
 		Exception ex = new NullElementException("test");
-		TestCase.assertNotNull(ex);
-		TestCase.assertEquals("test contains a null element", ex.getMessage());
+		Assertions.assertNotNull(ex);
+		Assertions.assertEquals("test contains a null element", ex.getMessage());
 	}
 
 	/**
@@ -131,8 +131,8 @@ public class ExceptionsTest {
 	@Test
 	public void newNullElementExceptionWithIndex() {
 		Exception ex = new NullElementException("test", 2);
-		TestCase.assertNotNull(ex);
-		TestCase.assertEquals("test contains a null element at index 2", ex.getMessage());
+		Assertions.assertNotNull(ex);
+		Assertions.assertEquals("test contains a null element at index 2", ex.getMessage());
 	}
 	
 	/**
@@ -141,8 +141,8 @@ public class ExceptionsTest {
 	@Test
 	public void newNullPointerException() {
 		Exception ex = new ArgumentNullException("test");
-		TestCase.assertNotNull(ex);
-		TestCase.assertEquals("test cannot be null", ex.getMessage());
+		Assertions.assertNotNull(ex);
+		Assertions.assertEquals("test cannot be null", ex.getMessage());
 	}
 
 	/**
@@ -151,8 +151,8 @@ public class ExceptionsTest {
 	@Test
 	public void newObjectsEqualException() {
 		Exception ex = new SameObjectException("test1", "test2", "hello");
-		TestCase.assertNotNull(ex);
-		TestCase.assertEquals("test1 and test2 cannot be the same object. Both were: hello", ex.getMessage());
+		Assertions.assertNotNull(ex);
+		Assertions.assertEquals("test1 and test2 cannot be the same object. Both were: hello", ex.getMessage());
 	}
 
 	/**
@@ -161,8 +161,8 @@ public class ExceptionsTest {
 	@Test
 	public void newValueLessThanValueException() {
 		Exception ex = new ValueOutOfRangeException("test1", 5.0, ValueOutOfRangeException.MUST_BE_LESS_THAN, "test2", 3.0);
-		TestCase.assertNotNull(ex);
-		TestCase.assertEquals("test1 must be less than test2: test1 was 5.000000 and test2 was 3.000000", ex.getMessage());
+		Assertions.assertNotNull(ex);
+		Assertions.assertEquals("test1 must be less than test2: test1 was 5.000000 and test2 was 3.000000", ex.getMessage());
 	}
 
 	/**
@@ -171,7 +171,7 @@ public class ExceptionsTest {
 	@Test
 	public void newValueGreaterThanValueException() {
 		Exception ex = new ValueOutOfRangeException("test1", 5, ValueOutOfRangeException.MUST_BE_GREATER_THAN, "test2", 3);
-		TestCase.assertNotNull(ex);
-		TestCase.assertEquals("test1 must be greater than test2: test1 was 5 and test2 was 3", ex.getMessage());
+		Assertions.assertNotNull(ex);
+		Assertions.assertEquals("test1 must be greater than test2: test1 was 5 and test2 was 3", ex.getMessage());
 	}
 }

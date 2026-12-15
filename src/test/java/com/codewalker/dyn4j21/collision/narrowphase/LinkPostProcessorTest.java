@@ -32,9 +32,9 @@ import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.Link;
 import com.codewalker.dyn4j21.geometry.Transform;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link LinkPostProcessor} class.
@@ -71,9 +71,9 @@ public class LinkPostProcessorTest {
 		
 		// confirm nothing is modified
 		
-		TestCase.assertEquals(2.0, p.getDepth());
-		TestCase.assertEquals(-1.0, p.getNormal().x);
-		TestCase.assertEquals(2.0, p.getNormal().y);
+		Assertions.assertEquals(2.0, p.getDepth());
+		Assertions.assertEquals(-1.0, p.getNormal().x);
+		Assertions.assertEquals(2.0, p.getNormal().y);
 	}
 	
 	/**
@@ -109,9 +109,9 @@ public class LinkPostProcessorTest {
 		
 		// confirm that it was modified
 		
-		TestCase.assertEquals(0.25, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-0.707, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(0.707, p.getNormal().y, 1e-3);
+		Assertions.assertEquals(0.25, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-0.707, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(0.707, p.getNormal().y, 1e-3);
 		
 		p.setDepth(0.25);
 		// NOTE: normal should be from a->b
@@ -121,9 +121,9 @@ public class LinkPostProcessorTest {
 		// confirm that it was modified
 		// NOTE: normal should be from a->b
 		
-		TestCase.assertEquals(0.25, p.getDepth(), 1e-3);
-		TestCase.assertEquals(0.707, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-0.707, p.getNormal().y, 1e-3);
+		Assertions.assertEquals(0.25, p.getDepth(), 1e-3);
+		Assertions.assertEquals(0.707, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-0.707, p.getNormal().y, 1e-3);
 	}
 	
 	/**
@@ -159,9 +159,9 @@ public class LinkPostProcessorTest {
 		
 		// confirm that it was modified
 		
-		TestCase.assertEquals(0.25, p.getDepth(), 1e-3);
-		TestCase.assertEquals(0.707, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(0.707, p.getNormal().y, 1e-3);
+		Assertions.assertEquals(0.25, p.getDepth(), 1e-3);
+		Assertions.assertEquals(0.707, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(0.707, p.getNormal().y, 1e-3);
 		
 		p.setDepth(0.25);
 		// NOTE: normal should be from a->b
@@ -171,9 +171,9 @@ public class LinkPostProcessorTest {
 		// confirm that it was modified
 		// NOTE: normal should be from a->b
 		
-		TestCase.assertEquals(0.25, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-0.707, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-0.707, p.getNormal().y, 1e-3);
+		Assertions.assertEquals(0.25, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-0.707, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-0.707, p.getNormal().y, 1e-3);
 	}
 	
 	/**
@@ -212,18 +212,18 @@ public class LinkPostProcessorTest {
 		gjk.detect(link, tx1, rect, tx2, p);
 		lpp.process(link, tx1, rect, tx2, p);
 		
-		TestCase.assertEquals( 0.041, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.041, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().y, 1e-3);
 		
 		// reverse the order of the shapes
 		
 		gjk.detect(rect, tx2, link, tx1, p);
 		lpp.process(rect, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.041, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.041, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().y, 1e-3);
 	}
 
 	/**
@@ -258,15 +258,15 @@ public class LinkPostProcessorTest {
 		
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		// reverse the shape order
 		
@@ -274,9 +274,9 @@ public class LinkPostProcessorTest {
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		// try the other side
 		
@@ -286,15 +286,15 @@ public class LinkPostProcessorTest {
 		p.clear();
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		
@@ -302,9 +302,9 @@ public class LinkPostProcessorTest {
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		// try it lower to get a different normal
 		
@@ -314,16 +314,16 @@ public class LinkPostProcessorTest {
 		p.clear();
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// should be skipped
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		
@@ -332,9 +332,9 @@ public class LinkPostProcessorTest {
 		lpp.process(square, tx2, link, tx1, p);
 		
 		// should be skipped
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 	}
 	
 	/**
@@ -369,15 +369,15 @@ public class LinkPostProcessorTest {
 		
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		
@@ -385,9 +385,9 @@ public class LinkPostProcessorTest {
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().y, 1e-3);
 		
 		// try the other side
 		
@@ -397,15 +397,15 @@ public class LinkPostProcessorTest {
 		p.clear();
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		
@@ -413,9 +413,9 @@ public class LinkPostProcessorTest {
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().y, 1e-3);
 
 		// try it lower to get a different normal
 		
@@ -425,16 +425,16 @@ public class LinkPostProcessorTest {
 		p.clear();
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// should be skipped
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		
@@ -443,9 +443,9 @@ public class LinkPostProcessorTest {
 		lpp.process(square, tx2, link, tx1, p);
 		
 		// should be skipped
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 
 		// try the other side
 		
@@ -456,16 +456,16 @@ public class LinkPostProcessorTest {
 		p.clear();
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.037, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-0.707, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-0.707, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.037, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-0.707, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-0.707, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// should be skipped
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		
@@ -474,9 +474,9 @@ public class LinkPostProcessorTest {
 		lpp.process(square, tx2, link, tx1, p);
 		
 		// should be skipped
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 	}
 	
 	/**
@@ -512,15 +512,15 @@ public class LinkPostProcessorTest {
 		
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		
@@ -528,9 +528,9 @@ public class LinkPostProcessorTest {
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().y, 1e-3);
 		
 		// try the other side
 		
@@ -540,16 +540,16 @@ public class LinkPostProcessorTest {
 		p.clear();
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// should be skipped
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		
@@ -558,9 +558,9 @@ public class LinkPostProcessorTest {
 		lpp.process(square, tx2, link, tx1, p);
 		
 		// should be skipped
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		// try it lower to get a different normal
 		
@@ -570,16 +570,16 @@ public class LinkPostProcessorTest {
 		p.clear();
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// should be skipped
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		
@@ -588,9 +588,9 @@ public class LinkPostProcessorTest {
 		lpp.process(square, tx2, link, tx1, p);
 		
 		// should be skipped
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 	}
 
 	/**
@@ -626,15 +626,15 @@ public class LinkPostProcessorTest {
 		
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		
@@ -642,9 +642,9 @@ public class LinkPostProcessorTest {
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		// try the other side
 		
@@ -654,16 +654,16 @@ public class LinkPostProcessorTest {
 		p.clear();
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// should be skipped
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		
@@ -672,9 +672,9 @@ public class LinkPostProcessorTest {
 		lpp.process(square, tx2, link, tx1, p);
 		
 		// should be skipped
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().y, 1e-3);
 		
 		// try it lower to get a different normal
 		
@@ -684,16 +684,16 @@ public class LinkPostProcessorTest {
 		p.clear();
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// should be skipped
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		
@@ -702,9 +702,9 @@ public class LinkPostProcessorTest {
 		lpp.process(square, tx2, link, tx1, p);
 		
 		// should be skipped
-		TestCase.assertEquals( 0.000, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.000, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 	}
 	
 	/**
@@ -738,26 +738,26 @@ public class LinkPostProcessorTest {
 		
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// confirm that it was modified
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-0.707, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.707, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-0.707, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.707, p.getNormal().y, 1e-3);
 		
 		// reverse the shape order
 		p.clear();
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.707, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-0.707, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.707, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-0.707, p.getNormal().y, 1e-3);
 		
 		// try to get a different normal
 		
@@ -767,27 +767,27 @@ public class LinkPostProcessorTest {
 		p.clear();
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// confirm that it was left alone since there's no
 		// previous segment
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		// reverse the shape order
 		p.clear();
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 	}
 
 	/**
@@ -821,26 +821,26 @@ public class LinkPostProcessorTest {
 		
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals(0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals(1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals(0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals(1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(0.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// confirm that it was modified
 		
-		TestCase.assertEquals(0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals(0.707, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(0.707, p.getNormal().y, 1e-3);
+		Assertions.assertEquals(0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals(0.707, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(0.707, p.getNormal().y, 1e-3);
 		
 		// reverse the shape order
 		p.clear();
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-0.707, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-0.707, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-0.707, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-0.707, p.getNormal().y, 1e-3);
 		
 		// try to get a different normal
 		
@@ -850,27 +850,27 @@ public class LinkPostProcessorTest {
 		p.clear();
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// confirm that it was left alone since there's no
 		// previous segment
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		// reverse the shape order
 		p.clear();
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 	}
 	
 	/**
@@ -904,24 +904,24 @@ public class LinkPostProcessorTest {
 		
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.177, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.707, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.707, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.177, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.707, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.707, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.177, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.707, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.707, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.177, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.707, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.707, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		p.clear();
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.177, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-0.707, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-0.707, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.177, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-0.707, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-0.707, p.getNormal().y, 1e-3);
 		
 		// try at the bottom
 		
@@ -931,27 +931,27 @@ public class LinkPostProcessorTest {
  		p.clear();
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// nothing should change because the previous segment
 		// doesn't exist
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		p.clear();
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().y, 1e-3);
 		
 		// try at the top
 		
@@ -961,27 +961,27 @@ public class LinkPostProcessorTest {
  		p.clear();
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// nothing should change because the previous segment
 		// doesn't exist
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		p.clear();
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().y, 1e-3);
 	}
 
 	/**
@@ -1015,24 +1015,24 @@ public class LinkPostProcessorTest {
 		
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.177, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-0.707, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.707, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.177, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-0.707, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.707, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.177, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-0.707, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.707, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.177, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-0.707, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.707, p.getNormal().y, 1e-3);
 		
 		// reverse the shape order
 		p.clear();
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.177, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.707, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-0.707, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.177, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.707, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-0.707, p.getNormal().y, 1e-3);
 
 		// try at the bottom
 		
@@ -1042,27 +1042,27 @@ public class LinkPostProcessorTest {
  		p.clear();
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// nothing should change because the previous segment
 		// doesn't exist
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		p.clear();
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().y, 1e-3);
 		
 		// try at the top
 		
@@ -1072,27 +1072,27 @@ public class LinkPostProcessorTest {
  		p.clear();
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// nothing should change because the previous segment
 		// doesn't exist
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 1.000, p.getNormal().y, 1e-3);
 
 		// reverse the shape order
 		p.clear();
 		gjk.detect(square, tx2, link, tx1, p);
 		lpp.process(square, tx2, link, tx1, p);
 		
-		TestCase.assertEquals( 0.010, p.getDepth(), 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.010, p.getDepth(), 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().y, 1e-3);
 	}
 	
 	/**
@@ -1124,16 +1124,16 @@ public class LinkPostProcessorTest {
 		
 		gjk.detect(link, tx1, square, tx2, p);
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 		
 		lpp.process(link, tx1, square, tx2, p);
 		
 		// should be left unchanged
 		
-		TestCase.assertEquals( 0.001, p.getDepth(), 1e-3);
-		TestCase.assertEquals(-1.000, p.getNormal().x, 1e-3);
-		TestCase.assertEquals( 0.000, p.getNormal().y, 1e-3);
+		Assertions.assertEquals( 0.001, p.getDepth(), 1e-3);
+		Assertions.assertEquals(-1.000, p.getNormal().x, 1e-3);
+		Assertions.assertEquals( 0.000, p.getNormal().y, 1e-3);
 	}
 }

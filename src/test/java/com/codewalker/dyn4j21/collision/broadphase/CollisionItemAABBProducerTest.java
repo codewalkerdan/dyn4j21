@@ -30,9 +30,9 @@ import com.codewalker.dyn4j21.collision.Fixture;
 import com.codewalker.dyn4j21.collision.TestCollisionBody;
 import com.codewalker.dyn4j21.geometry.AABB;
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Class used to test the {@link CollisionItemAABBProducer} class.
@@ -44,37 +44,37 @@ public class CollisionItemAABBProducerTest {
 	/**
 	 * Tests null input to the producer.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void computeNull() {
 		CollisionItemAABBProducer<TestCollisionBody, Fixture> producer = new CollisionItemAABBProducer<TestCollisionBody, Fixture>();
-		producer.compute(null);
+		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null));
 	}
 	
 	/**
 	 * Tests null input to the producer.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void computeNullBody() {
 		CollisionItemAABBProducer<TestCollisionBody, Fixture> producer = new CollisionItemAABBProducer<TestCollisionBody, Fixture>();
-		producer.compute(null, new AABB(0,0,0,0));
+		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null, new AABB(0,0,0,0)));
 	}
 	
 	/**
 	 * Tests null input to the producer.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void computeNullResult() {
 		CollisionItemAABBProducer<TestCollisionBody, Fixture> producer = new CollisionItemAABBProducer<TestCollisionBody, Fixture>();
-		producer.compute(new BasicCollisionItem<TestCollisionBody, Fixture>(null, null), null);
+		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(new BasicCollisionItem<TestCollisionBody, Fixture>(null, null), null));
 	}
 	
 	/**
 	 * Tests null input to the producer.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void computeNullBoth() {
 		CollisionItemAABBProducer<TestCollisionBody, Fixture> producer = new CollisionItemAABBProducer<TestCollisionBody, Fixture>();
-		producer.compute(null, null);
+		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null, null));
 	}
 	
 	/**
@@ -95,25 +95,25 @@ public class CollisionItemAABBProducerTest {
 		
 		AABB aabb = producer.compute(item1);
 		
-		TestCase.assertEquals(aabb1.getMinX(), aabb.getMinX());
-		TestCase.assertEquals(aabb1.getMinY(), aabb.getMinY());
-		TestCase.assertEquals(aabb1.getMaxX(), aabb.getMaxX());
-		TestCase.assertEquals(aabb1.getMaxY(), aabb.getMaxY());
+		Assertions.assertEquals(aabb1.getMinX(), aabb.getMinX());
+		Assertions.assertEquals(aabb1.getMinY(), aabb.getMinY());
+		Assertions.assertEquals(aabb1.getMaxX(), aabb.getMaxX());
+		Assertions.assertEquals(aabb1.getMaxY(), aabb.getMaxY());
 		
 		aabb = producer.compute(item2);
 		
-		TestCase.assertEquals(aabb2.getMinX(), aabb.getMinX());
-		TestCase.assertEquals(aabb2.getMinY(), aabb.getMinY());
-		TestCase.assertEquals(aabb2.getMaxX(), aabb.getMaxX());
-		TestCase.assertEquals(aabb2.getMaxY(), aabb.getMaxY());
+		Assertions.assertEquals(aabb2.getMinX(), aabb.getMinX());
+		Assertions.assertEquals(aabb2.getMinY(), aabb.getMinY());
+		Assertions.assertEquals(aabb2.getMaxX(), aabb.getMaxX());
+		Assertions.assertEquals(aabb2.getMaxY(), aabb.getMaxY());
 		
 		// test overwrite
 		ct1.getFixture(0).getShape().computeAABB(aabb1);
 		producer.compute(item1, aabb);
 		
-		TestCase.assertEquals(aabb1.getMinX(), aabb.getMinX());
-		TestCase.assertEquals(aabb1.getMinY(), aabb.getMinY());
-		TestCase.assertEquals(aabb1.getMaxX(), aabb.getMaxX());
-		TestCase.assertEquals(aabb1.getMaxY(), aabb.getMaxY());
+		Assertions.assertEquals(aabb1.getMinX(), aabb.getMinX());
+		Assertions.assertEquals(aabb1.getMinY(), aabb.getMinY());
+		Assertions.assertEquals(aabb1.getMaxX(), aabb.getMaxX());
+		Assertions.assertEquals(aabb1.getMaxY(), aabb.getMaxY());
 	}
 }

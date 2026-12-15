@@ -25,9 +25,9 @@
 package com.codewalker.dyn4j21.collision.continuous;
 
 import com.codewalker.dyn4j21.collision.narrowphase.Separation;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test class for the {@link TimeOfImpact} class.
@@ -44,9 +44,9 @@ public class TimeOfImpactTest {
 		Separation sep = new Separation();
 		TimeOfImpact toi = new TimeOfImpact(0.0, sep);
 		
-		TestCase.assertEquals(0.0, toi.getTime());
-		TestCase.assertNotNull(toi.getSeparation());
-		TestCase.assertNotSame(sep, toi.getSeparation());
+		Assertions.assertEquals(0.0, toi.getTime());
+		Assertions.assertNotNull(toi.getSeparation());
+		Assertions.assertNotSame(sep, toi.getSeparation());
 	}
 	
 	/**
@@ -60,9 +60,9 @@ public class TimeOfImpactTest {
 		toi.setTime(1.0);
 		toi.setSeparation(sep);
 		
-		TestCase.assertEquals(1.0, toi.getTime());
-		TestCase.assertNotNull(toi.getSeparation());
-		TestCase.assertNotSame(sep, toi.getSeparation());
+		Assertions.assertEquals(1.0, toi.getTime());
+		Assertions.assertNotNull(toi.getSeparation());
+		Assertions.assertNotSame(sep, toi.getSeparation());
 	}
 	
 	/**
@@ -78,8 +78,8 @@ public class TimeOfImpactTest {
 		
 		TimeOfImpact copy = toi.copy();
 		
-		TestCase.assertEquals(1.0, copy.getTime());
-		TestCase.assertNotSame(sep, copy.getSeparation());
+		Assertions.assertEquals(1.0, copy.getTime());
+		Assertions.assertNotSame(sep, copy.getSeparation());
 	}
 	
 	/**
@@ -93,6 +93,6 @@ public class TimeOfImpactTest {
 		toi.setTime(1.0);
 		toi.setSeparation(sep);
 		
-		TestCase.assertNotNull(toi.toString());
+		Assertions.assertNotNull(toi.toString());
 	}
 }

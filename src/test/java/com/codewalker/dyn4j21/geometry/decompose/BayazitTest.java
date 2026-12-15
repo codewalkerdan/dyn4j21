@@ -28,9 +28,9 @@ import java.util.List;
 
 import com.codewalker.dyn4j21.geometry.Convex;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link Bayazit} class.
@@ -45,24 +45,24 @@ public class BayazitTest extends AbstractDecomposeTest {
 	/**
 	 * Tests passing a null array.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void nullArray() {
-		this.algo.decompose((Vector2[])null);
+		Assertions.assertThrows(NullPointerException.class, () -> this.algo.decompose((Vector2[])null));
 	}
 	
 	/**
 	 * Tests passing an array of vertices with less than 4 elements.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void lessThan4Vertices() {
 		Vector2[] vertices = new Vector2[3];
-		this.algo.decompose(vertices);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> this.algo.decompose(vertices));
 	}
 	
 	/**
 	 * Tests passing an array of vertices that contains a null vertex.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void nullVertex() {
 		Vector2[] vertices = new Vector2[5];
 		vertices[0] = new Vector2(1.0, 2.0);
@@ -70,14 +70,14 @@ public class BayazitTest extends AbstractDecomposeTest {
 		vertices[2] = null;
 		vertices[3] = new Vector2(-1.0, 0.5);
 		vertices[4] = new Vector2(0.5, -1.0);
-		this.algo.decompose(vertices);
+		Assertions.assertThrows(NullPointerException.class, () -> this.algo.decompose(vertices));
 	}
 	
 	/**
 	 * Tests passing an array of vertices that contains two vertices that
 	 * are coincident.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void coincidentVertex() {
 		Vector2[] vertices = new Vector2[5];
 		vertices[0] = new Vector2(1.0, 2.0);
@@ -85,7 +85,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		vertices[2] = new Vector2(-1.0, 2.0);
 		vertices[3] = new Vector2(-1.0, 0.5);
 		vertices[4] = new Vector2(0.5, -1.0);
-		this.algo.decompose(vertices);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> this.algo.decompose(vertices));
 	}
 	
 	/**
@@ -109,7 +109,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have less than or equal to n - 2 convex shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 	
 	/**
@@ -123,7 +123,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have less than or equal to n - 2 convex shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 	
 	/**
@@ -137,7 +137,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have less than or equal to n - 2 convex shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 	
 	/**
@@ -151,7 +151,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have less than or equal to n - 2 convex shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 	
 	/**
@@ -165,7 +165,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have less than or equal to n - 2 convex shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 
 	/**
@@ -179,7 +179,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have less than or equal to n - 2 convex shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 	
 	/**
@@ -193,7 +193,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have less than or equal to n - 2 convex shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 	
 	/**
@@ -207,7 +207,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have less than or equal to n - 2 convex shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 
 	/**
@@ -221,7 +221,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have less than or equal to n - 2 convex shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 
 	/**
@@ -236,7 +236,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have less than or equal to n - 2 convex shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 
 	/**
@@ -251,7 +251,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<? extends Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have n - 2 triangles shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 	
 	/**
@@ -266,7 +266,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<? extends Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have n - 2 triangles shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 	
 	/**
@@ -281,7 +281,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<? extends Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have n - 2 triangles shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 	
 	/**
@@ -296,7 +296,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<? extends Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have n - 2 triangles shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 
 	/**
@@ -311,7 +311,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<? extends Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have n - 2 triangles shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 
 	/**
@@ -326,7 +326,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<? extends Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have n - 2 triangles shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 
 	/**
@@ -341,7 +341,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<? extends Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have n - 2 triangles shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 	
 	/**
@@ -356,7 +356,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<? extends Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have n - 2 triangles shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 	
 	/**
@@ -371,14 +371,14 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<? extends Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have n - 2 triangles shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 
 	/**
 	 * Tests the triangulation to confirm it fails properly on self-intersecting edges.
 	 * @since 3.4.0
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void decomposeFailSelfIntersection1() {
 		Vector2[] vertices = new Vector2[] {
 			new Vector2(-0.07792188619765694, 0.10364292899125216),
@@ -390,14 +390,14 @@ public class BayazitTest extends AbstractDecomposeTest {
 		};
 		
 		// decompose the poly
-		this.algo.decompose(vertices);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> this.algo.decompose(vertices));
 	}
 	
 	/**
 	 * Tests the triangulation to confirm it fails properly on self-intersecting edges.
 	 * @since 3.4.0
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void decomposeFailSelfIntersection2() {
 		Vector2[] vertices = new Vector2[] {
 			new Vector2(-0.07792188619765694, 0.10364292899125216),
@@ -407,14 +407,14 @@ public class BayazitTest extends AbstractDecomposeTest {
 		};
 		
 		// decompose the poly
-		this.algo.decompose(vertices);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> this.algo.decompose(vertices));
 	}
 	
 	/**
 	 * Tests the triangulation to confirm it fails properly on self-intersecting edges.
 	 * @since 3.4.0
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void decomposeFailSelfIntersection3() {
 		Vector2[] vertices = new Vector2[] {
 			new Vector2(-0.07792188619765694, 0.10364292899125216),
@@ -425,14 +425,14 @@ public class BayazitTest extends AbstractDecomposeTest {
 		};
 		
 		// decompose the poly
-		this.algo.decompose(vertices);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> this.algo.decompose(vertices));
 	}
 	
 	/**
 	 * Tests the triangulation to confirm it fails properly on self-intersecting edges.
 	 * @since 3.4.0
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void decomposeFailSelfIntersection4() {
 		Vector2[] vertices = new Vector2[] {
 			new Vector2(-0.22574647794211955, 0.3562272754868271),
@@ -442,14 +442,14 @@ public class BayazitTest extends AbstractDecomposeTest {
 		};
 		
 		// decompose the poly
-		this.algo.decompose(vertices);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> this.algo.decompose(vertices));
 	}
 
 	/**
 	 * Tests the triangulation to confirm it fails properly on self-intersecting edges.
 	 * @since 3.4.0
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void decomposeFailSelfIntersection5() {
 		Vector2[] vertices = new Vector2[] {
 			new Vector2(0.187521000630546, -0.2171227524343904),
@@ -459,14 +459,14 @@ public class BayazitTest extends AbstractDecomposeTest {
 		};
 		
 		// decompose the poly
-		this.algo.decompose(vertices);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> this.algo.decompose(vertices));
 	}
 	
 	/**
 	 * Tests the triangulation to confirm it fails properly on self-intersecting edges.
 	 * @since 3.4.0
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void decomposeFailSelfIntersection6() {
 		Vector2[] vertices = new Vector2[] {
 			new Vector2(0.1595990921676319, 0.20158036631684495),
@@ -476,14 +476,14 @@ public class BayazitTest extends AbstractDecomposeTest {
 		};
 		
 		// decompose the poly
-		this.algo.decompose(vertices);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> this.algo.decompose(vertices));
 	}
 	
 	/**
 	 * Tests the triangulation to confirm it fails properly on degenerate data.
 	 * @since 3.4.0
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void decomposeFailureDegenerateGusAsf() {
 		// degenerate ploygon
 		Vector2[] vertices = new Vector2[] {
@@ -495,7 +495,7 @@ public class BayazitTest extends AbstractDecomposeTest {
 		};
 		
 		// decompose the poly
-		this.algo.decompose(vertices);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> this.algo.decompose(vertices));
 	}
 
 	/**
@@ -511,6 +511,6 @@ public class BayazitTest extends AbstractDecomposeTest {
 		List<? extends Convex> result = this.algo.decompose(vertices);
 		
 		// the result should have n - 2 triangles shapes
-		TestCase.assertTrue(result.size() <= vertices.length - 2);
+		Assertions.assertTrue(result.size() <= vertices.length - 2);
 	}
 }

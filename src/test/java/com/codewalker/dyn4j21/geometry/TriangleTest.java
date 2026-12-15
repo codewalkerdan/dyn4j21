@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.geometry;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test case for the {@link Triangle} class.
@@ -39,39 +39,39 @@ public class TriangleTest {
 	 * Tests the failed creation of a triangle with one point being null.
 	 * @since 3.1.0
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullPoint1() {
-		new Triangle(
+		Assertions.assertThrows(NullPointerException.class, () -> new Triangle(
 			null,
 			new Vector2(-0.5, -0.5),
 			new Vector2( 0.5, -0.5)
-		);
+		));
 	}
 	
 	/**
 	 * Tests the failed creation of a triangle with one point being null.
 	 * @since 3.1.0
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullPoint2() {
-		new Triangle(
+		Assertions.assertThrows(NullPointerException.class, () -> new Triangle(
 			new Vector2(-0.5, -0.5),
 			null,
 			new Vector2( 0.5, -0.5)
-		);
+		));
 	}
 
 	/**
 	 * Tests the failed creation of a triangle with one point being null.
 	 * @since 3.1.0
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullPoint3() {
-		new Triangle(
+		Assertions.assertThrows(NullPointerException.class, () -> new Triangle(
 			new Vector2(-0.5, -0.5),
 			new Vector2( 0.5, -0.5),
 			null
-		);
+		));
 	}
 	
 	/**
@@ -87,8 +87,8 @@ public class TriangleTest {
 
 		String s = t.toString();
 		
-		TestCase.assertNotNull(s);
-		TestCase.assertTrue(s.length() > 0);
+		Assertions.assertNotNull(s);
+		Assertions.assertTrue(s.length() > 0);
 	}
 	
 	/**
@@ -105,15 +105,15 @@ public class TriangleTest {
 		
 		// outside
 		Vector2 p = new Vector2(1.0, 1.0);
-		TestCase.assertFalse(t.contains(p, tx));
+		Assertions.assertFalse(t.contains(p, tx));
 		
 		// inside
 		p.set(0.2, 0.0);
-		TestCase.assertTrue(t.contains(p, tx));
+		Assertions.assertTrue(t.contains(p, tx));
 		
 		// on edge
 		p.set(0.3, -0.5);
-		TestCase.assertTrue(t.contains(p, tx));
+		Assertions.assertTrue(t.contains(p, tx));
 		
 		// move the triangle a bit
 		tx.rotate(Math.toRadians(90));
@@ -121,16 +121,16 @@ public class TriangleTest {
 		
 		// still outside
 		p.set(1.0, 1.0);
-		TestCase.assertFalse(t.contains(p, tx));
+		Assertions.assertFalse(t.contains(p, tx));
 		
 		// inside
 		p.set(0.4, 1.0);
-		TestCase.assertTrue(t.contains(p, tx));
+		Assertions.assertTrue(t.contains(p, tx));
 		
 		// on edge
 		p.set(0.0, 0.76);
 		// 0.76 should be 0.75 but it fails because of floating point problems
-		TestCase.assertTrue(t.contains(p, tx));
+		Assertions.assertTrue(t.contains(p, tx));
 	}
 
 	/**
@@ -146,26 +146,26 @@ public class TriangleTest {
 		tri.setUserData(new Object());
 		Triangle copy = tri.copy();
 		
-		TestCase.assertNotSame(tri, copy);
-		TestCase.assertNotSame(tri.center, copy.center);
-		TestCase.assertNotSame(tri.normals, copy.normals);
-		TestCase.assertNotSame(tri.vertices, copy.vertices);
-		TestCase.assertEquals(tri.radius, copy.radius);
-		TestCase.assertNull(copy.userData);
+		Assertions.assertNotSame(tri, copy);
+		Assertions.assertNotSame(tri.center, copy.center);
+		Assertions.assertNotSame(tri.normals, copy.normals);
+		Assertions.assertNotSame(tri.vertices, copy.vertices);
+		Assertions.assertEquals(tri.radius, copy.radius);
+		Assertions.assertNull(copy.userData);
 		
-		TestCase.assertEquals(tri.center.x, copy.center.x);
-		TestCase.assertEquals(tri.center.y, copy.center.y);
+		Assertions.assertEquals(tri.center.x, copy.center.x);
+		Assertions.assertEquals(tri.center.y, copy.center.y);
 		
-		TestCase.assertEquals(tri.normals.length, copy.normals.length);
+		Assertions.assertEquals(tri.normals.length, copy.normals.length);
 		for (int i = 0; i < tri.normals.length; i++) {
-			TestCase.assertEquals(tri.normals[i].x, copy.normals[i].x);
-			TestCase.assertEquals(tri.normals[i].y, copy.normals[i].y);
+			Assertions.assertEquals(tri.normals[i].x, copy.normals[i].x);
+			Assertions.assertEquals(tri.normals[i].y, copy.normals[i].y);
 		}
 		
-		TestCase.assertEquals(tri.vertices.length, copy.vertices.length);
+		Assertions.assertEquals(tri.vertices.length, copy.vertices.length);
 		for (int i = 0; i < tri.vertices.length; i++) {
-			TestCase.assertEquals(tri.vertices[i].x, copy.vertices[i].x);
-			TestCase.assertEquals(tri.vertices[i].y, copy.vertices[i].y);
+			Assertions.assertEquals(tri.vertices[i].x, copy.vertices[i].x);
+			Assertions.assertEquals(tri.vertices[i].y, copy.vertices[i].y);
 		}
 	}
 }

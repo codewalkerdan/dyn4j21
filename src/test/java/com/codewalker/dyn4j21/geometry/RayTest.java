@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.geometry;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link Ray} class.
@@ -38,25 +38,25 @@ public class RayTest {
 	/**
 	 * Tests the null start.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullStart() {
-		new Ray(null, Math.toRadians(10));
+		Assertions.assertThrows(NullPointerException.class, () -> new Ray(null, Math.toRadians(10)));
 	}
 	
 	/**
 	 * Tests the null direction.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullDirection() {
-		new Ray(new Vector2(), null);
+		Assertions.assertThrows(NullPointerException.class, () -> new Ray(new Vector2(), null));
 	}
 	
 	/**
 	 * Tests the zero direction.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createZeroDirection() {
-		new Ray(new Vector2(), new Vector2());
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new Ray(new Vector2(), new Vector2()));
 	}
 	
 	/**
@@ -67,13 +67,13 @@ public class RayTest {
 		Vector2 s = new Vector2(1.0, 2.0);
 		Ray r = new Ray(s, Math.toRadians(10));
 		
-		TestCase.assertSame(s, r.getStart());
-		TestCase.assertEquals(s.x, r.getStart().x, 1e-3);
-		TestCase.assertEquals(s.y, r.getStart().y, 1e-3);
-		TestCase.assertEquals(Math.toRadians(10), r.getDirection(), 1e-3);
-		TestCase.assertEquals(0.984, r.getDirectionVector().x, 1e-3);
-		TestCase.assertEquals(0.173, r.getDirectionVector().y, 1e-3);
-		TestCase.assertNotNull(r.toString());
+		Assertions.assertSame(s, r.getStart());
+		Assertions.assertEquals(s.x, r.getStart().x, 1e-3);
+		Assertions.assertEquals(s.y, r.getStart().y, 1e-3);
+		Assertions.assertEquals(Math.toRadians(10), r.getDirection(), 1e-3);
+		Assertions.assertEquals(0.984, r.getDirectionVector().x, 1e-3);
+		Assertions.assertEquals(0.173, r.getDirectionVector().y, 1e-3);
+		Assertions.assertNotNull(r.toString());
 	}
 
 	/**
@@ -83,39 +83,39 @@ public class RayTest {
 	public void createFromOrigin() {
 		Ray r = new Ray(Math.toRadians(10));
 		
-		TestCase.assertEquals(0.0, r.getStart().x, 1e-3);
-		TestCase.assertEquals(0.0, r.getStart().y, 1e-3);
-		TestCase.assertEquals(Math.toRadians(10), r.getDirection(), 1e-3);
-		TestCase.assertEquals(0.984, r.getDirectionVector().x, 1e-3);
-		TestCase.assertEquals(0.173, r.getDirectionVector().y, 1e-3);
-		TestCase.assertNotNull(r.toString());
+		Assertions.assertEquals(0.0, r.getStart().x, 1e-3);
+		Assertions.assertEquals(0.0, r.getStart().y, 1e-3);
+		Assertions.assertEquals(Math.toRadians(10), r.getDirection(), 1e-3);
+		Assertions.assertEquals(0.984, r.getDirectionVector().x, 1e-3);
+		Assertions.assertEquals(0.173, r.getDirectionVector().y, 1e-3);
+		Assertions.assertNotNull(r.toString());
 	}
 
 	/**
 	 * Tests setting a null start.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setStartNull() {
 		Ray r = new Ray(Math.toRadians(30));
-		r.setStart(null);
+		Assertions.assertThrows(NullPointerException.class, () -> r.setStart(null));
 	}
 
 	/**
 	 * Tests setting a null direction.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setDirectionNull() {
 		Ray r = new Ray(Math.toRadians(30));
-		r.setDirection(null);
+		Assertions.assertThrows(NullPointerException.class, () -> r.setDirection(null));
 	}
 
 	/**
 	 * Tests setting a zero direction.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setDirectionZero() {
 		Ray r = new Ray(Math.toRadians(30));
-		r.setDirection(new Vector2());
+		Assertions.assertThrows(IllegalArgumentException.class, () -> r.setDirection(new Vector2()));
 	}
 	
 	/**
@@ -126,30 +126,30 @@ public class RayTest {
 		Vector2 s = new Vector2(1.0, 2.0);
 		Ray r = new Ray(s, Math.toRadians(10));
 		
-		TestCase.assertSame(s, r.getStart());
-		TestCase.assertEquals(s.x, r.getStart().x, 1e-3);
-		TestCase.assertEquals(s.y, r.getStart().y, 1e-3);
-		TestCase.assertEquals(Math.toRadians(10), r.getDirection(), 1e-3);
-		TestCase.assertEquals(0.984, r.getDirectionVector().x, 1e-3);
-		TestCase.assertEquals(0.173, r.getDirectionVector().y, 1e-3);
+		Assertions.assertSame(s, r.getStart());
+		Assertions.assertEquals(s.x, r.getStart().x, 1e-3);
+		Assertions.assertEquals(s.y, r.getStart().y, 1e-3);
+		Assertions.assertEquals(Math.toRadians(10), r.getDirection(), 1e-3);
+		Assertions.assertEquals(0.984, r.getDirectionVector().x, 1e-3);
+		Assertions.assertEquals(0.173, r.getDirectionVector().y, 1e-3);
 		
 		r.setDirection(Math.toRadians(30));
 		
-		TestCase.assertSame(s, r.getStart());
-		TestCase.assertEquals(s.x, r.getStart().x, 1e-3);
-		TestCase.assertEquals(s.y, r.getStart().y, 1e-3);
-		TestCase.assertEquals(Math.toRadians(30), r.getDirection(), 1e-3);
-		TestCase.assertEquals(0.866, r.getDirectionVector().x, 1e-3);
-		TestCase.assertEquals(0.499, r.getDirectionVector().y, 1e-3);
+		Assertions.assertSame(s, r.getStart());
+		Assertions.assertEquals(s.x, r.getStart().x, 1e-3);
+		Assertions.assertEquals(s.y, r.getStart().y, 1e-3);
+		Assertions.assertEquals(Math.toRadians(30), r.getDirection(), 1e-3);
+		Assertions.assertEquals(0.866, r.getDirectionVector().x, 1e-3);
+		Assertions.assertEquals(0.499, r.getDirectionVector().y, 1e-3);
 		
 		r.setDirection(new Vector2(5, 7));
 		
-		TestCase.assertSame(s, r.getStart());
-		TestCase.assertEquals(s.x, r.getStart().x, 1e-3);
-		TestCase.assertEquals(s.y, r.getStart().y, 1e-3);
-		TestCase.assertEquals(0.950, r.getDirection(), 1e-3);
-		TestCase.assertEquals(5, r.getDirectionVector().x, 1e-3);
-		TestCase.assertEquals(7, r.getDirectionVector().y, 1e-3);
+		Assertions.assertSame(s, r.getStart());
+		Assertions.assertEquals(s.x, r.getStart().x, 1e-3);
+		Assertions.assertEquals(s.y, r.getStart().y, 1e-3);
+		Assertions.assertEquals(0.950, r.getDirection(), 1e-3);
+		Assertions.assertEquals(5, r.getDirectionVector().x, 1e-3);
+		Assertions.assertEquals(7, r.getDirectionVector().y, 1e-3);
 	}
 	
 	/**
@@ -160,12 +160,12 @@ public class RayTest {
 		Ray ray = new Ray(new Vector2(1, 1), Math.toRadians(30));
 		Ray copy = ray.copy();
 		
-		TestCase.assertNotSame(ray, copy);
-		TestCase.assertNotSame(ray.direction, copy.direction);
-		TestCase.assertNotSame(ray.start, copy.start);
-		TestCase.assertEquals(ray.direction.x, copy.direction.x);
-		TestCase.assertEquals(ray.direction.y, copy.direction.y);
-		TestCase.assertEquals(ray.start.x, copy.start.x);
-		TestCase.assertEquals(ray.start.y, copy.start.y);
+		Assertions.assertNotSame(ray, copy);
+		Assertions.assertNotSame(ray.direction, copy.direction);
+		Assertions.assertNotSame(ray.start, copy.start);
+		Assertions.assertEquals(ray.direction.x, copy.direction.x);
+		Assertions.assertEquals(ray.direction.y, copy.direction.y);
+		Assertions.assertEquals(ray.start.x, copy.start.x);
+		Assertions.assertEquals(ray.start.y, copy.start.y);
 	}
 }

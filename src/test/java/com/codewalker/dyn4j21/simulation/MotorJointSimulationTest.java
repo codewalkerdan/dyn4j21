@@ -31,9 +31,9 @@ import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.geometry.Vector2;
 import com.codewalker.dyn4j21.world.World;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Used to test the {@link MotorJoint} class.
@@ -80,8 +80,8 @@ public class MotorJointSimulationTest {
 		w.step(25);
 		
 		// nothing should happen because the maximum force/torque are zero
-		TestCase.assertEquals(2.0, b.getWorldCenter().distance(g.getWorldCenter()));
-		TestCase.assertEquals(0.0, b.getTransform().getRotationAngle());
+		Assertions.assertEquals(2.0, b.getWorldCenter().distance(g.getWorldCenter()));
+		Assertions.assertEquals(0.0, b.getTransform().getRotationAngle());
 		
 		mj.setMaximumForce(100.0);
 		mj.setMaximumTorque(10.0);
@@ -90,14 +90,14 @@ public class MotorJointSimulationTest {
 		double invdt = w.getTimeStep().getInverseDeltaTime();
 		
 		// The bodies should be approaching the linear/angular targets
-		TestCase.assertTrue(b.getWorldCenter().distance(g.getWorldCenter()) > 2.0);
-		TestCase.assertTrue(b.getTransform().getRotationAngle() > Math.toRadians(5));
-		TestCase.assertEquals(100.0, mj.getReactionForce(invdt).y);
-		TestCase.assertEquals(-10.0, mj.getReactionTorque(invdt));
+		Assertions.assertTrue(b.getWorldCenter().distance(g.getWorldCenter()) > 2.0);
+		Assertions.assertTrue(b.getTransform().getRotationAngle() > Math.toRadians(5));
+		Assertions.assertEquals(100.0, mj.getReactionForce(invdt).y);
+		Assertions.assertEquals(-10.0, mj.getReactionTorque(invdt));
 		
 		w.step(20);
 		
-		TestCase.assertEquals(3.0, b.getWorldCenter().distance(g.getWorldCenter()), 1e-3);
-		TestCase.assertEquals(Math.toRadians(30), b.getTransform().getRotationAngle(), 1e-3);
+		Assertions.assertEquals(3.0, b.getWorldCenter().distance(g.getWorldCenter()), 1e-3);
+		Assertions.assertEquals(Math.toRadians(30), b.getTransform().getRotationAngle(), 1e-3);
 	}
 }

@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.geometry;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test case for the AbstractShape class.
@@ -74,9 +74,9 @@ public class AbstractShapeTest {
 		double r = 2.0;
 		Shape s = new TestShape(c, r);
 		
-		TestCase.assertEquals(r, s.getRadius());
-		TestCase.assertEquals(c.x, s.getCenter().x);
-		TestCase.assertEquals(c.y, s.getCenter().y);
+		Assertions.assertEquals(r, s.getRadius());
+		Assertions.assertEquals(c.x, s.getCenter().x);
+		Assertions.assertEquals(c.y, s.getCenter().y);
 	}
 	
 	/**
@@ -86,11 +86,11 @@ public class AbstractShapeTest {
 	public void setUserData() {
 		Shape s = new TestShape(null, 0.0);
 		// should be initial null
-		TestCase.assertNull(s.getUserData());
+		Assertions.assertNull(s.getUserData());
 		
 		String obj = "hello";
 		s.setUserData(obj);
-		TestCase.assertNotNull(s.getUserData());
-		TestCase.assertSame(obj, s.getUserData());
+		Assertions.assertNotNull(s.getUserData());
+		Assertions.assertSame(obj, s.getUserData());
 	}
 }

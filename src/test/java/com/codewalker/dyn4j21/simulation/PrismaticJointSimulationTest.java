@@ -31,9 +31,9 @@ import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.geometry.Vector2;
 import com.codewalker.dyn4j21.world.World;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Used to test the {@link PrismaticJoint} class in simulation.
@@ -76,8 +76,8 @@ public class PrismaticJointSimulationTest {
 		// because the allowed axis is the x-axis and the position of the axis is at body2's world center
 		// gravity is applied but has no effect
 		Vector2 v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.0, v2.x);
-		TestCase.assertEquals(2.0, v2.y);
+		Assertions.assertEquals(0.0, v2.x);
+		Assertions.assertEquals(2.0, v2.y);
 		
 		// apply some velocity along the y-axis
 		b.setLinearVelocity(0.0, 1.0);
@@ -86,8 +86,8 @@ public class PrismaticJointSimulationTest {
 		
 		// still nothing should happen
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.0, v2.x);
-		TestCase.assertEquals(2.0, v2.y);
+		Assertions.assertEquals(0.0, v2.x);
+		Assertions.assertEquals(2.0, v2.y);
 		
 		// now apply some velocity along the x-axis
 		b.setLinearVelocity(1.0, 1.0);
@@ -96,8 +96,8 @@ public class PrismaticJointSimulationTest {
 		
 		// still nothing should happen
 		v2 = b.getWorldCenter();
-		TestCase.assertTrue(v2.x > 0.0);
-		TestCase.assertEquals(2.0, v2.y);
+		Assertions.assertTrue(v2.x > 0.0);
+		Assertions.assertEquals(2.0, v2.y);
 		
 		b.applyTorque(Math.toRadians(30));
 		w.step(1);
@@ -106,10 +106,10 @@ public class PrismaticJointSimulationTest {
 		
 		// still nothing should happen
 		v2 = b.getWorldCenter();
-		TestCase.assertTrue(v2.x > 0.0);
-		TestCase.assertEquals(2.0, v2.y);
-		TestCase.assertEquals(0.0, b.getTransform().getRotationAngle());
-		TestCase.assertEquals(-0.52359, dj.getReactionTorque(invdt), 1e-5);
+		Assertions.assertTrue(v2.x > 0.0);
+		Assertions.assertEquals(2.0, v2.y);
+		Assertions.assertEquals(0.0, b.getTransform().getRotationAngle());
+		Assertions.assertEquals(-0.52359, dj.getReactionTorque(invdt), 1e-5);
 	}
 	
 	/**
@@ -148,7 +148,7 @@ public class PrismaticJointSimulationTest {
 		w.addJoint(dj);
 		
 		Vector2 v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.0, p.distance(v2));
+		Assertions.assertEquals(0.0, p.distance(v2));
 		
 		b.setLinearVelocity(-16.0, 0.0);
 		w.step(1);
@@ -157,16 +157,16 @@ public class PrismaticJointSimulationTest {
 		
 		// since the bodies are already 2.0 units apart, nothing should happen
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(0.26666, p.distance(v2), 1e-5);
-		TestCase.assertEquals(0.0, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(0.26666, p.distance(v2), 1e-5);
+		Assertions.assertEquals(0.0, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
 		
 		dj.setLimitsEnabled(6.0, 7.0);
 		w.step(1);
 		
 		// the bodies should be placed at the lower limit
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(6.0, p.distance(v2), 1e-5);
-		TestCase.assertEquals(753.982, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(6.0, p.distance(v2), 1e-5);
+		Assertions.assertEquals(753.982, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
 		
 		b.setLinearVelocity(16.0, 0.0);
 		dj.setLimitsEnabled(1.0, 3.0);
@@ -174,8 +174,8 @@ public class PrismaticJointSimulationTest {
 		
 		// the bodies should be placed at the upper limit
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(3.0, p.distance(v2), 1e-5);
-		TestCase.assertEquals(753.982, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(3.0, p.distance(v2), 1e-5);
+		Assertions.assertEquals(753.982, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
 	}
 
 	/**
@@ -220,23 +220,23 @@ public class PrismaticJointSimulationTest {
 		
 		Vector2 v2 = b.getWorldCenter();
 		Vector2 v = b.getLinearVelocity();
-		TestCase.assertEquals(0.0, p.distance(v2));
-		TestCase.assertEquals(0.0, dj.getLinearTranslation());
-		TestCase.assertEquals(0.0, v.x);
-		TestCase.assertEquals(0.0000, dj.getLinearSpeed(), 1e-5);
-		TestCase.assertEquals(0.0, dj.getMotorForce(invdt));
+		Assertions.assertEquals(0.0, p.distance(v2));
+		Assertions.assertEquals(0.0, dj.getLinearTranslation());
+		Assertions.assertEquals(0.0, v.x);
+		Assertions.assertEquals(0.0000, dj.getLinearSpeed(), 1e-5);
+		Assertions.assertEquals(0.0, dj.getMotorForce(invdt));
 		
 		w.step(1);
 		
 		// since the bodies are already 2.0 units apparent, nothing should happen
 		v2 = b.getWorldCenter();
 		v = b.getLinearVelocity();
-		TestCase.assertEquals(0.16666, p.distance(v2), 1e-5);
-		TestCase.assertEquals(0.16666, dj.getLinearTranslation(), 1e-5);
-		TestCase.assertEquals(10.0000, v.x, 1e-5);
-		TestCase.assertEquals(10.0000, dj.getLinearSpeed(), 1e-5);
-		TestCase.assertEquals(471.238, dj.getMotorForce(invdt), 1e-3);
-		TestCase.assertEquals(471.238, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(0.16666, p.distance(v2), 1e-5);
+		Assertions.assertEquals(0.16666, dj.getLinearTranslation(), 1e-5);
+		Assertions.assertEquals(10.0000, v.x, 1e-5);
+		Assertions.assertEquals(10.0000, dj.getLinearSpeed(), 1e-5);
+		Assertions.assertEquals(471.238, dj.getMotorForce(invdt), 1e-3);
+		Assertions.assertEquals(471.238, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
 		
 		dj.setLimitsEnabled(6.0, 7.0);
 		w.step(1);
@@ -244,47 +244,47 @@ public class PrismaticJointSimulationTest {
 		// the bodies should be placed at the lower limit
 		v2 = b.getWorldCenter();
 		v = b.getLinearVelocity();
-		TestCase.assertEquals(6.0, p.distance(v2), 1e-5);
-		TestCase.assertEquals(6.0, dj.getLinearTranslation(), 1e-5);
-		TestCase.assertEquals(10.0000, v.x, 1e-5);
-		TestCase.assertEquals(10.0000, dj.getLinearSpeed(), 1e-5);
-		TestCase.assertEquals(0.0000, dj.getMotorForce(invdt), 1e-3);
-		TestCase.assertEquals(0.0000, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(6.0, p.distance(v2), 1e-5);
+		Assertions.assertEquals(6.0, dj.getLinearTranslation(), 1e-5);
+		Assertions.assertEquals(10.0000, v.x, 1e-5);
+		Assertions.assertEquals(10.0000, dj.getLinearSpeed(), 1e-5);
+		Assertions.assertEquals(0.0000, dj.getMotorForce(invdt), 1e-3);
+		Assertions.assertEquals(0.0000, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
 
 		// make sure it stops at the upper limit
 		w.step(10);
 		v2 = b.getWorldCenter();
 		v = b.getLinearVelocity();
-		TestCase.assertEquals(7.0000, p.distance(v2), 1e-5);
-		TestCase.assertEquals(7.0000, dj.getLinearTranslation(), 1e-5);
-		TestCase.assertEquals(0.0000, v.x, 1e-5);
-		TestCase.assertEquals(0.0000, dj.getLinearSpeed(), 1e-5);
-		TestCase.assertEquals(1000.0, dj.getMotorForce(invdt), 1e-3);
-		TestCase.assertEquals(0.0000, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(7.0000, p.distance(v2), 1e-5);
+		Assertions.assertEquals(7.0000, dj.getLinearTranslation(), 1e-5);
+		Assertions.assertEquals(0.0000, v.x, 1e-5);
+		Assertions.assertEquals(0.0000, dj.getLinearSpeed(), 1e-5);
+		Assertions.assertEquals(1000.0, dj.getMotorForce(invdt), 1e-3);
+		Assertions.assertEquals(0.0000, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
 		
 		dj.setMotorSpeed(-10.0);
 		
 		w.step(1);
 		v2 = b.getWorldCenter();
 		v = b.getLinearVelocity();
-		TestCase.assertEquals(6.83333, p.distance(v2), 1e-5);
-		TestCase.assertEquals(6.83333, dj.getLinearTranslation(), 1e-5);
-		TestCase.assertEquals(-10.0000, v.x, 1e-5);
-		TestCase.assertEquals(-10.0000, dj.getLinearSpeed(), 1e-5);
-		TestCase.assertEquals(-471.238, dj.getMotorForce(invdt), 1e-3);
-		TestCase.assertEquals(471.238, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(6.83333, p.distance(v2), 1e-5);
+		Assertions.assertEquals(6.83333, dj.getLinearTranslation(), 1e-5);
+		Assertions.assertEquals(-10.0000, v.x, 1e-5);
+		Assertions.assertEquals(-10.0000, dj.getLinearSpeed(), 1e-5);
+		Assertions.assertEquals(-471.238, dj.getMotorForce(invdt), 1e-3);
+		Assertions.assertEquals(471.238, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
 		
 		w.step(10);
 		
 		// the bodies should be placed at the upper limit
 		v2 = b.getWorldCenter();
 		v = b.getLinearVelocity();
-		TestCase.assertEquals(6.0000, p.distance(v2), 1e-5);
-		TestCase.assertEquals(6.0000, dj.getLinearTranslation(), 1e-5);
-		TestCase.assertEquals(0.0000, v.x, 1e-5);
-		TestCase.assertEquals(0.0000, dj.getLinearSpeed(), 1e-5);
-		TestCase.assertEquals(-1000.0000, dj.getMotorForce(invdt), 1e-3);
-		TestCase.assertEquals(0.0000, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(6.0000, p.distance(v2), 1e-5);
+		Assertions.assertEquals(6.0000, dj.getLinearTranslation(), 1e-5);
+		Assertions.assertEquals(0.0000, v.x, 1e-5);
+		Assertions.assertEquals(0.0000, dj.getLinearSpeed(), 1e-5);
+		Assertions.assertEquals(-1000.0000, dj.getMotorForce(invdt), 1e-3);
+		Assertions.assertEquals(0.0000, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
 	}
 
 	/**
@@ -332,23 +332,23 @@ public class PrismaticJointSimulationTest {
 		
 		Vector2 v2 = b.getWorldCenter();
 		Vector2 v = b.getLinearVelocity();
-		TestCase.assertEquals(0.0, p.distance(v2));
-		TestCase.assertEquals(0.0, dj.getLinearTranslation());
-		TestCase.assertEquals(0.0, v.x);
-		TestCase.assertEquals(0.0000, dj.getLinearSpeed(), 1e-5);
-		TestCase.assertEquals(0.0, dj.getMotorForce(invdt));
+		Assertions.assertEquals(0.0, p.distance(v2));
+		Assertions.assertEquals(0.0, dj.getLinearTranslation());
+		Assertions.assertEquals(0.0, v.x);
+		Assertions.assertEquals(0.0000, dj.getLinearSpeed(), 1e-5);
+		Assertions.assertEquals(0.0, dj.getMotorForce(invdt));
 		
 		w.step(1);
 		
 		// since we set the rest distance to a higher value, the spring should jump in and adjust
 		v2 = b.getWorldCenter();
 		v = b.getLinearVelocity();
-		TestCase.assertEquals(0.35367, p.distance(v2), 1e-5);
-		TestCase.assertEquals(0.35367, dj.getLinearTranslation(), 1e-5);
-		TestCase.assertEquals(21.22065, v.x, 1e-5);
-		TestCase.assertEquals(21.22065, dj.getLinearSpeed(), 1e-5);
-		TestCase.assertEquals(1000.0, dj.getSpringForce(invdt), 1e-3);
-		TestCase.assertEquals(1000.0, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(0.35367, p.distance(v2), 1e-5);
+		Assertions.assertEquals(0.35367, dj.getLinearTranslation(), 1e-5);
+		Assertions.assertEquals(21.22065, v.x, 1e-5);
+		Assertions.assertEquals(21.22065, dj.getLinearSpeed(), 1e-5);
+		Assertions.assertEquals(1000.0, dj.getSpringForce(invdt), 1e-3);
+		Assertions.assertEquals(1000.0, dj.getReactionForce(invdt).getMagnitude(), 1e-3);
 	}
 	
 }

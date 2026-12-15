@@ -28,9 +28,9 @@ import com.codewalker.dyn4j21.geometry.Convex;
 import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.Transform;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Tests the contains methods of the {@link Sat} class.
@@ -54,10 +54,10 @@ public class SatTest {
 		Convex p2 = Geometry.createUnitCirclePolygon(5, 0.2);
 		
 		boolean result = sat.contains(p1, tx1, p2, tx2, c);
-		TestCase.assertTrue(result);
+		Assertions.assertTrue(result);
 		
 		result = sat.contains(p2, tx2, p1, tx1, c);
-		TestCase.assertTrue(result);
+		Assertions.assertTrue(result);
 	}
 	
 	/**
@@ -76,10 +76,10 @@ public class SatTest {
 		Convex p2 = Geometry.createUnitCirclePolygon(5, 0.2);
 		
 		boolean result = sat.contains(p1, tx1, p2, tx2, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		result = sat.contains(p2, tx2, p1, tx1, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 	}
 	
 	/**
@@ -98,10 +98,10 @@ public class SatTest {
 		Convex p2 = Geometry.createUnitCirclePolygon(5, 0.2);
 		
 		boolean result = sat.contains(p1, tx1, p2, tx2, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		result = sat.contains(p2, tx2, p1, tx1, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 	}
 
 	/**
@@ -119,10 +119,10 @@ public class SatTest {
 		Convex p2 = Geometry.createUnitCirclePolygon(5, 0.4);
 		
 		boolean result = sat.contains(p1, tx1, p2, tx2, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		result = sat.contains(p2, tx2, p1, tx1, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 	}
 	
 	/**
@@ -140,10 +140,10 @@ public class SatTest {
 		Convex p2 = Geometry.createSquare(1.0);
 		
 		boolean result = sat.contains(p1, tx1, p2, tx2, c);
-		TestCase.assertTrue(result);
+		Assertions.assertTrue(result);
 		
 		result = sat.contains(p2, tx2, p1, tx1, c);
-		TestCase.assertTrue(result);
+		Assertions.assertTrue(result);
 	}
 	
 	/**
@@ -162,10 +162,10 @@ public class SatTest {
 		Convex p2 = Geometry.createSquare(1.0);
 		
 		boolean result = sat.contains(p1, tx1, p2, tx2, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		result = sat.contains(p2, tx2, p1, tx1, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 	}
 	
 	/**
@@ -183,19 +183,19 @@ public class SatTest {
 		Convex p2 = Geometry.createSlice(0.2, Math.toRadians(30));
 		
 		boolean result = sat.contains(p1, tx1, p2, tx2, c);
-		TestCase.assertTrue(result);
+		Assertions.assertTrue(result);
 		
 		result = sat.contains(p2, tx2, p1, tx1, c);
-		TestCase.assertTrue(result);
+		Assertions.assertTrue(result);
 		
 		tx2.translate(-0.7, 0);
 		p2 = Geometry.createSlice(2.0, Math.toRadians(120));
 		
 		result = sat.contains(p1, tx1, p2, tx2, c);
-		TestCase.assertTrue(result);
+		Assertions.assertTrue(result);
 		
 		result = sat.contains(p2, tx2, p1, tx1, c);
-		TestCase.assertTrue(result);
+		Assertions.assertTrue(result);
 	}
 	
 	/**
@@ -213,10 +213,10 @@ public class SatTest {
 		Convex p2 = Geometry.createSlice(0.5, Math.toRadians(30));
 		
 		boolean result = sat.contains(p1, tx1, p2, tx2, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		result = sat.contains(p2, tx2, p1, tx1, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 	}
 	
 	/**
@@ -235,19 +235,19 @@ public class SatTest {
 		Convex p2 = Geometry.createSegment(new Vector2(1.0, 1.0));
 		
 		boolean result = sat.contains(p1, tx1, p2, tx2, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		result = sat.contains(p2, tx2, p1, tx1, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		p1 = Geometry.createSegment(new Vector2(1.0, 1.0));
 		p2 = Geometry.createSegment(new Vector2(-1.0, 1.0));
 		
 		result = sat.contains(p1, tx1, p2, tx2, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		result = sat.contains(p2, tx2, p1, tx1, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 	}
 
 	/**
@@ -266,34 +266,34 @@ public class SatTest {
 		Convex p2 = Geometry.createCircle(1.0);
 		
 		boolean result = sat.contains(p1, tx1, p2, tx2, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		result = sat.contains(p2, tx2, p1, tx1, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		// moved to intersection (therefore false)
 		tx1.translate(0.5, 0);
 		result = sat.contains(p1, tx1, p2, tx2, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		result = sat.contains(p2, tx2, p1, tx1, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		// change p2 to smaller so it's inside, but touching
 		p2 = Geometry.createCircle(0.5);
 		result = sat.contains(p1, tx1, p2, tx2, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		result = sat.contains(p2, tx2, p1, tx1, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		// now do full containment
 		tx1.identity();
 		result = sat.contains(p1, tx1, p2, tx2, c);
-		TestCase.assertTrue(result);
+		Assertions.assertTrue(result);
 		
 		result = sat.contains(p2, tx2, p1, tx1, c);
-		TestCase.assertTrue(result);
+		Assertions.assertTrue(result);
 	}
 
 	/**
@@ -311,24 +311,24 @@ public class SatTest {
 		Convex c2 = Geometry.createCircle(0.6);
 		
 		boolean result = sat.contains(c1, tx1, c2, tx2, c);
-		TestCase.assertTrue(result);
+		Assertions.assertTrue(result);
 		
 		result = sat.contains(c1, tx2, c2, tx1, c);
-		TestCase.assertTrue(result);
+		Assertions.assertTrue(result);
 		
 		tx1.translate(0.6, 0);
 		result = sat.contains(c1, tx1, c2, tx2, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		result = sat.contains(c1, tx2, c2, tx1, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		tx1.translate(0.25, 0);
 		result = sat.contains(c1, tx1, c2, tx2, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		result = sat.contains(c1, tx2, c2, tx1, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 	}
 	
 	/**
@@ -346,30 +346,30 @@ public class SatTest {
 		Convex c2 = Geometry.createCircle(0.6);
 		
 		boolean result = sat.contains(c1, tx1, c2, tx2, c);
-		TestCase.assertTrue(result);
+		Assertions.assertTrue(result);
 		
 		result = sat.contains(c1, tx2, c2, tx1, c);
-		TestCase.assertTrue(result);
+		Assertions.assertTrue(result);
 		
 		tx1.translate(0.6, 0);
 		result = sat.contains(c1, tx1, c2, tx2, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		result = sat.contains(c1, tx2, c2, tx1, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		tx1.translate(0.25, 0);
 		result = sat.contains(c1, tx1, c2, tx2, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		result = sat.contains(c1, tx2, c2, tx1, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		tx1.translate(5.0, 0);
 		result = sat.contains(c1, tx1, c2, tx2, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 		
 		result = sat.contains(c1, tx2, c2, tx1, c);
-		TestCase.assertFalse(result);
+		Assertions.assertFalse(result);
 	}
 }

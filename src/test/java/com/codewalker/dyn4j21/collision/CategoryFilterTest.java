@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.collision;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test case for the {@link CategoryFilter} class.
@@ -41,11 +41,11 @@ public class CategoryFilterTest {
 	@Test
 	public void create() {
 		CategoryFilter f = new CategoryFilter();
-		TestCase.assertEquals(1, f.category);
-		TestCase.assertEquals(Long.MAX_VALUE, f.mask);
+		Assertions.assertEquals(1, f.category);
+		Assertions.assertEquals(Long.MAX_VALUE, f.mask);
 		
-		TestCase.assertEquals(1, f.getCategory());
-		TestCase.assertEquals(Long.MAX_VALUE, f.getMask());
+		Assertions.assertEquals(1, f.getCategory());
+		Assertions.assertEquals(Long.MAX_VALUE, f.getMask());
 	}
 	
 	/**
@@ -56,26 +56,26 @@ public class CategoryFilterTest {
 		CategoryFilter f1 = new CategoryFilter();
 		CategoryFilter f2 = new CategoryFilter();
 		
-		TestCase.assertTrue(f1.equals(f2));
-		TestCase.assertEquals(f1.hashCode(), f2.hashCode());
+		Assertions.assertTrue(f1.equals(f2));
+		Assertions.assertEquals(f1.hashCode(), f2.hashCode());
 		
 		CategoryFilter f3 = new CategoryFilter(1, 2);
 		
-		TestCase.assertFalse(f1.equals(f3));
-		TestCase.assertFalse(f1.hashCode() == f3.hashCode());
+		Assertions.assertFalse(f1.equals(f3));
+		Assertions.assertFalse(f1.hashCode() == f3.hashCode());
 		
 		CategoryFilter f4 = new CategoryFilter(1, 2);
 		
-		TestCase.assertTrue(f3.equals(f4));
-		TestCase.assertEquals(f3.hashCode(), f4.hashCode());
+		Assertions.assertTrue(f3.equals(f4));
+		Assertions.assertEquals(f3.hashCode(), f4.hashCode());
 		
 		CategoryFilter f5 = new CategoryFilter(1, 3);
 		
-		TestCase.assertFalse(f3.equals(f5));
+		Assertions.assertFalse(f3.equals(f5));
 		
-		TestCase.assertTrue(f1.equals(f1));
-		TestCase.assertFalse(f1.equals(null));
-		TestCase.assertFalse(f1.equals(new Object()));
+		Assertions.assertTrue(f1.equals(f1));
+		Assertions.assertFalse(f1.equals(null));
+		Assertions.assertFalse(f1.equals(new Object()));
 	}
 	
 	/**
@@ -94,22 +94,22 @@ public class CategoryFilterTest {
 		CategoryFilter f3 = new CategoryFilter(4, 7);
 		
 		// allowed
-		TestCase.assertTrue(f1.isAllowed(f2));
-		TestCase.assertTrue(f1.isAllowed(f3));
-		TestCase.assertTrue(f2.isAllowed(f1));
-		TestCase.assertTrue(f3.isAllowed(f1));
+		Assertions.assertTrue(f1.isAllowed(f2));
+		Assertions.assertTrue(f1.isAllowed(f3));
+		Assertions.assertTrue(f2.isAllowed(f1));
+		Assertions.assertTrue(f3.isAllowed(f1));
 		
 		// allowed, not same type
-		TestCase.assertTrue(f1.isAllowed(Filter.DEFAULT_FILTER));
-		TestCase.assertTrue(f2.isAllowed(Filter.DEFAULT_FILTER));
-		TestCase.assertTrue(f3.isAllowed(Filter.DEFAULT_FILTER));
+		Assertions.assertTrue(f1.isAllowed(Filter.DEFAULT_FILTER));
+		Assertions.assertTrue(f2.isAllowed(Filter.DEFAULT_FILTER));
+		Assertions.assertTrue(f3.isAllowed(Filter.DEFAULT_FILTER));
 		
 		// not allowed
-		TestCase.assertFalse(f2.isAllowed(f3));
-		TestCase.assertFalse(f3.isAllowed(f2));
+		Assertions.assertFalse(f2.isAllowed(f3));
+		Assertions.assertFalse(f3.isAllowed(f2));
 		
 		// test null
-		TestCase.assertTrue(f1.isAllowed(null));
+		Assertions.assertTrue(f1.isAllowed(null));
 	}
 	
 	/**
@@ -118,7 +118,7 @@ public class CategoryFilterTest {
 	@Test
 	public void tostring() {
 		CategoryFilter f1 = new CategoryFilter();
-		TestCase.assertNotNull(f1.toString());
+		Assertions.assertNotNull(f1.toString());
 	}
 	
 	/**
@@ -129,8 +129,8 @@ public class CategoryFilterTest {
 		CategoryFilter filter = new CategoryFilter(1, 5);
 		CategoryFilter copy = filter.copy();
 		
-		TestCase.assertNotSame(filter, copy);
-		TestCase.assertEquals(filter.category, copy.category);
-		TestCase.assertEquals(filter.mask, copy.mask);
+		Assertions.assertNotSame(filter, copy);
+		Assertions.assertEquals(filter.category, copy.category);
+		Assertions.assertEquals(filter.mask, copy.mask);
 	}
 }

@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.dynamics;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Class used to test the {@link Torque} class.
@@ -42,16 +42,16 @@ public class TorqueTest {
 	public void createSuccess() {
 		Torque t = new Torque();
 		t = new Torque(0.2);
-		TestCase.assertEquals(0.2, t.torque);
-		TestCase.assertEquals(0.2, t.getTorque());
+		Assertions.assertEquals(0.2, t.torque);
+		Assertions.assertEquals(0.2, t.getTorque());
 		
 		t = new Torque(-3.5);
-		TestCase.assertEquals(-3.5, t.torque);
-		TestCase.assertEquals(-3.5, t.getTorque());
+		Assertions.assertEquals(-3.5, t.torque);
+		Assertions.assertEquals(-3.5, t.getTorque());
 		
 		Torque t2 = new Torque(t);
-		TestCase.assertEquals(-3.5, t2.torque);
-		TestCase.assertEquals(-3.5, t.getTorque());
+		Assertions.assertEquals(-3.5, t2.torque);
+		Assertions.assertEquals(-3.5, t.getTorque());
 	}
 	
 	/**
@@ -61,30 +61,30 @@ public class TorqueTest {
 	public void setSuccess() {
 		Torque t = new Torque();
 		t.set(0.32);
-		TestCase.assertEquals(0.32, t.torque);
-		TestCase.assertEquals(0.32, t.getTorque());
+		Assertions.assertEquals(0.32, t.torque);
+		Assertions.assertEquals(0.32, t.getTorque());
 		
 		Torque t2 = new Torque(3.42);
 		t.set(t2);
-		TestCase.assertEquals(3.42, t.torque);
-		TestCase.assertEquals(3.42, t.getTorque());
+		Assertions.assertEquals(3.42, t.torque);
+		Assertions.assertEquals(3.42, t.getTorque());
 	}
 	
 	/**
 	 * Tests creation using a null torque.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullTorque() {
-		new Torque(null);
+		Assertions.assertThrows(NullPointerException.class, () -> new Torque(null));
 	}
 	
 	/**
 	 * Tests setting the torque using a null torque.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullTorque() {
 		Torque t = new Torque();
-		t.set(null);
+		Assertions.assertThrows(NullPointerException.class, () -> t.set(null));
 	}
 
 	/**
@@ -93,10 +93,10 @@ public class TorqueTest {
 	@Test
 	public void tostring() {
 		Torque t = new Torque();
-		TestCase.assertNotNull(t.toString());
+		Assertions.assertNotNull(t.toString());
 		
 		t.set(0.32);
-		TestCase.assertNotNull(t.toString());
+		Assertions.assertNotNull(t.toString());
 	}
 
 	/**
@@ -107,7 +107,7 @@ public class TorqueTest {
 		Torque t = new Torque();
 		
 		// by default it should be true
-		TestCase.assertTrue(t.isComplete(0.0));
+		Assertions.assertTrue(t.isComplete(0.0));
 	}
 	
 	/**
@@ -118,7 +118,7 @@ public class TorqueTest {
 		Torque to = new Torque(5);
 		Torque tc = to.copy();
 		
-		TestCase.assertNotSame(to, tc);
-		TestCase.assertEquals(to.torque, tc.torque);
+		Assertions.assertNotSame(to, tc);
+		Assertions.assertEquals(to.torque, tc.torque);
 	}
 }

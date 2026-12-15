@@ -28,9 +28,9 @@ import com.codewalker.dyn4j21.geometry.Circle;
 import com.codewalker.dyn4j21.geometry.Ellipse;
 import com.codewalker.dyn4j21.geometry.Polygon;
 import com.codewalker.dyn4j21.geometry.Rectangle;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link SingleTypedFallbackCondition} class.
@@ -45,28 +45,28 @@ public class SingleTypedFallbackConditionTest {
 	@Test
 	public void create() {
 		SingleTypedFallbackCondition cond = new SingleTypedFallbackCondition(Ellipse.class);
-		TestCase.assertEquals(Ellipse.class, cond.getType());
-		TestCase.assertEquals(true, cond.isStrict());
-		TestCase.assertEquals(0, cond.getSortIndex());
-		TestCase.assertNotNull(cond.toString());
+		Assertions.assertEquals(Ellipse.class, cond.getType());
+		Assertions.assertEquals(true, cond.isStrict());
+		Assertions.assertEquals(0, cond.getSortIndex());
+		Assertions.assertNotNull(cond.toString());
 		
 		cond = new SingleTypedFallbackCondition(Ellipse.class, 1);
-		TestCase.assertEquals(Ellipse.class, cond.getType());
-		TestCase.assertEquals(true, cond.isStrict());
-		TestCase.assertEquals(1, cond.getSortIndex());
-		TestCase.assertNotNull(cond.toString());
+		Assertions.assertEquals(Ellipse.class, cond.getType());
+		Assertions.assertEquals(true, cond.isStrict());
+		Assertions.assertEquals(1, cond.getSortIndex());
+		Assertions.assertNotNull(cond.toString());
 		
 		cond = new SingleTypedFallbackCondition(Ellipse.class, false);
-		TestCase.assertEquals(Ellipse.class, cond.getType());
-		TestCase.assertEquals(false, cond.isStrict());
-		TestCase.assertEquals(0, cond.getSortIndex());
-		TestCase.assertNotNull(cond.toString());
+		Assertions.assertEquals(Ellipse.class, cond.getType());
+		Assertions.assertEquals(false, cond.isStrict());
+		Assertions.assertEquals(0, cond.getSortIndex());
+		Assertions.assertNotNull(cond.toString());
 		
 		cond = new SingleTypedFallbackCondition(Ellipse.class, 1, false);
-		TestCase.assertEquals(Ellipse.class, cond.getType());
-		TestCase.assertEquals(false, cond.isStrict());
-		TestCase.assertEquals(1, cond.getSortIndex());
-		TestCase.assertNotNull(cond.toString());
+		Assertions.assertEquals(Ellipse.class, cond.getType());
+		Assertions.assertEquals(false, cond.isStrict());
+		Assertions.assertEquals(1, cond.getSortIndex());
+		Assertions.assertNotNull(cond.toString());
 	}
 	
 	/**
@@ -80,34 +80,34 @@ public class SingleTypedFallbackConditionTest {
 		SingleTypedFallbackCondition cond2 = new SingleTypedFallbackCondition(Polygon.class, false);
 		SingleTypedFallbackCondition cond3 = new SingleTypedFallbackCondition(Polygon.class, true);
 		
-		TestCase.assertTrue(cond1.isMatch(Polygon.class, Polygon.class));
-		TestCase.assertFalse(cond1.isMatch(Rectangle.class, Rectangle.class));
-		TestCase.assertTrue(cond1.isMatch(Rectangle.class, Polygon.class));
-		TestCase.assertTrue(cond1.isMatch(Polygon.class, Rectangle.class));
-		TestCase.assertTrue(cond1.isMatch(Polygon.class, Circle.class));
-		TestCase.assertTrue(cond1.isMatch(Circle.class, Polygon.class));
-		TestCase.assertFalse(cond1.isMatch(Circle.class, Rectangle.class));
-		TestCase.assertFalse(cond1.isMatch(Rectangle.class, Circle.class));
-		TestCase.assertFalse(cond1.isMatch(Circle.class, Circle.class));
+		Assertions.assertTrue(cond1.isMatch(Polygon.class, Polygon.class));
+		Assertions.assertFalse(cond1.isMatch(Rectangle.class, Rectangle.class));
+		Assertions.assertTrue(cond1.isMatch(Rectangle.class, Polygon.class));
+		Assertions.assertTrue(cond1.isMatch(Polygon.class, Rectangle.class));
+		Assertions.assertTrue(cond1.isMatch(Polygon.class, Circle.class));
+		Assertions.assertTrue(cond1.isMatch(Circle.class, Polygon.class));
+		Assertions.assertFalse(cond1.isMatch(Circle.class, Rectangle.class));
+		Assertions.assertFalse(cond1.isMatch(Rectangle.class, Circle.class));
+		Assertions.assertFalse(cond1.isMatch(Circle.class, Circle.class));
 		
-		TestCase.assertTrue(cond2.isMatch(Polygon.class, Polygon.class));
-		TestCase.assertTrue(cond2.isMatch(Rectangle.class, Rectangle.class));
-		TestCase.assertTrue(cond2.isMatch(Rectangle.class, Polygon.class));
-		TestCase.assertTrue(cond2.isMatch(Polygon.class, Rectangle.class));
-		TestCase.assertTrue(cond2.isMatch(Polygon.class, Circle.class));
-		TestCase.assertTrue(cond2.isMatch(Circle.class, Polygon.class));
-		TestCase.assertTrue(cond2.isMatch(Circle.class, Rectangle.class));
-		TestCase.assertTrue(cond2.isMatch(Rectangle.class, Circle.class));
-		TestCase.assertFalse(cond2.isMatch(Circle.class, Circle.class));
+		Assertions.assertTrue(cond2.isMatch(Polygon.class, Polygon.class));
+		Assertions.assertTrue(cond2.isMatch(Rectangle.class, Rectangle.class));
+		Assertions.assertTrue(cond2.isMatch(Rectangle.class, Polygon.class));
+		Assertions.assertTrue(cond2.isMatch(Polygon.class, Rectangle.class));
+		Assertions.assertTrue(cond2.isMatch(Polygon.class, Circle.class));
+		Assertions.assertTrue(cond2.isMatch(Circle.class, Polygon.class));
+		Assertions.assertTrue(cond2.isMatch(Circle.class, Rectangle.class));
+		Assertions.assertTrue(cond2.isMatch(Rectangle.class, Circle.class));
+		Assertions.assertFalse(cond2.isMatch(Circle.class, Circle.class));
 		
-		TestCase.assertTrue(cond3.isMatch(Polygon.class, Polygon.class));
-		TestCase.assertFalse(cond3.isMatch(Rectangle.class, Rectangle.class));
-		TestCase.assertTrue(cond3.isMatch(Rectangle.class, Polygon.class));
-		TestCase.assertTrue(cond3.isMatch(Polygon.class, Rectangle.class));
-		TestCase.assertTrue(cond3.isMatch(Polygon.class, Circle.class));
-		TestCase.assertTrue(cond3.isMatch(Circle.class, Polygon.class));
-		TestCase.assertFalse(cond3.isMatch(Circle.class, Rectangle.class));
-		TestCase.assertFalse(cond3.isMatch(Rectangle.class, Circle.class));
-		TestCase.assertFalse(cond3.isMatch(Circle.class, Circle.class));
+		Assertions.assertTrue(cond3.isMatch(Polygon.class, Polygon.class));
+		Assertions.assertFalse(cond3.isMatch(Rectangle.class, Rectangle.class));
+		Assertions.assertTrue(cond3.isMatch(Rectangle.class, Polygon.class));
+		Assertions.assertTrue(cond3.isMatch(Polygon.class, Rectangle.class));
+		Assertions.assertTrue(cond3.isMatch(Polygon.class, Circle.class));
+		Assertions.assertTrue(cond3.isMatch(Circle.class, Polygon.class));
+		Assertions.assertFalse(cond3.isMatch(Circle.class, Rectangle.class));
+		Assertions.assertFalse(cond3.isMatch(Rectangle.class, Circle.class));
+		Assertions.assertFalse(cond3.isMatch(Circle.class, Circle.class));
 	}
 }

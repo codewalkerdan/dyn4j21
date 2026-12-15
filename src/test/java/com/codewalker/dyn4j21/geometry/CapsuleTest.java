@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.geometry;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test case for the {@link Capsule} class.
@@ -41,41 +41,41 @@ public class CapsuleTest {
 	/**
 	 * Tests a zero width.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createZeroWidth() {
-		new Capsule(0.0, 1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new Capsule(0.0, 1.0));
 	}
 	
 	/**
 	 * Tests a negative width.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createNegativeWidth() {
-		new Capsule(-1.0, 1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new Capsule(-1.0, 1.0));
 	}
 	
 	/**
 	 * Tests a zero height.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createZeroHeight() {
-		new Capsule(1.0, 0.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new Capsule(1.0, 0.0));
 	}
 	
 	/**
 	 * Tests a negative height.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createNegativeHeight() {
-		new Capsule(1.0, -1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new Capsule(1.0, -1.0));
 	}
 	
 	/**
 	 * Tests a capsule that should be a circle.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createCircle() {
-		new Capsule(1.0, 1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new Capsule(1.0, 1.0));
 	}
 	
 	/**
@@ -85,13 +85,13 @@ public class CapsuleTest {
 	public void createSuccessHorizontal() {
 		Capsule cap = new Capsule(2.0, 1.0);
 		Vector2 x = cap.localXAxis;
-		TestCase.assertEquals(1.000, x.x, 1.0e-3);
-		TestCase.assertEquals(0.000, x.y, 1.0e-3);
+		Assertions.assertEquals(1.000, x.x, 1.0e-3);
+		Assertions.assertEquals(0.000, x.y, 1.0e-3);
 		
-		TestCase.assertEquals(2.0, cap.getLength());
-		TestCase.assertEquals(0.5, cap.getCapRadius());
+		Assertions.assertEquals(2.0, cap.getLength());
+		Assertions.assertEquals(0.5, cap.getCapRadius());
 		
-		TestCase.assertNotNull(cap.toString());
+		Assertions.assertNotNull(cap.toString());
 	}
 	
 	/**
@@ -101,13 +101,13 @@ public class CapsuleTest {
 	public void createSuccessVertical() {
 		Capsule cap = new Capsule(1.0, 2.0);
 		Vector2 x = cap.localXAxis;
-		TestCase.assertEquals(0.000, x.x, 1.0e-3);
-		TestCase.assertEquals(1.000, x.y, 1.0e-3);
+		Assertions.assertEquals(0.000, x.x, 1.0e-3);
+		Assertions.assertEquals(1.000, x.y, 1.0e-3);
 		
-		TestCase.assertEquals(2.0, cap.getLength());
-		TestCase.assertEquals(0.5, cap.getCapRadius());
+		Assertions.assertEquals(2.0, cap.getLength());
+		Assertions.assertEquals(0.5, cap.getCapRadius());
 		
-		TestCase.assertNotNull(cap.toString());
+		Assertions.assertNotNull(cap.toString());
 	}
 	
 	/**
@@ -120,24 +120,24 @@ public class CapsuleTest {
 		Vector2 p = new Vector2(0.8, -0.45);
 		
 		// shouldn't be inside
-		TestCase.assertTrue(!e.contains(p, t));
-		TestCase.assertTrue(!e.contains(p, t, false));
+		Assertions.assertTrue(!e.contains(p, t));
+		Assertions.assertTrue(!e.contains(p, t, false));
 		
 		// move it a bit
 		t.translate(0.5, 0.0);
 		
 		// should be inside
-		TestCase.assertTrue(e.contains(p, t));
-		TestCase.assertTrue(e.contains(p, t, false));
+		Assertions.assertTrue(e.contains(p, t));
+		Assertions.assertTrue(e.contains(p, t, false));
 		
 		p.set(1.5, 0.0);
 		// should be on the edge
-		TestCase.assertTrue(e.contains(p, t));
-		TestCase.assertFalse(e.contains(p, t, false));
+		Assertions.assertTrue(e.contains(p, t));
+		Assertions.assertFalse(e.contains(p, t, false));
 		p.set(0.75, 0.5);
 		// should be on the edge
-		TestCase.assertTrue(e.contains(p, t));
-		TestCase.assertFalse(e.contains(p, t, false));
+		Assertions.assertTrue(e.contains(p, t));
+		Assertions.assertFalse(e.contains(p, t, false));
 	}
 	
 	/**
@@ -154,29 +154,29 @@ public class CapsuleTest {
 		t.translate(1.0, 0.5);
 		
 		Interval i = e.project(x, t);
-		TestCase.assertEquals( 0.000, i.min, 1.0e-3);
-		TestCase.assertEquals( 2.000, i.max, 1.0e-3);
+		Assertions.assertEquals( 0.000, i.min, 1.0e-3);
+		Assertions.assertEquals( 2.000, i.max, 1.0e-3);
 		
 		// try some rotation
 		t.rotate(Math.toRadians(30), 1.0, 0.5);
 		
 		i = e.project(y, t);
-		TestCase.assertEquals(-1.25, i.min, 1.0e-3);
-		TestCase.assertEquals( 0.25, i.max, 1.0e-3);
+		Assertions.assertEquals(-1.25, i.min, 1.0e-3);
+		Assertions.assertEquals( 0.25, i.max, 1.0e-3);
 		
 		// try some local rotation
 		e.translate(1.0, 0.5);
 		e.rotate(Math.toRadians(30), 1.0, 0.5);
 		
 		i = e.project(y, IDENTITY);
-		TestCase.assertEquals(-1.25, i.min, 1.0e-3);
-		TestCase.assertEquals( 0.25, i.max, 1.0e-3);
+		Assertions.assertEquals(-1.25, i.min, 1.0e-3);
+		Assertions.assertEquals( 0.25, i.max, 1.0e-3);
 		
 		t.identity();
 		t.translate(0.0, 1.0);
 		i = e.project(y, t);
-		TestCase.assertEquals(-2.25, i.min, 1.0e-3);
-		TestCase.assertEquals(-0.75, i.max, 1.0e-3);
+		Assertions.assertEquals(-2.25, i.min, 1.0e-3);
+		Assertions.assertEquals(-0.75, i.max, 1.0e-3);
 	}
 	
 	/**
@@ -193,29 +193,29 @@ public class CapsuleTest {
 		t.translate(1.0, 0.5);
 		
 		Vector2 p = e.getFarthestPoint(x, t);
-		TestCase.assertEquals( 2.000, p.x, 1.0e-3);
-		TestCase.assertEquals( 0.500, p.y, 1.0e-3);
+		Assertions.assertEquals( 2.000, p.x, 1.0e-3);
+		Assertions.assertEquals( 0.500, p.y, 1.0e-3);
 		
 		// try some rotation
 		t.rotate(Math.toRadians(30), 1.0, 0.5);
 		
 		p = e.getFarthestPoint(y, t);
-		TestCase.assertEquals( 0.566, p.x, 1.0e-3);
-		TestCase.assertEquals(-0.25, p.y, 1.0e-3);
+		Assertions.assertEquals( 0.566, p.x, 1.0e-3);
+		Assertions.assertEquals(-0.25, p.y, 1.0e-3);
 		
 		// try some local rotation
 		e.translate(1.0, 0.5);
 		e.rotate(Math.toRadians(30), 1.0, 0.5);
 		
 		p = e.getFarthestPoint(y, IDENTITY);
-		TestCase.assertEquals( 0.566, p.x, 1.0e-3);
-		TestCase.assertEquals(-0.25, p.y, 1.0e-3);
+		Assertions.assertEquals( 0.566, p.x, 1.0e-3);
+		Assertions.assertEquals(-0.25, p.y, 1.0e-3);
 		
 		t.identity();
 		t.translate(0.0, 1.0);
 		p = e.getFarthestPoint(y, t);
-		TestCase.assertEquals( 0.566, p.x, 1.0e-3);
-		TestCase.assertEquals( 0.75, p.y, 1.0e-3);
+		Assertions.assertEquals( 0.566, p.x, 1.0e-3);
+		Assertions.assertEquals( 0.75, p.y, 1.0e-3);
 	}
 	
 	/**
@@ -230,14 +230,14 @@ public class CapsuleTest {
 			new Vector2(1.0, 3.0)
 		};
 		Vector2[] axes = e.getAxes(foci, IDENTITY);
-		TestCase.assertEquals(4, axes.length);
+		Assertions.assertEquals(4, axes.length);
 		
 		// make sure we get back the right axes
 		axes = e.getAxes(null, IDENTITY);
-		TestCase.assertEquals(1.000, axes[0].x, 1.0e-3);
-		TestCase.assertEquals(0.000, axes[0].y, 1.0e-3);
-		TestCase.assertEquals(0.000, axes[1].x, 1.0e-3);
-		TestCase.assertEquals(1.000, axes[1].y, 1.0e-3);
+		Assertions.assertEquals(1.000, axes[0].x, 1.0e-3);
+		Assertions.assertEquals(0.000, axes[0].y, 1.0e-3);
+		Assertions.assertEquals(0.000, axes[1].x, 1.0e-3);
+		Assertions.assertEquals(1.000, axes[1].y, 1.0e-3);
 	}
 	
 	/**
@@ -248,12 +248,12 @@ public class CapsuleTest {
 		Capsule e = new Capsule(1.0, 0.5);
 		Vector2[] foci = e.getFoci(IDENTITY);
 		// should be two foci
-		TestCase.assertEquals(2, foci.length);
+		Assertions.assertEquals(2, foci.length);
 		// make sure the foci are correct
-		TestCase.assertEquals(-0.250, foci[0].x, 1.0e-3);
-		TestCase.assertEquals( 0.000, foci[0].y, 1.0e-3);
-		TestCase.assertEquals( 0.250, foci[1].x, 1.0e-3);
-		TestCase.assertEquals( 0.000, foci[1].y, 1.0e-3);
+		Assertions.assertEquals(-0.250, foci[0].x, 1.0e-3);
+		Assertions.assertEquals( 0.000, foci[0].y, 1.0e-3);
+		Assertions.assertEquals( 0.250, foci[1].x, 1.0e-3);
+		Assertions.assertEquals( 0.000, foci[1].y, 1.0e-3);
 	}
 	
 	/**
@@ -266,19 +266,19 @@ public class CapsuleTest {
 		// rotate about center
 		e.translate(1.0, 1.0);
 		e.rotateAboutCenter(Math.toRadians(30));
-		TestCase.assertEquals(1.000, e.center.x, 1.0e-3);
-		TestCase.assertEquals(1.000, e.center.y, 1.0e-3);
+		Assertions.assertEquals(1.000, e.center.x, 1.0e-3);
+		Assertions.assertEquals(1.000, e.center.y, 1.0e-3);
 		
 		// rotate about the origin
 		e.rotate(Math.toRadians(90));
-		TestCase.assertEquals(-1.000, e.center.x, 1.0e-3);
-		TestCase.assertEquals( 1.000, e.center.y, 1.0e-3);
+		Assertions.assertEquals(-1.000, e.center.x, 1.0e-3);
+		Assertions.assertEquals( 1.000, e.center.y, 1.0e-3);
 		e.translate(e.getCenter().getNegative());
 		
 		// should move the center
 		e.rotate(Math.toRadians(90), 1.0, -1.0);
-		TestCase.assertEquals( 0.000, e.center.x, 1.0e-3);
-		TestCase.assertEquals(-2.000, e.center.y, 1.0e-3);
+		Assertions.assertEquals( 0.000, e.center.x, 1.0e-3);
+		Assertions.assertEquals(-2.000, e.center.y, 1.0e-3);
 	}
 	
 	/**
@@ -290,8 +290,8 @@ public class CapsuleTest {
 		
 		e.translate(1.0, -0.5);
 		
-		TestCase.assertEquals( 1.000, e.center.x, 1.0e-3);
-		TestCase.assertEquals(-0.500, e.center.y, 1.0e-3);
+		Assertions.assertEquals( 1.000, e.center.x, 1.0e-3);
+		Assertions.assertEquals(-0.500, e.center.y, 1.0e-3);
 	}
 	
 	/**
@@ -303,17 +303,17 @@ public class CapsuleTest {
 		
 		// using an identity transform
 		AABB aabb = e.createAABB(IDENTITY);
-		TestCase.assertEquals(-0.500, aabb.getMinX(), 1.0e-3);
-		TestCase.assertEquals(-0.250, aabb.getMinY(), 1.0e-3);
-		TestCase.assertEquals( 0.500, aabb.getMaxX(), 1.0e-3);
-		TestCase.assertEquals( 0.250, aabb.getMaxY(), 1.0e-3);
+		Assertions.assertEquals(-0.500, aabb.getMinX(), 1.0e-3);
+		Assertions.assertEquals(-0.250, aabb.getMinY(), 1.0e-3);
+		Assertions.assertEquals( 0.500, aabb.getMaxX(), 1.0e-3);
+		Assertions.assertEquals( 0.250, aabb.getMaxY(), 1.0e-3);
 		
 		// try using the default method
 		AABB aabb2 = e.createAABB();
-		TestCase.assertEquals(aabb.getMinX(), aabb2.getMinX());
-		TestCase.assertEquals(aabb.getMinY(), aabb2.getMinY());
-		TestCase.assertEquals(aabb.getMaxX(), aabb2.getMaxX());
-		TestCase.assertEquals(aabb.getMaxY(), aabb2.getMaxY());
+		Assertions.assertEquals(aabb.getMinX(), aabb2.getMinX());
+		Assertions.assertEquals(aabb.getMinY(), aabb2.getMinY());
+		Assertions.assertEquals(aabb.getMaxX(), aabb2.getMaxX());
+		Assertions.assertEquals(aabb.getMaxY(), aabb2.getMaxY());
 		
 		// test using a rotation and translation matrix
 		Transform tx = new Transform();
@@ -321,10 +321,10 @@ public class CapsuleTest {
 		tx.translate(1.0, 2.0);
 		
 		aabb = e.createAABB(tx);
-		TestCase.assertEquals(0.533, aabb.getMinX(), 1.0e-3);
-		TestCase.assertEquals(1.625, aabb.getMinY(), 1.0e-3);
-		TestCase.assertEquals(1.466, aabb.getMaxX(), 1.0e-3);
-		TestCase.assertEquals(2.375, aabb.getMaxY(), 1.0e-3);
+		Assertions.assertEquals(0.533, aabb.getMinX(), 1.0e-3);
+		Assertions.assertEquals(1.625, aabb.getMinY(), 1.0e-3);
+		Assertions.assertEquals(1.466, aabb.getMaxX(), 1.0e-3);
+		Assertions.assertEquals(2.375, aabb.getMaxY(), 1.0e-3);
 	}
 	
 	/**
@@ -335,33 +335,33 @@ public class CapsuleTest {
 		Capsule e = new Capsule(1.0, 0.5);
 		Mass mass = e.createMass(1.0);
 		
-		TestCase.assertEquals(0.446, mass.getMass(), 1e-3);
-		TestCase.assertEquals(0.028, mass.getInertia(), 1e-3);
-		TestCase.assertEquals(2.240, mass.getInverseMass(), 1e-3);
-		TestCase.assertEquals(34.692, mass.getInverseInertia(), 1e-3);
-		TestCase.assertEquals(0.0, mass.getCenter().x, 1e-3);
-		TestCase.assertEquals(0.0, mass.getCenter().y, 1e-3);
-		TestCase.assertEquals(MassType.NORMAL, mass.getType());
+		Assertions.assertEquals(0.446, mass.getMass(), 1e-3);
+		Assertions.assertEquals(0.028, mass.getInertia(), 1e-3);
+		Assertions.assertEquals(2.240, mass.getInverseMass(), 1e-3);
+		Assertions.assertEquals(34.692, mass.getInverseInertia(), 1e-3);
+		Assertions.assertEquals(0.0, mass.getCenter().x, 1e-3);
+		Assertions.assertEquals(0.0, mass.getCenter().y, 1e-3);
+		Assertions.assertEquals(MassType.NORMAL, mass.getType());
 		
 		e = new Capsule(0.5, 1.0);
 		mass = e.createMass(2.0);
 		
-		TestCase.assertEquals(0.892, mass.getMass(), 1e-3);
-		TestCase.assertEquals(0.057, mass.getInertia(), 1e-3);
-		TestCase.assertEquals(1.120, mass.getInverseMass(), 1e-3);
-		TestCase.assertEquals(17.346, mass.getInverseInertia(), 1e-3);
-		TestCase.assertEquals(0.0, mass.getCenter().x, 1e-3);
-		TestCase.assertEquals(0.0, mass.getCenter().y, 1e-3);
-		TestCase.assertEquals(MassType.NORMAL, mass.getType());
+		Assertions.assertEquals(0.892, mass.getMass(), 1e-3);
+		Assertions.assertEquals(0.057, mass.getInertia(), 1e-3);
+		Assertions.assertEquals(1.120, mass.getInverseMass(), 1e-3);
+		Assertions.assertEquals(17.346, mass.getInverseInertia(), 1e-3);
+		Assertions.assertEquals(0.0, mass.getCenter().x, 1e-3);
+		Assertions.assertEquals(0.0, mass.getCenter().y, 1e-3);
+		Assertions.assertEquals(MassType.NORMAL, mass.getType());
 		
 		mass = e.createMass(0);
-		TestCase.assertEquals(0.000, mass.getMass(), 1e-3);
-		TestCase.assertEquals(0.000, mass.getInertia(), 1e-3);
-		TestCase.assertEquals(0.000, mass.getInverseMass(), 1e-3);
-		TestCase.assertEquals(0.000, mass.getInverseInertia(), 1e-3);
-		TestCase.assertEquals(0.000, mass.getCenter().x, 1e-3);
-		TestCase.assertEquals(0.000, mass.getCenter().y, 1e-3);
-		TestCase.assertEquals(MassType.INFINITE, mass.getType());
+		Assertions.assertEquals(0.000, mass.getMass(), 1e-3);
+		Assertions.assertEquals(0.000, mass.getInertia(), 1e-3);
+		Assertions.assertEquals(0.000, mass.getInverseMass(), 1e-3);
+		Assertions.assertEquals(0.000, mass.getInverseInertia(), 1e-3);
+		Assertions.assertEquals(0.000, mass.getCenter().x, 1e-3);
+		Assertions.assertEquals(0.000, mass.getCenter().y, 1e-3);
+		Assertions.assertEquals(MassType.INFINITE, mass.getType());
 	}
 
 	/**
@@ -370,10 +370,10 @@ public class CapsuleTest {
 	@Test
 	public void getArea() {
 		Capsule e = new Capsule(1.0, 0.5);
-		TestCase.assertEquals(0.446, e.getArea(), 1e-3);
+		Assertions.assertEquals(0.446, e.getArea(), 1e-3);
 
 		e = new Capsule(0.5, 1.0);
-		TestCase.assertEquals(0.446, e.getArea(), 1e-3);
+		Assertions.assertEquals(0.446, e.getArea(), 1e-3);
 	}
 
 	/**
@@ -383,14 +383,14 @@ public class CapsuleTest {
 	public void getRadius() {
 		// the radius for a capsule is half the largest dimension
 		Capsule e = new Capsule(1.0, 0.5);
-		TestCase.assertEquals(0.5, e.getRadius());
-		TestCase.assertEquals(1.5, e.getRadius(new Vector2(-1.0, 0.0)));
-		TestCase.assertEquals(5.403, e.getRadius(new Vector2(-3.0, 4.0)), 1e-3);
+		Assertions.assertEquals(0.5, e.getRadius());
+		Assertions.assertEquals(1.5, e.getRadius(new Vector2(-1.0, 0.0)));
+		Assertions.assertEquals(5.403, e.getRadius(new Vector2(-3.0, 4.0)), 1e-3);
 		
 		e = new Capsule(1.0, 1.1);
-		TestCase.assertEquals(0.55, e.getRadius());
-		TestCase.assertEquals(1.55, e.getRadius(new Vector2(0.0, -1.0)), 1e-3);
-		TestCase.assertEquals(1.501, e.getRadius(new Vector2(-1.0, 0.0)), 1e-3);
+		Assertions.assertEquals(0.55, e.getRadius());
+		Assertions.assertEquals(1.55, e.getRadius(new Vector2(0.0, -1.0)), 1e-3);
+		Assertions.assertEquals(1.501, e.getRadius(new Vector2(-1.0, 0.0)), 1e-3);
 	}
 
 	/**
@@ -400,25 +400,25 @@ public class CapsuleTest {
 	public void getRotation() {
 		// the rotation intially is zero
 		Capsule e = new Capsule(1.0, 0.5);
-		TestCase.assertEquals(0.0, e.getRotationAngle());
-		TestCase.assertEquals(1.0, e.getRotation().getCost());
-		TestCase.assertEquals(0.0, e.getRotation().getSint());
+		Assertions.assertEquals(0.0, e.getRotationAngle());
+		Assertions.assertEquals(1.0, e.getRotation().getCost());
+		Assertions.assertEquals(0.0, e.getRotation().getSint());
 		
 		// for a horizontal it's 90 degrees
 		e = new Capsule(1.0, 1.1);
-		TestCase.assertEquals(Math.PI * 0.5, e.getRotationAngle());
-		TestCase.assertEquals(0.0, e.getRotation().getCost());
-		TestCase.assertEquals(1.0, e.getRotation().getSint());
+		Assertions.assertEquals(Math.PI * 0.5, e.getRotationAngle());
+		Assertions.assertEquals(0.0, e.getRotation().getCost());
+		Assertions.assertEquals(1.0, e.getRotation().getSint());
 		
 		e.rotate(Math.toRadians(30));
-		TestCase.assertEquals(Math.PI * 0.5 + Math.toRadians(30), e.getRotationAngle(), 1e-8);
-		TestCase.assertEquals(Math.cos(Math.toRadians(120)), e.getRotation().getCost(), 1e-8);
-		TestCase.assertEquals(Math.sin(Math.toRadians(120)), e.getRotation().getSint(), 1e-8);
+		Assertions.assertEquals(Math.PI * 0.5 + Math.toRadians(30), e.getRotationAngle(), 1e-8);
+		Assertions.assertEquals(Math.cos(Math.toRadians(120)), e.getRotation().getCost(), 1e-8);
+		Assertions.assertEquals(Math.sin(Math.toRadians(120)), e.getRotation().getSint(), 1e-8);
 		
 		e.rotate(Math.toRadians(-60));
-		TestCase.assertEquals(Math.PI * 0.5 - Math.toRadians(30), e.getRotationAngle(), 1e-8);
-		TestCase.assertEquals(Math.cos(Math.toRadians(60)), e.getRotation().getCost(), 1e-8);
-		TestCase.assertEquals(Math.sin(Math.toRadians(60)), e.getRotation().getSint(), 1e-8);
+		Assertions.assertEquals(Math.PI * 0.5 - Math.toRadians(30), e.getRotationAngle(), 1e-8);
+		Assertions.assertEquals(Math.cos(Math.toRadians(60)), e.getRotation().getCost(), 1e-8);
+		Assertions.assertEquals(Math.sin(Math.toRadians(60)), e.getRotation().getSint(), 1e-8);
 	}
 
 	/**
@@ -430,24 +430,24 @@ public class CapsuleTest {
 		cap.setUserData(new Object());
 		Capsule copy = cap.copy();
 		
-		TestCase.assertNotSame(cap, copy);
-		TestCase.assertNotSame(cap.foci, copy.foci);
-		TestCase.assertNotSame(cap.center, copy.center);
-		TestCase.assertNotSame(cap.localXAxis, copy.localXAxis);
-		TestCase.assertEquals(cap.capRadius, copy.capRadius);
-		TestCase.assertEquals(cap.radius, copy.radius);
-		TestCase.assertEquals(cap.length, copy.length);
-		TestCase.assertNull(copy.userData);
+		Assertions.assertNotSame(cap, copy);
+		Assertions.assertNotSame(cap.foci, copy.foci);
+		Assertions.assertNotSame(cap.center, copy.center);
+		Assertions.assertNotSame(cap.localXAxis, copy.localXAxis);
+		Assertions.assertEquals(cap.capRadius, copy.capRadius);
+		Assertions.assertEquals(cap.radius, copy.radius);
+		Assertions.assertEquals(cap.length, copy.length);
+		Assertions.assertNull(copy.userData);
 		
-		TestCase.assertEquals(cap.center.x, copy.center.x);
-		TestCase.assertEquals(cap.center.y, copy.center.y);
-		TestCase.assertEquals(cap.localXAxis.x, copy.localXAxis.x);
-		TestCase.assertEquals(cap.localXAxis.y, copy.localXAxis.y);
+		Assertions.assertEquals(cap.center.x, copy.center.x);
+		Assertions.assertEquals(cap.center.y, copy.center.y);
+		Assertions.assertEquals(cap.localXAxis.x, copy.localXAxis.x);
+		Assertions.assertEquals(cap.localXAxis.y, copy.localXAxis.y);
 		
-		TestCase.assertEquals(cap.foci.length, copy.foci.length);
+		Assertions.assertEquals(cap.foci.length, copy.foci.length);
 		for (int i = 0; i < cap.foci.length; i++) {
-			TestCase.assertEquals(cap.foci[i].x, copy.foci[i].x);
-			TestCase.assertEquals(cap.foci[i].y, copy.foci[i].y);
+			Assertions.assertEquals(cap.foci[i].x, copy.foci[i].x);
+			Assertions.assertEquals(cap.foci[i].y, copy.foci[i].y);
 		}
 	}
 }

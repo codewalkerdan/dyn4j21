@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test case for the {@link UnitConversion} class.
@@ -41,14 +41,14 @@ public class UnitConversionTest {
 	@Test
 	public void footMeter() {
 		// test the static values
-		TestCase.assertEquals(1.000, UnitConversion.FOOT_TO_METER * UnitConversion.METER_TO_FOOT);
+		Assertions.assertEquals(1.000, UnitConversion.FOOT_TO_METER * UnitConversion.METER_TO_FOOT);
 		
 		// test a normal value
 		double m = 2.5;
 		double f = UnitConversion.metersToFeet(m);
 		double r = UnitConversion.feetToMeters(f);
 		
-		TestCase.assertEquals(m, r, 1.0e-9);
+		Assertions.assertEquals(m, r, 1.0e-9);
 	}
 	
 	/**
@@ -57,14 +57,14 @@ public class UnitConversionTest {
 	@Test
 	public void slugKilogram() {
 		// test the static values
-		TestCase.assertEquals(1.000, UnitConversion.SLUG_TO_KILOGRAM * UnitConversion.KILOGRAM_TO_SLUG);
+		Assertions.assertEquals(1.000, UnitConversion.SLUG_TO_KILOGRAM * UnitConversion.KILOGRAM_TO_SLUG);
 		
 		// test a normal value
 		double s = 2.5;
 		double k = UnitConversion.slugsToKilograms(s);
 		double r = UnitConversion.kilogramsToSlugs(k);
 		
-		TestCase.assertEquals(s, r, 1.0e-9);
+		Assertions.assertEquals(s, r, 1.0e-9);
 	}
 	
 	/**
@@ -73,14 +73,14 @@ public class UnitConversionTest {
 	@Test
 	public void poundKilogram() {
 		// test the static values
-		TestCase.assertEquals(1.000, UnitConversion.POUND_TO_KILOGRAM * UnitConversion.KILOGRAM_TO_POUND);
+		Assertions.assertEquals(1.000, UnitConversion.POUND_TO_KILOGRAM * UnitConversion.KILOGRAM_TO_POUND);
 		
 		// test a normal value
 		double p = 2.5;
 		double k = UnitConversion.poundsToKilograms(p);
 		double r = UnitConversion.kilogramsToPounds(k);
 		
-		TestCase.assertEquals(p, r, 1.0e-9);
+		Assertions.assertEquals(p, r, 1.0e-9);
 	}
 	
 	/**
@@ -93,7 +93,7 @@ public class UnitConversionTest {
 		double mps = UnitConversion.metersPerSecondToFeetPerSecond(fps);
 		double r   = UnitConversion.feetPerSecondToMetersPerSecond(mps);
 		
-		TestCase.assertEquals(fps, r, 1.0e-9);
+		Assertions.assertEquals(fps, r, 1.0e-9);
 	}
 	
 	/**
@@ -102,14 +102,14 @@ public class UnitConversionTest {
 	@Test
 	public void poundNewton() {
 		// test the static values
-		TestCase.assertEquals(1.000, UnitConversion.POUND_TO_NEWTON * UnitConversion.NEWTON_TO_POUND);
+		Assertions.assertEquals(1.000, UnitConversion.POUND_TO_NEWTON * UnitConversion.NEWTON_TO_POUND);
 		
 		// test a normal value
 		double p = 2.5;
 		double n = UnitConversion.poundsToNewtons(p);
 		double r = UnitConversion.newtonsToPounds(n);
 		
-		TestCase.assertEquals(p, r, 1.0e-9);
+		Assertions.assertEquals(p, r, 1.0e-9);
 	}
 	
 	/**
@@ -118,13 +118,13 @@ public class UnitConversionTest {
 	@Test
 	public void footPoundNewtonMeter() {
 		// test the static values
-		TestCase.assertEquals(1.000, UnitConversion.FOOT_POUND_TO_NEWTON_METER * UnitConversion.NEWTON_METER_TO_FOOT_POUND);
+		Assertions.assertEquals(1.000, UnitConversion.FOOT_POUND_TO_NEWTON_METER * UnitConversion.NEWTON_METER_TO_FOOT_POUND);
 		
 		// test a normal value
 		double fp = 2.5;
 		double nm = UnitConversion.footPoundsToNewtonMeters(fp);
 		double r  = UnitConversion.newtonMetersToFootPounds(nm);
 		
-		TestCase.assertEquals(fp, r, 1.0e-9);
+		Assertions.assertEquals(fp, r, 1.0e-9);
 	}
 }

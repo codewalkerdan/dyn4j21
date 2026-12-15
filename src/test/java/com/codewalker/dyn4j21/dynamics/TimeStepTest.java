@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.dynamics;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Class used to test the {@link TimeStep} class.
@@ -42,33 +42,33 @@ public class TimeStepTest {
 	public void createSuccess() {
 		TimeStep ts = new TimeStep(0.3);
 		
-		TestCase.assertEquals(0.3, ts.dt);
-		TestCase.assertEquals(0.3, ts.dt0);
-		TestCase.assertEquals(1.0, ts.dtRatio);
-		TestCase.assertEquals(1.0 / 0.3, ts.invdt);
-		TestCase.assertEquals(1.0 / 0.3, ts.invdt0);
+		Assertions.assertEquals(0.3, ts.dt);
+		Assertions.assertEquals(0.3, ts.dt0);
+		Assertions.assertEquals(1.0, ts.dtRatio);
+		Assertions.assertEquals(1.0 / 0.3, ts.invdt);
+		Assertions.assertEquals(1.0 / 0.3, ts.invdt0);
 		
-		TestCase.assertEquals(0.3, ts.getDeltaTime());
-		TestCase.assertEquals(0.3, ts.getPrevousDeltaTime());
-		TestCase.assertEquals(1.0, ts.getDeltaTimeRatio());
-		TestCase.assertEquals(1.0 / 0.3, ts.getInverseDeltaTime());
-		TestCase.assertEquals(1.0 / 0.3, ts.getPreviousInverseDeltaTime());
+		Assertions.assertEquals(0.3, ts.getDeltaTime());
+		Assertions.assertEquals(0.3, ts.getPrevousDeltaTime());
+		Assertions.assertEquals(1.0, ts.getDeltaTimeRatio());
+		Assertions.assertEquals(1.0 / 0.3, ts.getInverseDeltaTime());
+		Assertions.assertEquals(1.0 / 0.3, ts.getPreviousInverseDeltaTime());
 	}
 	
 	/**
 	 * Tests creation w/ a zero delta time.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createZeroDeltaTime() {
-		new TimeStep(0.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new TimeStep(0.0));
 	}
 	
 	/**
 	 * Tests creation w/ a negative delta time.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createNegativeDeltaTime() {
-		new TimeStep(-1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new TimeStep(-1.0));
 	}
 	
 	/**
@@ -78,45 +78,45 @@ public class TimeStepTest {
 	public void update() {
 		TimeStep ts = new TimeStep(0.3);
 		
-		TestCase.assertEquals(0.3, ts.getDeltaTime());
-		TestCase.assertEquals(0.3, ts.getPrevousDeltaTime());
-		TestCase.assertEquals(1.0, ts.getDeltaTimeRatio());
-		TestCase.assertEquals(1.0 / 0.3, ts.getInverseDeltaTime());
-		TestCase.assertEquals(1.0 / 0.3, ts.getPreviousInverseDeltaTime());
+		Assertions.assertEquals(0.3, ts.getDeltaTime());
+		Assertions.assertEquals(0.3, ts.getPrevousDeltaTime());
+		Assertions.assertEquals(1.0, ts.getDeltaTimeRatio());
+		Assertions.assertEquals(1.0 / 0.3, ts.getInverseDeltaTime());
+		Assertions.assertEquals(1.0 / 0.3, ts.getPreviousInverseDeltaTime());
 		
 		ts.update(0.4);
 		
-		TestCase.assertEquals(0.4, ts.getDeltaTime());
-		TestCase.assertEquals(0.3, ts.getPrevousDeltaTime());
-		TestCase.assertEquals(0.4 / 0.3, ts.getDeltaTimeRatio());
-		TestCase.assertEquals(1.0 / 0.4, ts.getInverseDeltaTime());
-		TestCase.assertEquals(1.0 / 0.3, ts.getPreviousInverseDeltaTime());
+		Assertions.assertEquals(0.4, ts.getDeltaTime());
+		Assertions.assertEquals(0.3, ts.getPrevousDeltaTime());
+		Assertions.assertEquals(0.4 / 0.3, ts.getDeltaTimeRatio());
+		Assertions.assertEquals(1.0 / 0.4, ts.getInverseDeltaTime());
+		Assertions.assertEquals(1.0 / 0.3, ts.getPreviousInverseDeltaTime());
 		
 		ts.update(0.2);
 		
-		TestCase.assertEquals(0.2, ts.getDeltaTime());
-		TestCase.assertEquals(0.4, ts.getPrevousDeltaTime());
-		TestCase.assertEquals(0.2 / 0.4, ts.getDeltaTimeRatio());
-		TestCase.assertEquals(1.0 / 0.2, ts.getInverseDeltaTime());
-		TestCase.assertEquals(1.0 / 0.4, ts.getPreviousInverseDeltaTime());
+		Assertions.assertEquals(0.2, ts.getDeltaTime());
+		Assertions.assertEquals(0.4, ts.getPrevousDeltaTime());
+		Assertions.assertEquals(0.2 / 0.4, ts.getDeltaTimeRatio());
+		Assertions.assertEquals(1.0 / 0.2, ts.getInverseDeltaTime());
+		Assertions.assertEquals(1.0 / 0.4, ts.getPreviousInverseDeltaTime());
 	}
 	
 	/**
 	 * Tests update w/ a zero delta time.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void updateZeroDeltaTime() {
 		TimeStep ts = new TimeStep(0.3);
-		ts.update(0.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> ts.update(0.0));
 	}
 	
 	/**
 	 * Tests update w/ a negative delta time.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void updateNegativeDeltaTime() {
 		TimeStep ts = new TimeStep(0.3);
-		ts.update(-1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> ts.update(-1.0));
 	}
 	
 	/**
@@ -126,9 +126,9 @@ public class TimeStepTest {
 	public void tostring() {
 		TimeStep ts = new TimeStep(0.3);
 		
-		TestCase.assertNotNull(ts.toString());
+		Assertions.assertNotNull(ts.toString());
 		
 		ts.update(0.2);
-		TestCase.assertNotNull(ts.toString());
+		Assertions.assertNotNull(ts.toString());
 	}
 }

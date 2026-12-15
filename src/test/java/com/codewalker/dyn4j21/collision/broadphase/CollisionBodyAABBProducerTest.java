@@ -27,9 +27,9 @@ package com.codewalker.dyn4j21.collision.broadphase;
 import com.codewalker.dyn4j21.collision.TestCollisionBody;
 import com.codewalker.dyn4j21.geometry.AABB;
 import com.codewalker.dyn4j21.geometry.Geometry;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Class used to test the {@link CollisionBodyAABBProducer} class.
@@ -41,37 +41,37 @@ public class CollisionBodyAABBProducerTest {
 	/**
 	 * Tests null input to the producer.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void computeNull() {
 		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<TestCollisionBody>();
-		producer.compute(null);
+		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null));
 	}
 	
 	/**
 	 * Tests null input to the producer.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void computeNullBody() {
 		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<TestCollisionBody>();
-		producer.compute(null, new AABB(0,0,0,0));
+		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null, new AABB(0,0,0,0)));
 	}
 	
 	/**
 	 * Tests null input to the producer.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void computeNullResult() {
 		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<TestCollisionBody>();
-		producer.compute(new TestCollisionBody(), null);
+		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(new TestCollisionBody(), null));
 	}
 	
 	/**
 	 * Tests null input to the producer.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void computeNullBoth() {
 		CollisionBodyAABBProducer<TestCollisionBody> producer = new CollisionBodyAABBProducer<TestCollisionBody>();
-		producer.compute(null, null);
+		Assertions.assertThrows(NullPointerException.class, () -> producer.compute(null, null));
 	}
 	
 	/**
@@ -89,33 +89,33 @@ public class CollisionBodyAABBProducerTest {
 		
 		AABB aabb = producer.compute(ct1);
 		
-		TestCase.assertEquals(aabb1.getMinX(), aabb.getMinX());
-		TestCase.assertEquals(aabb1.getMinY(), aabb.getMinY());
-		TestCase.assertEquals(aabb1.getMaxX(), aabb.getMaxX());
-		TestCase.assertEquals(aabb1.getMaxY(), aabb.getMaxY());
+		Assertions.assertEquals(aabb1.getMinX(), aabb.getMinX());
+		Assertions.assertEquals(aabb1.getMinY(), aabb.getMinY());
+		Assertions.assertEquals(aabb1.getMaxX(), aabb.getMaxX());
+		Assertions.assertEquals(aabb1.getMaxY(), aabb.getMaxY());
 		
 		aabb = producer.compute(ct2);
 		
-		TestCase.assertEquals(aabb2.getMinX(), aabb.getMinX());
-		TestCase.assertEquals(aabb2.getMinY(), aabb.getMinY());
-		TestCase.assertEquals(aabb2.getMaxX(), aabb.getMaxX());
-		TestCase.assertEquals(aabb2.getMaxY(), aabb.getMaxY());
+		Assertions.assertEquals(aabb2.getMinX(), aabb.getMinX());
+		Assertions.assertEquals(aabb2.getMinY(), aabb.getMinY());
+		Assertions.assertEquals(aabb2.getMaxX(), aabb.getMaxX());
+		Assertions.assertEquals(aabb2.getMaxY(), aabb.getMaxY());
 		
 		// test overwrite
 		ct1.computeAABB(aabb1);
 		producer.compute(ct1, aabb);
 		
-		TestCase.assertEquals(aabb1.getMinX(), aabb.getMinX());
-		TestCase.assertEquals(aabb1.getMinY(), aabb.getMinY());
-		TestCase.assertEquals(aabb1.getMaxX(), aabb.getMaxX());
-		TestCase.assertEquals(aabb1.getMaxY(), aabb.getMaxY());
+		Assertions.assertEquals(aabb1.getMinX(), aabb.getMinX());
+		Assertions.assertEquals(aabb1.getMinY(), aabb.getMinY());
+		Assertions.assertEquals(aabb1.getMaxX(), aabb.getMaxX());
+		Assertions.assertEquals(aabb1.getMaxY(), aabb.getMaxY());
 		
 		// test overwrite empty
 		producer.compute(new TestCollisionBody(), aabb);
 		
-		TestCase.assertEquals(0.0, aabb.getMinX());
-		TestCase.assertEquals(0.0, aabb.getMinY());
-		TestCase.assertEquals(0.0, aabb.getMaxX());
-		TestCase.assertEquals(0.0, aabb.getMaxY());
+		Assertions.assertEquals(0.0, aabb.getMinX());
+		Assertions.assertEquals(0.0, aabb.getMinY());
+		Assertions.assertEquals(0.0, aabb.getMaxX());
+		Assertions.assertEquals(0.0, aabb.getMaxY());
 	}
 }

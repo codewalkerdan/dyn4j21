@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test case for the {@link Epsilon} class.
@@ -41,12 +41,12 @@ public class EpsilonTest {
 	@Test
 	public void compute() {
 		// ensure that the static variable is set
-		TestCase.assertFalse(Epsilon.E == 0.0);
+		Assertions.assertFalse(Epsilon.E == 0.0);
 		// ensure the compute method returns in a
 		// finite number of iterations
 		Epsilon.compute();
 		// ensure that the epsilon adds nothing to the
 		// number 1
-		TestCase.assertEquals(1.0, 1.0 + Epsilon.E);
+		Assertions.assertEquals(1.0, 1.0 + Epsilon.E);
 	}
 }

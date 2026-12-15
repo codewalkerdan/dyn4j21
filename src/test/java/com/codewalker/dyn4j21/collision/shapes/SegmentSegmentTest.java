@@ -31,10 +31,10 @@ import com.codewalker.dyn4j21.collision.narrowphase.Separation;
 import com.codewalker.dyn4j21.geometry.Segment;
 import com.codewalker.dyn4j21.geometry.Transform;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for {@link Segment} - {@link Segment} collision detection.
@@ -52,7 +52,7 @@ public class SegmentSegmentTest extends AbstractNarrowphaseShapeTest {
 	/**
 	 * Sets up the test.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		this.seg1 = new Segment(new Vector2(-0.3, -0.3), new Vector2(0.2, 0.3));
 		this.seg2 = new Segment(new Vector2(-0.5, 0.0), new Vector2(0.5, 0.0));
@@ -68,35 +68,35 @@ public class SegmentSegmentTest extends AbstractNarrowphaseShapeTest {
 		Transform t2 = new Transform();
 		
 		// test overlap
-		TestCase.assertTrue(this.sat.detect(seg1, t1, seg2, t2, p));
-		TestCase.assertTrue(this.sat.detect(seg1, t1, seg2, t2));
+		Assertions.assertTrue(this.sat.detect(seg1, t1, seg2, t2, p));
+		Assertions.assertTrue(this.sat.detect(seg1, t1, seg2, t2));
 		
 		// try reversing the shapes
 		p.clear();
-		TestCase.assertTrue(this.sat.detect(seg2, t2, seg1, t1, p));
-		TestCase.assertTrue(this.sat.detect(seg2, t2, seg1, t1));
+		Assertions.assertTrue(this.sat.detect(seg2, t2, seg1, t1, p));
+		Assertions.assertTrue(this.sat.detect(seg2, t2, seg1, t1));
 		
 		// test AABB overlap
 		p.clear();
 		t2.translate(0.5, 0.0);
-		TestCase.assertFalse(this.sat.detect(seg1, t1, seg2, t2, p));
-		TestCase.assertFalse(this.sat.detect(seg1, t1, seg2, t2));
+		Assertions.assertFalse(this.sat.detect(seg1, t1, seg2, t2, p));
+		Assertions.assertFalse(this.sat.detect(seg1, t1, seg2, t2));
 		
 		// try reversing the shapes
 		p.clear();
-		TestCase.assertFalse(this.sat.detect(seg2, t2, seg1, t1, p));
-		TestCase.assertFalse(this.sat.detect(seg2, t2, seg1, t1));
+		Assertions.assertFalse(this.sat.detect(seg2, t2, seg1, t1, p));
+		Assertions.assertFalse(this.sat.detect(seg2, t2, seg1, t1));
 		
 		// test no overlap
 		p.clear();
 		t1.translate(-1.0, 0.0);
-		TestCase.assertFalse(this.sat.detect(seg1, t1, seg2, t2, p));
-		TestCase.assertFalse(this.sat.detect(seg1, t1, seg2, t2));
+		Assertions.assertFalse(this.sat.detect(seg1, t1, seg2, t2, p));
+		Assertions.assertFalse(this.sat.detect(seg1, t1, seg2, t2));
 		
 		// try reversing the shapes
 		p.clear();
-		TestCase.assertFalse(this.sat.detect(seg2, t2, seg1, t1, p));
-		TestCase.assertFalse(this.sat.detect(seg2, t2, seg1, t1));
+		Assertions.assertFalse(this.sat.detect(seg2, t2, seg1, t1, p));
+		Assertions.assertFalse(this.sat.detect(seg2, t2, seg1, t1));
 	}
 	
 	/**
@@ -109,35 +109,35 @@ public class SegmentSegmentTest extends AbstractNarrowphaseShapeTest {
 		Transform t2 = new Transform();
 		
 		// test overlap
-		TestCase.assertTrue(this.gjk.detect(seg1, t1, seg2, t2, p));
-		TestCase.assertTrue(this.gjk.detect(seg1, t1, seg2, t2));
+		Assertions.assertTrue(this.gjk.detect(seg1, t1, seg2, t2, p));
+		Assertions.assertTrue(this.gjk.detect(seg1, t1, seg2, t2));
 		
 		// try reversing the shapes
 		p.clear();
-		TestCase.assertTrue(this.gjk.detect(seg2, t2, seg1, t1, p));
-		TestCase.assertTrue(this.gjk.detect(seg2, t2, seg1, t1));
+		Assertions.assertTrue(this.gjk.detect(seg2, t2, seg1, t1, p));
+		Assertions.assertTrue(this.gjk.detect(seg2, t2, seg1, t1));
 		
 		// test AABB overlap
 		p.clear();
 		t2.translate(0.5, 0.0);
-		TestCase.assertFalse(this.gjk.detect(seg1, t1, seg2, t2, p));
-		TestCase.assertFalse(this.gjk.detect(seg1, t1, seg2, t2));
+		Assertions.assertFalse(this.gjk.detect(seg1, t1, seg2, t2, p));
+		Assertions.assertFalse(this.gjk.detect(seg1, t1, seg2, t2));
 		
 		// try reversing the shapes
 		p.clear();
-		TestCase.assertFalse(this.gjk.detect(seg2, t2, seg1, t1, p));
-		TestCase.assertFalse(this.gjk.detect(seg2, t2, seg1, t1));
+		Assertions.assertFalse(this.gjk.detect(seg2, t2, seg1, t1, p));
+		Assertions.assertFalse(this.gjk.detect(seg2, t2, seg1, t1));
 		
 		// test no overlap
 		p.clear();
 		t1.translate(-1.0, 0.0);
-		TestCase.assertFalse(this.gjk.detect(seg1, t1, seg2, t2, p));
-		TestCase.assertFalse(this.gjk.detect(seg1, t1, seg2, t2));
+		Assertions.assertFalse(this.gjk.detect(seg1, t1, seg2, t2, p));
+		Assertions.assertFalse(this.gjk.detect(seg1, t1, seg2, t2));
 		
 		// try reversing the shapes
 		p.clear();
-		TestCase.assertFalse(this.gjk.detect(seg2, t2, seg1, t1, p));
-		TestCase.assertFalse(this.gjk.detect(seg2, t2, seg1, t1));
+		Assertions.assertFalse(this.gjk.detect(seg2, t2, seg1, t1, p));
+		Assertions.assertFalse(this.gjk.detect(seg2, t2, seg1, t1));
 	}
 	
 	/**
@@ -153,68 +153,68 @@ public class SegmentSegmentTest extends AbstractNarrowphaseShapeTest {
 		Vector2 n, p1, p2;
 		
 		// test overlap
-		TestCase.assertFalse(this.gjk.distance(seg1, t1, seg2, t2, s));
+		Assertions.assertFalse(this.gjk.distance(seg1, t1, seg2, t2, s));
 		
 		// try reversing the shapes
 		s.clear();
-		TestCase.assertFalse(this.gjk.distance(seg2, t2, seg1, t1, s));
+		Assertions.assertFalse(this.gjk.distance(seg2, t2, seg1, t1, s));
 		
 		// test AABB overlap
 		s.clear();
 		t2.translate(0.5, 0.0);
-		TestCase.assertTrue(this.gjk.distance(seg1, t1, seg2, t2, s));
+		Assertions.assertTrue(this.gjk.distance(seg1, t1, seg2, t2, s));
 		n = s.getNormal();
 		p1 = s.getPoint1();
 		p2 = s.getPoint2();
-		TestCase.assertEquals(0.038, s.getDistance(), 1.0e-3);
-		TestCase.assertEquals(0.768, n.x, 1.0e-3);
-		TestCase.assertEquals(-0.640, n.y, 1.0e-3);
-		TestCase.assertEquals(-0.029, p1.x, 1.0e-3);
-		TestCase.assertEquals(0.024, p1.y, 1.0e-3);
-		TestCase.assertEquals(0.000, p2.x, 1.0e-3);
-		TestCase.assertEquals(0.000, p2.y, 1.0e-3);
+		Assertions.assertEquals(0.038, s.getDistance(), 1.0e-3);
+		Assertions.assertEquals(0.768, n.x, 1.0e-3);
+		Assertions.assertEquals(-0.640, n.y, 1.0e-3);
+		Assertions.assertEquals(-0.029, p1.x, 1.0e-3);
+		Assertions.assertEquals(0.024, p1.y, 1.0e-3);
+		Assertions.assertEquals(0.000, p2.x, 1.0e-3);
+		Assertions.assertEquals(0.000, p2.y, 1.0e-3);
 		
 		// try reversing the shapes
 		s.clear();
-		TestCase.assertTrue(this.gjk.distance(seg2, t2, seg1, t1, s));
+		Assertions.assertTrue(this.gjk.distance(seg2, t2, seg1, t1, s));
 		n = s.getNormal();
 		p1 = s.getPoint1();
 		p2 = s.getPoint2();
-		TestCase.assertEquals(0.038, s.getDistance(), 1.0e-3);
-		TestCase.assertEquals(-0.768, n.x, 1.0e-3);
-		TestCase.assertEquals(0.640, n.y, 1.0e-3);
-		TestCase.assertEquals(0.000, p1.x, 1.0e-3);
-		TestCase.assertEquals(0.000, p1.y, 1.0e-3);
-		TestCase.assertEquals(-0.029, p2.x, 1.0e-3);
-		TestCase.assertEquals(0.024, p2.y, 1.0e-3);
+		Assertions.assertEquals(0.038, s.getDistance(), 1.0e-3);
+		Assertions.assertEquals(-0.768, n.x, 1.0e-3);
+		Assertions.assertEquals(0.640, n.y, 1.0e-3);
+		Assertions.assertEquals(0.000, p1.x, 1.0e-3);
+		Assertions.assertEquals(0.000, p1.y, 1.0e-3);
+		Assertions.assertEquals(-0.029, p2.x, 1.0e-3);
+		Assertions.assertEquals(0.024, p2.y, 1.0e-3);
 		
 		// test no overlap
 		s.clear();
 		t1.translate(-1.0, 0.0);
-		TestCase.assertTrue(this.gjk.distance(seg1, t1, seg2, t2, s));
+		Assertions.assertTrue(this.gjk.distance(seg1, t1, seg2, t2, s));
 		n = s.getNormal();
 		p1 = s.getPoint1();
 		p2 = s.getPoint2();
-		TestCase.assertEquals(0.854, s.getDistance(), 1.0e-3);
-		TestCase.assertEquals(0.936, n.x, 1.0e-3);
-		TestCase.assertEquals(-0.351, n.y, 1.0e-3);
-		TestCase.assertEquals(-0.800, p1.x, 1.0e-3);
-		TestCase.assertEquals(0.300, p1.y, 1.0e-3);
-		TestCase.assertEquals(0.000, p2.x, 1.0e-3);
-		TestCase.assertEquals(0.000, p2.y, 1.0e-3);
+		Assertions.assertEquals(0.854, s.getDistance(), 1.0e-3);
+		Assertions.assertEquals(0.936, n.x, 1.0e-3);
+		Assertions.assertEquals(-0.351, n.y, 1.0e-3);
+		Assertions.assertEquals(-0.800, p1.x, 1.0e-3);
+		Assertions.assertEquals(0.300, p1.y, 1.0e-3);
+		Assertions.assertEquals(0.000, p2.x, 1.0e-3);
+		Assertions.assertEquals(0.000, p2.y, 1.0e-3);
 		
 		// try reversing the shapes
 		s.clear();
-		TestCase.assertTrue(this.gjk.distance(seg2, t2, seg1, t1, s));
+		Assertions.assertTrue(this.gjk.distance(seg2, t2, seg1, t1, s));
 		n = s.getNormal();
 		p1 = s.getPoint1();
 		p2 = s.getPoint2();
-		TestCase.assertEquals(0.854, s.getDistance(), 1.0e-3);
-		TestCase.assertEquals(-0.936, n.x, 1.0e-3);
-		TestCase.assertEquals(0.351, n.y, 1.0e-3);
-		TestCase.assertEquals(0.000, p1.x, 1.0e-3);
-		TestCase.assertEquals(0.000, p1.y, 1.0e-3);
-		TestCase.assertEquals(-0.800, p2.x, 1.0e-3);
-		TestCase.assertEquals(0.300, p2.y, 1.0e-3);
+		Assertions.assertEquals(0.854, s.getDistance(), 1.0e-3);
+		Assertions.assertEquals(-0.936, n.x, 1.0e-3);
+		Assertions.assertEquals(0.351, n.y, 1.0e-3);
+		Assertions.assertEquals(0.000, p1.x, 1.0e-3);
+		Assertions.assertEquals(0.000, p1.y, 1.0e-3);
+		Assertions.assertEquals(-0.800, p2.x, 1.0e-3);
+		Assertions.assertEquals(0.300, p2.y, 1.0e-3);
 	}
 }

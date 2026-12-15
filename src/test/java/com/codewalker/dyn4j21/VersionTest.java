@@ -29,9 +29,9 @@ import java.io.PrintStream;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link Version} class.
@@ -47,9 +47,9 @@ public class VersionTest {
 	public void versions() {
 		// get the version array
 		int[] version = Version.getVersionNumbers();
-		TestCase.assertEquals(Version.getMajorNumber(), version[0]);
-		TestCase.assertEquals(Version.getMinorNumber(), version[1]);
-		TestCase.assertEquals(Version.getRevisionNumber(), version[2]);
+		Assertions.assertEquals(Version.getMajorNumber(), version[0]);
+		Assertions.assertEquals(Version.getMinorNumber(), version[1]);
+		Assertions.assertEquals(Version.getRevisionNumber(), version[2]);
 	}
 	
 	/**
@@ -58,8 +58,8 @@ public class VersionTest {
 	@Test
 	public void getVersionString() {
 		String version = Version.getVersion();
-		TestCase.assertNotNull(version);
-		TestCase.assertTrue(version.length() > 0);
+		Assertions.assertNotNull(version);
+		Assertions.assertTrue(version.length() > 0);
 	}
 	
 	/**
@@ -80,7 +80,7 @@ public class VersionTest {
 	    
 	    String version = baos.toString(utf8);
 	    
-		TestCase.assertNotNull(version);
-		TestCase.assertTrue(version.length() > 0);
+		Assertions.assertNotNull(version);
+		Assertions.assertTrue(version.length() > 0);
 	}
 }

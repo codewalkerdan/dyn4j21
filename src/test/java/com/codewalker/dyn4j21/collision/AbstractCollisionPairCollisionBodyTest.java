@@ -26,10 +26,10 @@ package com.codewalker.dyn4j21.collision;
 
 import java.util.HashMap;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test cases for pair hashcode/equals.
@@ -52,7 +52,7 @@ public class AbstractCollisionPairCollisionBodyTest {
 	/**
 	 * Sets up the test.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		this.cb1 = new TestCollisionBody();
 		this.cb2 = new TestCollisionBody();
@@ -77,15 +77,15 @@ public class AbstractCollisionPairCollisionBodyTest {
 		int h1 = AbstractCollisionPair.getHashCode(this.cb1, this.cb2);
 		int h2 = AbstractCollisionPair.getHashCode(this.cb2, this.cb1);
 		
-		TestCase.assertEquals(h1, h2);
+		Assertions.assertEquals(h1, h2);
 		
 		h2 = this.pair_1_to_2.hashCode();
 		
-		TestCase.assertEquals(h1, h2);
+		Assertions.assertEquals(h1, h2);
 		
 		h2 = this.pair_2_to_1.hashCode();
 		
-		TestCase.assertEquals(h1, h2);
+		Assertions.assertEquals(h1, h2);
 	}
 	
 	/**
@@ -94,47 +94,47 @@ public class AbstractCollisionPairCollisionBodyTest {
 	@Test
 	public void equalsTest() {
 		// 1 vs 2
-		TestCase.assertTrue(AbstractCollisionPair.equals(this.pair_1_to_2, this.pair_1_to_2));
-		TestCase.assertTrue(AbstractCollisionPair.equals(this.pair_1_to_2, this.pair_2_to_1));
-		TestCase.assertTrue(AbstractCollisionPair.equals(this.pair_2_to_1, this.pair_1_to_2));
-		TestCase.assertTrue(AbstractCollisionPair.equals(this.pair_2_to_1, this.pair_2_to_1));
+		Assertions.assertTrue(AbstractCollisionPair.equals(this.pair_1_to_2, this.pair_1_to_2));
+		Assertions.assertTrue(AbstractCollisionPair.equals(this.pair_1_to_2, this.pair_2_to_1));
+		Assertions.assertTrue(AbstractCollisionPair.equals(this.pair_2_to_1, this.pair_1_to_2));
+		Assertions.assertTrue(AbstractCollisionPair.equals(this.pair_2_to_1, this.pair_2_to_1));
 		
 		// 2 vs 3
-		TestCase.assertTrue(AbstractCollisionPair.equals(this.pair_2_to_3, this.pair_2_to_3));
-		TestCase.assertTrue(AbstractCollisionPair.equals(this.pair_2_to_3, this.pair_3_to_2));
-		TestCase.assertTrue(AbstractCollisionPair.equals(this.pair_3_to_2, this.pair_2_to_3));
-		TestCase.assertTrue(AbstractCollisionPair.equals(this.pair_3_to_2, this.pair_3_to_2));
+		Assertions.assertTrue(AbstractCollisionPair.equals(this.pair_2_to_3, this.pair_2_to_3));
+		Assertions.assertTrue(AbstractCollisionPair.equals(this.pair_2_to_3, this.pair_3_to_2));
+		Assertions.assertTrue(AbstractCollisionPair.equals(this.pair_3_to_2, this.pair_2_to_3));
+		Assertions.assertTrue(AbstractCollisionPair.equals(this.pair_3_to_2, this.pair_3_to_2));
 		
 		// 1 vs 3
-		TestCase.assertTrue(AbstractCollisionPair.equals(this.pair_1_to_3, this.pair_1_to_3));
-		TestCase.assertTrue(AbstractCollisionPair.equals(this.pair_1_to_3, this.pair_3_to_1));
-		TestCase.assertTrue(AbstractCollisionPair.equals(this.pair_3_to_1, this.pair_1_to_3));
-		TestCase.assertTrue(AbstractCollisionPair.equals(this.pair_3_to_1, this.pair_3_to_1));
+		Assertions.assertTrue(AbstractCollisionPair.equals(this.pair_1_to_3, this.pair_1_to_3));
+		Assertions.assertTrue(AbstractCollisionPair.equals(this.pair_1_to_3, this.pair_3_to_1));
+		Assertions.assertTrue(AbstractCollisionPair.equals(this.pair_3_to_1, this.pair_1_to_3));
+		Assertions.assertTrue(AbstractCollisionPair.equals(this.pair_3_to_1, this.pair_3_to_1));
 		
 		// null
-		TestCase.assertFalse(AbstractCollisionPair.equals(this.pair_1_to_2, null));
-		TestCase.assertFalse(AbstractCollisionPair.equals(null, this.pair_1_to_2));
-		TestCase.assertTrue(AbstractCollisionPair.equals(null, null));
+		Assertions.assertFalse(AbstractCollisionPair.equals(this.pair_1_to_2, null));
+		Assertions.assertFalse(AbstractCollisionPair.equals(null, this.pair_1_to_2));
+		Assertions.assertTrue(AbstractCollisionPair.equals(null, null));
 		
 		// object
-		TestCase.assertFalse(AbstractCollisionPair.equals(this.pair_1_to_2, new Object()));
-		TestCase.assertFalse(AbstractCollisionPair.equals(null, new Object()));
+		Assertions.assertFalse(AbstractCollisionPair.equals(this.pair_1_to_2, new Object()));
+		Assertions.assertFalse(AbstractCollisionPair.equals(null, new Object()));
 		
 		// falsey
-		TestCase.assertFalse(AbstractCollisionPair.equals(this.pair_1_to_2, this.pair_2_to_3));
-		TestCase.assertFalse(AbstractCollisionPair.equals(this.pair_1_to_2, this.pair_3_to_2));
-		TestCase.assertFalse(AbstractCollisionPair.equals(this.pair_1_to_2, this.pair_1_to_3));
-		TestCase.assertFalse(AbstractCollisionPair.equals(this.pair_1_to_2, this.pair_3_to_1));
+		Assertions.assertFalse(AbstractCollisionPair.equals(this.pair_1_to_2, this.pair_2_to_3));
+		Assertions.assertFalse(AbstractCollisionPair.equals(this.pair_1_to_2, this.pair_3_to_2));
+		Assertions.assertFalse(AbstractCollisionPair.equals(this.pair_1_to_2, this.pair_1_to_3));
+		Assertions.assertFalse(AbstractCollisionPair.equals(this.pair_1_to_2, this.pair_3_to_1));
 		
-		TestCase.assertFalse(AbstractCollisionPair.equals(this.pair_2_to_3, this.pair_1_to_2));
-		TestCase.assertFalse(AbstractCollisionPair.equals(this.pair_2_to_3, this.pair_2_to_1));
-		TestCase.assertFalse(AbstractCollisionPair.equals(this.pair_2_to_3, this.pair_1_to_3));
-		TestCase.assertFalse(AbstractCollisionPair.equals(this.pair_2_to_3, this.pair_3_to_1));
+		Assertions.assertFalse(AbstractCollisionPair.equals(this.pair_2_to_3, this.pair_1_to_2));
+		Assertions.assertFalse(AbstractCollisionPair.equals(this.pair_2_to_3, this.pair_2_to_1));
+		Assertions.assertFalse(AbstractCollisionPair.equals(this.pair_2_to_3, this.pair_1_to_3));
+		Assertions.assertFalse(AbstractCollisionPair.equals(this.pair_2_to_3, this.pair_3_to_1));
 		
-		TestCase.assertFalse(AbstractCollisionPair.equals(this.pair_3_to_1, this.pair_2_to_3));
-		TestCase.assertFalse(AbstractCollisionPair.equals(this.pair_3_to_1, this.pair_3_to_2));
-		TestCase.assertFalse(AbstractCollisionPair.equals(this.pair_3_to_1, this.pair_1_to_2));
-		TestCase.assertFalse(AbstractCollisionPair.equals(this.pair_3_to_1, this.pair_2_to_1));
+		Assertions.assertFalse(AbstractCollisionPair.equals(this.pair_3_to_1, this.pair_2_to_3));
+		Assertions.assertFalse(AbstractCollisionPair.equals(this.pair_3_to_1, this.pair_3_to_2));
+		Assertions.assertFalse(AbstractCollisionPair.equals(this.pair_3_to_1, this.pair_1_to_2));
+		Assertions.assertFalse(AbstractCollisionPair.equals(this.pair_3_to_1, this.pair_2_to_1));
 	}
 	
 	/**
@@ -153,21 +153,21 @@ public class AbstractCollisionPairCollisionBodyTest {
 		map.put(this.pair_1_to_3, o3);
 		
 		Object test = map.get(this.pair_1_to_2);
-		TestCase.assertEquals(o1, test);
+		Assertions.assertEquals(o1, test);
 		
 		test = map.get(this.pair_2_to_3);
-		TestCase.assertEquals(o2, test);
+		Assertions.assertEquals(o2, test);
 		
 		test = map.get(this.pair_2_to_1);
-		TestCase.assertEquals(o1, test);
+		Assertions.assertEquals(o1, test);
 		
 		test = map.get(this.pair_3_to_2);
-		TestCase.assertEquals(o2, test);
+		Assertions.assertEquals(o2, test);
 		
 		test = map.get(this.pair_3_to_1);
-		TestCase.assertEquals(o3, test);
+		Assertions.assertEquals(o3, test);
 		
 		test = map.get(this.pair_1_to_3);
-		TestCase.assertEquals(o3, test);
+		Assertions.assertEquals(o3, test);
 	}
 }

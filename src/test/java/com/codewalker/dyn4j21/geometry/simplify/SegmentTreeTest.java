@@ -25,9 +25,9 @@
 package com.codewalker.dyn4j21.geometry.simplify;
 
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link SegmentTree} and related classes class.
@@ -45,17 +45,17 @@ public class SegmentTreeTest {
 		Vector2 p2 = new Vector2(3.0, 4.0);
 		SegmentTreeLeaf leaf = new SegmentTreeLeaf(p1, p2, 6, 8);
 		
-		TestCase.assertSame(p1, leaf.point1);
-		TestCase.assertSame(p2, leaf.point2);
-		TestCase.assertNotNull(leaf.aabb);
-		TestCase.assertEquals(0, leaf.height);
-		TestCase.assertEquals(6, leaf.index1);
-		TestCase.assertEquals(8, leaf.index2);
-		TestCase.assertNull(leaf.left);
-		TestCase.assertNull(leaf.parent);
-		TestCase.assertNull(leaf.right);
+		Assertions.assertSame(p1, leaf.point1);
+		Assertions.assertSame(p2, leaf.point2);
+		Assertions.assertNotNull(leaf.aabb);
+		Assertions.assertEquals(0, leaf.height);
+		Assertions.assertEquals(6, leaf.index1);
+		Assertions.assertEquals(8, leaf.index2);
+		Assertions.assertNull(leaf.left);
+		Assertions.assertNull(leaf.parent);
+		Assertions.assertNull(leaf.right);
 		
-		TestCase.assertNotNull(leaf.toString());
+		Assertions.assertNotNull(leaf.toString());
 	}
 	
 	/**
@@ -65,12 +65,12 @@ public class SegmentTreeTest {
 	public void createNode() {
 		SegmentTreeNode node = new SegmentTreeNode();
 		
-		TestCase.assertNotNull(node.aabb);
-		TestCase.assertEquals(0, node.height);
-		TestCase.assertNull(node.left);
-		TestCase.assertNull(node.parent);
-		TestCase.assertNull(node.right);
+		Assertions.assertNotNull(node.aabb);
+		Assertions.assertEquals(0, node.height);
+		Assertions.assertNull(node.left);
+		Assertions.assertNull(node.parent);
+		Assertions.assertNull(node.right);
 		
-		TestCase.assertNotNull(node.toString());
+		Assertions.assertNotNull(node.toString());
 	}
 }

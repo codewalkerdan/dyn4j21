@@ -31,9 +31,9 @@ import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.geometry.Vector2;
 import com.codewalker.dyn4j21.world.World;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Used to test the {@link PulleyJoint} class.
@@ -82,32 +82,32 @@ public class PulleyJointSimulationTest {
 		w.step(1);
 		
 		// nothing should happen since both are equally weighted
-		TestCase.assertEquals(0.0, b1.getLinearVelocity().getMagnitude());
-		TestCase.assertEquals(0.0, b2.getLinearVelocity().getMagnitude());
-		TestCase.assertEquals(7.696, aj.getReactionForce(invdt).getMagnitude(), 1e-3);
-		TestCase.assertEquals(0.0, aj.getReactionTorque(invdt));
+		Assertions.assertEquals(0.0, b1.getLinearVelocity().getMagnitude());
+		Assertions.assertEquals(0.0, b2.getLinearVelocity().getMagnitude());
+		Assertions.assertEquals(7.696, aj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(0.0, aj.getReactionTorque(invdt));
 		
 		aj.setRatio(0.5);
 		w.step(1);
 		
 		// with a ratio enabled, one should fall faster than the other
-		TestCase.assertTrue(b1.getLinearVelocity().y > 0.0);
-		TestCase.assertTrue(b2.getLinearVelocity().y < 0.0);
-		TestCase.assertTrue(aj.getCurrentLength2() > aj.getCurrentLength1());
-		TestCase.assertEquals(2.0, aj.getLength());
-		TestCase.assertEquals(9.236, aj.getReactionForce(invdt).getMagnitude(), 1e-3);
-		TestCase.assertEquals(0.0, aj.getReactionTorque(invdt));
+		Assertions.assertTrue(b1.getLinearVelocity().y > 0.0);
+		Assertions.assertTrue(b2.getLinearVelocity().y < 0.0);
+		Assertions.assertTrue(aj.getCurrentLength2() > aj.getCurrentLength1());
+		Assertions.assertEquals(2.0, aj.getLength());
+		Assertions.assertEquals(9.236, aj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(0.0, aj.getReactionTorque(invdt));
 		
 		aj.setRatio(2.0);
 		w.step(10);
 		
 		// with a ratio enabled, one should fall faster than the other
-		TestCase.assertTrue(b1.getLinearVelocity().y < 0.0);
-		TestCase.assertTrue(b2.getLinearVelocity().y > 0.0);
-		TestCase.assertTrue(aj.getCurrentLength2() < aj.getCurrentLength1());
-		TestCase.assertEquals(2.0, aj.getLength());
-		TestCase.assertEquals(4.618, aj.getReactionForce(invdt).getMagnitude(), 1e-3);
-		TestCase.assertEquals(0.0, aj.getReactionTorque(invdt));
+		Assertions.assertTrue(b1.getLinearVelocity().y < 0.0);
+		Assertions.assertTrue(b2.getLinearVelocity().y > 0.0);
+		Assertions.assertTrue(aj.getCurrentLength2() < aj.getCurrentLength1());
+		Assertions.assertEquals(2.0, aj.getLength());
+		Assertions.assertEquals(4.618, aj.getReactionForce(invdt).getMagnitude(), 1e-3);
+		Assertions.assertEquals(0.0, aj.getReactionTorque(invdt));
 	}
 	
 	/**
@@ -157,18 +157,18 @@ public class PulleyJointSimulationTest {
 		w.step(1);
 		
 		// nothing should happen since both are equally weighted
-		TestCase.assertEquals(0.0, b1.getLinearVelocity().getMagnitude());
-		TestCase.assertEquals(0.0, b2.getLinearVelocity().getMagnitude());
+		Assertions.assertEquals(0.0, b1.getLinearVelocity().getMagnitude());
+		Assertions.assertEquals(0.0, b2.getLinearVelocity().getMagnitude());
 		
 		b2.setLinearVelocity(0.0, 10.0);
 		w.step(2);
 		
-		TestCase.assertEquals(1.041, b1.getWorldCenter().distance(pa1), 1e-3);
-		TestCase.assertEquals(0.458, b2.getWorldCenter().distance(pa2), 1e-3);
-		TestCase.assertEquals(-0.041, b1.getTransform().getTranslationY(), 1e-3);
-		TestCase.assertEquals(0.541, b2.getTransform().getTranslationY(), 1e-3);
-		TestCase.assertEquals(0.156, b2.getLinearVelocity().y, 1e-3);
-		TestCase.assertEquals(1.500, aj.getCurrentLength(), 1e-3);
+		Assertions.assertEquals(1.041, b1.getWorldCenter().distance(pa1), 1e-3);
+		Assertions.assertEquals(0.458, b2.getWorldCenter().distance(pa2), 1e-3);
+		Assertions.assertEquals(-0.041, b1.getTransform().getTranslationY(), 1e-3);
+		Assertions.assertEquals(0.541, b2.getTransform().getTranslationY(), 1e-3);
+		Assertions.assertEquals(0.156, b2.getLinearVelocity().y, 1e-3);
+		Assertions.assertEquals(1.500, aj.getCurrentLength(), 1e-3);
 		
 		// with the slack enabled, the total length of the rope can be smaller
 		// than the target length
@@ -178,10 +178,10 @@ public class PulleyJointSimulationTest {
 		aj.setSlackEnabled(true);
 		
 		w.step(1);
-		TestCase.assertEquals(9.836, b2.getLinearVelocity().y, 1e-3);
-		TestCase.assertEquals(0.805, b2.getTransform().getTranslationY(), 1e-3);
-		TestCase.assertEquals(0.194, b2.getWorldCenter().distance(pa2), 1e-3);
-		TestCase.assertEquals(1.222, aj.getCurrentLength(), 1e-3);
+		Assertions.assertEquals(9.836, b2.getLinearVelocity().y, 1e-3);
+		Assertions.assertEquals(0.805, b2.getTransform().getTranslationY(), 1e-3);
+		Assertions.assertEquals(0.194, b2.getWorldCenter().distance(pa2), 1e-3);
+		Assertions.assertEquals(1.222, aj.getCurrentLength(), 1e-3);
 	}
 	
 }

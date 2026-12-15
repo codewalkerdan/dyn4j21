@@ -26,9 +26,9 @@ package com.codewalker.dyn4j21.dynamics.joint;
 
 import com.codewalker.dyn4j21.dynamics.Body;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Used to test the {@link WheelJoint} class.
@@ -47,77 +47,77 @@ public class WheelJointTest extends BaseJointTest {
 		
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, p, a);
 		
-		TestCase.assertEquals(p, wj.getAnchor1());
-		TestCase.assertEquals(p, wj.getAnchor2());
-		TestCase.assertNotSame(p, wj.getAnchor1());
-		TestCase.assertNotSame(p, wj.getAnchor2());
-		TestCase.assertEquals(a, wj.getAxis());
+		Assertions.assertEquals(p, wj.getAnchor1());
+		Assertions.assertEquals(p, wj.getAnchor2());
+		Assertions.assertNotSame(p, wj.getAnchor1());
+		Assertions.assertNotSame(p, wj.getAnchor2());
+		Assertions.assertEquals(a, wj.getAxis());
 		
-		TestCase.assertEquals(0.0, wj.getAngularSpeed());
-		TestCase.assertEquals(0.0, wj.getAngularTranslation());
-		TestCase.assertEquals(0.0, wj.getLinearSpeed());
-		TestCase.assertEquals(0.0, wj.getLinearTranslation());
+		Assertions.assertEquals(0.0, wj.getAngularSpeed());
+		Assertions.assertEquals(0.0, wj.getAngularTranslation());
+		Assertions.assertEquals(0.0, wj.getLinearSpeed());
+		Assertions.assertEquals(0.0, wj.getLinearTranslation());
 		
-		TestCase.assertEquals(0.3, wj.getSpringDampingRatio());
-		TestCase.assertEquals(8.0, wj.getSpringFrequency());
-		TestCase.assertEquals(0.0, wj.getSpringStiffness());
-		TestCase.assertEquals(1000.0, wj.getMaximumSpringForce());
-		TestCase.assertEquals(0.0, wj.getSpringRestOffset());
-		TestCase.assertEquals(0.0, wj.getLowerLimit());
-		TestCase.assertEquals(0.0, wj.getUpperLimit());
+		Assertions.assertEquals(0.3, wj.getSpringDampingRatio());
+		Assertions.assertEquals(8.0, wj.getSpringFrequency());
+		Assertions.assertEquals(0.0, wj.getSpringStiffness());
+		Assertions.assertEquals(1000.0, wj.getMaximumSpringForce());
+		Assertions.assertEquals(0.0, wj.getSpringRestOffset());
+		Assertions.assertEquals(0.0, wj.getLowerLimit());
+		Assertions.assertEquals(0.0, wj.getUpperLimit());
 		
-		TestCase.assertEquals(1000.0, wj.getMaximumMotorTorque());
-		TestCase.assertEquals(0.0, wj.getMotorSpeed());
+		Assertions.assertEquals(1000.0, wj.getMaximumMotorTorque());
+		Assertions.assertEquals(0.0, wj.getMotorSpeed());
 		
-		TestCase.assertEquals(b1, wj.getBody1());
-		TestCase.assertEquals(b2, wj.getBody2());
+		Assertions.assertEquals(b1, wj.getBody1());
+		Assertions.assertEquals(b2, wj.getBody2());
 		
-		TestCase.assertEquals(null, wj.getOwner());
-		TestCase.assertEquals(null, wj.getUserData());
-		TestCase.assertEquals(b2, wj.getOtherBody(b1));
+		Assertions.assertEquals(null, wj.getOwner());
+		Assertions.assertEquals(null, wj.getUserData());
+		Assertions.assertEquals(b2, wj.getOtherBody(b1));
 		
-		TestCase.assertEquals(false, wj.isCollisionAllowed());
-		TestCase.assertEquals(false, wj.isLowerLimitEnabled());
-		TestCase.assertEquals(false, wj.isUpperLimitEnabled());
-		TestCase.assertEquals(false, wj.isMotorEnabled());
-		TestCase.assertEquals(false, wj.isMaximumMotorTorqueEnabled());
-		TestCase.assertEquals(true, wj.isSpringDamperEnabled());
-		TestCase.assertEquals(true, wj.isSpringEnabled());
-		TestCase.assertEquals(false, wj.isMaximumSpringForceEnabled());
+		Assertions.assertEquals(false, wj.isCollisionAllowed());
+		Assertions.assertEquals(false, wj.isLowerLimitEnabled());
+		Assertions.assertEquals(false, wj.isUpperLimitEnabled());
+		Assertions.assertEquals(false, wj.isMotorEnabled());
+		Assertions.assertEquals(false, wj.isMaximumMotorTorqueEnabled());
+		Assertions.assertEquals(true, wj.isSpringDamperEnabled());
+		Assertions.assertEquals(true, wj.isSpringEnabled());
+		Assertions.assertEquals(false, wj.isMaximumSpringForceEnabled());
 		
-		TestCase.assertNotNull(wj.toString());
+		Assertions.assertNotNull(wj.toString());
 	}
 
 	/**
 	 * Tests the create method passing a null body1.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createWithNullBody1() {
-		new WheelJoint<Body>(null, b2, new Vector2(), new Vector2(0.0, 1.0));
+		Assertions.assertThrows(NullPointerException.class, () -> new WheelJoint<Body>(null, b2, new Vector2(), new Vector2(0.0, 1.0)));
 	}
 
 	/**
 	 * Tests the create method passing a null body2.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createWithNullBody2() {
-		new WheelJoint<Body>(b1, null, new Vector2(), new Vector2(0.0, 1.0));
+		Assertions.assertThrows(NullPointerException.class, () -> new WheelJoint<Body>(b1, null, new Vector2(), new Vector2(0.0, 1.0)));
 	}
 
 	/**
 	 * Tests the create method passing a null anchor.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createWithNullAnchor() {
-		new WheelJoint<Body>(b1, b2, null, new Vector2(0.0, 1.0));
+		Assertions.assertThrows(NullPointerException.class, () -> new WheelJoint<Body>(b1, b2, null, new Vector2(0.0, 1.0)));
 	}
 
 	/**
 	 * Tests the create method passing a null axis.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createWithNullAxis() {
-		new WheelJoint<Body>(b1, b2, new Vector2(), null);
+		Assertions.assertThrows(NullPointerException.class, () -> new WheelJoint<Body>(b1, b2, new Vector2(), null));
 	}
 	
 	/**
@@ -126,22 +126,22 @@ public class WheelJointTest extends BaseJointTest {
 	@Test
 	public void isSpringEnabled() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
-		TestCase.assertTrue(wj.isSpringEnabled());
+		Assertions.assertTrue(wj.isSpringEnabled());
 		
 		wj.setSpringFrequency(1.0);
-		TestCase.assertTrue(wj.isSpringEnabled());
+		Assertions.assertTrue(wj.isSpringEnabled());
 		
 		wj.setSpringFrequency(100.0);
-		TestCase.assertTrue(wj.isSpringEnabled());
+		Assertions.assertTrue(wj.isSpringEnabled());
 		
 		wj.setSpringEnabled(false);
-		TestCase.assertFalse(wj.isSpringEnabled());
+		Assertions.assertFalse(wj.isSpringEnabled());
 
 		wj.setSpringFrequency(50.0);
-		TestCase.assertFalse(wj.isSpringEnabled());
+		Assertions.assertFalse(wj.isSpringEnabled());
 		
 		wj.setSpringEnabled(true);
-		TestCase.assertTrue(wj.isSpringEnabled());
+		Assertions.assertTrue(wj.isSpringEnabled());
 	}
 
 	/**
@@ -150,31 +150,31 @@ public class WheelJointTest extends BaseJointTest {
 	@Test
 	public void isSpringDamperEnabled() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
-		TestCase.assertTrue(wj.isSpringDamperEnabled());
+		Assertions.assertTrue(wj.isSpringDamperEnabled());
 		
 		wj.setSpringFrequency(1.0);
-		TestCase.assertTrue(wj.isSpringDamperEnabled());
+		Assertions.assertTrue(wj.isSpringDamperEnabled());
 		
 		wj.setSpringFrequency(100.0);
-		TestCase.assertTrue(wj.isSpringDamperEnabled());
+		Assertions.assertTrue(wj.isSpringDamperEnabled());
 		
 		wj.setSpringDampingRatio(0.4);
-		TestCase.assertTrue(wj.isSpringDamperEnabled());
+		Assertions.assertTrue(wj.isSpringDamperEnabled());
 		
 		wj.setSpringDampingRatio(1.0);
-		TestCase.assertTrue(wj.isSpringDamperEnabled());
+		Assertions.assertTrue(wj.isSpringDamperEnabled());
 		
 		wj.setSpringEnabled(false);
 		wj.setSpringDamperEnabled(true);
-		TestCase.assertTrue(wj.isSpringDamperEnabled());
+		Assertions.assertTrue(wj.isSpringDamperEnabled());
 		
 		wj.setSpringEnabled(true);
 		wj.setSpringDamperEnabled(true);
-		TestCase.assertTrue(wj.isSpringDamperEnabled());
+		Assertions.assertTrue(wj.isSpringDamperEnabled());
 		
 		wj.setSpringEnabled(true);
 		wj.setSpringDamperEnabled(false);
-		TestCase.assertFalse(wj.isSpringDamperEnabled());
+		Assertions.assertFalse(wj.isSpringDamperEnabled());
 	}
 	
 	/**
@@ -185,13 +185,13 @@ public class WheelJointTest extends BaseJointTest {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setSpringRestOffset(0.0);
-		TestCase.assertEquals(0.0, wj.getSpringRestOffset());
+		Assertions.assertEquals(0.0, wj.getSpringRestOffset());
 		
 		wj.setSpringRestOffset(1.0);
-		TestCase.assertEquals(1.0, wj.getSpringRestOffset());
+		Assertions.assertEquals(1.0, wj.getSpringRestOffset());
 		
 		wj.setSpringRestOffset(-1.0);
-		TestCase.assertEquals(-1.0, wj.getSpringRestOffset());
+		Assertions.assertEquals(-1.0, wj.getSpringRestOffset());
 	}
 	
 	/**
@@ -202,16 +202,16 @@ public class WheelJointTest extends BaseJointTest {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setSpringDampingRatio(0.0);
-		TestCase.assertEquals(0.0, wj.getSpringDampingRatio());
+		Assertions.assertEquals(0.0, wj.getSpringDampingRatio());
 		
 		wj.setSpringDampingRatio(0.001);
-		TestCase.assertEquals(0.001, wj.getSpringDampingRatio());
+		Assertions.assertEquals(0.001, wj.getSpringDampingRatio());
 		
 		wj.setSpringDampingRatio(1.0);
-		TestCase.assertEquals(1.0, wj.getSpringDampingRatio());
+		Assertions.assertEquals(1.0, wj.getSpringDampingRatio());
 		
 		wj.setSpringDampingRatio(0.2);
-		TestCase.assertEquals(0.2, wj.getSpringDampingRatio());
+		Assertions.assertEquals(0.2, wj.getSpringDampingRatio());
 
 		wj.setSpringEnabled(false);
 		wj.setSpringDamperEnabled(false);
@@ -220,13 +220,13 @@ public class WheelJointTest extends BaseJointTest {
 		
 		// this won't wake them because its not enabled
 		wj.setSpringDampingRatio(0.5);
-		TestCase.assertTrue(this.b1.isAtRest());
-		TestCase.assertTrue(this.b2.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b2.isAtRest());
 
 		// this won't wake the bodies because the spring isn't enabled
 		wj.setSpringDamperEnabled(true);
-		TestCase.assertTrue(this.b1.isAtRest());
-		TestCase.assertTrue(this.b2.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b2.isAtRest());
 
 		// enable the spring
 		wj.setSpringEnabled(true);
@@ -235,31 +235,31 @@ public class WheelJointTest extends BaseJointTest {
 		
 		// this won't wake the bodies because it's the same value
 		wj.setSpringDampingRatio(0.5);
-		TestCase.assertTrue(this.b1.isAtRest());
-		TestCase.assertTrue(this.b2.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b2.isAtRest());
 		
 		// this should wake them
 		wj.setSpringDampingRatio(0.6);
-		TestCase.assertFalse(this.b1.isAtRest());
-		TestCase.assertFalse(this.b2.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b2.isAtRest());
 	}
 	
 	/**
 	 * Tests a negative damping ratio value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeDampingRatio() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
-		wj.setSpringDampingRatio(-1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setSpringDampingRatio(-1.0));
 	}
 	
 	/**
 	 * Tests a greater than one damping ratio value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setDampingRatioGreaterThan1() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
-		wj.setSpringDampingRatio(2.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setSpringDampingRatio(2.0));
 	}
 	
 	/**
@@ -270,17 +270,17 @@ public class WheelJointTest extends BaseJointTest {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setSpringFrequency(0.0);
-		TestCase.assertEquals(0.0, wj.getSpringFrequency());
+		Assertions.assertEquals(0.0, wj.getSpringFrequency());
 		
 		wj.setSpringFrequency(0.001);
-		TestCase.assertEquals(0.001, wj.getSpringFrequency());
-		TestCase.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, wj.getSpringMode());
+		Assertions.assertEquals(0.001, wj.getSpringFrequency());
+		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, wj.getSpringMode());
 		
 		wj.setSpringFrequency(1.0);
-		TestCase.assertEquals(1.0, wj.getSpringFrequency());
+		Assertions.assertEquals(1.0, wj.getSpringFrequency());
 		
 		wj.setSpringFrequency(29.0);
-		TestCase.assertEquals(29.0, wj.getSpringFrequency());
+		Assertions.assertEquals(29.0, wj.getSpringFrequency());
 		
 		// at rest testing
 		
@@ -291,13 +291,13 @@ public class WheelJointTest extends BaseJointTest {
 		
 		// the spring isn't enabled so it shouldn't wake the bodies
 		wj.setSpringFrequency(3.0);
-		TestCase.assertTrue(this.b1.isAtRest());
-		TestCase.assertTrue(this.b2.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b2.isAtRest());
 		
 		// enabling the spring should wake the bodies
 		wj.setSpringEnabled(true);
-		TestCase.assertFalse(this.b1.isAtRest());
-		TestCase.assertFalse(this.b2.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b2.isAtRest());
 
 		this.b1.setAtRest(true);
 		this.b2.setAtRest(true);
@@ -305,21 +305,21 @@ public class WheelJointTest extends BaseJointTest {
 		// if the spring frequency doesn't change, then the bodies should
 		// state at rest
 		wj.setSpringFrequency(3.0);
-		TestCase.assertTrue(this.b1.isAtRest());
-		TestCase.assertTrue(this.b2.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b2.isAtRest());
 		
 		// the frequency is changing, they should wake
 		wj.setSpringFrequency(5.0);
-		TestCase.assertFalse(this.b1.isAtRest());
-		TestCase.assertFalse(this.b2.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b2.isAtRest());
 		
 		this.b1.setAtRest(true);
 		this.b2.setAtRest(true);
 
 		// this should wake the bodies
 		wj.setSpringDamperEnabled(true);
-		TestCase.assertFalse(this.b1.isAtRest());
-		TestCase.assertFalse(this.b2.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b2.isAtRest());
 	}
 	
 	/**
@@ -329,20 +329,20 @@ public class WheelJointTest extends BaseJointTest {
 	public void setSpringMode() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		// test mode swapping
-		TestCase.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, wj.getSpringMode());
+		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, wj.getSpringMode());
 		wj.setSpringStiffness(0.3);
-		TestCase.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, wj.getSpringMode());
+		Assertions.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, wj.getSpringMode());
 		wj.setSpringFrequency(0.5);
-		TestCase.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, wj.getSpringMode());
+		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, wj.getSpringMode());
 	}
 	
 	/**
 	 * Tests a negative stiffness value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setSpringStiffnessNegative() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
-		wj.setSpringStiffness(-0.3);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setSpringStiffness(-0.3));
 	}
 
 	/**
@@ -353,16 +353,16 @@ public class WheelJointTest extends BaseJointTest {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setSpringStiffness(0.0);
-		TestCase.assertEquals(0.0, wj.getSpringStiffness());
+		Assertions.assertEquals(0.0, wj.getSpringStiffness());
 		
 		wj.setSpringStiffness(0.001);
-		TestCase.assertEquals(0.001, wj.getSpringStiffness());
+		Assertions.assertEquals(0.001, wj.getSpringStiffness());
 		
 		wj.setSpringStiffness(1.0);
-		TestCase.assertEquals(1.0, wj.getSpringStiffness());
+		Assertions.assertEquals(1.0, wj.getSpringStiffness());
 		
 		wj.setSpringStiffness(29.0);
-		TestCase.assertEquals(29.0, wj.getSpringStiffness());
+		Assertions.assertEquals(29.0, wj.getSpringStiffness());
 		
 		// at rest testing
 		wj.setSpringEnabled(false);
@@ -372,13 +372,13 @@ public class WheelJointTest extends BaseJointTest {
 		
 		// the spring isn't enabled so it shouldn't wake the bodies
 		wj.setSpringStiffness(3.0);
-		TestCase.assertTrue(this.b1.isAtRest());
-		TestCase.assertTrue(this.b2.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b2.isAtRest());
 		
 		// enabling the spring should wake the bodies
 		wj.setSpringEnabled(true);
-		TestCase.assertFalse(this.b1.isAtRest());
-		TestCase.assertFalse(this.b2.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b2.isAtRest());
 
 		this.b1.setAtRest(true);
 		this.b2.setAtRest(true);
@@ -386,39 +386,39 @@ public class WheelJointTest extends BaseJointTest {
 		// if the spring frequency doesn't change, then the bodies should
 		// state at rest
 		wj.setSpringStiffness(3.0);
-		TestCase.assertTrue(this.b1.isAtRest());
-		TestCase.assertTrue(this.b2.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b2.isAtRest());
 		
 		// the frequency is changing, they should wake
 		wj.setSpringStiffness(5.0);
-		TestCase.assertFalse(this.b1.isAtRest());
-		TestCase.assertFalse(this.b2.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b2.isAtRest());
 		
 		this.b1.setAtRest(true);
 		this.b2.setAtRest(true);
 
 		// this should wake the bodies
 		wj.setSpringDamperEnabled(true);
-		TestCase.assertFalse(this.b1.isAtRest());
-		TestCase.assertFalse(this.b2.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b2.isAtRest());
 	}
 	
 	/**
 	 * Tests a negative frequency value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setSpringFrequencyNegative() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
-		wj.setSpringFrequency(-0.3);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setSpringFrequency(-0.3));
 	}
 
 	/**
 	 * Tests setting a negative maximum force.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setSpringMaximumForceNegative() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
-		wj.setMaximumSpringForce(-1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setMaximumSpringForce(-1.0));
 	}
 	
 	/**
@@ -429,16 +429,16 @@ public class WheelJointTest extends BaseJointTest {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setMaximumSpringForce(0.0);
-		TestCase.assertEquals(0.0, wj.getMaximumSpringForce());
+		Assertions.assertEquals(0.0, wj.getMaximumSpringForce());
 		
 		wj.setMaximumSpringForce(0.001);
-		TestCase.assertEquals(0.001, wj.getMaximumSpringForce());
+		Assertions.assertEquals(0.001, wj.getMaximumSpringForce());
 		
 		wj.setMaximumSpringForce(1.0);
-		TestCase.assertEquals(1.0, wj.getMaximumSpringForce());
+		Assertions.assertEquals(1.0, wj.getMaximumSpringForce());
 		
 		wj.setMaximumSpringForce(1000);
-		TestCase.assertEquals(1000.0, wj.getMaximumSpringForce());
+		Assertions.assertEquals(1000.0, wj.getMaximumSpringForce());
 
 		wj.setSpringEnabled(false);
 		wj.setMaximumSpringForceEnabled(false);
@@ -448,13 +448,13 @@ public class WheelJointTest extends BaseJointTest {
 		
 		// this won't wake them because its not enabled
 		wj.setMaximumSpringForce(0.5);
-		TestCase.assertTrue(this.b1.isAtRest());
-		TestCase.assertTrue(this.b2.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b2.isAtRest());
 
 		// this won't wake the bodies because the spring isn't enabled
 		wj.setMaximumSpringForceEnabled(true);
-		TestCase.assertTrue(this.b1.isAtRest());
-		TestCase.assertTrue(this.b2.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b2.isAtRest());
 
 		// enable the spring
 		wj.setSpringEnabled(true);
@@ -463,21 +463,21 @@ public class WheelJointTest extends BaseJointTest {
 		
 		// this won't wake the bodies because it's the same value
 		wj.setMaximumSpringForce(0.5);
-		TestCase.assertTrue(this.b1.isAtRest());
-		TestCase.assertTrue(this.b2.isAtRest());
+		Assertions.assertTrue(this.b1.isAtRest());
+		Assertions.assertTrue(this.b2.isAtRest());
 		
 		// this should wake them
 		wj.setMaximumSpringForce(0.6);
-		TestCase.assertFalse(this.b1.isAtRest());
-		TestCase.assertFalse(this.b2.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b2.isAtRest());
 		
 		this.b1.setAtRest(true);
 		this.b2.setAtRest(true);
 		
 		// this should wake them
 		wj.setMaximumSpringForceEnabled(false);
-		TestCase.assertFalse(this.b1.isAtRest());
-		TestCase.assertFalse(this.b2.isAtRest());
+		Assertions.assertFalse(this.b1.isAtRest());
+		Assertions.assertFalse(this.b2.isAtRest());
 	}
 
 	/**
@@ -493,18 +493,18 @@ public class WheelJointTest extends BaseJointTest {
 		
 		wj.updateSpringCoefficients();
 		
-		TestCase.assertEquals(8.0, wj.springFrequency);
-		TestCase.assertEquals(0.5, wj.springDampingRatio);
-		TestCase.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, wj.getSpringMode());
-		TestCase.assertEquals(3968.803, wj.springStiffness, 1e-3);
+		Assertions.assertEquals(8.0, wj.springFrequency);
+		Assertions.assertEquals(0.5, wj.springDampingRatio);
+		Assertions.assertEquals(AbstractJoint.SPRING_MODE_FREQUENCY, wj.getSpringMode());
+		Assertions.assertEquals(3968.803, wj.springStiffness, 1e-3);
 		
 		wj.setSpringStiffness(1000.0);
 		wj.updateSpringCoefficients();
 		
-		TestCase.assertEquals(4.015, wj.springFrequency, 1e-3);
-		TestCase.assertEquals(0.5, wj.springDampingRatio);
-		TestCase.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, wj.getSpringMode());
-		TestCase.assertEquals(1000.0, wj.springStiffness, 1e-3);
+		Assertions.assertEquals(4.015, wj.springFrequency, 1e-3);
+		Assertions.assertEquals(0.5, wj.springDampingRatio);
+		Assertions.assertEquals(AbstractJoint.SPRING_MODE_STIFFNESS, wj.getSpringMode());
+		Assertions.assertEquals(1000.0, wj.springStiffness, 1e-3);
 	}
 	
 	/**
@@ -516,25 +516,25 @@ public class WheelJointTest extends BaseJointTest {
 		
 		double distance = wj.getSpringRestOffset();
 		
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(distance, wj.getSpringRestOffset());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(distance, wj.getSpringRestOffset());
 		
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		
 		// set the distance to the same value
 		wj.setSpringRestOffset(distance);
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(distance, wj.getSpringRestOffset());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(distance, wj.getSpringRestOffset());
 		
 		// set the distance to a different value and make
 		// sure the bodies are awakened
 		wj.setSpringRestOffset(10);
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(10.0, wj.getSpringRestOffset());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(10.0, wj.getSpringRestOffset());
 	}
 	
 	/**
@@ -545,22 +545,22 @@ public class WheelJointTest extends BaseJointTest {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
 		wj.setMaximumMotorTorque(0.0);
-		TestCase.assertEquals(0.0, wj.getMaximumMotorTorque());
+		Assertions.assertEquals(0.0, wj.getMaximumMotorTorque());
 		
 		wj.setMaximumMotorTorque(10.0);
-		TestCase.assertEquals(10.0, wj.getMaximumMotorTorque());
+		Assertions.assertEquals(10.0, wj.getMaximumMotorTorque());
 		
 		wj.setMaximumMotorTorque(2548.0);
-		TestCase.assertEquals(2548.0, wj.getMaximumMotorTorque());
+		Assertions.assertEquals(2548.0, wj.getMaximumMotorTorque());
 	}
 	
 	/**
 	 * Tests a negative maximum torque value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setMaximumMotorTorqueNegative() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
-		wj.setMaximumMotorTorque(-2.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setMaximumMotorTorque(-2.0));
 	}
 
 	/**
@@ -570,10 +570,10 @@ public class WheelJointTest extends BaseJointTest {
 	public void setMaximumMotorTorqueSleep() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
-		TestCase.assertFalse(wj.isMotorEnabled());
-		TestCase.assertEquals(1000.0, wj.getMaximumMotorTorque());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(wj.isMotorEnabled());
+		Assertions.assertEquals(1000.0, wj.getMaximumMotorTorque());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 		
 		wj.setMotorEnabled(true);
 
@@ -583,15 +583,15 @@ public class WheelJointTest extends BaseJointTest {
 		
 		// don't change the max torque
 		wj.setMaximumMotorTorque(1000.0);
-		TestCase.assertEquals(1000.0, wj.getMaximumMotorTorque());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(1000.0, wj.getMaximumMotorTorque());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 		
 		// change the max force
 		wj.setMaximumMotorTorque(2.0);
-		TestCase.assertEquals(2.0, wj.getMaximumMotorTorque());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(2.0, wj.getMaximumMotorTorque());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 		
 		// disable the motor and change the value
 		// the bodies shouldn't wake up
@@ -600,9 +600,9 @@ public class WheelJointTest extends BaseJointTest {
 		b2.setAtRest(true);
 		
 		wj.setMaximumMotorTorque(1.0);
-		TestCase.assertEquals(1.0, wj.getMaximumMotorTorque());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(1.0, wj.getMaximumMotorTorque());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 	}
 
 	/**
@@ -612,11 +612,11 @@ public class WheelJointTest extends BaseJointTest {
 	public void setMaximumMotorTorqueEnabledSleep() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
-		TestCase.assertFalse(wj.isMotorEnabled());
-		TestCase.assertEquals(1000.0, wj.getMaximumMotorTorque());
-		TestCase.assertFalse(wj.isMaximumMotorTorqueEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(wj.isMotorEnabled());
+		Assertions.assertEquals(1000.0, wj.getMaximumMotorTorque());
+		Assertions.assertFalse(wj.isMaximumMotorTorqueEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 		
 		wj.setMotorEnabled(true);
 		wj.setMaximumMotorTorqueEnabled(true);
@@ -627,15 +627,15 @@ public class WheelJointTest extends BaseJointTest {
 		
 		// don't change the flag
 		wj.setMaximumMotorTorqueEnabled(true);
-		TestCase.assertTrue(wj.isMaximumMotorTorqueEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertTrue(wj.isMaximumMotorTorqueEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 		
 		// disable it
 		wj.setMaximumMotorTorqueEnabled(false);
-		TestCase.assertFalse(wj.isMaximumMotorTorqueEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(wj.isMaximumMotorTorqueEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 		
 		// disable the motor and change the value
 		// the bodies shouldn't wake up
@@ -644,9 +644,9 @@ public class WheelJointTest extends BaseJointTest {
 		b2.setAtRest(true);
 		
 		wj.setMaximumMotorTorqueEnabled(true);
-		TestCase.assertTrue(wj.isMaximumMotorTorqueEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertTrue(wj.isMaximumMotorTorqueEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 	}
 
 	/**
@@ -656,13 +656,13 @@ public class WheelJointTest extends BaseJointTest {
 	public void setMotorEnabled() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
-		TestCase.assertFalse(wj.isMotorEnabled());
+		Assertions.assertFalse(wj.isMotorEnabled());
 		
 		wj.setMotorEnabled(true);
-		TestCase.assertTrue(wj.isMotorEnabled());
+		Assertions.assertTrue(wj.isMotorEnabled());
 		
 		wj.setMotorEnabled(false);
-		TestCase.assertFalse(wj.isMotorEnabled());
+		Assertions.assertFalse(wj.isMotorEnabled());
 	}
 	
 	/**
@@ -672,9 +672,9 @@ public class WheelJointTest extends BaseJointTest {
 	public void setMotorEnabledSleep() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
-		TestCase.assertFalse(wj.isMotorEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(wj.isMotorEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 		
 		// then put the bodies to sleep
 		b1.setAtRest(true);
@@ -682,28 +682,28 @@ public class WheelJointTest extends BaseJointTest {
 		
 		// disable the motor
 		wj.setMotorEnabled(false);
-		TestCase.assertFalse(wj.isMotorEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertFalse(wj.isMotorEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 		
 		// enable the motor
 		wj.setMotorEnabled(true);
-		TestCase.assertTrue(wj.isMotorEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertTrue(wj.isMotorEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 		
 		// set the motor to enabled again
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		wj.setMotorEnabled(true);
-		TestCase.assertTrue(wj.isMotorEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());		
+		Assertions.assertTrue(wj.isMotorEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());		
 		
 		wj.setMotorEnabled(false);
-		TestCase.assertFalse(wj.isMotorEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(wj.isMotorEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 	}
 
 	/**
@@ -713,16 +713,16 @@ public class WheelJointTest extends BaseJointTest {
 	public void setMotorSpeed() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
-		TestCase.assertEquals(0.0, wj.getMotorSpeed());
+		Assertions.assertEquals(0.0, wj.getMotorSpeed());
 		
 		wj.setMotorSpeed(2.0);
-		TestCase.assertEquals(2.0, wj.getMotorSpeed());
+		Assertions.assertEquals(2.0, wj.getMotorSpeed());
 		
 		wj.setMotorSpeed(-1.0);
-		TestCase.assertEquals(-1.0, wj.getMotorSpeed());
+		Assertions.assertEquals(-1.0, wj.getMotorSpeed());
 		
 		wj.setMotorSpeed(0.0);
-		TestCase.assertEquals(0.0, wj.getMotorSpeed());
+		Assertions.assertEquals(0.0, wj.getMotorSpeed());
 	}
 	
 	/**
@@ -732,10 +732,10 @@ public class WheelJointTest extends BaseJointTest {
 	public void setMotorSpeedSleep() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
-		TestCase.assertFalse(wj.isMotorEnabled());
-		TestCase.assertEquals(0.0, wj.getMotorSpeed());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(wj.isMotorEnabled());
+		Assertions.assertEquals(0.0, wj.getMotorSpeed());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 		
 		wj.setMotorEnabled(true);
 
@@ -745,15 +745,15 @@ public class WheelJointTest extends BaseJointTest {
 		
 		// don't change the speed
 		wj.setMotorSpeed(0.0);
-		TestCase.assertEquals(0.0, wj.getMotorSpeed());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(0.0, wj.getMotorSpeed());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 		
 		// change the speed
 		wj.setMotorSpeed(2.0);
-		TestCase.assertEquals(2.0, wj.getMotorSpeed());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(2.0, wj.getMotorSpeed());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 		
 		// disable the motor and change the value
 		// the bodies shouldn't wake up
@@ -762,9 +762,9 @@ public class WheelJointTest extends BaseJointTest {
 		b2.setAtRest(true);
 		
 		wj.setMotorSpeed(-1.0);
-		TestCase.assertEquals(-1.0, wj.getMotorSpeed());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(-1.0, wj.getMotorSpeed());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 	}
 
 	/**
@@ -775,28 +775,28 @@ public class WheelJointTest extends BaseJointTest {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		wj.setLowerLimit(-5.0);
 		
-		TestCase.assertEquals(0.0, wj.getUpperLimit());
+		Assertions.assertEquals(0.0, wj.getUpperLimit());
 		
 		wj.setUpperLimit(2.0);
-		TestCase.assertEquals(2.0, wj.getUpperLimit(), 1e-6);
+		Assertions.assertEquals(2.0, wj.getUpperLimit(), 1e-6);
 		
 		wj.setUpperLimit(-2.0);
-		TestCase.assertEquals(-2.0, wj.getUpperLimit(), 1e-6);
+		Assertions.assertEquals(-2.0, wj.getUpperLimit(), 1e-6);
 		
 		wj.setUpperLimit(0.0);
-		TestCase.assertEquals(0.0, wj.getUpperLimit(), 1e-6);
+		Assertions.assertEquals(0.0, wj.getUpperLimit(), 1e-6);
 	}
 	
 	/**
 	 * Tests the failed setting of the upper limit because it would be less than the lower.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setUpperLimitInvalid() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
-		TestCase.assertEquals(0.0, wj.getUpperLimit());
+		Assertions.assertEquals(0.0, wj.getUpperLimit());
 		
-		wj.setUpperLimit(-0.5);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setUpperLimit(-0.5));
 	}
 	
 	/**
@@ -807,28 +807,28 @@ public class WheelJointTest extends BaseJointTest {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		wj.setUpperLimit(5.0);
 		
-		TestCase.assertEquals(0.0, wj.getLowerLimit());
+		Assertions.assertEquals(0.0, wj.getLowerLimit());
 		
 		wj.setLowerLimit(-1.0);
-		TestCase.assertEquals(-1.0, wj.getLowerLimit(), 1e-6);
+		Assertions.assertEquals(-1.0, wj.getLowerLimit(), 1e-6);
 		
 		wj.setLowerLimit(0.0);
-		TestCase.assertEquals(0.0, wj.getLowerLimit(), 1e-6);
+		Assertions.assertEquals(0.0, wj.getLowerLimit(), 1e-6);
 		
 		wj.setLowerLimit(2.0);
-		TestCase.assertEquals(2.0, wj.getLowerLimit(), 1e-6);
+		Assertions.assertEquals(2.0, wj.getLowerLimit(), 1e-6);
 	}
 	
 	/**
 	 * Tests the failed setting of the lower limit because it would be higher than the upper.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setLowerLimitInvalid() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
-		TestCase.assertEquals(0.0, wj.getLowerLimit());
+		Assertions.assertEquals(0.0, wj.getLowerLimit());
 		
-		wj.setLowerLimit(1.5);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setLowerLimit(1.5));
 	}
 	
 	/**
@@ -838,54 +838,54 @@ public class WheelJointTest extends BaseJointTest {
 	public void setUpperAndLowerLimits() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
-		TestCase.assertEquals(0.0, wj.getLowerLimit());
-		TestCase.assertEquals(0.0, wj.getUpperLimit());
+		Assertions.assertEquals(0.0, wj.getLowerLimit());
+		Assertions.assertEquals(0.0, wj.getUpperLimit());
 		
 		wj.setLimits(0.0, 1.0);		
-		TestCase.assertEquals(0.0, wj.getLowerLimit(), 1e-6);
-		TestCase.assertEquals(1.0, wj.getUpperLimit(), 1e-6);
+		Assertions.assertEquals(0.0, wj.getLowerLimit(), 1e-6);
+		Assertions.assertEquals(1.0, wj.getUpperLimit(), 1e-6);
 		
 		wj.setLimits(-1.0, 2.0);		
-		TestCase.assertEquals(-1.0, wj.getLowerLimit(), 1e-6);
-		TestCase.assertEquals(2.0, wj.getUpperLimit(), 1e-6);
+		Assertions.assertEquals(-1.0, wj.getLowerLimit(), 1e-6);
+		Assertions.assertEquals(2.0, wj.getUpperLimit(), 1e-6);
 		
 		wj.setLimits(-1.0, -1.0);
-		TestCase.assertEquals(-1.0, wj.getLowerLimit());
-		TestCase.assertEquals(-1.0, wj.getUpperLimit());
+		Assertions.assertEquals(-1.0, wj.getLowerLimit());
+		Assertions.assertEquals(-1.0, wj.getUpperLimit());
 		
 		wj.setLimits(-4.0, -1.0);
-		TestCase.assertEquals(-4.0, wj.getLowerLimit());
-		TestCase.assertEquals(-1.0, wj.getUpperLimit());
+		Assertions.assertEquals(-4.0, wj.getLowerLimit());
+		Assertions.assertEquals(-1.0, wj.getUpperLimit());
 		
 		wj.setLimits(3.0, 5.0);
-		TestCase.assertEquals(3.0, wj.getLowerLimit());
-		TestCase.assertEquals(5.0, wj.getUpperLimit());
+		Assertions.assertEquals(3.0, wj.getLowerLimit());
+		Assertions.assertEquals(5.0, wj.getUpperLimit());
 	}
 	
 	/**
 	 * Tests the failed setting of the lower and upper limits.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setUpperAndLowerLimitsInvalid1() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
-		TestCase.assertEquals(0.0, wj.getLowerLimit());
-		TestCase.assertEquals(0.0, wj.getUpperLimit());
+		Assertions.assertEquals(0.0, wj.getLowerLimit());
+		Assertions.assertEquals(0.0, wj.getUpperLimit());
 		
-		wj.setLimits(1.0, 0.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setLimits(1.0, 0.0));
 	}
 
 	/**
 	 * Tests the failed setting of the lower and upper limits.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setUpperAndLowerLimitsInvalid2() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
-		TestCase.assertEquals(0.0, wj.getLowerLimit());
-		TestCase.assertEquals(0.0, wj.getUpperLimit());
+		Assertions.assertEquals(0.0, wj.getLowerLimit());
+		Assertions.assertEquals(0.0, wj.getUpperLimit());
 		
-		wj.setLimits(0.0, -1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> wj.setLimits(0.0, -1.0));
 	}
 	
 	/**
@@ -895,16 +895,16 @@ public class WheelJointTest extends BaseJointTest {
 	public void setSameLimitValid() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
-		TestCase.assertEquals(0.0, wj.getLowerLimit());
-		TestCase.assertEquals(0.0, wj.getUpperLimit());
+		Assertions.assertEquals(0.0, wj.getLowerLimit());
+		Assertions.assertEquals(0.0, wj.getUpperLimit());
 		
 		wj.setLimits(2.0);
-		TestCase.assertEquals(2.0, wj.getLowerLimit());
-		TestCase.assertEquals(2.0, wj.getUpperLimit());
+		Assertions.assertEquals(2.0, wj.getLowerLimit());
+		Assertions.assertEquals(2.0, wj.getUpperLimit());
 		
 		wj.setLimits(-2.0);
-		TestCase.assertEquals(-2.0, wj.getLowerLimit());
-		TestCase.assertEquals(-2.0, wj.getUpperLimit());
+		Assertions.assertEquals(-2.0, wj.getLowerLimit());
+		Assertions.assertEquals(-2.0, wj.getUpperLimit());
 	}
 	
 	/**
@@ -918,17 +918,17 @@ public class WheelJointTest extends BaseJointTest {
 		wj.setUpperLimitEnabled(true);
 		
 		// by default the limit is enabled
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
 		
 		// lets disable it first and ensure that the bodies are awake
 		wj.setLimitsEnabled(false);
-		TestCase.assertFalse(wj.isUpperLimitEnabled());
-		TestCase.assertFalse(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(wj.isUpperLimitEnabled());
+		Assertions.assertFalse(wj.isLowerLimitEnabled());
 
 		// the bodies should be initially awake
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 		
 		// then put the bodies to sleep
 		b1.setAtRest(true);
@@ -936,34 +936,34 @@ public class WheelJointTest extends BaseJointTest {
 		
 		// if we disable it again, the bodies should not wake
 		wj.setLimitsEnabled(false);
-		TestCase.assertFalse(wj.isUpperLimitEnabled());
-		TestCase.assertFalse(wj.isLowerLimitEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertFalse(wj.isUpperLimitEnabled());
+		Assertions.assertFalse(wj.isLowerLimitEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 		
 		// when we enable it, we should awake the bodies
 		wj.setLimitsEnabled(true);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 		
 		// if we enable it when it's already enabled and the bodies are asleep
 		// it should not wake the bodies
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		wj.setLimitsEnabled(true);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
 		
 		// if we disable the limit, then the bodies should be reawakened
 		wj.setLimitsEnabled(false);
-		TestCase.assertFalse(wj.isUpperLimitEnabled());
-		TestCase.assertFalse(wj.isLowerLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(wj.isUpperLimitEnabled());
+		Assertions.assertFalse(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 	}
 	
 	/**
@@ -977,17 +977,17 @@ public class WheelJointTest extends BaseJointTest {
 		wj.setUpperLimitEnabled(true);
 		
 		// by default the limit is enabled
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
 		
 		// the default upper and lower limits should be equal
 		double defaultLowerLimit = wj.getLowerLimit();
 		double defaultUpperLimit = wj.getUpperLimit();
-		TestCase.assertEquals(defaultLowerLimit, defaultUpperLimit);
+		Assertions.assertEquals(defaultLowerLimit, defaultUpperLimit);
 
 		// the bodies should be initially awake
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 
 		// then put the bodies to sleep
 		b1.setAtRest(true);
@@ -996,49 +996,49 @@ public class WheelJointTest extends BaseJointTest {
 		// set the limits to the current value - since the value hasn't changed
 		// the bodies should remain asleep
 		wj.setLimits(defaultLowerLimit, defaultUpperLimit);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, wj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, wj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, wj.getUpperLimit());
 		
 		// set the limits to a different value - the bodies should wake up
 		wj.setLimits(2.0);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(2.0, wj.getLowerLimit());
-		TestCase.assertEquals(2.0, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(2.0, wj.getLowerLimit());
+		Assertions.assertEquals(2.0, wj.getUpperLimit());
 		
 		// test the scenario where only the lower limit value changes
 		wj.setLowerLimit(0.0);
-		TestCase.assertEquals(0.0, wj.getLowerLimit());
+		Assertions.assertEquals(0.0, wj.getLowerLimit());
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		
 		wj.setLimits(2.0);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(2.0, wj.getLowerLimit());
-		TestCase.assertEquals(2.0, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(2.0, wj.getLowerLimit());
+		Assertions.assertEquals(2.0, wj.getUpperLimit());
 		
 		// test the scenario where only the upper limit value changes
 		wj.setUpperLimit(3.0);
-		TestCase.assertEquals(3.0, wj.getUpperLimit());
+		Assertions.assertEquals(3.0, wj.getUpperLimit());
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		
 		wj.setLimits(2.0);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(2.0, wj.getLowerLimit());
-		TestCase.assertEquals(2.0, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(2.0, wj.getLowerLimit());
+		Assertions.assertEquals(2.0, wj.getUpperLimit());
 		
 		// now disable the limit, and the limits should change
 		// but the bodies should not wake
@@ -1047,12 +1047,12 @@ public class WheelJointTest extends BaseJointTest {
 		b2.setAtRest(true);
 		
 		wj.setLimits(1.0);
-		TestCase.assertFalse(wj.isUpperLimitEnabled());
-		TestCase.assertFalse(wj.isLowerLimitEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(1.0, wj.getLowerLimit());
-		TestCase.assertEquals(1.0, wj.getUpperLimit());
+		Assertions.assertFalse(wj.isUpperLimitEnabled());
+		Assertions.assertFalse(wj.isLowerLimitEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(1.0, wj.getLowerLimit());
+		Assertions.assertEquals(1.0, wj.getUpperLimit());
 	}
 	
 	/**
@@ -1066,17 +1066,17 @@ public class WheelJointTest extends BaseJointTest {
 		wj.setUpperLimitEnabled(true);
 		
 		// by default the limit is enabled
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
 		
 		// the default upper and lower limits should be equal
 		double defaultLowerLimit = wj.getLowerLimit();
 		double defaultUpperLimit = wj.getUpperLimit();
-		TestCase.assertEquals(defaultLowerLimit, defaultUpperLimit);
+		Assertions.assertEquals(defaultLowerLimit, defaultUpperLimit);
 
 		// the bodies should be initially awake
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 
 		// then put the bodies to sleep
 		b1.setAtRest(true);
@@ -1085,49 +1085,49 @@ public class WheelJointTest extends BaseJointTest {
 		// set the limits to the current value - since the value hasn't changed
 		// the bodies should remain asleep
 		wj.setLimits(defaultLowerLimit, defaultUpperLimit);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, wj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, wj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, wj.getUpperLimit());
 		
 		// set the limits to a different value - the bodies should wake up
 		wj.setLimits(2.0, 3.0);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(2.0, wj.getLowerLimit());
-		TestCase.assertEquals(3.0, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(2.0, wj.getLowerLimit());
+		Assertions.assertEquals(3.0, wj.getUpperLimit());
 		
 		// test the scenario where only the lower limit value changes
 		wj.setLowerLimit(1.0);
-		TestCase.assertEquals(1.0, wj.getLowerLimit());
+		Assertions.assertEquals(1.0, wj.getLowerLimit());
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		
 		wj.setLimits(0.0, 3.0);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(0.0, wj.getLowerLimit());
-		TestCase.assertEquals(3.0, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(0.0, wj.getLowerLimit());
+		Assertions.assertEquals(3.0, wj.getUpperLimit());
 		
 		// test the scenario where only the upper limit value changes
 		wj.setUpperLimit(2.0);
-		TestCase.assertEquals(2.0, wj.getUpperLimit());
+		Assertions.assertEquals(2.0, wj.getUpperLimit());
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		
 		wj.setLimits(0.0, 1.0);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(0.0, wj.getLowerLimit());
-		TestCase.assertEquals(1.0, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(0.0, wj.getLowerLimit());
+		Assertions.assertEquals(1.0, wj.getUpperLimit());
 		
 		// now disable the limit, and the limits should change
 		// but the bodies should not wake
@@ -1136,12 +1136,12 @@ public class WheelJointTest extends BaseJointTest {
 		b2.setAtRest(true);
 		
 		wj.setLimits(1.0, 2.0);
-		TestCase.assertFalse(wj.isUpperLimitEnabled());
-		TestCase.assertFalse(wj.isLowerLimitEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(1.0, wj.getLowerLimit());
-		TestCase.assertEquals(2.0, wj.getUpperLimit());
+		Assertions.assertFalse(wj.isUpperLimitEnabled());
+		Assertions.assertFalse(wj.isLowerLimitEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(1.0, wj.getLowerLimit());
+		Assertions.assertEquals(2.0, wj.getUpperLimit());
 	}
 	
 	/**
@@ -1155,15 +1155,15 @@ public class WheelJointTest extends BaseJointTest {
 		wj.setUpperLimitEnabled(true);
 		
 		// by default the limit is enabled
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
 		
 		// the default upper and lower limits should be equal
 		double defaultLowerLimit = wj.getLowerLimit();
 		double defaultUpperLimit = wj.getUpperLimit();
 
 		// the bodies should be initially awake
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 
 		// then put the bodies to sleep
 		b1.setAtRest(true);
@@ -1172,19 +1172,19 @@ public class WheelJointTest extends BaseJointTest {
 		// set the lower limit to the current value - since the value hasn't changed
 		// the bodies should remain asleep
 		wj.setLowerLimit(defaultLowerLimit);
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, wj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, wj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, wj.getUpperLimit());
 		
 		// set the limit to a different value - the bodies should wake up
 		wj.setLowerLimit(-0.5);
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(-0.5, wj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(-0.5, wj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, wj.getUpperLimit());
 		
 		// now disable the limit, and the lower limit should change
 		// but the bodies should not wake
@@ -1193,10 +1193,10 @@ public class WheelJointTest extends BaseJointTest {
 		b2.setAtRest(true);
 		
 		wj.setLowerLimit(-0.2);
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(-0.2, wj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, wj.getUpperLimit());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(-0.2, wj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, wj.getUpperLimit());
 	}
 
 	/**
@@ -1210,15 +1210,15 @@ public class WheelJointTest extends BaseJointTest {
 		wj.setUpperLimitEnabled(true);
 		
 		// by default the limit is enabled
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
 		
 		// the default upper and lower limits should be equal
 		double defaultLowerLimit = wj.getLowerLimit();
 		double defaultUpperLimit = wj.getUpperLimit();
 
 		// the bodies should be initially awake
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 
 		// then put the bodies to sleep
 		b1.setAtRest(true);
@@ -1227,19 +1227,19 @@ public class WheelJointTest extends BaseJointTest {
 		// set the upper limit to the current value - since the value hasn't changed
 		// the bodies should remain asleep
 		wj.setUpperLimit(defaultUpperLimit);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, wj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, wj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, wj.getUpperLimit());
 		
 		// set the limit to a different value - the bodies should wake up
 		wj.setUpperLimit(2.0);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, wj.getLowerLimit());
-		TestCase.assertEquals(2.0, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, wj.getLowerLimit());
+		Assertions.assertEquals(2.0, wj.getUpperLimit());
 		
 		// now disable the limit, and the upper limit should change
 		// but the bodies should not wake
@@ -1248,10 +1248,10 @@ public class WheelJointTest extends BaseJointTest {
 		b2.setAtRest(true);
 		
 		wj.setUpperLimit(3.0);
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, wj.getLowerLimit());
-		TestCase.assertEquals(3.0, wj.getUpperLimit());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, wj.getLowerLimit());
+		Assertions.assertEquals(3.0, wj.getUpperLimit());
 	}
 	
 	/**
@@ -1265,17 +1265,17 @@ public class WheelJointTest extends BaseJointTest {
 		wj.setUpperLimitEnabled(true);
 		
 		// by default the limit is enabled
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
 		
 		// the default upper and lower limits should be equal
 		double defaultLowerLimit = wj.getLowerLimit();
 		double defaultUpperLimit = wj.getUpperLimit();
-		TestCase.assertEquals(defaultLowerLimit, defaultUpperLimit);
+		Assertions.assertEquals(defaultLowerLimit, defaultUpperLimit);
 
 		// the bodies should be initially awake
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 
 		// then put the bodies to sleep
 		b1.setAtRest(true);
@@ -1284,22 +1284,22 @@ public class WheelJointTest extends BaseJointTest {
 		// the limit should already be enabled and the value isn't changing
 		// so the bodies should not wake
 		wj.setLimitsEnabled(defaultLowerLimit, defaultUpperLimit);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, wj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, wj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, wj.getUpperLimit());
 		
 		// the limit should already be enabled and the value is changing
 		// so the bodies should wake
 		wj.setLimitsEnabled(2.0);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(2.0, wj.getLowerLimit());
-		TestCase.assertEquals(2.0, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(2.0, wj.getLowerLimit());
+		Assertions.assertEquals(2.0, wj.getUpperLimit());
 		
 		b1.setAtRest(true);
 		b2.setAtRest(true);
@@ -1308,12 +1308,12 @@ public class WheelJointTest extends BaseJointTest {
 		// the limit is not enabled but the value isn't changing
 		// so the bodies should still wake
 		wj.setLimitsEnabled(1.0);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(1.0, wj.getLowerLimit());
-		TestCase.assertEquals(1.0, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(1.0, wj.getLowerLimit());
+		Assertions.assertEquals(1.0, wj.getUpperLimit());
 	}
 
 	/**
@@ -1327,17 +1327,17 @@ public class WheelJointTest extends BaseJointTest {
 		wj.setUpperLimitEnabled(true);
 		
 		// by default the limit is enabled
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
 		
 		// the default upper and lower limits should be equal
 		double defaultLowerLimit = wj.getLowerLimit();
 		double defaultUpperLimit = wj.getUpperLimit();
-		TestCase.assertEquals(defaultLowerLimit, defaultUpperLimit);
+		Assertions.assertEquals(defaultLowerLimit, defaultUpperLimit);
 
 		// the bodies should be initially awake
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
 
 		// then put the bodies to sleep
 		b1.setAtRest(true);
@@ -1346,49 +1346,49 @@ public class WheelJointTest extends BaseJointTest {
 		// set the limits to the current value - since the value hasn't changed
 		// and the limit is already enabled the bodies should remain asleep
 		wj.setLimitsEnabled(defaultLowerLimit, defaultUpperLimit);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertTrue(b1.isAtRest());
-		TestCase.assertTrue(b2.isAtRest());
-		TestCase.assertEquals(defaultLowerLimit, wj.getLowerLimit());
-		TestCase.assertEquals(defaultUpperLimit, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertTrue(b1.isAtRest());
+		Assertions.assertTrue(b2.isAtRest());
+		Assertions.assertEquals(defaultLowerLimit, wj.getLowerLimit());
+		Assertions.assertEquals(defaultUpperLimit, wj.getUpperLimit());
 		
 		// set the limits to a different value - the bodies should wake up
 		wj.setLimitsEnabled(0.0, 2.0);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(0.0, wj.getLowerLimit());
-		TestCase.assertEquals(2.0, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(0.0, wj.getLowerLimit());
+		Assertions.assertEquals(2.0, wj.getUpperLimit());
 		
 		// test the scenario where only the lower limit value changes
 		wj.setLowerLimit(0.5);
-		TestCase.assertEquals(0.5, wj.getLowerLimit());
+		Assertions.assertEquals(0.5, wj.getLowerLimit());
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		
 		wj.setLimitsEnabled(0.0, 2.0);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(0.0, wj.getLowerLimit());
-		TestCase.assertEquals(2.0, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(0.0, wj.getLowerLimit());
+		Assertions.assertEquals(2.0, wj.getUpperLimit());
 		
 		// test the scenario where only the upper limit value changes
 		wj.setUpperLimit(3.0);
-		TestCase.assertEquals(3.0, wj.getUpperLimit());
+		Assertions.assertEquals(3.0, wj.getUpperLimit());
 		b1.setAtRest(true);
 		b2.setAtRest(true);
 		
 		wj.setLimitsEnabled(0.0, 2.0);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(0.0, wj.getLowerLimit());
-		TestCase.assertEquals(2.0, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(0.0, wj.getLowerLimit());
+		Assertions.assertEquals(2.0, wj.getUpperLimit());
 		
 		// now disable the limit and make sure they wake
 		// even though the limits don't change
@@ -1397,12 +1397,12 @@ public class WheelJointTest extends BaseJointTest {
 		b2.setAtRest(true);
 		
 		wj.setLimitsEnabled(0.5, 4.0);
-		TestCase.assertTrue(wj.isUpperLimitEnabled());
-		TestCase.assertTrue(wj.isLowerLimitEnabled());
-		TestCase.assertFalse(b1.isAtRest());
-		TestCase.assertFalse(b2.isAtRest());
-		TestCase.assertEquals(0.5, wj.getLowerLimit());
-		TestCase.assertEquals(4.0, wj.getUpperLimit());
+		Assertions.assertTrue(wj.isUpperLimitEnabled());
+		Assertions.assertTrue(wj.isLowerLimitEnabled());
+		Assertions.assertFalse(b1.isAtRest());
+		Assertions.assertFalse(b2.isAtRest());
+		Assertions.assertEquals(0.5, wj.getLowerLimit());
+		Assertions.assertEquals(4.0, wj.getUpperLimit());
 	}
 	
 	/**
@@ -1412,18 +1412,18 @@ public class WheelJointTest extends BaseJointTest {
 	public void shift() {
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
-		TestCase.assertEquals(1.0, wj.getAnchor1().x);
-		TestCase.assertEquals(2.0, wj.getAnchor1().y);
-		TestCase.assertEquals(1.0, wj.getAnchor2().x);
-		TestCase.assertEquals(2.0, wj.getAnchor2().y);
+		Assertions.assertEquals(1.0, wj.getAnchor1().x);
+		Assertions.assertEquals(2.0, wj.getAnchor1().y);
+		Assertions.assertEquals(1.0, wj.getAnchor2().x);
+		Assertions.assertEquals(2.0, wj.getAnchor2().y);
 		
 		wj.shift(new Vector2(1.0, 3.0));
 		
 		// nothing should have changed
-		TestCase.assertEquals(1.0, wj.getAnchor1().x);
-		TestCase.assertEquals(2.0, wj.getAnchor1().y);
-		TestCase.assertEquals(1.0, wj.getAnchor2().x);
-		TestCase.assertEquals(2.0, wj.getAnchor2().y);
+		Assertions.assertEquals(1.0, wj.getAnchor1().x);
+		Assertions.assertEquals(2.0, wj.getAnchor1().y);
+		Assertions.assertEquals(1.0, wj.getAnchor2().x);
+		Assertions.assertEquals(2.0, wj.getAnchor2().y);
 	}
 
 	/**
@@ -1474,115 +1474,115 @@ public class WheelJointTest extends BaseJointTest {
 		
 		WheelJoint<Body> pjc = pj.copy();
 		
-		TestCase.assertNotSame(pj, pjc);
-		TestCase.assertNotSame(pj.bodies, pjc.bodies);
-		TestCase.assertNotSame(pj.body1, pjc.body1);
-		TestCase.assertNotSame(pj.body2, pjc.body2);
-		TestCase.assertNotSame(pj.localAnchor1, pjc.localAnchor1);
-		TestCase.assertNotSame(pj.localAnchor2, pjc.localAnchor2);
-		TestCase.assertNotSame(pj.wxAxis, pjc.wxAxis);
-		TestCase.assertNotSame(pj.wyAxis, pjc.wyAxis);
-		TestCase.assertNotSame(pj.xAxis, pjc.xAxis);
-		TestCase.assertNotSame(pj.yAxis, pjc.yAxis);
-		TestCase.assertSame(pjc.body1, pjc.bodies.get(0));
-		TestCase.assertSame(pjc.body2, pjc.bodies.get(1));
-		TestCase.assertEquals(pj.bodies.size(), pjc.bodies.size());
-		TestCase.assertEquals(pj.localAnchor1.x, pjc.localAnchor1.x);
-		TestCase.assertEquals(pj.localAnchor1.y, pjc.localAnchor1.y);
-		TestCase.assertEquals(pj.localAnchor2.x, pjc.localAnchor2.x);
-		TestCase.assertEquals(pj.localAnchor2.y, pjc.localAnchor2.y);
-		TestCase.assertEquals(pj.wxAxis.x, pjc.wxAxis.x);
-		TestCase.assertEquals(pj.wxAxis.y, pjc.wxAxis.y);
-		TestCase.assertEquals(pj.wyAxis.x, pjc.wyAxis.x);
-		TestCase.assertEquals(pj.wyAxis.y, pjc.wyAxis.y);
-		TestCase.assertEquals(pj.xAxis.x, pjc.xAxis.x);
-		TestCase.assertEquals(pj.xAxis.y, pjc.xAxis.y);
-		TestCase.assertEquals(pj.yAxis.x, pjc.yAxis.x);
-		TestCase.assertEquals(pj.yAxis.y, pjc.yAxis.y);
+		Assertions.assertNotSame(pj, pjc);
+		Assertions.assertNotSame(pj.bodies, pjc.bodies);
+		Assertions.assertNotSame(pj.body1, pjc.body1);
+		Assertions.assertNotSame(pj.body2, pjc.body2);
+		Assertions.assertNotSame(pj.localAnchor1, pjc.localAnchor1);
+		Assertions.assertNotSame(pj.localAnchor2, pjc.localAnchor2);
+		Assertions.assertNotSame(pj.wxAxis, pjc.wxAxis);
+		Assertions.assertNotSame(pj.wyAxis, pjc.wyAxis);
+		Assertions.assertNotSame(pj.xAxis, pjc.xAxis);
+		Assertions.assertNotSame(pj.yAxis, pjc.yAxis);
+		Assertions.assertSame(pjc.body1, pjc.bodies.get(0));
+		Assertions.assertSame(pjc.body2, pjc.bodies.get(1));
+		Assertions.assertEquals(pj.bodies.size(), pjc.bodies.size());
+		Assertions.assertEquals(pj.localAnchor1.x, pjc.localAnchor1.x);
+		Assertions.assertEquals(pj.localAnchor1.y, pjc.localAnchor1.y);
+		Assertions.assertEquals(pj.localAnchor2.x, pjc.localAnchor2.x);
+		Assertions.assertEquals(pj.localAnchor2.y, pjc.localAnchor2.y);
+		Assertions.assertEquals(pj.wxAxis.x, pjc.wxAxis.x);
+		Assertions.assertEquals(pj.wxAxis.y, pjc.wxAxis.y);
+		Assertions.assertEquals(pj.wyAxis.x, pjc.wyAxis.x);
+		Assertions.assertEquals(pj.wyAxis.y, pjc.wyAxis.y);
+		Assertions.assertEquals(pj.xAxis.x, pjc.xAxis.x);
+		Assertions.assertEquals(pj.xAxis.y, pjc.xAxis.y);
+		Assertions.assertEquals(pj.yAxis.x, pjc.yAxis.x);
+		Assertions.assertEquals(pj.yAxis.y, pjc.yAxis.y);
 		
-		TestCase.assertNull(pjc.owner);
-		TestCase.assertNull(pjc.userData);
+		Assertions.assertNull(pjc.owner);
+		Assertions.assertNull(pjc.userData);
 		
-		TestCase.assertEquals(pj.s1x, pjc.s1x);
-		TestCase.assertEquals(pj.s1y, pjc.s1y);
-		TestCase.assertEquals(pj.s2x, pjc.s2x);
-		TestCase.assertEquals(pj.s2y, pjc.s2y);
-		TestCase.assertEquals(pj.axialMass, pjc.axialMass);
-		TestCase.assertEquals(pj.bias, pjc.bias);
-		TestCase.assertEquals(pj.collisionAllowed, pjc.collisionAllowed);
-		TestCase.assertEquals(pj.damping, pjc.damping);
-		TestCase.assertEquals(pj.gamma, pjc.gamma);
-		TestCase.assertEquals(pj.impulse, pjc.impulse);
-		TestCase.assertEquals(pj.invK, pjc.invK);
-		TestCase.assertEquals(pj.lowerLimit, pjc.lowerLimit);
-		TestCase.assertEquals(pj.lowerLimitEnabled, pjc.lowerLimitEnabled);
-		TestCase.assertEquals(pj.lowerLimitImpulse, pjc.lowerLimitImpulse);
-		TestCase.assertEquals(pj.upperLimit, pjc.upperLimit);
-		TestCase.assertEquals(pj.upperLimitEnabled, pjc.upperLimitEnabled);
-		TestCase.assertEquals(pj.upperLimitImpulse, pjc.upperLimitImpulse);
-		TestCase.assertEquals(pj.motorEnabled, pjc.motorEnabled);
-		TestCase.assertEquals(pj.motorImpulse, pjc.motorImpulse);
-		TestCase.assertEquals(pj.motorSpeed, pjc.motorSpeed);
-		TestCase.assertEquals(pj.motorMass, pjc.motorMass);
-		TestCase.assertEquals(pj.motorMaximumTorque, pjc.motorMaximumTorque);
-		TestCase.assertEquals(pj.motorMaximumTorqueEnabled, pjc.motorMaximumTorqueEnabled);
-		TestCase.assertEquals(pj.springDamperEnabled, pjc.springDamperEnabled);
-		TestCase.assertEquals(pj.springDampingRatio, pjc.springDampingRatio);
-		TestCase.assertEquals(pj.springEnabled, pjc.springEnabled);
-		TestCase.assertEquals(pj.springFrequency, pjc.springFrequency);
-		TestCase.assertEquals(pj.springMaximumForce, pjc.springMaximumForce);
-		TestCase.assertEquals(pj.springMaximumForceEnabled, pjc.springMaximumForceEnabled);
-		TestCase.assertEquals(pj.springMode, pjc.springMode);
-		TestCase.assertEquals(pj.springStiffness, pjc.springStiffness);
-		TestCase.assertEquals(pj.springImpulse, pjc.springImpulse);
-		TestCase.assertEquals(pj.springMass, pjc.springMass);
-		TestCase.assertEquals(pj.springRestOffset, pjc.springRestOffset);
-		TestCase.assertEquals(pj.translation, pjc.translation);
+		Assertions.assertEquals(pj.s1x, pjc.s1x);
+		Assertions.assertEquals(pj.s1y, pjc.s1y);
+		Assertions.assertEquals(pj.s2x, pjc.s2x);
+		Assertions.assertEquals(pj.s2y, pjc.s2y);
+		Assertions.assertEquals(pj.axialMass, pjc.axialMass);
+		Assertions.assertEquals(pj.bias, pjc.bias);
+		Assertions.assertEquals(pj.collisionAllowed, pjc.collisionAllowed);
+		Assertions.assertEquals(pj.damping, pjc.damping);
+		Assertions.assertEquals(pj.gamma, pjc.gamma);
+		Assertions.assertEquals(pj.impulse, pjc.impulse);
+		Assertions.assertEquals(pj.invK, pjc.invK);
+		Assertions.assertEquals(pj.lowerLimit, pjc.lowerLimit);
+		Assertions.assertEquals(pj.lowerLimitEnabled, pjc.lowerLimitEnabled);
+		Assertions.assertEquals(pj.lowerLimitImpulse, pjc.lowerLimitImpulse);
+		Assertions.assertEquals(pj.upperLimit, pjc.upperLimit);
+		Assertions.assertEquals(pj.upperLimitEnabled, pjc.upperLimitEnabled);
+		Assertions.assertEquals(pj.upperLimitImpulse, pjc.upperLimitImpulse);
+		Assertions.assertEquals(pj.motorEnabled, pjc.motorEnabled);
+		Assertions.assertEquals(pj.motorImpulse, pjc.motorImpulse);
+		Assertions.assertEquals(pj.motorSpeed, pjc.motorSpeed);
+		Assertions.assertEquals(pj.motorMass, pjc.motorMass);
+		Assertions.assertEquals(pj.motorMaximumTorque, pjc.motorMaximumTorque);
+		Assertions.assertEquals(pj.motorMaximumTorqueEnabled, pjc.motorMaximumTorqueEnabled);
+		Assertions.assertEquals(pj.springDamperEnabled, pjc.springDamperEnabled);
+		Assertions.assertEquals(pj.springDampingRatio, pjc.springDampingRatio);
+		Assertions.assertEquals(pj.springEnabled, pjc.springEnabled);
+		Assertions.assertEquals(pj.springFrequency, pjc.springFrequency);
+		Assertions.assertEquals(pj.springMaximumForce, pjc.springMaximumForce);
+		Assertions.assertEquals(pj.springMaximumForceEnabled, pjc.springMaximumForceEnabled);
+		Assertions.assertEquals(pj.springMode, pjc.springMode);
+		Assertions.assertEquals(pj.springStiffness, pjc.springStiffness);
+		Assertions.assertEquals(pj.springImpulse, pjc.springImpulse);
+		Assertions.assertEquals(pj.springMass, pjc.springMass);
+		Assertions.assertEquals(pj.springRestOffset, pjc.springRestOffset);
+		Assertions.assertEquals(pj.translation, pjc.translation);
 		
 		// test overriding the bodies
 		pjc = pj.copy(b1, b2);
 		
-		TestCase.assertNotSame(pj, pjc);
-		TestCase.assertNotSame(pj.bodies, pjc.bodies);
-		TestCase.assertSame(pj.body1, pjc.body1);
-		TestCase.assertSame(pj.body2, pjc.body2);
-		TestCase.assertSame(pjc.body1, pjc.bodies.get(0));
-		TestCase.assertSame(pjc.body2, pjc.bodies.get(1));
-		TestCase.assertEquals(pj.bodies.size(), pjc.bodies.size());
+		Assertions.assertNotSame(pj, pjc);
+		Assertions.assertNotSame(pj.bodies, pjc.bodies);
+		Assertions.assertSame(pj.body1, pjc.body1);
+		Assertions.assertSame(pj.body2, pjc.body2);
+		Assertions.assertSame(pjc.body1, pjc.bodies.get(0));
+		Assertions.assertSame(pjc.body2, pjc.bodies.get(1));
+		Assertions.assertEquals(pj.bodies.size(), pjc.bodies.size());
 		
 		// test overriding body1
 		pjc = pj.copy(b1, null);
 		
-		TestCase.assertNotSame(pj, pjc);
-		TestCase.assertNotSame(pj.bodies, pjc.bodies);
-		TestCase.assertSame(pj.body1, pjc.body1);
-		TestCase.assertNotSame(pj.body2, pjc.body2);
-		TestCase.assertSame(pjc.body1, pjc.bodies.get(0));
-		TestCase.assertSame(pjc.body2, pjc.bodies.get(1));
-		TestCase.assertEquals(pj.bodies.size(), pjc.bodies.size());
+		Assertions.assertNotSame(pj, pjc);
+		Assertions.assertNotSame(pj.bodies, pjc.bodies);
+		Assertions.assertSame(pj.body1, pjc.body1);
+		Assertions.assertNotSame(pj.body2, pjc.body2);
+		Assertions.assertSame(pjc.body1, pjc.bodies.get(0));
+		Assertions.assertSame(pjc.body2, pjc.bodies.get(1));
+		Assertions.assertEquals(pj.bodies.size(), pjc.bodies.size());
 
 		// test overriding body2
 		pjc = pj.copy(null, b2);
 		
-		TestCase.assertNotSame(pj, pjc);
-		TestCase.assertNotSame(pj.bodies, pjc.bodies);
-		TestCase.assertNotSame(pj.body1, pjc.body1);
-		TestCase.assertSame(pj.body2, pjc.body2);
-		TestCase.assertSame(pjc.body1, pjc.bodies.get(0));
-		TestCase.assertSame(pjc.body2, pjc.bodies.get(1));
-		TestCase.assertEquals(pj.bodies.size(), pjc.bodies.size());
+		Assertions.assertNotSame(pj, pjc);
+		Assertions.assertNotSame(pj.bodies, pjc.bodies);
+		Assertions.assertNotSame(pj.body1, pjc.body1);
+		Assertions.assertSame(pj.body2, pjc.body2);
+		Assertions.assertSame(pjc.body1, pjc.bodies.get(0));
+		Assertions.assertSame(pjc.body2, pjc.bodies.get(1));
+		Assertions.assertEquals(pj.bodies.size(), pjc.bodies.size());
 	}
 	
 	/**
 	 * Test the copy fail fast.
 	 */
-	@Test(expected = ClassCastException.class)
+	@Test
 	public void copyFailed() {
 		TestBody b1 = new TestBody();
 		TestBody b2 = new TestBody();
 		
 		WheelJoint<Body> wj = new WheelJoint<Body>(b1, b2, new Vector2(1.0, 2.0), new Vector2(-3.0, 0.5));
 		
-		wj.copy();
+		Assertions.assertThrows(ClassCastException.class, () -> wj.copy());
 	}
 }

@@ -30,10 +30,10 @@ import java.util.Iterator;
 import java.util.List;
 
 import com.codewalker.dyn4j21.dynamics.Body;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Tests the abstract joint's methods.
@@ -54,7 +54,7 @@ public class AbstractJointTest {
 	/**
 	 * Sets up the test.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		this.b1 = new Body();
 		this.b2 = new Body();
@@ -66,46 +66,46 @@ public class AbstractJointTest {
 	 */
 	@Test
 	public void create() {
-		TestCase.assertEquals(2, aj.getBodyCount());
-		TestCase.assertNull(aj.owner);
-		TestCase.assertNull(aj.getOwner());
-		TestCase.assertNull(aj.userData);
-		TestCase.assertNull(aj.getUserData());
-		TestCase.assertFalse(aj.collisionAllowed);
-		TestCase.assertFalse(aj.isCollisionAllowed());
-		TestCase.assertEquals(b1, aj.getBody(0));
-		TestCase.assertEquals(b2, aj.getBody(1));
-		TestCase.assertNotNull(aj.getBodies());
-		TestCase.assertNotNull(aj.getBodyIterator());
-		TestCase.assertNotNull(aj.toString());
+		Assertions.assertEquals(2, aj.getBodyCount());
+		Assertions.assertNull(aj.owner);
+		Assertions.assertNull(aj.getOwner());
+		Assertions.assertNull(aj.userData);
+		Assertions.assertNull(aj.getUserData());
+		Assertions.assertFalse(aj.collisionAllowed);
+		Assertions.assertFalse(aj.isCollisionAllowed());
+		Assertions.assertEquals(b1, aj.getBody(0));
+		Assertions.assertEquals(b2, aj.getBody(1));
+		Assertions.assertNotNull(aj.getBodies());
+		Assertions.assertNotNull(aj.getBodyIterator());
+		Assertions.assertNotNull(aj.toString());
 	}
 	
 	/**
 	 * Tests receiving an NPE when passing a null list.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullList() {
-		new TestAbstractJoint(null);
+		Assertions.assertThrows(NullPointerException.class, () -> new TestAbstractJoint(null));
 	}
 	
 	/**
 	 * Tests receiving an NPE when passing a null list.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createListWithNullElement() {
 		ArrayList<Body> list = new ArrayList<>();
 		list.add(new Body());
 		list.add(null);
-		new TestAbstractJoint(list);
+		Assertions.assertThrows(NullPointerException.class, () -> new TestAbstractJoint(list));
 	}
 	
 	/**
 	 * Tests receiving an NPE when passing a null list.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createEmptyList() {
 		ArrayList<Body> list = new ArrayList<>();
-		new TestAbstractJoint(list);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new TestAbstractJoint(list));
 	}
 	
 	/**
@@ -115,28 +115,28 @@ public class AbstractJointTest {
 	public void getBodies() {
 		List<Body> bodies = aj.getBodies();
 		
-		TestCase.assertNotNull(bodies);
-		TestCase.assertEquals(2, bodies.size());
-		TestCase.assertEquals(b1, bodies.get(0));
-		TestCase.assertEquals(b2, bodies.get(1));
+		Assertions.assertNotNull(bodies);
+		Assertions.assertEquals(2, bodies.size());
+		Assertions.assertEquals(b1, bodies.get(0));
+		Assertions.assertEquals(b2, bodies.get(1));
 	}
 	
 	/**
 	 * Makes sure the returned list is unmodifiable.
 	 */
-	@Test(expected = UnsupportedOperationException.class)
+	@Test
 	public void getBodiesAndAdd() {
 		AbstractJoint<Body> aj = new TestAbstractJoint(Arrays.asList(b1, b2));
-		aj.getBodies().add(new Body());
+		Assertions.assertThrows(UnsupportedOperationException.class, () -> aj.getBodies().add(new Body()));
 	}
 	
 	/**
 	 * Makes sure the returned list is unmodifiable.
 	 */
-	@Test(expected = UnsupportedOperationException.class)
+	@Test
 	public void getBodiesAndRemove() {
 		AbstractJoint<Body> aj = new TestAbstractJoint(Arrays.asList(b1, b2));
-		aj.getBodies().remove(0);
+		Assertions.assertThrows(UnsupportedOperationException.class, () -> aj.getBodies().remove(0));
 	}
 	
 	/**
@@ -144,24 +144,24 @@ public class AbstractJointTest {
 	 */
 	@Test
 	public void getBodyAtValidIndex() {
-		TestCase.assertEquals(b1, aj.getBody(0));
-		TestCase.assertEquals(b2, aj.getBody(1));
+		Assertions.assertEquals(b1, aj.getBody(0));
+		Assertions.assertEquals(b2, aj.getBody(1));
 	}
 	
 	/**
 	 * Tests getting bodies at a negative index.
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void getBodyAtNegativeIndex() {
-		aj.getBody(-1);
+		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> aj.getBody(-1));
 	}
 	
 	/**
 	 * Tests getting bodies at an index over the size.
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void getBodyAtTooHighIndex() {
-		aj.getBody(2);
+		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> aj.getBody(2));
 	}
 	
 	/**
@@ -169,7 +169,7 @@ public class AbstractJointTest {
 	 */
 	@Test
 	public void getBodyCount() {
-		TestCase.assertEquals(2, aj.getBodyCount());
+		Assertions.assertEquals(2, aj.getBodyCount());
 	}
 	
 	/**
@@ -178,7 +178,7 @@ public class AbstractJointTest {
 	@Test
 	public void getBodyIterator() {
 		Iterator<Body> it = aj.getBodyIterator();
-		TestCase.assertNotNull(it);
+		Assertions.assertNotNull(it);
 		
 		Body b1 = null;
 		Body b2 = null;
@@ -191,21 +191,19 @@ public class AbstractJointTest {
 			n++;
 		}
 		
-		TestCase.assertEquals(2, n);
-		TestCase.assertEquals(this.b1, b1);
-		TestCase.assertEquals(this.b2, b2);
+		Assertions.assertEquals(2, n);
+		Assertions.assertEquals(this.b1, b1);
+		Assertions.assertEquals(this.b2, b2);
 	}
 	
 	/**
 	 * Tests prevention of removal by the iterator.
 	 */
-	@Test(expected = UnsupportedOperationException.class)
+	@Test
 	public void getBodyIteratorRemove() {
 		Iterator<Body> it = aj.getBodyIterator();
-		while (it.hasNext()) {
-			it.next();
-			it.remove();
-		}
+		it.next();
+		Assertions.assertThrows(UnsupportedOperationException.class, it::remove);
 	}
 	
 	/**
@@ -213,10 +211,10 @@ public class AbstractJointTest {
 	 */
 	@Test
 	public void isMember() {
-		TestCase.assertTrue(aj.isMember(b1));
-		TestCase.assertTrue(aj.isMember(b2));
-		TestCase.assertFalse(aj.isMember(null));
-		TestCase.assertFalse(aj.isMember(new Body()));
+		Assertions.assertTrue(aj.isMember(b1));
+		Assertions.assertTrue(aj.isMember(b2));
+		Assertions.assertFalse(aj.isMember(null));
+		Assertions.assertFalse(aj.isMember(new Body()));
 	}
 	
 	/**
@@ -224,20 +222,20 @@ public class AbstractJointTest {
 	 */
 	@Test
 	public void isEnabled() {
-		TestCase.assertTrue(aj.isEnabled());
+		Assertions.assertTrue(aj.isEnabled());
 		
 		b1.setEnabled(false);
 		
-		TestCase.assertFalse(aj.isEnabled());
+		Assertions.assertFalse(aj.isEnabled());
 		
 		b2.setEnabled(false);
 		
-		TestCase.assertFalse(aj.isEnabled());
+		Assertions.assertFalse(aj.isEnabled());
 		
 		b1.setEnabled(true);
 		b2.setEnabled(true);
 		
-		TestCase.assertTrue(aj.isEnabled());
+		Assertions.assertTrue(aj.isEnabled());
 	}
 	
 	/**
@@ -246,13 +244,13 @@ public class AbstractJointTest {
 	@Test
 	public void getSetCollisionAllowed() {
 		aj.setCollisionAllowed(false);
-		TestCase.assertEquals(false, aj.isCollisionAllowed());
+		Assertions.assertEquals(false, aj.isCollisionAllowed());
 		
 		aj.setCollisionAllowed(true);
-		TestCase.assertEquals(true, aj.isCollisionAllowed());
+		Assertions.assertEquals(true, aj.isCollisionAllowed());
 		
 		aj.setCollisionAllowed(false);
-		TestCase.assertEquals(false, aj.isCollisionAllowed());
+		Assertions.assertEquals(false, aj.isCollisionAllowed());
 	}
 	
 	/**
@@ -261,14 +259,14 @@ public class AbstractJointTest {
 	@Test
 	public void getSetUserData() {
 		aj.setUserData(null);
-		TestCase.assertEquals(null, aj.getUserData());
+		Assertions.assertEquals(null, aj.getUserData());
 		
 		Object o = new Object();
 		aj.setUserData(o);
-		TestCase.assertEquals(o, aj.getUserData());
+		Assertions.assertEquals(o, aj.getUserData());
 		
 		aj.setUserData(null);
-		TestCase.assertEquals(null, aj.getUserData());
+		Assertions.assertEquals(null, aj.getUserData());
 	}
 
 	/**
@@ -277,14 +275,14 @@ public class AbstractJointTest {
 	@Test
 	public void getSetOwner() {
 		aj.setOwner(null);
-		TestCase.assertEquals(null, aj.getOwner());
+		Assertions.assertEquals(null, aj.getOwner());
 		
 		Object o = new Object();
 		aj.setOwner(o);
-		TestCase.assertEquals(o, aj.getOwner());
+		Assertions.assertEquals(o, aj.getOwner());
 		
 		aj.setOwner(null);
-		TestCase.assertEquals(null, aj.getOwner());
+		Assertions.assertEquals(null, aj.getOwner());
 	}
 	
 	/**
@@ -293,7 +291,7 @@ public class AbstractJointTest {
 	@Test
 	public void getConstraintImpulseMixing() {
 		double v = TestAbstractJoint.getConstraintImpulseMixing(2, 3, 4);
-		TestCase.assertEquals(1.0 / 20.0, v);
+		Assertions.assertEquals(1.0 / 20.0, v);
 	}
 	
 	/**
@@ -302,7 +300,7 @@ public class AbstractJointTest {
 	@Test
 	public void getErrorReductionParameter() {
 		double v = TestAbstractJoint.getErrorReductionParameter(2, 3, 4);
-		TestCase.assertEquals(0.3, v);
+		Assertions.assertEquals(0.3, v);
 	}
 	
 	/**
@@ -311,7 +309,7 @@ public class AbstractJointTest {
 	@Test
 	public void getFrequency() {
 		double v = TestAbstractJoint.getFrequency(4);
-		TestCase.assertEquals(2.0 / Math.PI, v);
+		Assertions.assertEquals(2.0 / Math.PI, v);
 	}
 	
 	/**
@@ -320,7 +318,7 @@ public class AbstractJointTest {
 	@Test
 	public void getSpringStiffness() {
 		double v = TestAbstractJoint.getSpringStiffness(2, 3);
-		TestCase.assertEquals(18.0, v);
+		Assertions.assertEquals(18.0, v);
 	}
 	
 	/**
@@ -329,10 +327,10 @@ public class AbstractJointTest {
 	@Test
 	public void getNaturalFrequency() {
 		double v = TestAbstractJoint.getNaturalFrequency(3);
-		TestCase.assertEquals(6.0 * Math.PI, v);
+		Assertions.assertEquals(6.0 * Math.PI, v);
 		
 		v = TestAbstractJoint.getNaturalFrequency(8, 2);
-		TestCase.assertEquals(2.0, v);
+		Assertions.assertEquals(2.0, v);
 	}
 	
 	/**
@@ -341,6 +339,6 @@ public class AbstractJointTest {
 	@Test
 	public void getSpringDampingCoefficient() {
 		double v = TestAbstractJoint.getSpringDampingCoefficient(2, 3, 4);
-		TestCase.assertEquals(48.0, v);
+		Assertions.assertEquals(48.0, v);
 	}
 }

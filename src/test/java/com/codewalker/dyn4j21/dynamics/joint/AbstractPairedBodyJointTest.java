@@ -31,10 +31,10 @@ import com.codewalker.dyn4j21.dynamics.Body;
 import com.codewalker.dyn4j21.geometry.Mass;
 import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Tests the abstract paired-body joint's methods.
@@ -55,7 +55,7 @@ public class AbstractPairedBodyJointTest {
 	/**
 	 * Sets up the test.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		this.b1 = new Body();
 		this.b2 = new Body();
@@ -67,52 +67,52 @@ public class AbstractPairedBodyJointTest {
 	 */
 	@Test
 	public void create() {
-		TestCase.assertEquals(2, aj.getBodyCount());
-		TestCase.assertNull(aj.owner);
-		TestCase.assertNull(aj.getOwner());
-		TestCase.assertNull(aj.userData);
-		TestCase.assertNull(aj.getUserData());
-		TestCase.assertFalse(aj.collisionAllowed);
-		TestCase.assertFalse(aj.isCollisionAllowed());
-		TestCase.assertEquals(b1, aj.getBody(0));
-		TestCase.assertEquals(b2, aj.getBody(1));
-		TestCase.assertEquals(b1, aj.getBody1());
-		TestCase.assertEquals(b2, aj.getBody2());
-		TestCase.assertNotNull(aj.getBodies());
-		TestCase.assertNotNull(aj.getBodyIterator());
-		TestCase.assertNotNull(aj.toString());
+		Assertions.assertEquals(2, aj.getBodyCount());
+		Assertions.assertNull(aj.owner);
+		Assertions.assertNull(aj.getOwner());
+		Assertions.assertNull(aj.userData);
+		Assertions.assertNull(aj.getUserData());
+		Assertions.assertFalse(aj.collisionAllowed);
+		Assertions.assertFalse(aj.isCollisionAllowed());
+		Assertions.assertEquals(b1, aj.getBody(0));
+		Assertions.assertEquals(b2, aj.getBody(1));
+		Assertions.assertEquals(b1, aj.getBody1());
+		Assertions.assertEquals(b2, aj.getBody2());
+		Assertions.assertNotNull(aj.getBodies());
+		Assertions.assertNotNull(aj.getBodyIterator());
+		Assertions.assertNotNull(aj.toString());
 	}
 	
 	/**
 	 * Tests receiving an NPE when passing a null first argument.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullBody1() {
-		new TestAbstractPairedBodyJoint(null, this.b2);
+		Assertions.assertThrows(NullPointerException.class, () -> new TestAbstractPairedBodyJoint(null, this.b2));
 	}
 	
 	/**
 	 * Tests receiving an NPE when passing a null second argument.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullBody2() {
-		new TestAbstractPairedBodyJoint(this.b1, null);
+		Assertions.assertThrows(NullPointerException.class, () -> new TestAbstractPairedBodyJoint(this.b1, null));
 	}
 	
 	/**
 	 * Tests receiving an NPE when passing a null second argument.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullBoth() {
-		new TestAbstractPairedBodyJoint(null, null);
+		Assertions.assertThrows(NullPointerException.class, () -> new TestAbstractPairedBodyJoint(null, null));
 	}
 	
 	/**
 	 * Tests receiving an exception when body1 and body2 are the same instance.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createSame() {
-		new TestAbstractPairedBodyJoint(this.b1, this.b1);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new TestAbstractPairedBodyJoint(this.b1, this.b1));
 	}
 	
 	/**
@@ -122,30 +122,30 @@ public class AbstractPairedBodyJointTest {
 	public void getBodies() {
 		List<Body> bodies = aj.getBodies();
 		
-		TestCase.assertNotNull(bodies);
-		TestCase.assertEquals(2, bodies.size());
-		TestCase.assertEquals(b1, aj.getBody(0));
-		TestCase.assertEquals(b2, aj.getBody(1));
-		TestCase.assertEquals(b1, aj.getBody1());
-		TestCase.assertEquals(b2, aj.getBody2());
+		Assertions.assertNotNull(bodies);
+		Assertions.assertEquals(2, bodies.size());
+		Assertions.assertEquals(b1, aj.getBody(0));
+		Assertions.assertEquals(b2, aj.getBody(1));
+		Assertions.assertEquals(b1, aj.getBody1());
+		Assertions.assertEquals(b2, aj.getBody2());
 	}
 	
 	/**
 	 * Makes sure the returned list is unmodifiable.
 	 */
-	@Test(expected = UnsupportedOperationException.class)
+	@Test
 	public void getBodiesAndAdd() {
 		AbstractPairedBodyJoint<Body> aj = new TestAbstractPairedBodyJoint(this.b1, this.b2);
-		aj.getBodies().add(new Body());
+		Assertions.assertThrows(UnsupportedOperationException.class, () -> aj.getBodies().add(new Body()));
 	}
 	
 	/**
 	 * Makes sure the returned list is unmodifiable.
 	 */
-	@Test(expected = UnsupportedOperationException.class)
+	@Test
 	public void getBodiesAndRemove() {
 		AbstractPairedBodyJoint<Body> aj = new TestAbstractPairedBodyJoint(this.b1, this.b2);
-		aj.getBodies().remove(0);
+		Assertions.assertThrows(UnsupportedOperationException.class, () -> aj.getBodies().remove(0));
 	}
 	
 	/**
@@ -153,23 +153,23 @@ public class AbstractPairedBodyJointTest {
 	 */
 	@Test
 	public void getBodyAtValidIndex() {
-		TestCase.assertEquals(b1, aj.getBody(0));
+		Assertions.assertEquals(b1, aj.getBody(0));
 	}
 	
 	/**
 	 * Tests getting bodies at a negative index.
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void getBodyAtNegativeIndex() {
-		aj.getBody(-1);
+		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> aj.getBody(-1));
 	}
 	
 	/**
 	 * Tests getting bodies at an index over the size.
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void getBodyAtTooHighIndex() {
-		aj.getBody(2);
+		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> aj.getBody(2));
 	}
 	
 	/**
@@ -177,7 +177,7 @@ public class AbstractPairedBodyJointTest {
 	 */
 	@Test
 	public void getBodyCount() {
-		TestCase.assertEquals(2, aj.getBodyCount());
+		Assertions.assertEquals(2, aj.getBodyCount());
 	}
 	
 	/**
@@ -186,7 +186,7 @@ public class AbstractPairedBodyJointTest {
 	@Test
 	public void getBodyIterator() {
 		Iterator<Body> it = aj.getBodyIterator();
-		TestCase.assertNotNull(it);
+		Assertions.assertNotNull(it);
 		
 		Body b1 = null;
 		Body b2 = null;
@@ -199,21 +199,19 @@ public class AbstractPairedBodyJointTest {
 			n++;
 		}
 		
-		TestCase.assertEquals(2, n);
-		TestCase.assertEquals(this.b1, b1);
-		TestCase.assertEquals(this.b2, b2);
+		Assertions.assertEquals(2, n);
+		Assertions.assertEquals(this.b1, b1);
+		Assertions.assertEquals(this.b2, b2);
 	}
 	
 	/**
 	 * Tests prevention of removal by the iterator.
 	 */
-	@Test(expected = UnsupportedOperationException.class)
+	@Test
 	public void getBodyIteratorRemove() {
 		Iterator<Body> it = aj.getBodyIterator();
-		while (it.hasNext()) {
-			it.next();
-			it.remove();
-		}
+		it.next();
+		Assertions.assertThrows(UnsupportedOperationException.class, it::remove);
 	}
 	
 	/**
@@ -221,10 +219,10 @@ public class AbstractPairedBodyJointTest {
 	 */
 	@Test
 	public void isMember() {
-		TestCase.assertTrue(aj.isMember(b1));
-		TestCase.assertTrue(aj.isMember(b2));
-		TestCase.assertFalse(aj.isMember(null));
-		TestCase.assertFalse(aj.isMember(new Body()));
+		Assertions.assertTrue(aj.isMember(b1));
+		Assertions.assertTrue(aj.isMember(b2));
+		Assertions.assertFalse(aj.isMember(null));
+		Assertions.assertFalse(aj.isMember(new Body()));
 	}
 	
 	/**
@@ -232,20 +230,20 @@ public class AbstractPairedBodyJointTest {
 	 */
 	@Test
 	public void isEnabled() {
-		TestCase.assertTrue(aj.isEnabled());
+		Assertions.assertTrue(aj.isEnabled());
 		
 		b1.setEnabled(false);
 		
-		TestCase.assertFalse(aj.isEnabled());
+		Assertions.assertFalse(aj.isEnabled());
 		
 		b2.setEnabled(false);
 		
-		TestCase.assertFalse(aj.isEnabled());
+		Assertions.assertFalse(aj.isEnabled());
 		
 		b1.setEnabled(true);
 		b2.setEnabled(true);
 		
-		TestCase.assertTrue(aj.isEnabled());
+		Assertions.assertTrue(aj.isEnabled());
 	}
 	
 	/**
@@ -253,10 +251,10 @@ public class AbstractPairedBodyJointTest {
 	 */
 	@Test
 	public void getOtherBody() {
-		TestCase.assertEquals(b2, aj.getOtherBody(b1));
-		TestCase.assertEquals(b1, aj.getOtherBody(b2));
-		TestCase.assertEquals(null, aj.getOtherBody(null));
-		TestCase.assertEquals(null, aj.getOtherBody(new Body()));
+		Assertions.assertEquals(b2, aj.getOtherBody(b1));
+		Assertions.assertEquals(b1, aj.getOtherBody(b2));
+		Assertions.assertEquals(null, aj.getOtherBody(null));
+		Assertions.assertEquals(null, aj.getOtherBody(new Body()));
 	}
 
 	/**
@@ -268,21 +266,21 @@ public class AbstractPairedBodyJointTest {
 		b2.setMass(new Mass(new Vector2(), 1.0, 2.0));
 		
 		double ri = aj.getReducedInertia();
-		TestCase.assertEquals(1.0, ri);
+		Assertions.assertEquals(1.0, ri);
 		
 		b1.setMassType(MassType.INFINITE);
 		ri = aj.getReducedInertia();
-		TestCase.assertEquals(2.0, ri);
+		Assertions.assertEquals(2.0, ri);
 		
 		b1.setMassType(MassType.NORMAL);
 		b2.setMassType(MassType.INFINITE);
 		ri = aj.getReducedInertia();
-		TestCase.assertEquals(2.0, ri);
+		Assertions.assertEquals(2.0, ri);
 		
 		b1.setMassType(MassType.INFINITE);
 		b2.setMassType(MassType.INFINITE);
 		ri = aj.getReducedInertia();
-		TestCase.assertEquals(0.0, ri);
+		Assertions.assertEquals(0.0, ri);
 	}
 	
 	/**
@@ -294,20 +292,20 @@ public class AbstractPairedBodyJointTest {
 		b2.setMass(new Mass(new Vector2(), 1.0, 2.0));
 		
 		double ri = aj.getReducedMass();
-		TestCase.assertEquals(0.5, ri);
+		Assertions.assertEquals(0.5, ri);
 		
 		b1.setMassType(MassType.INFINITE);
 		ri = aj.getReducedMass();
-		TestCase.assertEquals(1.0, ri);
+		Assertions.assertEquals(1.0, ri);
 		
 		b1.setMassType(MassType.NORMAL);
 		b2.setMassType(MassType.INFINITE);
 		ri = aj.getReducedMass();
-		TestCase.assertEquals(1.0, ri);
+		Assertions.assertEquals(1.0, ri);
 		
 		b1.setMassType(MassType.INFINITE);
 		b2.setMassType(MassType.INFINITE);
 		ri = aj.getReducedMass();
-		TestCase.assertEquals(0.0, ri);
+		Assertions.assertEquals(0.0, ri);
 	}
 }

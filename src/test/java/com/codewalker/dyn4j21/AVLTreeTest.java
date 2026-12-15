@@ -6,10 +6,10 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Tests the {@link AVLTree} class.
@@ -26,7 +26,7 @@ public class AVLTreeTest {
 	/**
 	 * Setup with the same tree for all tests.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		this.tree = new AVLTree<Integer>();
 		this.list = new ArrayList<Integer>();
@@ -40,9 +40,9 @@ public class AVLTreeTest {
 	/**
 	 * Tests that the tree fails to insert a duplicate node.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void insertDuplicate() {
-		tree.insert(3);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> tree.insert(3));
 	}
 	
 	/**
@@ -56,10 +56,10 @@ public class AVLTreeTest {
 		for (int i = 0; i < VALUES.length; i++) {
 			tree.insert(VALUES[i]);
 			
-			TestCase.assertEquals(i + 1, tree.size());
-			TestCase.assertTrue(tree.isBalanced());
-			TestCase.assertTrue(tree.isValid());
-			TestCase.assertTrue(tree.contains(VALUES[i]));
+			Assertions.assertEquals(i + 1, tree.size());
+			Assertions.assertTrue(tree.isBalanced());
+			Assertions.assertTrue(tree.isValid());
+			Assertions.assertTrue(tree.contains(VALUES[i]));
 		}
 	}
 	
@@ -75,10 +75,10 @@ public class AVLTreeTest {
 		for (int i = 0; i < this.list.size(); i++) {
 			tree.insert(this.list.get(i));
 			
-			TestCase.assertEquals(i + 1, tree.size());
-			TestCase.assertTrue(tree.isBalanced());
-			TestCase.assertTrue(tree.isValid());
-			TestCase.assertTrue(tree.contains(this.list.get(i)));
+			Assertions.assertEquals(i + 1, tree.size());
+			Assertions.assertTrue(tree.isBalanced());
+			Assertions.assertTrue(tree.isValid());
+			Assertions.assertTrue(tree.contains(this.list.get(i)));
 		}
 	}
 	
@@ -94,10 +94,10 @@ public class AVLTreeTest {
 		for (int i = 0; i < this.list.size(); i++) {
 			tree.insert(this.list.get(i));
 			
-			TestCase.assertEquals(i + 1, tree.size());
-			TestCase.assertTrue(tree.isBalanced());
-			TestCase.assertTrue(tree.isValid());
-			TestCase.assertTrue(tree.contains(this.list.get(i)));
+			Assertions.assertEquals(i + 1, tree.size());
+			Assertions.assertTrue(tree.isBalanced());
+			Assertions.assertTrue(tree.isValid());
+			Assertions.assertTrue(tree.contains(this.list.get(i)));
 		}
 	}
 	
@@ -114,10 +114,10 @@ public class AVLTreeTest {
 		for (int i = 0; i < this.list.size(); i++) {
 			tree.insert(this.list.get(i));
 			
-			TestCase.assertEquals(i + 1, tree.size());
-			TestCase.assertTrue(tree.isBalanced());
-			TestCase.assertTrue(tree.isValid());
-			TestCase.assertTrue(tree.contains(this.list.get(i)));
+			Assertions.assertEquals(i + 1, tree.size());
+			Assertions.assertTrue(tree.isBalanced());
+			Assertions.assertTrue(tree.isValid());
+			Assertions.assertTrue(tree.contains(this.list.get(i)));
 		}
 	}
 	
@@ -133,10 +133,10 @@ public class AVLTreeTest {
 		for (int i = 0; i < this.list.size(); i++) {
 			tree.insert(this.list.get(i));
 			
-			TestCase.assertEquals(i + 1, tree.size());
-			TestCase.assertTrue(tree.isBalanced());
-			TestCase.assertTrue(tree.isValid());
-			TestCase.assertTrue(tree.contains(this.list.get(i)));
+			Assertions.assertEquals(i + 1, tree.size());
+			Assertions.assertTrue(tree.isBalanced());
+			Assertions.assertTrue(tree.isValid());
+			Assertions.assertTrue(tree.contains(this.list.get(i)));
 		}
 	}
 	
@@ -147,73 +147,73 @@ public class AVLTreeTest {
 	public void sequentialRemoval() {
 		tree.remove(4);
 		
-		TestCase.assertEquals(VALUES.length - 1, tree.size());
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(4));
+		Assertions.assertEquals(VALUES.length - 1, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(4));
 		
 		tree.insert(4);
 		
-		TestCase.assertEquals(VALUES.length, tree.size());
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertTrue(tree.contains(4));
+		Assertions.assertEquals(VALUES.length, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertTrue(tree.contains(4));
 		
 		tree.remove(-11);
 		
-		TestCase.assertEquals(VALUES.length - 1, tree.size());
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(-11));
+		Assertions.assertEquals(VALUES.length - 1, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(-11));
 		
 		tree.remove(-6);
 		
-		TestCase.assertEquals(VALUES.length - 2, tree.size());
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(-6));
+		Assertions.assertEquals(VALUES.length - 2, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(-6));
 		
 		tree.remove(9);
 		
-		TestCase.assertEquals(VALUES.length - 3, tree.size());
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(9));
+		Assertions.assertEquals(VALUES.length - 3, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(9));
 		
 		tree.remove(10);
 		
-		TestCase.assertEquals(VALUES.length - 4, tree.size());
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(10));
+		Assertions.assertEquals(VALUES.length - 4, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(10));
 		
 		tree.remove(16);
 		
-		TestCase.assertEquals(VALUES.length - 5, tree.size());
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(16));
+		Assertions.assertEquals(VALUES.length - 5, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(16));
 		
 		tree.remove(-5);
 		
-		TestCase.assertEquals(VALUES.length - 6, tree.size());
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(-5));
+		Assertions.assertEquals(VALUES.length - 6, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(-5));
 		
 		tree.remove(6);
 		
-		TestCase.assertEquals(VALUES.length - 7, tree.size());
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(6));
+		Assertions.assertEquals(VALUES.length - 7, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(6));
 		
 		tree.remove(3);
 		
-		TestCase.assertEquals(VALUES.length - 8, tree.size());
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(3));
+		Assertions.assertEquals(VALUES.length - 8, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(3));
 	}
 	
 	/**
@@ -222,16 +222,16 @@ public class AVLTreeTest {
 	@Test
 	public void removeRoot() {
 		tree.remove(19);
-		TestCase.assertEquals(VALUES.length - 1, tree.size());
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(19));
+		Assertions.assertEquals(VALUES.length - 1, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(19));
 
 		tree.remove(3);
-		TestCase.assertEquals(VALUES.length - 2, tree.size());
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(3));
+		Assertions.assertEquals(VALUES.length - 2, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(3));
 	}
 	
 	/**
@@ -279,10 +279,10 @@ public class AVLTreeTest {
 		// this is what caused the issue
 		tree.remove(7);
 		
-		TestCase.assertEquals(5, tree.size);
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(7));
+		Assertions.assertEquals(5, tree.size);
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(7));
 	}
 	
 	/**
@@ -296,10 +296,10 @@ public class AVLTreeTest {
 			for (int i = 0; i < VALUES.length; i++) {
 				tree.insert(VALUES[i]);
 				
-				TestCase.assertEquals(i + 1, tree.size());
-				TestCase.assertTrue(tree.isBalanced());
-				TestCase.assertTrue(tree.isValid());
-				TestCase.assertTrue(tree.contains(VALUES[i]));
+				Assertions.assertEquals(i + 1, tree.size());
+				Assertions.assertTrue(tree.isBalanced());
+				Assertions.assertTrue(tree.isValid());
+				Assertions.assertTrue(tree.contains(VALUES[i]));
 			}
 
 			Random r = new Random();
@@ -311,9 +311,9 @@ public class AVLTreeTest {
 	//			System.out.println("Removing " + value);
 				tree.remove(value);
 	
-				TestCase.assertTrue(tree.isBalanced());
-				TestCase.assertTrue(tree.isValid());
-				TestCase.assertFalse(tree.contains(value));
+				Assertions.assertTrue(tree.isBalanced());
+				Assertions.assertTrue(tree.isValid());
+				Assertions.assertFalse(tree.contains(value));
 			}
 		}
 	}
@@ -323,43 +323,43 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void remove() {
-		TestCase.assertNotNull(tree.remove(-3));
+		Assertions.assertNotNull(tree.remove(-3));
 		// make sure it was removed
-		TestCase.assertFalse(tree.contains(-3));
+		Assertions.assertFalse(tree.contains(-3));
 		// make sure the other values around that node are still there
-		TestCase.assertTrue(tree.contains(-4));
-		TestCase.assertTrue(tree.contains(0));
-		TestCase.assertTrue(tree.contains(1));
-		TestCase.assertTrue(tree.contains(2));
-		TestCase.assertTrue(tree.contains(3));
+		Assertions.assertTrue(tree.contains(-4));
+		Assertions.assertTrue(tree.contains(0));
+		Assertions.assertTrue(tree.contains(1));
+		Assertions.assertTrue(tree.contains(2));
+		Assertions.assertTrue(tree.contains(3));
 		
 		// remove the minimum of the entire tree
 		int size = tree.size();
 		tree.removeMinimum();
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(-40));
-		TestCase.assertEquals(size - 1, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(-40));
+		Assertions.assertEquals(size - 1, tree.size());
 		
 		BinarySearchTreeNode<Integer> node = tree.get(10);
 		tree.removeMinimum(node);
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(4));
-		TestCase.assertEquals(size - 2, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(4));
+		Assertions.assertEquals(size - 2, tree.size());
 		
 		tree.removeMaximum();
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(31));
-		TestCase.assertEquals(size - 3, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(31));
+		Assertions.assertEquals(size - 3, tree.size());
 		
 		node = tree.get(0);
 		tree.removeMaximum(node);
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertFalse(tree.contains(2));
-		TestCase.assertEquals(size - 4, tree.size());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertFalse(tree.contains(2));
+		Assertions.assertEquals(size - 4, tree.size());
 	}
 	
 	/**
@@ -367,7 +367,7 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void removeNotFound() {
-		TestCase.assertFalse(tree.remove(44));
+		Assertions.assertFalse(tree.remove(44));
 	}
 	
 	/**
@@ -375,10 +375,10 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void getDepth() {
-		TestCase.assertEquals(5, tree.getHeight());
+		Assertions.assertEquals(5, tree.getHeight());
 		
 		BinarySearchTreeNode<Integer> node = tree.get(-3);
-		TestCase.assertEquals(2, tree.getHeight(node));
+		Assertions.assertEquals(2, tree.getHeight(node));
 	}
 	
 	/**
@@ -386,13 +386,13 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void getMinimum() {
-		TestCase.assertEquals(-40, (int) tree.getMinimum());
+		Assertions.assertEquals(-40, (int) tree.getMinimum());
 		
 		BinarySearchTreeNode<Integer> node = tree.get(10);
-		TestCase.assertEquals(4, (int) tree.getMinimum(node).comparable);
+		Assertions.assertEquals(4, (int) tree.getMinimum(node).comparable);
 		
 		node = tree.get(1);
-		TestCase.assertEquals(1, (int) tree.getMinimum(node).comparable);
+		Assertions.assertEquals(1, (int) tree.getMinimum(node).comparable);
 	}
 	
 	/**
@@ -400,13 +400,13 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void getMaximum() {
-		TestCase.assertEquals(31, (int) tree.getMaximum());
+		Assertions.assertEquals(31, (int) tree.getMaximum());
 		
 		BinarySearchTreeNode<Integer> node = tree.get(-3);
-		TestCase.assertEquals(-1, (int) tree.getMaximum(node).comparable);
+		Assertions.assertEquals(-1, (int) tree.getMaximum(node).comparable);
 		
 		node = tree.get(6);
-		TestCase.assertEquals(9, (int) tree.getMaximum(node).comparable);
+		Assertions.assertEquals(9, (int) tree.getMaximum(node).comparable);
 	}
 	
 	/**
@@ -414,10 +414,10 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void isEmpty() {
-		TestCase.assertFalse(tree.isEmpty());
+		Assertions.assertFalse(tree.isEmpty());
 		
 		AVLTree<Integer> test = new AVLTree<Integer>();
-		TestCase.assertTrue(test.isEmpty());
+		Assertions.assertTrue(test.isEmpty());
 	}
 	
 	/**
@@ -425,13 +425,13 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void clear() {
-		TestCase.assertFalse(tree.isEmpty());
-		TestCase.assertEquals(VALUES.length, tree.size());
+		Assertions.assertFalse(tree.isEmpty());
+		Assertions.assertEquals(VALUES.length, tree.size());
 		tree.clear();
-		TestCase.assertTrue(tree.isEmpty());
-		TestCase.assertEquals(0, tree.size());
-		TestCase.assertEquals(0, tree.getHeight());
-		TestCase.assertEquals(null, tree.getRoot());
+		Assertions.assertTrue(tree.isEmpty());
+		Assertions.assertEquals(0, tree.size());
+		Assertions.assertEquals(0, tree.getHeight());
+		Assertions.assertEquals(null, tree.getRoot());
 	}
 	
 	/**
@@ -439,8 +439,8 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void contains() {
-		TestCase.assertTrue(tree.contains(9));
-		TestCase.assertFalse(tree.contains(-60));
+		Assertions.assertTrue(tree.contains(9));
+		Assertions.assertFalse(tree.contains(-60));
 	}
 	
 	/**
@@ -448,8 +448,8 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void get() {
-		TestCase.assertNotNull(tree.get(-3));
-		TestCase.assertNull(tree.get(45));
+		Assertions.assertNotNull(tree.get(-3));
+		Assertions.assertNull(tree.get(45));
 	}
 	
 	/**
@@ -457,10 +457,10 @@ public class AVLTreeTest {
 	 */
 	@Test
 	public void size() {
-		TestCase.assertEquals(VALUES.length, tree.size());
+		Assertions.assertEquals(VALUES.length, tree.size());
 		
 		BinarySearchTreeNode<Integer> node = tree.get(-3);
-		TestCase.assertEquals(3, tree.size(node));
+		Assertions.assertEquals(3, tree.size(node));
 	}
 	
 	/**
@@ -474,7 +474,7 @@ public class AVLTreeTest {
 		while (it.hasNext()) {
 			int i = it.next();
 			if (i < last) {
-				TestCase.fail();
+				Assertions.fail();
 			}
 			last = i;
 		}
@@ -484,7 +484,7 @@ public class AVLTreeTest {
 		while (it.hasNext()) {
 			int i = it.next();
 			if (i > last) {
-				TestCase.fail();
+				Assertions.fail();
 			}
 			last = i;
 		}
@@ -502,12 +502,12 @@ public class AVLTreeTest {
 		while (it.hasNext()) {
 			int i = it.next();
 			if (i < last) {
-				TestCase.fail();
+				Assertions.fail();
 			}
 			last = i;
 			n++;
 		}
-		TestCase.assertEquals(16, n);
+		Assertions.assertEquals(16, n);
 	}
 	
 	/**
@@ -522,12 +522,12 @@ public class AVLTreeTest {
 		while (it.hasNext()) {
 			int i = it.next();
 			if (i < last) {
-				TestCase.fail();
+				Assertions.fail();
 			}
 			last = i;
 			n++;
 		}
-		TestCase.assertEquals(15, n);
+		Assertions.assertEquals(15, n);
 	}
 	
 	/**
@@ -542,12 +542,12 @@ public class AVLTreeTest {
 		while (it.hasNext()) {
 			int i = it.next();
 			if (i < last) {
-				TestCase.fail();
+				Assertions.fail();
 			}
 			last = i;
 			n++;
 		}
-		TestCase.assertEquals(5, n);
+		Assertions.assertEquals(5, n);
 	}
 
 	/**
@@ -562,12 +562,12 @@ public class AVLTreeTest {
 		while (it.hasNext()) {
 			int i = it.next();
 			if (i < last) {
-				TestCase.fail();
+				Assertions.fail();
 			}
 			last = i;
 			n++;
 		}
-		TestCase.assertEquals(11, n);
+		Assertions.assertEquals(11, n);
 	}
 	
 	/**
@@ -582,12 +582,12 @@ public class AVLTreeTest {
 		while (it.hasNext()) {
 			int i = it.next();
 			if (i < last) {
-				TestCase.fail();
+				Assertions.fail();
 			}
 			last = i;
 			n++;
 		}
-		TestCase.assertEquals(14, n);
+		Assertions.assertEquals(14, n);
 	}
 	
 	/**
@@ -602,12 +602,12 @@ public class AVLTreeTest {
 		while (it.hasNext()) {
 			int i = it.next();
 			if (i < last) {
-				TestCase.fail();
+				Assertions.fail();
 			}
 			last = i;
 			n++;
 		}
-		TestCase.assertEquals(6, n);
+		Assertions.assertEquals(6, n);
 	}
 	
 	/**
@@ -620,9 +620,9 @@ public class AVLTreeTest {
 		tree.insert(1);
 		tree.insert(2);
 		
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertEquals(2, tree.getHeight());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertEquals(2, tree.getHeight());
 		
 	}
 	
@@ -637,9 +637,9 @@ public class AVLTreeTest {
 		tree.insert(2);
 		tree.insert(3);
 		
-		TestCase.assertTrue(tree.isBalanced());
-		TestCase.assertTrue(tree.isValid());
-		TestCase.assertEquals(3, tree.getHeight());
+		Assertions.assertTrue(tree.isBalanced());
+		Assertions.assertTrue(tree.isValid());
+		Assertions.assertEquals(3, tree.getHeight());
 		
 	}
 }

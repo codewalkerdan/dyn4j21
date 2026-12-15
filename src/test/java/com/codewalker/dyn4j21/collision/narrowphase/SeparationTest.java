@@ -25,9 +25,9 @@
 package com.codewalker.dyn4j21.collision.narrowphase;
 
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link Separation} class.
@@ -43,31 +43,31 @@ public class SeparationTest {
 	public void create() {
 		Separation sep = new Separation();
 		
-		TestCase.assertEquals(0.0, sep.getDistance());
-		TestCase.assertEquals(0.0, sep.getNormal().x);
-		TestCase.assertEquals(0.0, sep.getNormal().y);
-		TestCase.assertEquals(0.0, sep.getPoint1().x);
-		TestCase.assertEquals(0.0, sep.getPoint1().y);
-		TestCase.assertEquals(0.0, sep.getPoint2().x);
-		TestCase.assertEquals(0.0, sep.getPoint2().y);
+		Assertions.assertEquals(0.0, sep.getDistance());
+		Assertions.assertEquals(0.0, sep.getNormal().x);
+		Assertions.assertEquals(0.0, sep.getNormal().y);
+		Assertions.assertEquals(0.0, sep.getPoint1().x);
+		Assertions.assertEquals(0.0, sep.getPoint1().y);
+		Assertions.assertEquals(0.0, sep.getPoint2().x);
+		Assertions.assertEquals(0.0, sep.getPoint2().y);
 		
 		Vector2 n = new Vector2(1.0, 1.0);
 		Vector2 p1 = new Vector2(2.0, 2.0);
 		Vector2 p2 = new Vector2(3.0, 3.0);
 		sep = new Separation(n, 5.0, p1, p2);
 		
-		TestCase.assertEquals(5.0, sep.getDistance());
-		TestCase.assertEquals(1.0, sep.getNormal().x);
-		TestCase.assertEquals(1.0, sep.getNormal().y);
-		TestCase.assertNotSame(n, sep.getNormal());
-		TestCase.assertEquals(2.0, sep.getPoint1().x);
-		TestCase.assertEquals(2.0, sep.getPoint1().y);
-		TestCase.assertNotSame(p1, sep.getPoint1());
-		TestCase.assertEquals(3.0, sep.getPoint2().x);
-		TestCase.assertEquals(3.0, sep.getPoint2().y);
-		TestCase.assertNotSame(p2, sep.getPoint2());
+		Assertions.assertEquals(5.0, sep.getDistance());
+		Assertions.assertEquals(1.0, sep.getNormal().x);
+		Assertions.assertEquals(1.0, sep.getNormal().y);
+		Assertions.assertNotSame(n, sep.getNormal());
+		Assertions.assertEquals(2.0, sep.getPoint1().x);
+		Assertions.assertEquals(2.0, sep.getPoint1().y);
+		Assertions.assertNotSame(p1, sep.getPoint1());
+		Assertions.assertEquals(3.0, sep.getPoint2().x);
+		Assertions.assertEquals(3.0, sep.getPoint2().y);
+		Assertions.assertNotSame(p2, sep.getPoint2());
 		
-		TestCase.assertNotNull(sep.toString());
+		Assertions.assertNotNull(sep.toString());
 	}
 	
 	/**
@@ -77,65 +77,65 @@ public class SeparationTest {
 	public void getSet() {
 		Separation sep = new Separation();
 		
-		TestCase.assertEquals(0.0, sep.getDistance());
-		TestCase.assertEquals(0.0, sep.getNormal().x);
-		TestCase.assertEquals(0.0, sep.getNormal().y);
-		TestCase.assertEquals(0.0, sep.getPoint1().x);
-		TestCase.assertEquals(0.0, sep.getPoint1().y);
-		TestCase.assertEquals(0.0, sep.getPoint2().x);
-		TestCase.assertEquals(0.0, sep.getPoint2().y);
+		Assertions.assertEquals(0.0, sep.getDistance());
+		Assertions.assertEquals(0.0, sep.getNormal().x);
+		Assertions.assertEquals(0.0, sep.getNormal().y);
+		Assertions.assertEquals(0.0, sep.getPoint1().x);
+		Assertions.assertEquals(0.0, sep.getPoint1().y);
+		Assertions.assertEquals(0.0, sep.getPoint2().x);
+		Assertions.assertEquals(0.0, sep.getPoint2().y);
 		
 		Vector2 n = new Vector2(1.0, 1.0);
 		sep.setNormal(n);
 		
-		TestCase.assertEquals(0.0, sep.getDistance());
-		TestCase.assertEquals(1.0, sep.getNormal().x);
-		TestCase.assertEquals(1.0, sep.getNormal().y);
-		TestCase.assertNotSame(n, sep.getNormal());
-		TestCase.assertEquals(0.0, sep.getPoint1().x);
-		TestCase.assertEquals(0.0, sep.getPoint1().y);
-		TestCase.assertEquals(0.0, sep.getPoint2().x);
-		TestCase.assertEquals(0.0, sep.getPoint2().y);
+		Assertions.assertEquals(0.0, sep.getDistance());
+		Assertions.assertEquals(1.0, sep.getNormal().x);
+		Assertions.assertEquals(1.0, sep.getNormal().y);
+		Assertions.assertNotSame(n, sep.getNormal());
+		Assertions.assertEquals(0.0, sep.getPoint1().x);
+		Assertions.assertEquals(0.0, sep.getPoint1().y);
+		Assertions.assertEquals(0.0, sep.getPoint2().x);
+		Assertions.assertEquals(0.0, sep.getPoint2().y);
 		
 		Vector2 p1 = new Vector2(2.0, 2.0);
 		sep.setPoint1(p1);
 		
-		TestCase.assertEquals(0.0, sep.getDistance());
-		TestCase.assertEquals(1.0, sep.getNormal().x);
-		TestCase.assertEquals(1.0, sep.getNormal().y);
-		TestCase.assertNotSame(n, sep.getNormal());
-		TestCase.assertEquals(2.0, sep.getPoint1().x);
-		TestCase.assertEquals(2.0, sep.getPoint1().y);
-		TestCase.assertNotSame(p1, sep.getPoint1());
-		TestCase.assertEquals(0.0, sep.getPoint2().x);
-		TestCase.assertEquals(0.0, sep.getPoint2().y);
+		Assertions.assertEquals(0.0, sep.getDistance());
+		Assertions.assertEquals(1.0, sep.getNormal().x);
+		Assertions.assertEquals(1.0, sep.getNormal().y);
+		Assertions.assertNotSame(n, sep.getNormal());
+		Assertions.assertEquals(2.0, sep.getPoint1().x);
+		Assertions.assertEquals(2.0, sep.getPoint1().y);
+		Assertions.assertNotSame(p1, sep.getPoint1());
+		Assertions.assertEquals(0.0, sep.getPoint2().x);
+		Assertions.assertEquals(0.0, sep.getPoint2().y);
 		
 		Vector2 p2 = new Vector2(3.0, 3.0);
 		sep.setPoint2(p2);
 		
-		TestCase.assertEquals(0.0, sep.getDistance());
-		TestCase.assertEquals(1.0, sep.getNormal().x);
-		TestCase.assertEquals(1.0, sep.getNormal().y);
-		TestCase.assertNotSame(n, sep.getNormal());
-		TestCase.assertEquals(2.0, sep.getPoint1().x);
-		TestCase.assertEquals(2.0, sep.getPoint1().y);
-		TestCase.assertNotSame(p1, sep.getPoint1());
-		TestCase.assertEquals(3.0, sep.getPoint2().x);
-		TestCase.assertEquals(3.0, sep.getPoint2().y);
-		TestCase.assertNotSame(p2, sep.getPoint2());
+		Assertions.assertEquals(0.0, sep.getDistance());
+		Assertions.assertEquals(1.0, sep.getNormal().x);
+		Assertions.assertEquals(1.0, sep.getNormal().y);
+		Assertions.assertNotSame(n, sep.getNormal());
+		Assertions.assertEquals(2.0, sep.getPoint1().x);
+		Assertions.assertEquals(2.0, sep.getPoint1().y);
+		Assertions.assertNotSame(p1, sep.getPoint1());
+		Assertions.assertEquals(3.0, sep.getPoint2().x);
+		Assertions.assertEquals(3.0, sep.getPoint2().y);
+		Assertions.assertNotSame(p2, sep.getPoint2());
 		
 		sep.setDistance(5.0);
 		
-		TestCase.assertEquals(5.0, sep.getDistance());
-		TestCase.assertEquals(1.0, sep.getNormal().x);
-		TestCase.assertEquals(1.0, sep.getNormal().y);
-		TestCase.assertNotSame(n, sep.getNormal());
-		TestCase.assertEquals(2.0, sep.getPoint1().x);
-		TestCase.assertEquals(2.0, sep.getPoint1().y);
-		TestCase.assertNotSame(p1, sep.getPoint1());
-		TestCase.assertEquals(3.0, sep.getPoint2().x);
-		TestCase.assertEquals(3.0, sep.getPoint2().y);
-		TestCase.assertNotSame(p2, sep.getPoint2());
+		Assertions.assertEquals(5.0, sep.getDistance());
+		Assertions.assertEquals(1.0, sep.getNormal().x);
+		Assertions.assertEquals(1.0, sep.getNormal().y);
+		Assertions.assertNotSame(n, sep.getNormal());
+		Assertions.assertEquals(2.0, sep.getPoint1().x);
+		Assertions.assertEquals(2.0, sep.getPoint1().y);
+		Assertions.assertNotSame(p1, sep.getPoint1());
+		Assertions.assertEquals(3.0, sep.getPoint2().x);
+		Assertions.assertEquals(3.0, sep.getPoint2().y);
+		Assertions.assertNotSame(p2, sep.getPoint2());
 	}
 	
 	/**
@@ -148,26 +148,26 @@ public class SeparationTest {
 		Vector2 p2 = new Vector2(3.0, 3.0);
 		Separation sep = new Separation(n, 5.0, p1, p2);
 		
-		TestCase.assertEquals(5.0, sep.getDistance());
-		TestCase.assertEquals(1.0, sep.getNormal().x);
-		TestCase.assertEquals(1.0, sep.getNormal().y);
-		TestCase.assertNotSame(n, sep.getNormal());
-		TestCase.assertEquals(2.0, sep.getPoint1().x);
-		TestCase.assertEquals(2.0, sep.getPoint1().y);
-		TestCase.assertNotSame(p1, sep.getPoint1());
-		TestCase.assertEquals(3.0, sep.getPoint2().x);
-		TestCase.assertEquals(3.0, sep.getPoint2().y);
-		TestCase.assertNotSame(p2, sep.getPoint2());
+		Assertions.assertEquals(5.0, sep.getDistance());
+		Assertions.assertEquals(1.0, sep.getNormal().x);
+		Assertions.assertEquals(1.0, sep.getNormal().y);
+		Assertions.assertNotSame(n, sep.getNormal());
+		Assertions.assertEquals(2.0, sep.getPoint1().x);
+		Assertions.assertEquals(2.0, sep.getPoint1().y);
+		Assertions.assertNotSame(p1, sep.getPoint1());
+		Assertions.assertEquals(3.0, sep.getPoint2().x);
+		Assertions.assertEquals(3.0, sep.getPoint2().y);
+		Assertions.assertNotSame(p2, sep.getPoint2());
 		
 		sep.clear();
 		
-		TestCase.assertEquals(0.0, sep.getDistance());
-		TestCase.assertEquals(0.0, sep.getNormal().x);
-		TestCase.assertEquals(0.0, sep.getNormal().y);
-		TestCase.assertEquals(0.0, sep.getPoint1().x);
-		TestCase.assertEquals(0.0, sep.getPoint1().y);
-		TestCase.assertEquals(0.0, sep.getPoint2().x);
-		TestCase.assertEquals(0.0, sep.getPoint2().y);
+		Assertions.assertEquals(0.0, sep.getDistance());
+		Assertions.assertEquals(0.0, sep.getNormal().x);
+		Assertions.assertEquals(0.0, sep.getNormal().y);
+		Assertions.assertEquals(0.0, sep.getPoint1().x);
+		Assertions.assertEquals(0.0, sep.getPoint1().y);
+		Assertions.assertEquals(0.0, sep.getPoint2().x);
+		Assertions.assertEquals(0.0, sep.getPoint2().y);
 	}
 	
 	/**
@@ -181,46 +181,46 @@ public class SeparationTest {
 		Separation sep1 = new Separation(n, 5.0, p1, p2);
 		Separation sep2 = new Separation();
 		
-		TestCase.assertEquals(5.0, sep1.getDistance());
-		TestCase.assertEquals(1.0, sep1.getNormal().x);
-		TestCase.assertEquals(1.0, sep1.getNormal().y);
-		TestCase.assertNotSame(n, sep1.getNormal());
-		TestCase.assertEquals(2.0, sep1.getPoint1().x);
-		TestCase.assertEquals(2.0, sep1.getPoint1().y);
-		TestCase.assertNotSame(p1, sep1.getPoint1());
-		TestCase.assertEquals(3.0, sep1.getPoint2().x);
-		TestCase.assertEquals(3.0, sep1.getPoint2().y);
-		TestCase.assertNotSame(p2, sep1.getPoint2());
+		Assertions.assertEquals(5.0, sep1.getDistance());
+		Assertions.assertEquals(1.0, sep1.getNormal().x);
+		Assertions.assertEquals(1.0, sep1.getNormal().y);
+		Assertions.assertNotSame(n, sep1.getNormal());
+		Assertions.assertEquals(2.0, sep1.getPoint1().x);
+		Assertions.assertEquals(2.0, sep1.getPoint1().y);
+		Assertions.assertNotSame(p1, sep1.getPoint1());
+		Assertions.assertEquals(3.0, sep1.getPoint2().x);
+		Assertions.assertEquals(3.0, sep1.getPoint2().y);
+		Assertions.assertNotSame(p2, sep1.getPoint2());
 		
 		sep2.set(sep1);
-		TestCase.assertEquals(5.0, sep2.getDistance());
-		TestCase.assertEquals(1.0, sep2.getNormal().x);
-		TestCase.assertEquals(1.0, sep2.getNormal().y);
-		TestCase.assertNotSame(n, sep2.getNormal());
-		TestCase.assertNotSame(sep1.getNormal(), sep2.getNormal());
-		TestCase.assertEquals(2.0, sep2.getPoint1().x);
-		TestCase.assertEquals(2.0, sep2.getPoint1().y);
-		TestCase.assertNotSame(p1, sep2.getPoint1());
-		TestCase.assertNotSame(sep1.getPoint1(), sep2.getPoint1());
-		TestCase.assertEquals(3.0, sep2.getPoint2().x);
-		TestCase.assertEquals(3.0, sep2.getPoint2().y);
-		TestCase.assertNotSame(p2, sep2.getPoint2());
-		TestCase.assertNotSame(sep1.getPoint2(), sep2.getPoint2());
+		Assertions.assertEquals(5.0, sep2.getDistance());
+		Assertions.assertEquals(1.0, sep2.getNormal().x);
+		Assertions.assertEquals(1.0, sep2.getNormal().y);
+		Assertions.assertNotSame(n, sep2.getNormal());
+		Assertions.assertNotSame(sep1.getNormal(), sep2.getNormal());
+		Assertions.assertEquals(2.0, sep2.getPoint1().x);
+		Assertions.assertEquals(2.0, sep2.getPoint1().y);
+		Assertions.assertNotSame(p1, sep2.getPoint1());
+		Assertions.assertNotSame(sep1.getPoint1(), sep2.getPoint1());
+		Assertions.assertEquals(3.0, sep2.getPoint2().x);
+		Assertions.assertEquals(3.0, sep2.getPoint2().y);
+		Assertions.assertNotSame(p2, sep2.getPoint2());
+		Assertions.assertNotSame(sep1.getPoint2(), sep2.getPoint2());
 		
 		Separation sep3 = sep1.copy();
-		TestCase.assertEquals(5.0, sep3.getDistance());
-		TestCase.assertEquals(1.0, sep3.getNormal().x);
-		TestCase.assertEquals(1.0, sep3.getNormal().y);
-		TestCase.assertNotSame(n, sep3.getNormal());
-		TestCase.assertNotSame(sep1.getNormal(), sep3.getNormal());
-		TestCase.assertEquals(2.0, sep3.getPoint1().x);
-		TestCase.assertEquals(2.0, sep3.getPoint1().y);
-		TestCase.assertNotSame(p1, sep3.getPoint1());
-		TestCase.assertNotSame(sep1.getPoint1(), sep3.getPoint1());
-		TestCase.assertEquals(3.0, sep3.getPoint2().x);
-		TestCase.assertEquals(3.0, sep3.getPoint2().y);
-		TestCase.assertNotSame(p2, sep3.getPoint2());
-		TestCase.assertNotSame(sep1.getPoint2(), sep3.getPoint2());
+		Assertions.assertEquals(5.0, sep3.getDistance());
+		Assertions.assertEquals(1.0, sep3.getNormal().x);
+		Assertions.assertEquals(1.0, sep3.getNormal().y);
+		Assertions.assertNotSame(n, sep3.getNormal());
+		Assertions.assertNotSame(sep1.getNormal(), sep3.getNormal());
+		Assertions.assertEquals(2.0, sep3.getPoint1().x);
+		Assertions.assertEquals(2.0, sep3.getPoint1().y);
+		Assertions.assertNotSame(p1, sep3.getPoint1());
+		Assertions.assertNotSame(sep1.getPoint1(), sep3.getPoint1());
+		Assertions.assertEquals(3.0, sep3.getPoint2().x);
+		Assertions.assertEquals(3.0, sep3.getPoint2().y);
+		Assertions.assertNotSame(p2, sep3.getPoint2());
+		Assertions.assertNotSame(sep1.getPoint2(), sep3.getPoint2());
 	}
 	
 	/**
@@ -233,29 +233,29 @@ public class SeparationTest {
 		Vector2 p2 = new Vector2(3.0, 3.0);
 		Separation sep = new Separation(n, 5.0, p1, p2);
 		
-		TestCase.assertEquals(5.0, sep.getDistance());
-		TestCase.assertEquals(1.0, sep.getNormal().x);
-		TestCase.assertEquals(1.0, sep.getNormal().y);
-		TestCase.assertNotSame(n, sep.getNormal());
-		TestCase.assertEquals(2.0, sep.getPoint1().x);
-		TestCase.assertEquals(2.0, sep.getPoint1().y);
-		TestCase.assertNotSame(p1, sep.getPoint1());
-		TestCase.assertEquals(3.0, sep.getPoint2().x);
-		TestCase.assertEquals(3.0, sep.getPoint2().y);
-		TestCase.assertNotSame(p2, sep.getPoint2());
+		Assertions.assertEquals(5.0, sep.getDistance());
+		Assertions.assertEquals(1.0, sep.getNormal().x);
+		Assertions.assertEquals(1.0, sep.getNormal().y);
+		Assertions.assertNotSame(n, sep.getNormal());
+		Assertions.assertEquals(2.0, sep.getPoint1().x);
+		Assertions.assertEquals(2.0, sep.getPoint1().y);
+		Assertions.assertNotSame(p1, sep.getPoint1());
+		Assertions.assertEquals(3.0, sep.getPoint2().x);
+		Assertions.assertEquals(3.0, sep.getPoint2().y);
+		Assertions.assertNotSame(p2, sep.getPoint2());
 		
 		// points should change
 		sep.shift(new Vector2(3.0, -2.0));
 
-		TestCase.assertEquals(5.0, sep.getDistance());
-		TestCase.assertEquals(1.0, sep.getNormal().x);
-		TestCase.assertEquals(1.0, sep.getNormal().y);
-		TestCase.assertNotSame(n, sep.getNormal());
-		TestCase.assertEquals(5.0, sep.getPoint1().x);
-		TestCase.assertEquals(0.0, sep.getPoint1().y);
-		TestCase.assertNotSame(p1, sep.getPoint1());
-		TestCase.assertEquals(6.0, sep.getPoint2().x);
-		TestCase.assertEquals(1.0, sep.getPoint2().y);
-		TestCase.assertNotSame(p2, sep.getPoint2());
+		Assertions.assertEquals(5.0, sep.getDistance());
+		Assertions.assertEquals(1.0, sep.getNormal().x);
+		Assertions.assertEquals(1.0, sep.getNormal().y);
+		Assertions.assertNotSame(n, sep.getNormal());
+		Assertions.assertEquals(5.0, sep.getPoint1().x);
+		Assertions.assertEquals(0.0, sep.getPoint1().y);
+		Assertions.assertNotSame(p1, sep.getPoint1());
+		Assertions.assertEquals(6.0, sep.getPoint2().x);
+		Assertions.assertEquals(1.0, sep.getPoint2().y);
+		Assertions.assertNotSame(p2, sep.getPoint2());
 	}
 }

@@ -68,9 +68,9 @@ import com.codewalker.dyn4j21.world.result.ConvexCastResult;
 import com.codewalker.dyn4j21.world.result.ConvexDetectResult;
 import com.codewalker.dyn4j21.world.result.DetectResult;
 import com.codewalker.dyn4j21.world.result.RaycastResult;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Tests for the AbstractCollisionWorld class.
@@ -116,20 +116,20 @@ public class AbstractCollisionWorldTest {
 	@Test
 	public void createSuccess() {
 		TestWorld w = new TestWorld();
-		TestCase.assertNotNull(w.bodies);
-		TestCase.assertNotNull(w.bodiesUnmodifiable);
-		TestCase.assertNull(w.bounds);
-		TestCase.assertNotNull(w.boundsListeners);
-		TestCase.assertNotNull(w.broadphaseDetector);
-		TestCase.assertNotNull(w.collisionData);
-		TestCase.assertNotNull(w.collisionListeners);
-		TestCase.assertNotNull(w.broadphaseFilter);
-		TestCase.assertNotNull(w.manifoldSolver);
-		TestCase.assertNotNull(w.narrowphaseDetector);
-		TestCase.assertNotNull(w.narrowphasePostProcessor);
-		TestCase.assertNotNull(w.raycastDetector);
-		TestCase.assertNotNull(w.timeOfImpactDetector);
-		TestCase.assertNull(w.userData);
+		Assertions.assertNotNull(w.bodies);
+		Assertions.assertNotNull(w.bodiesUnmodifiable);
+		Assertions.assertNull(w.bounds);
+		Assertions.assertNotNull(w.boundsListeners);
+		Assertions.assertNotNull(w.broadphaseDetector);
+		Assertions.assertNotNull(w.collisionData);
+		Assertions.assertNotNull(w.collisionListeners);
+		Assertions.assertNotNull(w.broadphaseFilter);
+		Assertions.assertNotNull(w.manifoldSolver);
+		Assertions.assertNotNull(w.narrowphaseDetector);
+		Assertions.assertNotNull(w.narrowphasePostProcessor);
+		Assertions.assertNotNull(w.raycastDetector);
+		Assertions.assertNotNull(w.timeOfImpactDetector);
+		Assertions.assertNull(w.userData);
 		
 		// test create with initial size
 		w = new TestWorld(16);
@@ -147,55 +147,55 @@ public class AbstractCollisionWorldTest {
 		Body b = new Body();
 		b.addFixture(Geometry.createCapsule(1.0, 0.5));
 		
-		TestCase.assertNull(b.getOwner());
-		TestCase.assertNull(b.getFixtureModificationHandler());
-		TestCase.assertEquals(0, w.bodies.size());
+		Assertions.assertNull(b.getOwner());
+		Assertions.assertNull(b.getFixtureModificationHandler());
+		Assertions.assertEquals(0, w.bodies.size());
 		
 		w.addBody(b);
-		TestCase.assertEquals(1, w.bodies.size());
+		Assertions.assertEquals(1, w.bodies.size());
 		
 		// make sure the body's world reference is there
-		TestCase.assertNotNull(b.getOwner());
-		TestCase.assertEquals(w, b.getOwner());
-		TestCase.assertNotNull(b.getFixtureModificationHandler());
+		Assertions.assertNotNull(b.getOwner());
+		Assertions.assertEquals(w, b.getOwner());
+		Assertions.assertNotNull(b.getFixtureModificationHandler());
 		
 		// make sure it was added to the broadphase
-		TestCase.assertTrue(w.broadphaseDetector.contains(b));
-		TestCase.assertTrue(w.broadphaseDetector.contains(b, b.getFixture(0)));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b, b.getFixture(0)));
 	}
 
 	/**
 	 * Tests the add body method passing a null value.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void addNullBody() {
 		TestWorld w = new TestWorld();
-		w.addBody((Body) null);
+		Assertions.assertThrows(NullPointerException.class, () -> w.addBody((Body) null));
 	}
 	
 	/**
 	 * Tests the add body method attempting to add the
 	 * same body more than once.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void addSameBodyToSameWorld() {
 		TestWorld w = new TestWorld();
 		Body b1 = new Body();
 		w.addBody(b1);
-		w.addBody(b1);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> w.addBody(b1));
 	}
 
 	/**
 	 * Tests the add body method attempting to add the
 	 * same body more than once.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void addBodyFromOtherWorld() {
 		TestWorld w1 = new TestWorld();
 		TestWorld w2 = new TestWorld();
 		Body b1 = new Body();
 		w1.addBody(b1);
-		w2.addBody(b1);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> w2.addBody(b1));
 	}
 	
 	/**
@@ -211,11 +211,11 @@ public class AbstractCollisionWorldTest {
 		Body b1 = new Body(); b1.addFixture(c1); b1.setMass(MassType.NORMAL);
 		Body b2 = new Body(); b2.addFixture(c2); b2.setMass(MassType.NORMAL);
 		
-		TestCase.assertNull(b1.getOwner());
-		TestCase.assertNull(b1.getFixtureModificationHandler());
-		TestCase.assertNull(b2.getOwner());
-		TestCase.assertNull(b2.getFixtureModificationHandler());
-		TestCase.assertEquals(0, w.bodies.size());
+		Assertions.assertNull(b1.getOwner());
+		Assertions.assertNull(b1.getFixtureModificationHandler());
+		Assertions.assertNull(b2.getOwner());
+		Assertions.assertNull(b2.getFixtureModificationHandler());
+		Assertions.assertEquals(0, w.bodies.size());
 		
 		// add them to the world
 		w.addBody(b1);
@@ -223,33 +223,33 @@ public class AbstractCollisionWorldTest {
 		
 		w.detect();
 		
-		TestCase.assertNotNull(b1.getOwner());
-		TestCase.assertNotNull(b1.getFixtureModificationHandler());
-		TestCase.assertNotNull(b2.getOwner());
-		TestCase.assertNotNull(b2.getFixtureModificationHandler());
-		TestCase.assertEquals(2, w.bodies.size());
+		Assertions.assertNotNull(b1.getOwner());
+		Assertions.assertNotNull(b1.getFixtureModificationHandler());
+		Assertions.assertNotNull(b2.getOwner());
+		Assertions.assertNotNull(b2.getFixtureModificationHandler());
+		Assertions.assertEquals(2, w.bodies.size());
 		
-		TestCase.assertTrue(w.broadphaseDetector.contains(b1));
-		TestCase.assertTrue(w.broadphaseDetector.contains(b1, b1.getFixture(0)));
-		TestCase.assertTrue(w.broadphaseDetector.contains(b2));
-		TestCase.assertTrue(w.broadphaseDetector.contains(b2, b2.getFixture(0)));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b1));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b1, b1.getFixture(0)));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b2));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b2, b2.getFixture(0)));
 		
-		TestCase.assertEquals(1, w.collisionData.size());
+		Assertions.assertEquals(1, w.collisionData.size());
 		
 		w.removeAllBodies();
 		
-		TestCase.assertNull(b1.getOwner());
-		TestCase.assertNull(b1.getFixtureModificationHandler());
-		TestCase.assertNull(b2.getOwner());
-		TestCase.assertNull(b2.getFixtureModificationHandler());
-		TestCase.assertEquals(0, w.bodies.size());
+		Assertions.assertNull(b1.getOwner());
+		Assertions.assertNull(b1.getFixtureModificationHandler());
+		Assertions.assertNull(b2.getOwner());
+		Assertions.assertNull(b2.getFixtureModificationHandler());
+		Assertions.assertEquals(0, w.bodies.size());
 		
-		TestCase.assertFalse(w.broadphaseDetector.contains(b1));
-		TestCase.assertFalse(w.broadphaseDetector.contains(b1, b1.getFixture(0)));
-		TestCase.assertFalse(w.broadphaseDetector.contains(b2));
-		TestCase.assertFalse(w.broadphaseDetector.contains(b2, b2.getFixture(0)));
+		Assertions.assertFalse(w.broadphaseDetector.contains(b1));
+		Assertions.assertFalse(w.broadphaseDetector.contains(b1, b1.getFixture(0)));
+		Assertions.assertFalse(w.broadphaseDetector.contains(b2));
+		Assertions.assertFalse(w.broadphaseDetector.contains(b2, b2.getFixture(0)));
 		
-		TestCase.assertEquals(0, w.collisionData.size());
+		Assertions.assertEquals(0, w.collisionData.size());
 	}
 	
 	/**
@@ -266,28 +266,28 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 
-		TestCase.assertTrue(w.containsBody(b1));
-		TestCase.assertTrue(w.containsBody(b2));
-		TestCase.assertFalse(w.containsBody(null));
-		TestCase.assertFalse(w.containsBody(new Body()));
+		Assertions.assertTrue(w.containsBody(b1));
+		Assertions.assertTrue(w.containsBody(b2));
+		Assertions.assertFalse(w.containsBody(null));
+		Assertions.assertFalse(w.containsBody(new Body()));
 	}
 
 	/**
 	 * Tests the removeBody method w/ a negative index.
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void removeBodyNegativeIndex() {
 		TestWorld w = new TestWorld();
-		w.removeBody(-1);
+		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.removeBody(-1));
 	}
 	
 	/**
 	 * Tests the removeBody method w/ a non-existent index.
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void removeBodyBadIndex() {
 		TestWorld w = new TestWorld();
-		w.removeBody(2);
+		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.removeBody(2));
 	}
 	
 	/**
@@ -310,39 +310,39 @@ public class AbstractCollisionWorldTest {
 		w.detect();
 		
 		// test removing a null body
-		TestCase.assertFalse(w.removeBody((Body) null));
+		Assertions.assertFalse(w.removeBody((Body) null));
 		
 		// test removing a body not in the list
-		TestCase.assertFalse(w.removeBody(new Body()));
+		Assertions.assertFalse(w.removeBody(new Body()));
 		
-		TestCase.assertTrue(w.removeBody(b1));
+		Assertions.assertTrue(w.removeBody(b1));
 		
-		TestCase.assertNull(b1.getOwner());
-		TestCase.assertNull(b1.getFixtureModificationHandler());
-		TestCase.assertNotNull(b2.getOwner());
-		TestCase.assertNotNull(b2.getFixtureModificationHandler());
-		TestCase.assertEquals(1, w.bodies.size());
+		Assertions.assertNull(b1.getOwner());
+		Assertions.assertNull(b1.getFixtureModificationHandler());
+		Assertions.assertNotNull(b2.getOwner());
+		Assertions.assertNotNull(b2.getFixtureModificationHandler());
+		Assertions.assertEquals(1, w.bodies.size());
 		
-		TestCase.assertFalse(w.broadphaseDetector.contains(b1));
-		TestCase.assertFalse(w.broadphaseDetector.contains(b1, b1.getFixture(0)));
-		TestCase.assertTrue(w.broadphaseDetector.contains(b2));
-		TestCase.assertTrue(w.broadphaseDetector.contains(b2, b2.getFixture(0)));
+		Assertions.assertFalse(w.broadphaseDetector.contains(b1));
+		Assertions.assertFalse(w.broadphaseDetector.contains(b1, b1.getFixture(0)));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b2));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b2, b2.getFixture(0)));
 		
 		// NOTE: collision data will be removed in the next iteration
-		TestCase.assertEquals(1, w.collisionData.size());
+		Assertions.assertEquals(1, w.collisionData.size());
 		
 		w.detect();
 		
 		// it should be removed now
-		TestCase.assertEquals(0, w.collisionData.size());
+		Assertions.assertEquals(0, w.collisionData.size());
 		
-		TestCase.assertTrue(w.removeBody(0));
-		TestCase.assertNull(b2.getOwner());
-		TestCase.assertNull(b2.getFixtureModificationHandler());
-		TestCase.assertEquals(0, w.bodies.size());
+		Assertions.assertTrue(w.removeBody(0));
+		Assertions.assertNull(b2.getOwner());
+		Assertions.assertNull(b2.getFixtureModificationHandler());
+		Assertions.assertEquals(0, w.bodies.size());
 		
-		TestCase.assertFalse(w.broadphaseDetector.contains(b2));
-		TestCase.assertFalse(w.broadphaseDetector.contains(b2, b2.getFixture(0)));
+		Assertions.assertFalse(w.broadphaseDetector.contains(b2));
+		Assertions.assertFalse(w.broadphaseDetector.contains(b2, b2.getFixture(0)));
 	}
 	
 	/**
@@ -362,25 +362,25 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		TestCase.assertEquals(2, w.getBodies().size());
+		Assertions.assertEquals(2, w.getBodies().size());
 	}
 	
 	/**
 	 * Tests the getBodies method when trying to remove an item.
 	 */
-	@Test(expected = UnsupportedOperationException.class)
+	@Test
 	public void getBodiesAndRemove() {
 		TestWorld w = new TestWorld();
-		w.getBodies().remove(0);
+		Assertions.assertThrows(UnsupportedOperationException.class, () -> w.getBodies().remove(0));
 	}
 
 	/**
 	 * Tests the getBodies method when trying to remove an item.
 	 */
-	@Test(expected = UnsupportedOperationException.class)
+	@Test
 	public void getBodiesAndAdd() {
 		TestWorld w = new TestWorld();
-		w.getBodies().add(new Body());
+		Assertions.assertThrows(UnsupportedOperationException.class, () -> w.getBodies().add(new Body()));
 	}
 	
 	/**
@@ -397,26 +397,26 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		TestCase.assertEquals(b1, w.getBody(0));
-		TestCase.assertEquals(b2, w.getBody(1));
+		Assertions.assertEquals(b1, w.getBody(0));
+		Assertions.assertEquals(b2, w.getBody(1));
 	}
 	
 	/**
 	 * Tests the getBody method w/ a negative index.
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void getBodyAtNegativeIndex() {
 		TestWorld w = new TestWorld();
-		w.getBody(-1);
+		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.getBody(-1));
 	}
 	
 	/**
 	 * Tests the getBody method w/ a non-existent index.
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void getBodyAtBadIndex() {
 		TestWorld w = new TestWorld();
-		w.getBody(2);
+		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> w.getBody(2));
 	}
 	
 	/**
@@ -434,7 +434,7 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		TestCase.assertEquals(2, w.getBodyCount());
+		Assertions.assertEquals(2, w.getBodyCount());
 	}
 	
 	/**
@@ -444,7 +444,7 @@ public class AbstractCollisionWorldTest {
 	public void isEmpty() {
 		TestWorld w = new TestWorld();
 		
-		TestCase.assertTrue(w.isEmpty());
+		Assertions.assertTrue(w.isEmpty());
 		
 		// setup the bodies
 		Body b1 = new Body();
@@ -454,7 +454,7 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		TestCase.assertFalse(w.isEmpty());
+		Assertions.assertFalse(w.isEmpty());
 	}
 	
 	/**
@@ -464,7 +464,7 @@ public class AbstractCollisionWorldTest {
 	public void getBodyIterator() {
 		TestWorld w = new TestWorld();
 		
-		TestCase.assertNotNull(w.getBodyIterator());
+		Assertions.assertNotNull(w.getBodyIterator());
 		
 		// setup the bodies
 		Body b1 = new Body();
@@ -474,16 +474,16 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		TestCase.assertNotNull(w.getBodyIterator());
+		Assertions.assertNotNull(w.getBodyIterator());
 		
 		int i = 0;
 		Iterator<Body> it = w.getBodyIterator();
 		while (it.hasNext()) {
-			TestCase.assertNotNull(it.next());
+			Assertions.assertNotNull(it.next());
 			i++;
 		}
 		
-		TestCase.assertEquals(w.bodies.size(), i);
+		Assertions.assertEquals(w.bodies.size(), i);
 		
 		i = 0;
 		it = w.getBodyIterator();
@@ -491,7 +491,7 @@ public class AbstractCollisionWorldTest {
 			i++;
 			it.next();
 			it.remove();
-			TestCase.assertEquals(2 - i, w.bodies.size());
+			Assertions.assertEquals(2 - i, w.bodies.size());
 		}
 	}
 	
@@ -516,20 +516,20 @@ public class AbstractCollisionWorldTest {
 			it.next();
 			it.next();
 			it.next();
-			TestCase.fail();
+			Assertions.fail();
 		} catch (IndexOutOfBoundsException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test remove
 		it = w.getBodyIterator();
 		try {
 			it.remove();
-			TestCase.fail();
+			Assertions.fail();
 		} catch (IllegalStateException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test second remove
@@ -538,10 +538,10 @@ public class AbstractCollisionWorldTest {
 			it.next();
 			it.remove();
 			it.remove();
-			TestCase.fail();
+			Assertions.fail();
 		} catch (IllegalStateException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test source modification before remove
@@ -550,10 +550,10 @@ public class AbstractCollisionWorldTest {
 			it.next();
 			w.removeAllBodies();
 			it.remove();
-			TestCase.fail();
+			Assertions.fail();
 		} catch (IndexOutOfBoundsException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 	}
 
@@ -563,13 +563,13 @@ public class AbstractCollisionWorldTest {
 	@Test
 	public void getAndSetBounds() {
 		TestWorld w = new TestWorld();
-		TestCase.assertNull(w.getBounds());
+		Assertions.assertNull(w.getBounds());
 		
 		AxisAlignedBounds bounds = new AxisAlignedBounds(10, 10);
 		w.setBounds(bounds);
 		
-		TestCase.assertNotNull(w.getBounds());
-		TestCase.assertEquals(bounds, w.getBounds());
+		Assertions.assertNotNull(w.getBounds());
+		Assertions.assertEquals(bounds, w.getBounds());
 		
 		w.setBounds(null);
 	}
@@ -586,7 +586,7 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b);
 		
 		CollisionItemBroadphaseDetector<Body, BodyFixture> original = w.getBroadphaseDetector();
-		TestCase.assertNotNull(original);
+		Assertions.assertNotNull(original);
 		
 		BroadphaseFilter<CollisionItem<Body, BodyFixture>> broadphaseFilter = new CollisionItemBroadphaseFilter<Body, BodyFixture>();
 		AABBProducer<CollisionItem<Body, BodyFixture>> aabbProducer = new CollisionItemAABBProducer<Body, BodyFixture>();
@@ -599,21 +599,21 @@ public class AbstractCollisionWorldTest {
     							aabbExpansionMethod)); 
 		
 		w.setBroadphaseDetector(bd);
-		TestCase.assertSame(bd, w.getBroadphaseDetector());
-		TestCase.assertNotSame(original, w.getBroadphaseDetector());
+		Assertions.assertSame(bd, w.getBroadphaseDetector());
+		Assertions.assertNotSame(original, w.getBroadphaseDetector());
 		
 		// test bodies are re-added
-		TestCase.assertTrue(w.broadphaseDetector.contains(b));
-		TestCase.assertTrue(w.broadphaseDetector.contains(b, b.getFixture(0)));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b, b.getFixture(0)));
 	}
 	
 	/**
 	 * Tests the set broadphase detector method passing a null value.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullBroadphaseDetector() {
 		TestWorld w = new TestWorld();
-		w.setBroadphaseDetector(null);
+		Assertions.assertThrows(NullPointerException.class, () -> w.setBroadphaseDetector(null));
 	}
 	
 	/**
@@ -624,22 +624,22 @@ public class AbstractCollisionWorldTest {
 		TestWorld w = new TestWorld();
 		
 		BroadphaseCollisionDataFilter<Body, BodyFixture> original = w.getBroadphaseCollisionDataFilter();
-		TestCase.assertNotNull(original);
+		Assertions.assertNotNull(original);
 		
 		CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture> filter = new CollisionBodyBroadphaseCollisionDataFilter<Body, BodyFixture>();
 		w.setBroadphaseCollisionDataFilter(filter);
 		
-		TestCase.assertSame(filter, w.getBroadphaseCollisionDataFilter());
-		TestCase.assertNotSame(original, w.getBroadphaseCollisionDataFilter());
+		Assertions.assertSame(filter, w.getBroadphaseCollisionDataFilter());
+		Assertions.assertNotSame(original, w.getBroadphaseCollisionDataFilter());
 	}
 	
 	/**
 	 * Tests the set broadphase filter method passing a null value.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullBroadphaseFilter() {
 		TestWorld w = new TestWorld();
-		w.setBroadphaseCollisionDataFilter(null);
+		Assertions.assertThrows(NullPointerException.class, () -> w.setBroadphaseCollisionDataFilter(null));
 	}
 	
 	/**
@@ -650,22 +650,22 @@ public class AbstractCollisionWorldTest {
 		TestWorld w = new TestWorld();
 		
 		NarrowphaseDetector original = w.getNarrowphaseDetector();
-		TestCase.assertNotNull(original);
+		Assertions.assertNotNull(original);
 		
 		NarrowphaseDetector nd = new Gjk();
 		w.setNarrowphaseDetector(nd);
 		
-		TestCase.assertSame(nd, w.getNarrowphaseDetector());
-		TestCase.assertNotSame(original, w.getNarrowphaseDetector());
+		Assertions.assertSame(nd, w.getNarrowphaseDetector());
+		Assertions.assertNotSame(original, w.getNarrowphaseDetector());
 	}
 	
 	/**
 	 * Tests the set narrowphase detector method passing a null value.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullNarrowphaseDetector() {
 		TestWorld w = new TestWorld();
-		w.setNarrowphaseDetector(null);
+		Assertions.assertThrows(NullPointerException.class, () -> w.setNarrowphaseDetector(null));
 	}
 
 	/**
@@ -676,22 +676,22 @@ public class AbstractCollisionWorldTest {
 		TestWorld w = new TestWorld();
 		
 		NarrowphasePostProcessor original = w.getNarrowphasePostProcessor();
-		TestCase.assertNotNull(original);
+		Assertions.assertNotNull(original);
 		
 		NarrowphasePostProcessor npp = new LinkPostProcessor();
 		w.setNarrowphasePostProcessor(npp);
 		
-		TestCase.assertSame(npp, w.getNarrowphasePostProcessor());
-		TestCase.assertNotSame(original, w.getNarrowphasePostProcessor());
+		Assertions.assertSame(npp, w.getNarrowphasePostProcessor());
+		Assertions.assertNotSame(original, w.getNarrowphasePostProcessor());
 	}
 	
 	/**
 	 * Tests the set narrowphase post processor method passing a null value.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullNarrowphasePostProcessor() {
 		TestWorld w = new TestWorld();
-		w.setNarrowphasePostProcessor(null);
+		Assertions.assertThrows(NullPointerException.class, () -> w.setNarrowphasePostProcessor(null));
 	}
 	
 	/**
@@ -702,22 +702,22 @@ public class AbstractCollisionWorldTest {
 		TestWorld w = new TestWorld();
 		
 		ManifoldSolver original = w.getManifoldSolver();
-		TestCase.assertNotNull(original);
+		Assertions.assertNotNull(original);
 		
 		ManifoldSolver ms = new ClippingManifoldSolver();
 		w.setManifoldSolver(ms);
 		
-		TestCase.assertSame(ms, w.getManifoldSolver());
-		TestCase.assertNotSame(original, w.getManifoldSolver());
+		Assertions.assertSame(ms, w.getManifoldSolver());
+		Assertions.assertNotSame(original, w.getManifoldSolver());
 	}
 	
 	/**
 	 * Tests the set manifold solver method passing a null value.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullManifoldSolver() {
 		TestWorld w = new TestWorld();
-		w.setManifoldSolver(null);
+		Assertions.assertThrows(NullPointerException.class, () -> w.setManifoldSolver(null));
 	}
 	
 	/**
@@ -729,23 +729,23 @@ public class AbstractCollisionWorldTest {
 		TestWorld w = new TestWorld();
 		
 		TimeOfImpactDetector original = w.getTimeOfImpactDetector();
-		TestCase.assertNotNull(original);
+		Assertions.assertNotNull(original);
 		
 		TimeOfImpactDetector toid = new ConservativeAdvancement();
 		w.setTimeOfImpactDetector(toid);
 		
-		TestCase.assertSame(toid, w.getTimeOfImpactDetector());
-		TestCase.assertNotSame(original, w.getTimeOfImpactDetector());
+		Assertions.assertSame(toid, w.getTimeOfImpactDetector());
+		Assertions.assertNotSame(original, w.getTimeOfImpactDetector());
 	}
 	
 	/**
 	 * Tests the set time of impact detector method passing a null value.
 	 * @since 1.2.0
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullTimeOfImpactDetector() {
 		TestWorld w = new TestWorld();
-		w.setTimeOfImpactDetector(null);
+		Assertions.assertThrows(NullPointerException.class, () -> w.setTimeOfImpactDetector(null));
 	}
 	
 	/**
@@ -758,23 +758,23 @@ public class AbstractCollisionWorldTest {
 		w.setRaycastDetector(new Gjk());
 		
 		RaycastDetector original = w.getRaycastDetector();
-		TestCase.assertNotNull(original);
+		Assertions.assertNotNull(original);
 		
 		RaycastDetector rd = new Gjk();
 		w.setRaycastDetector(rd);
 		
-		TestCase.assertSame(rd, w.getRaycastDetector());
-		TestCase.assertNotSame(original, w.getRaycastDetector());
+		Assertions.assertSame(rd, w.getRaycastDetector());
+		Assertions.assertNotSame(original, w.getRaycastDetector());
 	}
 	
 	/**
 	 * Tests the set raycast detector method passing a null value.
 	 * @since 2.0.0
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullRaycastDetector() {
 		TestWorld w = new TestWorld();
-		w.setRaycastDetector(null);
+		Assertions.assertThrows(NullPointerException.class, () -> w.setRaycastDetector(null));
 	}
 	
 	/**
@@ -807,29 +807,29 @@ public class AbstractCollisionWorldTest {
 		w.shift(new Vector2(1.0, 1.0));
 		
 		// shift bodies
-		TestCase.assertEquals(1.0, b1.getWorldCenter().x);
-		TestCase.assertEquals(1.0, b1.getWorldCenter().y);
-		TestCase.assertEquals(1.0, b2.getWorldCenter().x);
-		TestCase.assertEquals(1.0, b2.getWorldCenter().y);
+		Assertions.assertEquals(1.0, b1.getWorldCenter().x);
+		Assertions.assertEquals(1.0, b1.getWorldCenter().y);
+		Assertions.assertEquals(1.0, b2.getWorldCenter().x);
+		Assertions.assertEquals(1.0, b2.getWorldCenter().y);
 		
 		// shift AABBs in broadphase
-		TestCase.assertEquals(aabb1.getMinX() + 1.0, w.broadphaseDetector.getAABB(b1, b1.getFixture(0)).getMinX());
-		TestCase.assertEquals(aabb1.getMinY() + 1.0, w.broadphaseDetector.getAABB(b1, b1.getFixture(0)).getMinY());
-		TestCase.assertEquals(aabb1.getMaxX() + 1.0, w.broadphaseDetector.getAABB(b1, b1.getFixture(0)).getMaxX());
-		TestCase.assertEquals(aabb1.getMaxY() + 1.0, w.broadphaseDetector.getAABB(b1, b1.getFixture(0)).getMaxY());
-		TestCase.assertEquals(aabb2.getMinX() + 1.0, w.broadphaseDetector.getAABB(b2, b2.getFixture(0)).getMinX());
-		TestCase.assertEquals(aabb2.getMinY() + 1.0, w.broadphaseDetector.getAABB(b2, b2.getFixture(0)).getMinY());
-		TestCase.assertEquals(aabb2.getMaxX() + 1.0, w.broadphaseDetector.getAABB(b2, b2.getFixture(0)).getMaxX());
-		TestCase.assertEquals(aabb2.getMaxY() + 1.0, w.broadphaseDetector.getAABB(b2, b2.getFixture(0)).getMaxY());
+		Assertions.assertEquals(aabb1.getMinX() + 1.0, w.broadphaseDetector.getAABB(b1, b1.getFixture(0)).getMinX());
+		Assertions.assertEquals(aabb1.getMinY() + 1.0, w.broadphaseDetector.getAABB(b1, b1.getFixture(0)).getMinY());
+		Assertions.assertEquals(aabb1.getMaxX() + 1.0, w.broadphaseDetector.getAABB(b1, b1.getFixture(0)).getMaxX());
+		Assertions.assertEquals(aabb1.getMaxY() + 1.0, w.broadphaseDetector.getAABB(b1, b1.getFixture(0)).getMaxY());
+		Assertions.assertEquals(aabb2.getMinX() + 1.0, w.broadphaseDetector.getAABB(b2, b2.getFixture(0)).getMinX());
+		Assertions.assertEquals(aabb2.getMinY() + 1.0, w.broadphaseDetector.getAABB(b2, b2.getFixture(0)).getMinY());
+		Assertions.assertEquals(aabb2.getMaxX() + 1.0, w.broadphaseDetector.getAABB(b2, b2.getFixture(0)).getMaxX());
+		Assertions.assertEquals(aabb2.getMaxY() + 1.0, w.broadphaseDetector.getAABB(b2, b2.getFixture(0)).getMaxY());
 		
 		// shift bounds
-		TestCase.assertEquals(1.0, bounds.getTranslation().x);
-		TestCase.assertEquals(1.0, bounds.getTranslation().y);
+		Assertions.assertEquals(1.0, bounds.getTranslation().x);
+		Assertions.assertEquals(1.0, bounds.getTranslation().y);
 		
 		// shift manifolds
-		TestCase.assertEquals(m0.getPoints().size(), data.getManifold().getPoints().size());
-		TestCase.assertEquals(m0.getPoints().get(0).getPoint().x + 1.0, data.getManifold().getPoints().get(0).getPoint().x);
-		TestCase.assertEquals(m0.getPoints().get(0).getPoint().y + 1.0, data.getManifold().getPoints().get(0).getPoint().y);
+		Assertions.assertEquals(m0.getPoints().size(), data.getManifold().getPoints().size());
+		Assertions.assertEquals(m0.getPoints().get(0).getPoint().x + 1.0, data.getManifold().getPoints().get(0).getPoint().x);
+		Assertions.assertEquals(m0.getPoints().get(0).getPoint().y + 1.0, data.getManifold().getPoints().get(0).getPoint().y);
 	}
 	
 	/**
@@ -855,43 +855,43 @@ public class AbstractCollisionWorldTest {
 		w.detect();
 		
 		WorldCollisionData<Body> data = w.getCollisionData(b1, b1.getFixture(0), b2, b2.getFixture(0));
-		TestCase.assertNotNull(data);
-		TestCase.assertNotNull(data.getPair());
-		TestCase.assertTrue(data.getBody1() == b1 || data.getBody1() == b2);
-		TestCase.assertTrue(data.getBody2() == b1 || data.getBody2() == b2);
-		TestCase.assertTrue(data.getFixture1() == b1.getFixture(0) || data.getFixture1() == b2.getFixture(0));
-		TestCase.assertTrue(data.getFixture2() == b1.getFixture(0) || data.getFixture2() == b2.getFixture(0));
-		TestCase.assertTrue(data.isBroadphaseCollision());
-		TestCase.assertTrue(data.isNarrowphaseCollision());
-		TestCase.assertTrue(data.isManifoldCollision());
-		TestCase.assertNotNull(data.getPenetration());
-		TestCase.assertNotNull(data.getManifold());
-		TestCase.assertTrue(data.getManifold().getNormal().x != 0 || data.getManifold().getNormal().y != 0);
-		TestCase.assertEquals(1, data.getManifold().getPoints().size());
+		Assertions.assertNotNull(data);
+		Assertions.assertNotNull(data.getPair());
+		Assertions.assertTrue(data.getBody1() == b1 || data.getBody1() == b2);
+		Assertions.assertTrue(data.getBody2() == b1 || data.getBody2() == b2);
+		Assertions.assertTrue(data.getFixture1() == b1.getFixture(0) || data.getFixture1() == b2.getFixture(0));
+		Assertions.assertTrue(data.getFixture2() == b1.getFixture(0) || data.getFixture2() == b2.getFixture(0));
+		Assertions.assertTrue(data.isBroadphaseCollision());
+		Assertions.assertTrue(data.isNarrowphaseCollision());
+		Assertions.assertTrue(data.isManifoldCollision());
+		Assertions.assertNotNull(data.getPenetration());
+		Assertions.assertNotNull(data.getManifold());
+		Assertions.assertTrue(data.getManifold().getNormal().x != 0 || data.getManifold().getNormal().y != 0);
+		Assertions.assertEquals(1, data.getManifold().getPoints().size());
 		
 		// test non-existent collision
 		data = w.getCollisionData(b1, b1.getFixture(0), b3, b3.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		
 		// test body/fixture not in world
 		data = w.getCollisionData(new Body(), b1.getFixture(0), b2, b2.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		data = w.getCollisionData(b1, b1.getFixture(0), new Body(), b2.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		data = w.getCollisionData(b1, new BodyFixture(Geometry.createCircle(0.5)), b2, b2.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		
 		// test null
 		data = w.getCollisionData(null, b1.getFixture(0), new Body(), b2.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		data = w.getCollisionData(b1, b1.getFixture(0), null, b2.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		data = w.getCollisionData(null, b1.getFixture(0), null, b2.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		data = w.getCollisionData(null, null, null, b3.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		data = w.getCollisionData(null, null, null, null);
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 	}
 
 	/**
@@ -917,22 +917,22 @@ public class AbstractCollisionWorldTest {
 		// test the iterator
 		Iterator<WorldCollisionData<Body>> it = w.getCollisionDataIterator();
 		
-		TestCase.assertTrue(it.hasNext());
+		Assertions.assertTrue(it.hasNext());
 		
 		WorldCollisionData<Body> data = it.next();
-		TestCase.assertNotNull(data);
-		TestCase.assertNotNull(data.getPair());
-		TestCase.assertTrue(data.getBody1() == b1 || data.getBody1() == b2);
-		TestCase.assertTrue(data.getBody2() == b1 || data.getBody2() == b2);
-		TestCase.assertTrue(data.getFixture1() == b1.getFixture(0) || data.getFixture1() == b2.getFixture(0));
-		TestCase.assertTrue(data.getFixture2() == b1.getFixture(0) || data.getFixture2() == b2.getFixture(0));
-		TestCase.assertTrue(data.isBroadphaseCollision());
-		TestCase.assertTrue(data.isNarrowphaseCollision());
-		TestCase.assertTrue(data.isManifoldCollision());
-		TestCase.assertNotNull(data.getPenetration());
-		TestCase.assertNotNull(data.getManifold());
-		TestCase.assertTrue(data.getManifold().getNormal().x != 0 || data.getManifold().getNormal().y != 0);
-		TestCase.assertEquals(1, data.getManifold().getPoints().size());
+		Assertions.assertNotNull(data);
+		Assertions.assertNotNull(data.getPair());
+		Assertions.assertTrue(data.getBody1() == b1 || data.getBody1() == b2);
+		Assertions.assertTrue(data.getBody2() == b1 || data.getBody2() == b2);
+		Assertions.assertTrue(data.getFixture1() == b1.getFixture(0) || data.getFixture1() == b2.getFixture(0));
+		Assertions.assertTrue(data.getFixture2() == b1.getFixture(0) || data.getFixture2() == b2.getFixture(0));
+		Assertions.assertTrue(data.isBroadphaseCollision());
+		Assertions.assertTrue(data.isNarrowphaseCollision());
+		Assertions.assertTrue(data.isManifoldCollision());
+		Assertions.assertNotNull(data.getPenetration());
+		Assertions.assertNotNull(data.getManifold());
+		Assertions.assertTrue(data.getManifold().getNormal().x != 0 || data.getManifold().getNormal().y != 0);
+		Assertions.assertEquals(1, data.getManifold().getPoints().size());
 		
 		// test with a broadphase only collision
 		Convex c3 = Geometry.createCircle(1.0);
@@ -947,62 +947,62 @@ public class AbstractCollisionWorldTest {
 		
 		it = w.getCollisionDataIterator();
 		
-		TestCase.assertTrue(it.hasNext());
+		Assertions.assertTrue(it.hasNext());
 		
 		data = it.next();
-		TestCase.assertNotNull(data);
-		TestCase.assertNotNull(data.getPair());
-		TestCase.assertTrue(data.getBody1() == b1 || data.getBody1() == b2);
-		TestCase.assertTrue(data.getBody2() == b1 || data.getBody2() == b2);
-		TestCase.assertTrue(data.getFixture1() == b1.getFixture(0) || data.getFixture1() == b2.getFixture(0));
-		TestCase.assertTrue(data.getFixture2() == b1.getFixture(0) || data.getFixture2() == b2.getFixture(0));
-		TestCase.assertTrue(data.isBroadphaseCollision());
-		TestCase.assertTrue(data.isNarrowphaseCollision());
-		TestCase.assertTrue(data.isManifoldCollision());
-		TestCase.assertNotNull(data.getPenetration());
-		TestCase.assertNotNull(data.getManifold());
-		TestCase.assertTrue(data.getManifold().getNormal().x != 0 || data.getManifold().getNormal().y != 0);
-		TestCase.assertEquals(1, data.getManifold().getPoints().size());
+		Assertions.assertNotNull(data);
+		Assertions.assertNotNull(data.getPair());
+		Assertions.assertTrue(data.getBody1() == b1 || data.getBody1() == b2);
+		Assertions.assertTrue(data.getBody2() == b1 || data.getBody2() == b2);
+		Assertions.assertTrue(data.getFixture1() == b1.getFixture(0) || data.getFixture1() == b2.getFixture(0));
+		Assertions.assertTrue(data.getFixture2() == b1.getFixture(0) || data.getFixture2() == b2.getFixture(0));
+		Assertions.assertTrue(data.isBroadphaseCollision());
+		Assertions.assertTrue(data.isNarrowphaseCollision());
+		Assertions.assertTrue(data.isManifoldCollision());
+		Assertions.assertNotNull(data.getPenetration());
+		Assertions.assertNotNull(data.getManifold());
+		Assertions.assertTrue(data.getManifold().getNormal().x != 0 || data.getManifold().getNormal().y != 0);
+		Assertions.assertEquals(1, data.getManifold().getPoints().size());
 		
-		TestCase.assertTrue(it.hasNext());
+		Assertions.assertTrue(it.hasNext());
 		
 		data = it.next();
-		TestCase.assertNotNull(data);
-		TestCase.assertNotNull(data.getPair());
-		TestCase.assertTrue(data.getBody1() == b3 || data.getBody1() == b4);
-		TestCase.assertTrue(data.getBody2() == b3 || data.getBody2() == b4);
-		TestCase.assertTrue(data.getFixture1() == b3.getFixture(0) || data.getFixture1() == b4.getFixture(0));
-		TestCase.assertTrue(data.getFixture2() == b3.getFixture(0) || data.getFixture2() == b4.getFixture(0));
-		TestCase.assertTrue(data.isBroadphaseCollision());
-		TestCase.assertFalse(data.isNarrowphaseCollision());
-		TestCase.assertFalse(data.isManifoldCollision());
+		Assertions.assertNotNull(data);
+		Assertions.assertNotNull(data.getPair());
+		Assertions.assertTrue(data.getBody1() == b3 || data.getBody1() == b4);
+		Assertions.assertTrue(data.getBody2() == b3 || data.getBody2() == b4);
+		Assertions.assertTrue(data.getFixture1() == b3.getFixture(0) || data.getFixture1() == b4.getFixture(0));
+		Assertions.assertTrue(data.getFixture2() == b3.getFixture(0) || data.getFixture2() == b4.getFixture(0));
+		Assertions.assertTrue(data.isBroadphaseCollision());
+		Assertions.assertFalse(data.isNarrowphaseCollision());
+		Assertions.assertFalse(data.isManifoldCollision());
 		
 		// test removal and filtering
 		w.removeBody(b3);
 		
-		TestCase.assertEquals(2, w.collisionData.size());
+		Assertions.assertEquals(2, w.collisionData.size());
 		
 		data = w.getCollisionData(b3, b3.getFixture(0), b4, b4.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		
 		it = w.getCollisionDataIterator();
-		TestCase.assertTrue(it.hasNext());
+		Assertions.assertTrue(it.hasNext());
 		data = it.next();
-		TestCase.assertFalse(it.hasNext());
+		Assertions.assertFalse(it.hasNext());
 		
 		w.addBody(b3);
 		w.detect();
 		w.removeBody(b4);
 		
-		TestCase.assertEquals(2, w.collisionData.size());
+		Assertions.assertEquals(2, w.collisionData.size());
 		
 		data = w.getCollisionData(b3, b3.getFixture(0), b4, b4.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		
 		it = w.getCollisionDataIterator();
-		TestCase.assertTrue(it.hasNext());
+		Assertions.assertTrue(it.hasNext());
 		data = it.next();
-		TestCase.assertFalse(it.hasNext());
+		Assertions.assertFalse(it.hasNext());
 	}
 	
 	/**
@@ -1031,19 +1031,19 @@ public class AbstractCollisionWorldTest {
 		// test remove
 		try {
 			it.remove();
-			TestCase.fail();
+			Assertions.fail();
 		} catch (UnsupportedOperationException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test next-ing after completion
 		try {
 			it.next();
-			TestCase.fail();
+			Assertions.fail();
 		} catch (NoSuchElementException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 	}
 
@@ -1068,62 +1068,62 @@ public class AbstractCollisionWorldTest {
 		w.detect();
 		
 		// sanity checks
-		TestCase.assertTrue(w.broadphaseDetector.contains(b1, f1));
-		TestCase.assertEquals(1, w.collisionData.size());
+		Assertions.assertTrue(w.broadphaseDetector.contains(b1, f1));
+		Assertions.assertEquals(1, w.collisionData.size());
 		WorldCollisionData<Body> data = w.getCollisionData(b1, f1, b2, b2.getFixture(0));
-		TestCase.assertNotNull(data);
-		TestCase.assertTrue(data.isBroadphaseCollision());
-		TestCase.assertTrue(data.isNarrowphaseCollision());
-		TestCase.assertTrue(data.isManifoldCollision());
+		Assertions.assertNotNull(data);
+		Assertions.assertTrue(data.isBroadphaseCollision());
+		Assertions.assertTrue(data.isNarrowphaseCollision());
+		Assertions.assertTrue(data.isManifoldCollision());
 		
 		// test adding a new fixture
 		BodyFixture f2 = b1.addFixture(c2);
-		TestCase.assertTrue(w.broadphaseDetector.contains(b1, f1));
-		TestCase.assertTrue(w.broadphaseDetector.contains(b1, f2));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b1, f1));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b1, f2));
 		
 		// test removing a fixture
 		b1.removeFixture(f1);
-		TestCase.assertFalse(w.broadphaseDetector.contains(b1, f1));
-		TestCase.assertTrue(w.broadphaseDetector.contains(b1, f2));
+		Assertions.assertFalse(w.broadphaseDetector.contains(b1, f1));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b1, f2));
 		
 		// the collision is still there, but public methods should report it missing
-		TestCase.assertEquals(1, w.collisionData.size());
+		Assertions.assertEquals(1, w.collisionData.size());
 		data = w.getCollisionData(b1, f1, b2, b2.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		
 		w.detect();
 		
 		// now it should be gone (there's new collision B1-F2)
-		TestCase.assertEquals(1, w.collisionData.size());
+		Assertions.assertEquals(1, w.collisionData.size());
 		data = w.getCollisionData(b1, f2, b2, b2.getFixture(0));
-		TestCase.assertNotNull(data);
+		Assertions.assertNotNull(data);
 		data = w.getCollisionData(b1, f1, b2, b2.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		
 		b1.addFixture(f1);
-		TestCase.assertTrue(w.broadphaseDetector.contains(b1, f1));
-		TestCase.assertTrue(w.broadphaseDetector.contains(b1, f2));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b1, f1));
+		Assertions.assertTrue(w.broadphaseDetector.contains(b1, f2));
 		
 		w.detect();
 		
 		b1.removeAllFixtures();
-		TestCase.assertFalse(w.broadphaseDetector.contains(b1, f1));
-		TestCase.assertFalse(w.broadphaseDetector.contains(b1, f2));
+		Assertions.assertFalse(w.broadphaseDetector.contains(b1, f1));
+		Assertions.assertFalse(w.broadphaseDetector.contains(b1, f2));
 		
 		// the collision is still there, but public methods should report it missing
-		TestCase.assertEquals(2, w.collisionData.size());
+		Assertions.assertEquals(2, w.collisionData.size());
 		data = w.getCollisionData(b1, f1, b2, b2.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		data = w.getCollisionData(b1, f2, b2, b2.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		
 		w.detect();
 		
-		TestCase.assertEquals(0, w.collisionData.size());
+		Assertions.assertEquals(0, w.collisionData.size());
 		data = w.getCollisionData(b1, f1, b2, b2.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 		data = w.getCollisionData(b1, f2, b2, b2.getFixture(0));
-		TestCase.assertNull(data);
+		Assertions.assertNull(data);
 	}
 	
 	/**
@@ -1139,17 +1139,17 @@ public class AbstractCollisionWorldTest {
 		w.addBoundsListener(bl);
 		w.addCollisionListener(cl);
 		
-		TestCase.assertEquals(1, w.boundsListeners.size());
-		TestCase.assertEquals(1, w.collisionListeners.size());
+		Assertions.assertEquals(1, w.boundsListeners.size());
+		Assertions.assertEquals(1, w.collisionListeners.size());
 		
 		List<BoundsListener<Body, BodyFixture>> bls = w.getBoundsListeners();
 		List<CollisionListener<Body, BodyFixture>> cls = w.getCollisionListeners();
 		
-		TestCase.assertEquals(1, bls.size());
-		TestCase.assertEquals(1, cls.size());
+		Assertions.assertEquals(1, bls.size());
+		Assertions.assertEquals(1, cls.size());
 		
-		TestCase.assertEquals(bl, bls.get(0));
-		TestCase.assertEquals(cl, cls.get(0));
+		Assertions.assertEquals(bl, bls.get(0));
+		Assertions.assertEquals(cl, cls.get(0));
 		
 		// confirm duplicates are allowed
 		w.addBoundsListener(bl);
@@ -1158,32 +1158,32 @@ public class AbstractCollisionWorldTest {
 		bls = w.getBoundsListeners();
 		cls = w.getCollisionListeners();
 		
-		TestCase.assertEquals(2, bls.size());
-		TestCase.assertEquals(2, cls.size());
+		Assertions.assertEquals(2, bls.size());
+		Assertions.assertEquals(2, cls.size());
 		
 		w.removeBoundsListener(bl);
 		bls = w.getBoundsListeners();
 		cls = w.getCollisionListeners();
-		TestCase.assertEquals(1, bls.size());
-		TestCase.assertEquals(2, cls.size());
+		Assertions.assertEquals(1, bls.size());
+		Assertions.assertEquals(2, cls.size());
 		
 		w.removeCollisionListener(cl);
 		bls = w.getBoundsListeners();
 		cls = w.getCollisionListeners();
-		TestCase.assertEquals(1, bls.size());
-		TestCase.assertEquals(1, cls.size());		
+		Assertions.assertEquals(1, bls.size());
+		Assertions.assertEquals(1, cls.size());		
 		
 		w.removeAllBoundsListeners();
 		bls = w.getBoundsListeners();
 		cls = w.getCollisionListeners();
-		TestCase.assertEquals(0, bls.size());
-		TestCase.assertEquals(1, cls.size());
+		Assertions.assertEquals(0, bls.size());
+		Assertions.assertEquals(1, cls.size());
 		
 		w.removeAllCollisionListeners();
 		bls = w.getBoundsListeners();
 		cls = w.getCollisionListeners();
-		TestCase.assertEquals(0, bls.size());
-		TestCase.assertEquals(0, cls.size());
+		Assertions.assertEquals(0, bls.size());
+		Assertions.assertEquals(0, cls.size());
 		
 		w.addBoundsListener(bl);
 		w.addBoundsListener(bl);
@@ -1191,8 +1191,8 @@ public class AbstractCollisionWorldTest {
 		w.removeAllListeners();
 		bls = w.getBoundsListeners();
 		cls = w.getCollisionListeners();
-		TestCase.assertEquals(0, bls.size());
-		TestCase.assertEquals(0, cls.size());
+		Assertions.assertEquals(0, bls.size());
+		Assertions.assertEquals(0, cls.size());
 	}
 	
 	/**
@@ -1202,17 +1202,17 @@ public class AbstractCollisionWorldTest {
 	public void getSetUserData() {
 		TestWorld w = new TestWorld();
 		
-		TestCase.assertNull(w.userData);
+		Assertions.assertNull(w.userData);
 		
 		Object obj = new Object();
 		w.setUserData(obj);
 		
-		TestCase.assertNotNull(w.getUserData());
-		TestCase.assertEquals(obj, w.getUserData());
+		Assertions.assertNotNull(w.getUserData());
+		Assertions.assertEquals(obj, w.getUserData());
 		
 		w.setUserData(null);
 		
-		TestCase.assertNull(w.getUserData());
+		Assertions.assertNull(w.getUserData());
 	}
 
 	/**
@@ -1246,9 +1246,9 @@ public class AbstractCollisionWorldTest {
 		Iterator<WorldCollisionData<Body>> it = w.getCollisionDataIterator();
 		while (it.hasNext()) {
 			WorldCollisionData<Body> data = it.next();
-			TestCase.assertFalse(data.isBroadphaseCollision());
-			TestCase.assertFalse(data.isNarrowphaseCollision());
-			TestCase.assertFalse(data.isManifoldCollision());
+			Assertions.assertFalse(data.isBroadphaseCollision());
+			Assertions.assertFalse(data.isNarrowphaseCollision());
+			Assertions.assertFalse(data.isManifoldCollision());
 		}
 	}
 	
@@ -1273,7 +1273,7 @@ public class AbstractCollisionWorldTest {
 		// test broadphase filtering
 		w.detect();
 		Iterator<WorldCollisionData<Body>> it = w.getCollisionDataIterator();
-		TestCase.assertTrue(it.hasNext());
+		Assertions.assertTrue(it.hasNext());
 		
 		// test no longer overlapping
 		b1.translate(10,  10);
@@ -1281,13 +1281,13 @@ public class AbstractCollisionWorldTest {
 		w.detect();
 		
 		it = w.getCollisionDataIterator();
-		TestCase.assertFalse(it.hasNext());
+		Assertions.assertFalse(it.hasNext());
 	}
 	
 	/**
 	 * Tests the detect iterator remove method.
 	 */
-	@Test(expected = UnsupportedOperationException.class)
+	@Test
 	public void detectIteratorRemove() {
 		TestWorld w = new TestWorld() {
 			@Override
@@ -1310,7 +1310,7 @@ public class AbstractCollisionWorldTest {
 		w.addBody(b1);
 		w.addBody(b2);
 		
-		w.detect();
+		Assertions.assertThrows(UnsupportedOperationException.class, () -> w.detect());
 	}
 	
 	/**
@@ -1344,9 +1344,9 @@ public class AbstractCollisionWorldTest {
 		Iterator<WorldCollisionData<Body>> it = w.getCollisionDataIterator();
 		while (it.hasNext()) {
 			WorldCollisionData<Body> data = it.next();
-			TestCase.assertFalse(data.isBroadphaseCollision());
-			TestCase.assertFalse(data.isNarrowphaseCollision());
-			TestCase.assertFalse(data.isManifoldCollision());
+			Assertions.assertFalse(data.isBroadphaseCollision());
+			Assertions.assertFalse(data.isNarrowphaseCollision());
+			Assertions.assertFalse(data.isManifoldCollision());
 		}
 		
 		// test filtering in the narrowphase listener
@@ -1363,9 +1363,9 @@ public class AbstractCollisionWorldTest {
 		it = w.getCollisionDataIterator();
 		while (it.hasNext()) {
 			WorldCollisionData<Body> data = it.next();
-			TestCase.assertTrue(data.isBroadphaseCollision());
-			TestCase.assertFalse(data.isNarrowphaseCollision());
-			TestCase.assertFalse(data.isManifoldCollision());
+			Assertions.assertTrue(data.isBroadphaseCollision());
+			Assertions.assertFalse(data.isNarrowphaseCollision());
+			Assertions.assertFalse(data.isManifoldCollision());
 		}
 		
 		// test filtering in the narrowphase listener
@@ -1382,9 +1382,9 @@ public class AbstractCollisionWorldTest {
 		it = w.getCollisionDataIterator();
 		while (it.hasNext()) {
 			WorldCollisionData<Body> data = it.next();
-			TestCase.assertTrue(data.isBroadphaseCollision());
-			TestCase.assertTrue(data.isNarrowphaseCollision());
-			TestCase.assertFalse(data.isManifoldCollision());
+			Assertions.assertTrue(data.isBroadphaseCollision());
+			Assertions.assertTrue(data.isNarrowphaseCollision());
+			Assertions.assertFalse(data.isManifoldCollision());
 		}
 	}
 	
@@ -1416,13 +1416,13 @@ public class AbstractCollisionWorldTest {
 			it.next();
 			n++;
 		}
-		TestCase.assertEquals(2, n);
+		Assertions.assertEquals(2, n);
 		
 		// test removal of fixture with the collision info
 		b1.removeFixture(1);
 		
 		// it's not removed until the next "detect"
-		TestCase.assertEquals(2, w.collisionData.size());
+		Assertions.assertEquals(2, w.collisionData.size());
 		
 		// but the iterator shouldn't return it
 		n = 0;
@@ -1431,13 +1431,13 @@ public class AbstractCollisionWorldTest {
 			it.next();
 			n++;
 		}
-		TestCase.assertEquals(1, n);
+		Assertions.assertEquals(1, n);
 		
 		// run a detect
 		w.detect();
 		
 		// after detect, the data should be removed
-		TestCase.assertEquals(1, w.collisionData.size());
+		Assertions.assertEquals(1, w.collisionData.size());
 		
 		// and the iterator should be the same
 		n = 0;
@@ -1446,7 +1446,7 @@ public class AbstractCollisionWorldTest {
 			it.next();
 			n++;
 		}
-		TestCase.assertEquals(1, n);
+		Assertions.assertEquals(1, n);
 	}
 	
 	/**
@@ -1475,14 +1475,14 @@ public class AbstractCollisionWorldTest {
 		
 		w.detect();
 		
-		TestCase.assertEquals(0, bl.n);
+		Assertions.assertEquals(0, bl.n);
 		
 		bl.n = 0;
 		b1.translate(20, 20);
 		
 		w.detect();
 		
-		TestCase.assertEquals(1, bl.n);
+		Assertions.assertEquals(1, bl.n);
 		
 		// halfway outside of the bounds
 		bl.n = 0;
@@ -1491,7 +1491,7 @@ public class AbstractCollisionWorldTest {
 		
 		w.detect();
 		
-		TestCase.assertEquals(0, bl.n);
+		Assertions.assertEquals(0, bl.n);
 	}
 
 	/**
@@ -1515,22 +1515,22 @@ public class AbstractCollisionWorldTest {
 		w.detect();
 		
 		Iterator<WorldCollisionData<Body>> it = w.getCollisionDataIterator();
-		TestCase.assertTrue(it.hasNext());
+		Assertions.assertTrue(it.hasNext());
 		WorldCollisionData<Body> data = it.next();
-		TestCase.assertTrue(data.isBroadphaseCollision());
-		TestCase.assertTrue(data.isNarrowphaseCollision());
-		TestCase.assertTrue(data.isManifoldCollision());
+		Assertions.assertTrue(data.isBroadphaseCollision());
+		Assertions.assertTrue(data.isNarrowphaseCollision());
+		Assertions.assertTrue(data.isManifoldCollision());
 		
 		b1.setEnabled(false);
 		
 		w.detect();
 		
 		it = w.getCollisionDataIterator();
-		TestCase.assertTrue(it.hasNext());
+		Assertions.assertTrue(it.hasNext());
 		data = it.next();
-		TestCase.assertFalse(data.isBroadphaseCollision());
-		TestCase.assertFalse(data.isNarrowphaseCollision());
-		TestCase.assertFalse(data.isManifoldCollision());
+		Assertions.assertFalse(data.isBroadphaseCollision());
+		Assertions.assertFalse(data.isNarrowphaseCollision());
+		Assertions.assertFalse(data.isManifoldCollision());
 	}
 	
 	/**
@@ -1568,17 +1568,17 @@ public class AbstractCollisionWorldTest {
 		// test standard detect
 		AABB aabb = new AABB(-2.0, -2.0, 2.0, 2.0);
 		List<DetectResult<Body, BodyFixture>> results = w.detect(aabb, filter);
-		TestCase.assertEquals(2, results.size());
+		Assertions.assertEquals(2, results.size());
 		
 		// test something disabled
 		b1.setEnabled(false);
 		results = w.detect(aabb, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 		
 		// test a sensor fixture
 		b2.getFixture(0).setSensor(true);
 		results = w.detect(aabb, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		
 		b1.setEnabled(true);
 		b2.getFixture(0).setSensor(false);
@@ -1586,7 +1586,7 @@ public class AbstractCollisionWorldTest {
 		// test a smaller AABB region
 		aabb = new AABB(-2.0, 1.0, -1.0, 2.0);
 		results = w.detect(aabb, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 		
 		// test filter
 		CategoryFilter cf2 = new CategoryFilter(m3, m3);
@@ -1597,7 +1597,7 @@ public class AbstractCollisionWorldTest {
 		
 		aabb = new AABB(-2.0, -2.0, 2.0, 2.0);
 		results = w.detect(aabb, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 	}
 	
 	/**
@@ -1635,29 +1635,29 @@ public class AbstractCollisionWorldTest {
 		// test standard detect
 		AABB aabb = new AABB(-2.0, -2.0, 2.0, 2.0);
 		List<DetectResult<Body, BodyFixture>> results = w.detect(aabb, b1, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 		
 		// test something disabled
 		b1.setEnabled(false);
 		results = w.detect(aabb, b1, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		b1.setEnabled(true);
 		
 		// test a sensor fixture
 		b1.getFixture(0).setSensor(true);
 		results = w.detect(aabb, b1, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		b1.getFixture(0).setSensor(false);
 		
 		// test a smaller AABB region
 		aabb = new AABB(-2.0, 1.0, -1.0, 2.0);
 		results = w.detect(aabb, b1, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 		
 		// test a smaller AABB region 2
 		aabb = new AABB(0.0, -2.0, 2.0, 0.0);
 		results = w.detect(aabb, b1, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		
 		// test filter
 		CategoryFilter cf2 = new CategoryFilter(m3, m3);
@@ -1668,7 +1668,7 @@ public class AbstractCollisionWorldTest {
 		
 		aabb = new AABB(-2.0, -2.0, 2.0, 2.0);
 		results = w.detect(aabb, b1, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		
 		// test filter 2
 		filter = new DetectFilter<Body, BodyFixture>(
@@ -1678,7 +1678,7 @@ public class AbstractCollisionWorldTest {
 		
 		aabb = new AABB(-2.0, -2.0, 2.0, 2.0);
 		results = w.detect(aabb, b1, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 	}
 
 	/**
@@ -1693,10 +1693,10 @@ public class AbstractCollisionWorldTest {
 		
 		// test getting an iterator for an empty world
 		Iterator<DetectResult<Body, BodyFixture>> it = w.detectIterator(aabb, null);
-		TestCase.assertFalse(it.hasNext());
+		Assertions.assertFalse(it.hasNext());
 		
 		it = w.detectIterator(aabb, new Body(), null);
-		TestCase.assertFalse(it.hasNext());
+		Assertions.assertFalse(it.hasNext());
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
@@ -1761,10 +1761,10 @@ public class AbstractCollisionWorldTest {
 				it.next();
 				it.remove();
 			}
-			TestCase.fail();
+			Assertions.fail();
 		} catch (UnsupportedOperationException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test body remove method
@@ -1774,10 +1774,10 @@ public class AbstractCollisionWorldTest {
 				it.next();
 				it.remove();
 			}
-			TestCase.fail();
+			Assertions.fail();
 		} catch (UnsupportedOperationException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test not checking hasNext
@@ -1786,10 +1786,10 @@ public class AbstractCollisionWorldTest {
 			for (int i = 0; i < 10; i++) {
 				it.next();
 			}
-			TestCase.fail();
+			Assertions.fail();
 		} catch (NoSuchElementException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test body not checking hasNext
@@ -1798,10 +1798,10 @@ public class AbstractCollisionWorldTest {
 			for (int i = 0; i < 10; i++) {
 				it.next();
 			}
-			TestCase.fail();
+			Assertions.fail();
 		} catch (NoSuchElementException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 	}
 	
@@ -1843,17 +1843,17 @@ public class AbstractCollisionWorldTest {
 		
 		// test standard detect
 		List<ConvexDetectResult<Body, BodyFixture>> results = w.detect(convex, tx, filter);
-		TestCase.assertEquals(2, results.size());
+		Assertions.assertEquals(2, results.size());
 		
 		// test something disabled
 		b1.setEnabled(false);
 		results = w.detect(convex, tx, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 		
 		// test a sensor fixture
 		b2.getFixture(0).setSensor(true);
 		results = w.detect(convex, tx, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		
 		b1.setEnabled(true);
 		b2.getFixture(0).setSensor(false);
@@ -1866,7 +1866,7 @@ public class AbstractCollisionWorldTest {
 				cf2);
 		
 		results = w.detect(convex, tx, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 
 		filter = new DetectFilter<Body, BodyFixture>(
 				true,
@@ -1877,7 +1877,7 @@ public class AbstractCollisionWorldTest {
 		convex = Geometry.createCircle(0.25);
 		tx.identity();
 		results = w.detect(convex, tx, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 	}
 	
 	/**
@@ -1918,29 +1918,29 @@ public class AbstractCollisionWorldTest {
 		
 		// test standard detect
 		List<ConvexDetectResult<Body, BodyFixture>> results = w.detect(convex, tx, b1, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 		
 		// test something disabled
 		b1.setEnabled(false);
 		results = w.detect(convex, tx, b1, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		b1.setEnabled(true);
 		
 		// test a sensor fixture
 		b1.getFixture(0).setSensor(true);
 		results = w.detect(convex, tx, b1, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		b1.getFixture(0).setSensor(false);
 		
 		// test a smaller AABB region
 		convex = Geometry.createCircle(0.25);
 		results = w.detect(convex, tx, b1, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		
 		// test a smaller AABB region 2
 		tx.identity();
 		results = w.detect(convex, tx, b2, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 		
 		// test filter
 		CategoryFilter cf2 = new CategoryFilter(m3, m3);
@@ -1951,7 +1951,7 @@ public class AbstractCollisionWorldTest {
 		
 		convex = Geometry.createCircle(0.5);
 		results = w.detect(convex, tx, b1, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		
 		// test filter 2
 		filter = new DetectFilter<Body, BodyFixture>(
@@ -1960,7 +1960,7 @@ public class AbstractCollisionWorldTest {
 				cf);
 		
 		results = w.detect(convex, tx, b1, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 	}
 
 	/**
@@ -1978,10 +1978,10 @@ public class AbstractCollisionWorldTest {
 		
 		// test getting an iterator for an empty world
 		Iterator<ConvexDetectResult<Body, BodyFixture>> it = w.detectIterator(convex, tx, null);
-		TestCase.assertFalse(it.hasNext());
+		Assertions.assertFalse(it.hasNext());
 		
 		it = w.detectIterator(convex, tx, new Body(), null);
-		TestCase.assertFalse(it.hasNext());
+		Assertions.assertFalse(it.hasNext());
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
@@ -2049,10 +2049,10 @@ public class AbstractCollisionWorldTest {
 				it.next();
 				it.remove();
 			}
-			TestCase.fail();
+			Assertions.fail();
 		} catch (UnsupportedOperationException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test body remove method
@@ -2062,10 +2062,10 @@ public class AbstractCollisionWorldTest {
 				it.next();
 				it.remove();
 			}
-			TestCase.fail();
+			Assertions.fail();
 		} catch (UnsupportedOperationException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test not checking hasNext
@@ -2074,10 +2074,10 @@ public class AbstractCollisionWorldTest {
 			for (int i = 0; i < 10; i++) {
 				it.next();
 			}
-			TestCase.fail();
+			Assertions.fail();
 		} catch (NoSuchElementException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test body not checking hasNext
@@ -2086,10 +2086,10 @@ public class AbstractCollisionWorldTest {
 			for (int i = 0; i < 10; i++) {
 				it.next();
 			}
-			TestCase.fail();
+			Assertions.fail();
 		} catch (NoSuchElementException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 	}
 
@@ -2129,17 +2129,17 @@ public class AbstractCollisionWorldTest {
 		
 		// test standard detect
 		List<RaycastResult<Body, BodyFixture>> results = w.raycast(ray, Double.MAX_VALUE, filter);
-		TestCase.assertEquals(2, results.size());
+		Assertions.assertEquals(2, results.size());
 		
 		// test something disabled
 		b1.setEnabled(false);
 		results = w.raycast(ray, Double.MAX_VALUE, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 		
 		// test a sensor fixture
 		b2.getFixture(0).setSensor(true);
 		results = w.raycast(ray, Double.MAX_VALUE, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		
 		b1.setEnabled(true);
 		b2.getFixture(0).setSensor(false);
@@ -2152,11 +2152,11 @@ public class AbstractCollisionWorldTest {
 				cf2);
 		
 		results = w.raycast(ray, Double.MAX_VALUE, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		
 		// raycast closest (no match due to filter)
 		RaycastResult<Body, BodyFixture> result = w.raycastClosest(ray, 0, filter);
-		TestCase.assertNull(result);
+		Assertions.assertNull(result);
 
 		filter = new DetectFilter<Body, BodyFixture>(
 				true,
@@ -2166,40 +2166,40 @@ public class AbstractCollisionWorldTest {
 		// test length bounds
 		double length = Math.sqrt(1.5*1.5 + 1.3*1.3);
 		results = w.raycast(ray, length, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 		
 		// raycast closest
 		result = w.raycastClosest(ray, Double.MAX_VALUE, filter);
-		TestCase.assertNotNull(result);
-		TestCase.assertEquals(b2, result.getBody());
-		TestCase.assertEquals(b2.getFixture(0), result.getFixture());
+		Assertions.assertNotNull(result);
+		Assertions.assertEquals(b2, result.getBody());
+		Assertions.assertEquals(b2.getFixture(0), result.getFixture());
 		
 		// raycast closest w/ length
 		result = w.raycastClosest(ray, length, filter);
-		TestCase.assertNotNull(result);
-		TestCase.assertEquals(b2, result.getBody());
-		TestCase.assertEquals(b2.getFixture(0), result.getFixture());
+		Assertions.assertNotNull(result);
+		Assertions.assertEquals(b2, result.getBody());
+		Assertions.assertEquals(b2.getFixture(0), result.getFixture());
 		
 		// test ray starting in object (it shouldn't detect one of them)
 		ray = new Ray(new Vector2(0, 0),  new Vector2(1, 1));
 		results = w.raycast(ray, -1, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 		
 		// test ray starting in object (it shouldn't detect one of them) w/ closest
 		result = w.raycastClosest(ray, Double.MAX_VALUE, filter);
-		TestCase.assertNotNull(result);
-		TestCase.assertEquals(b1, result.getBody());
-		TestCase.assertEquals(b1.getFixture(0), result.getFixture());
+		Assertions.assertNotNull(result);
+		Assertions.assertEquals(b1, result.getBody());
+		Assertions.assertEquals(b1.getFixture(0), result.getFixture());
 		
 		// test zero results
 		ray = new Ray(new Vector2(0, 0),  new Vector2(-1, -1));
 		results = w.raycast(ray, length, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 
 		// another zero result test
 		ray = new Ray(new Vector2(-1, 1),  new Vector2(-2, 2));
 		results = w.raycast(ray, -1, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 	}
 
 	/**
@@ -2240,24 +2240,24 @@ public class AbstractCollisionWorldTest {
 		
 		// test standard detect
 		List<RaycastResult<Body, BodyFixture>> results = w.raycast(ray, Double.MAX_VALUE, b1, filter);
-		TestCase.assertEquals(2, results.size());
+		Assertions.assertEquals(2, results.size());
 		
 		// raycast closest
 		RaycastResult<Body, BodyFixture> result = w.raycastClosest(ray, -1, b1, filter);
-		TestCase.assertNotNull(result);
-		TestCase.assertEquals(b1, result.getBody());
-		TestCase.assertEquals(b1.getFixture(0), result.getFixture());
+		Assertions.assertNotNull(result);
+		Assertions.assertEquals(b1, result.getBody());
+		Assertions.assertEquals(b1.getFixture(0), result.getFixture());
 		
 		// test something disabled
 		b1.setEnabled(false);
 		results = w.raycast(ray, Double.MAX_VALUE, b1, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		b1.setEnabled(true);
 		
 		// test a sensor fixture
 		b1.getFixture(0).setSensor(true);
 		results = w.raycast(ray, Double.MAX_VALUE, b1, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 		b1.getFixture(0).setSensor(false);
 		
 		// test filter
@@ -2268,11 +2268,11 @@ public class AbstractCollisionWorldTest {
 				cf2);
 		
 		results = w.raycast(ray, Double.MAX_VALUE, b1, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		
 		// raycast closest (no match due to filter)
 		result = w.raycastClosest(ray, 0, b1, filter);
-		TestCase.assertNull(result);
+		Assertions.assertNull(result);
 		
 		// test filter 2
 		filter = new DetectFilter<Body, BodyFixture>(
@@ -2281,37 +2281,37 @@ public class AbstractCollisionWorldTest {
 				cf);
 		
 		results = w.raycast(ray, Double.MAX_VALUE, b1, filter);
-		TestCase.assertEquals(2, results.size());
+		Assertions.assertEquals(2, results.size());
 		
 		// test length bounds
 		double length = Math.sqrt(1.5*1.5 + 1.3*1.3);
 		results = w.raycast(ray, length, b1, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		
 		// test length bounds (body2)
 		results = w.raycast(ray, length, b2, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 		
 		// test ray starting in object (it shouldn't detect one of them)
 		ray = new Ray(new Vector2(0, 0),  new Vector2(1, 1));
 		results = w.raycast(ray, Double.MAX_VALUE, b1, filter);
-		TestCase.assertEquals(2, results.size());
+		Assertions.assertEquals(2, results.size());
 		
 		// raycast closest
 		result = w.raycastClosest(ray, Double.MAX_VALUE, b1, filter);
-		TestCase.assertNotNull(result);
-		TestCase.assertEquals(b1, result.getBody());
-		TestCase.assertEquals(b1.getFixture(0), result.getFixture());
+		Assertions.assertNotNull(result);
+		Assertions.assertEquals(b1, result.getBody());
+		Assertions.assertEquals(b1.getFixture(0), result.getFixture());
 		
 		// test zero results
 		ray = new Ray(new Vector2(0, 0),  new Vector2(-1, -1));
 		results = w.raycast(ray, length, b1, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 
 		// another zero result test (negative - which will mean infinite length)
 		ray = new Ray(new Vector2(-1, 1),  new Vector2(-2, 2));
 		results = w.raycast(ray, -1, b1, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 	}
 
 	/**
@@ -2327,10 +2327,10 @@ public class AbstractCollisionWorldTest {
 		
 		// test getting an iterator for an empty world
 		Iterator<RaycastResult<Body, BodyFixture>> it = w.raycastIterator(ray, Double.MAX_VALUE, null);
-		TestCase.assertFalse(it.hasNext());
+		Assertions.assertFalse(it.hasNext());
 		
 		it = w.raycastIterator(ray, 0, new Body(), null);
-		TestCase.assertFalse(it.hasNext());
+		Assertions.assertFalse(it.hasNext());
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
@@ -2396,10 +2396,10 @@ public class AbstractCollisionWorldTest {
 				it.next();
 				it.remove();
 			}
-			TestCase.fail();
+			Assertions.fail();
 		} catch (UnsupportedOperationException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test body remove method
@@ -2409,10 +2409,10 @@ public class AbstractCollisionWorldTest {
 				it.next();
 				it.remove();
 			}
-			TestCase.fail();
+			Assertions.fail();
 		} catch (UnsupportedOperationException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test not checking hasNext
@@ -2421,10 +2421,10 @@ public class AbstractCollisionWorldTest {
 			for (int i = 0; i < 10; i++) {
 				it.next();
 			}
-			TestCase.fail();
+			Assertions.fail();
 		} catch (NoSuchElementException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test body not checking hasNext
@@ -2433,10 +2433,10 @@ public class AbstractCollisionWorldTest {
 			for (int i = 0; i < 10; i++) {
 				it.next();
 			}
-			TestCase.fail();
+			Assertions.fail();
 		} catch (NoSuchElementException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 	}
 	
@@ -2483,17 +2483,17 @@ public class AbstractCollisionWorldTest {
 		
 		// test standard detect
 		List<ConvexCastResult<Body, BodyFixture>> results = w.convexCast(convex, tx, dp, da, filter);
-		TestCase.assertEquals(3, results.size());
+		Assertions.assertEquals(3, results.size());
 		
 		// test something disabled
 		b1.setEnabled(false);
 		results = w.convexCast(convex, tx, dp, da, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 		
 		// test a sensor fixture
 		b2.getFixture(0).setSensor(true);
 		results = w.convexCast(convex, tx, dp, da, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		
 		b1.setEnabled(true);
 		b2.getFixture(0).setSensor(false);
@@ -2506,11 +2506,11 @@ public class AbstractCollisionWorldTest {
 				cf2);
 		
 		results = w.convexCast(convex, tx, dp, da, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 		
 		// cast closest (no match due to filter)
 		ConvexCastResult<Body, BodyFixture> result = w.convexCastClosest(convex, tx, dp, da, filter);
-		TestCase.assertNull(result);
+		Assertions.assertNull(result);
 
 		filter = new DetectFilter<Body, BodyFixture>(
 				true,
@@ -2520,41 +2520,41 @@ public class AbstractCollisionWorldTest {
 		// test shorter cast
 		dp = new Vector2(0.5, 0.5);
 		results = w.convexCast(convex, tx, dp, da, filter);
-		TestCase.assertEquals(1, results.size());
+		Assertions.assertEquals(1, results.size());
 		
 		// cast closest
 		result = w.convexCastClosest(convex, tx, dp, da, filter);
-		TestCase.assertNotNull(result);
-		TestCase.assertEquals(b2, result.getBody());
-		TestCase.assertEquals(b2.getFixture(0), result.getFixture());
+		Assertions.assertNotNull(result);
+		Assertions.assertEquals(b2, result.getBody());
+		Assertions.assertEquals(b2.getFixture(0), result.getFixture());
 		
 		// cast closest w/ long length
 		dp = new Vector2(5, 5);
 		result = w.convexCastClosest(convex, tx, dp, da, filter);
-		TestCase.assertNotNull(result);
-		TestCase.assertEquals(b2, result.getBody());
-		TestCase.assertEquals(b2.getFixture(0), result.getFixture());
+		Assertions.assertNotNull(result);
+		Assertions.assertEquals(b2, result.getBody());
+		Assertions.assertEquals(b2.getFixture(0), result.getFixture());
 		
 		// test ray starting in object (it shouldn't detect one of them)
 		tx.identity();
 		results = w.convexCast(convex, tx, dp, da, filter);
-		TestCase.assertEquals(2, results.size());
+		Assertions.assertEquals(2, results.size());
 		
 		// test ray starting in object (it shouldn't detect one of them) w/ closest
 		result = w.convexCastClosest(convex, tx, dp, da, filter);
-		TestCase.assertNotNull(result);
-		TestCase.assertEquals(b1, result.getBody());
-		TestCase.assertEquals(b1.getFixture(0), result.getFixture());
+		Assertions.assertNotNull(result);
+		Assertions.assertEquals(b1, result.getBody());
+		Assertions.assertEquals(b1.getFixture(0), result.getFixture());
 		
 		// test zero results
 		dp = new Vector2(-5, 5);
 		results = w.convexCast(convex, tx, dp, da, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 
 		// another zero result test
 		dp = new Vector2(0.25, 0.25);
 		results = w.convexCast(convex, tx, dp, da, filter);
-		TestCase.assertEquals(0, results.size());
+		Assertions.assertEquals(0, results.size());
 	}
 	
 
@@ -2601,18 +2601,18 @@ public class AbstractCollisionWorldTest {
 		
 		// test standard detect
 		ConvexCastResult<Body, BodyFixture> result = w.convexCastClosest(convex, tx, dp, da, b1, filter);
-		TestCase.assertNotNull(result);
+		Assertions.assertNotNull(result);
 		
 		// test something disabled
 		b1.setEnabled(false);
 		result = w.convexCastClosest(convex, tx, dp, da, b1, filter);
-		TestCase.assertNull(result);
+		Assertions.assertNull(result);
 		
 		// test a sensor fixture
 		b1.setEnabled(true);
 		b1.getFixture(0).setSensor(true);
 		result = w.convexCastClosest(convex, tx, dp, da, b1, filter);
-		TestCase.assertNotNull(result);
+		Assertions.assertNotNull(result);
 		
 		b1.getFixture(0).setSensor(false);
 		
@@ -2624,7 +2624,7 @@ public class AbstractCollisionWorldTest {
 				cf2);
 		
 		result = w.convexCastClosest(convex, tx, dp, da, b1, filter);
-		TestCase.assertNull(result);
+		Assertions.assertNull(result);
 		
 		filter = new DetectFilter<Body, BodyFixture>(
 				true,
@@ -2634,32 +2634,32 @@ public class AbstractCollisionWorldTest {
 		// test shorter cast
 		dp = new Vector2(0.5, 0.5);
 		result = w.convexCastClosest(convex, tx, dp, da, b1, filter);
-		TestCase.assertNull(result);
+		Assertions.assertNull(result);
 		
 		// cast closest w/ long length
 		dp = new Vector2(5, 5);
 		result = w.convexCastClosest(convex, tx, dp, da, b1, filter);
-		TestCase.assertNotNull(result);
-		TestCase.assertEquals(b1, result.getBody());
-		TestCase.assertEquals(b1.getFixture(0), result.getFixture());
+		Assertions.assertNotNull(result);
+		Assertions.assertEquals(b1, result.getBody());
+		Assertions.assertEquals(b1.getFixture(0), result.getFixture());
 		
 		// test ray starting in object (it shouldn't detect one of them)
 		tx.identity();
 		tx.translate(0.75, 0.75);
 		result = w.convexCastClosest(convex, tx, dp, da, b1, filter);
-		TestCase.assertNotNull(result);
-		TestCase.assertEquals(b1, result.getBody());
-		TestCase.assertEquals(b1.getFixture(1), result.getFixture());
+		Assertions.assertNotNull(result);
+		Assertions.assertEquals(b1, result.getBody());
+		Assertions.assertEquals(b1.getFixture(1), result.getFixture());
 		
 		// test zero results
 		dp = new Vector2(-5, 5);
 		result = w.convexCastClosest(convex, tx, dp, da, b1, filter);
-		TestCase.assertNull(result);
+		Assertions.assertNull(result);
 
 		// another zero result test
 		dp = new Vector2(0.25, 0.25);
 		result = w.convexCastClosest(convex, tx, dp, da, b1, filter);
-		TestCase.assertNull(result);
+		Assertions.assertNull(result);
 	}
 
 	/**
@@ -2679,7 +2679,7 @@ public class AbstractCollisionWorldTest {
 		
 		// test getting an iterator for an empty world
 		Iterator<ConvexCastResult<Body, BodyFixture>> it = w.convexCastIterator(convex, tx, dp, da, null);
-		TestCase.assertFalse(it.hasNext());
+		Assertions.assertFalse(it.hasNext());
 		
 		// setup the bodies
 		Convex c1 = Geometry.createCircle(0.5);
@@ -2742,10 +2742,10 @@ public class AbstractCollisionWorldTest {
 				it.next();
 				it.remove();
 			}
-			TestCase.fail();
+			Assertions.fail();
 		} catch (UnsupportedOperationException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 		
 		// test not checking hasNext
@@ -2754,10 +2754,10 @@ public class AbstractCollisionWorldTest {
 			for (int i = 0; i < 10; i++) {
 				it.next();
 			}
-			TestCase.fail();
+			Assertions.fail();
 		} catch (NoSuchElementException ex) {
 		} catch (Exception ex) {
-			TestCase.fail();
+			Assertions.fail();
 		}
 	}
 }

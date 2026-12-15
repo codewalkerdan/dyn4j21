@@ -44,9 +44,9 @@ import com.codewalker.dyn4j21.dynamics.TimeStep;
 import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.world.ValueMixer;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Tests the methods of the {@link SequentialImpulses} class.
@@ -114,8 +114,8 @@ public class SequentialImpulsesTest {
 		cc.update(manifold, settings, handler);
 		si.initialize(ccs, step, settings);
 		
-		TestCase.assertEquals(-cc.restitution * vy, cc.contacts.get(0).vb);
-		TestCase.assertEquals(-cc.restitution * vy, cc.contacts.get(1).vb);
+		Assertions.assertEquals(-cc.restitution * vy, cc.contacts.get(0).vb);
+		Assertions.assertEquals(-cc.restitution * vy, cc.contacts.get(1).vb);
 		
 		// the velocity is towards each other but lower than the threshold
 		
@@ -123,8 +123,8 @@ public class SequentialImpulsesTest {
 		cc.update(manifold, settings, handler);
 		si.initialize(ccs, step, settings);
 		
-		TestCase.assertEquals(0.0, cc.contacts.get(0).vb);
-		TestCase.assertEquals(0.0, cc.contacts.get(1).vb);
+		Assertions.assertEquals(0.0, cc.contacts.get(0).vb);
+		Assertions.assertEquals(0.0, cc.contacts.get(1).vb);
 	}
 	
 	/**
@@ -169,9 +169,9 @@ public class SequentialImpulsesTest {
 		cc.update(manifold, settings, handler);
 		si.initialize(ccs, step, settings);
 		
-		TestCase.assertEquals(cc.size, 1);
-		TestCase.assertTrue(cc.contacts.get(0).isSolved());
-		TestCase.assertFalse(cc.contacts.get(1).isSolved());
+		Assertions.assertEquals(cc.size, 1);
+		Assertions.assertTrue(cc.contacts.get(0).isSolved());
+		Assertions.assertFalse(cc.contacts.get(1).isSolved());
 		
 		// ignore one, but swap to use the second that has the larger depth
 		manifold.getPoints().get(1).setDepth(penetration.getDepth() + 0.1);
@@ -183,12 +183,12 @@ public class SequentialImpulsesTest {
 		
 		si.initialize(ccs, step, settings);
 		
-		TestCase.assertEquals(cc.size, 1);
-		TestCase.assertEquals(cc.contacts.get(0), c2);
-		TestCase.assertEquals(cc.contacts.get(1), c1);
-		TestCase.assertTrue(cc.contacts.get(0).isSolved());
-		TestCase.assertFalse(cc.contacts.get(1).isSolved());
-		TestCase.assertTrue(c2.isSolved());
-		TestCase.assertFalse(c1.isSolved());
+		Assertions.assertEquals(cc.size, 1);
+		Assertions.assertEquals(cc.contacts.get(0), c2);
+		Assertions.assertEquals(cc.contacts.get(1), c1);
+		Assertions.assertTrue(cc.contacts.get(0).isSolved());
+		Assertions.assertFalse(cc.contacts.get(1).isSolved());
+		Assertions.assertTrue(c2.isSolved());
+		Assertions.assertFalse(c1.isSolved());
 	}
 }

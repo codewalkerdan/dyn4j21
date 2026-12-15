@@ -30,10 +30,10 @@ import com.codewalker.dyn4j21.geometry.Convex;
 import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.Transform;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test class for the {@link ConservativeAdvancement} class.
@@ -63,7 +63,7 @@ public class ConservativeAdvancementTest {
 	/**
 	 * Sets up the test.
 	 */
-	@Before
+	@BeforeEach
 	public void setup() {
 		this.detector = new ConservativeAdvancement();
 		
@@ -92,15 +92,15 @@ public class ConservativeAdvancementTest {
 		// detect the time of impact
 		TimeOfImpact toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, this.c2, IDENTITY, new Vector2(), 0.0, toi);
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		// test the TOI
-		TestCase.assertEquals(0.577, toi.getTime(), 1.0e-3);
+		Assertions.assertEquals(0.577, toi.getTime(), 1.0e-3);
 		
 		// test the final transform the body should be at before the collision
 		Transform tx = t1.lerped(dp1, 0.0, toi.getTime());
-		TestCase.assertEquals(0.000, tx.getTranslationX(), 1.0e-3);
-		TestCase.assertEquals(0.346, tx.getTranslationY(), 1.0e-3);
+		Assertions.assertEquals(0.000, tx.getTranslationX(), 1.0e-3);
+		Assertions.assertEquals(0.346, tx.getTranslationY(), 1.0e-3);
 	}
 	
 	/**
@@ -124,15 +124,15 @@ public class ConservativeAdvancementTest {
 		// detect the time of impact
 		TimeOfImpact toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, this.c2, IDENTITY, new Vector2(), 0.0, toi);
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		// test the TOI
-		TestCase.assertEquals(0.327, toi.getTime(), 1.0e-3);
+		Assertions.assertEquals(0.327, toi.getTime(), 1.0e-3);
 		
 		// test the final transform the body should be at before the collision
 		Transform tx = t1.lerped(dp1, 0.0, toi.getTime());
-		TestCase.assertEquals(0.000, tx.getTranslationX(), 1.0e-3);
-		TestCase.assertEquals(0.346, tx.getTranslationY(), 1.0e-3);
+		Assertions.assertEquals(0.000, tx.getTranslationX(), 1.0e-3);
+		Assertions.assertEquals(0.346, tx.getTranslationY(), 1.0e-3);
 	}
 	
 	/**
@@ -157,15 +157,15 @@ public class ConservativeAdvancementTest {
 		// detect the time of impact
 		TimeOfImpact toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, c2, t2, dp2, 0.0, toi);
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		// test the TOI
-		TestCase.assertEquals(0.200, toi.getTime(), 1.0e-3);
+		Assertions.assertEquals(0.200, toi.getTime(), 1.0e-3);
 		
 		// test the final transform the body should be at before the collision
 		Transform tx = t1.lerped(dp1, 0.0, toi.getTime());
-		TestCase.assertEquals(0.400, tx.getTranslationX(), 1.0e-3);
-		TestCase.assertEquals(1.500, tx.getTranslationY(), 1.0e-3);
+		Assertions.assertEquals(0.400, tx.getTranslationX(), 1.0e-3);
+		Assertions.assertEquals(1.500, tx.getTranslationY(), 1.0e-3);
 	}
 	
 	/**
@@ -189,18 +189,18 @@ public class ConservativeAdvancementTest {
 		// detect the time of impact
 		TimeOfImpact toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, c2, t2, dp2, 0.0, toi);
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		// test the TOI
-		TestCase.assertEquals(0.659, toi.getTime(), 1.0e-3);
+		Assertions.assertEquals(0.659, toi.getTime(), 1.0e-3);
 		
 		// test the final transform the body should be at before the collision
 		Transform tx1 = t1.lerped(dp1, 0.0, toi.getTime());
-		TestCase.assertEquals(1.319, tx1.getTranslationX(), 1.0e-3);
-		TestCase.assertEquals(1.500, tx1.getTranslationY(), 1.0e-3);
+		Assertions.assertEquals(1.319, tx1.getTranslationX(), 1.0e-3);
+		Assertions.assertEquals(1.500, tx1.getTranslationY(), 1.0e-3);
 		Transform tx2 = t2.lerped(dp2, 0.0, toi.getTime());
-		TestCase.assertEquals(1.670, tx2.getTranslationX(), 1.0e-3);
-		TestCase.assertEquals(1.500, tx2.getTranslationY(), 1.0e-3);
+		Assertions.assertEquals(1.670, tx2.getTranslationX(), 1.0e-3);
+		Assertions.assertEquals(1.500, tx2.getTranslationY(), 1.0e-3);
 	}
 	
 	/**
@@ -228,18 +228,18 @@ public class ConservativeAdvancementTest {
 		// detect the time of impact
 		TimeOfImpact toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, c2, t2, dp2, 0.0, toi);
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		// test the TOI
-		TestCase.assertEquals(0.400, toi.getTime(), 1.0e-3);
+		Assertions.assertEquals(0.400, toi.getTime(), 1.0e-3);
 		
 		// test the final transform the body should be at before the collision
 		Transform tx1 = t1.lerped(dp1, 0.0, toi.getTime());
-		TestCase.assertEquals(0.800, tx1.getTranslationX(), 1.0e-3);
-		TestCase.assertEquals(1.500, tx1.getTranslationY(), 1.0e-3);
+		Assertions.assertEquals(0.800, tx1.getTranslationX(), 1.0e-3);
+		Assertions.assertEquals(1.500, tx1.getTranslationY(), 1.0e-3);
 		Transform tx2 = t2.lerped(dp2, 0.0, toi.getTime());
-		TestCase.assertEquals(1.000, tx2.getTranslationX(), 1.0e-3);
-		TestCase.assertEquals(1.450, tx2.getTranslationY(), 1.0e-3);
+		Assertions.assertEquals(1.000, tx2.getTranslationX(), 1.0e-3);
+		Assertions.assertEquals(1.450, tx2.getTranslationY(), 1.0e-3);
 	}
 	
 	/**
@@ -264,7 +264,7 @@ public class ConservativeAdvancementTest {
 		// detect the time of impact
 		TimeOfImpact toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, c2, t2, dp2, 0.0, toi);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 	}
 	
 	/**
@@ -289,7 +289,7 @@ public class ConservativeAdvancementTest {
 		// detect the time of impact
 		TimeOfImpact toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, c2, t2, dp2, 0.0, toi);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 	}
 	
 	/**
@@ -318,7 +318,7 @@ public class ConservativeAdvancementTest {
 		// detect the time of impact
 		TimeOfImpact toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(this.c1, t1, dp1, 0.0, c2, t2, dp2, 0.0, toi);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 	}
 	
 	/**
@@ -329,24 +329,24 @@ public class ConservativeAdvancementTest {
 		DistanceDetector dd = new Gjk();
 		this.detector.setDistanceDetector(dd);
 		
-		TestCase.assertSame(dd, this.detector.getDistanceDetector());
+		Assertions.assertSame(dd, this.detector.getDistanceDetector());
 	}
 	
 	/**
 	 * Tests the set distance detector method passing a
 	 * null value.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void setNullDistanceDetector() {
-		this.detector.setDistanceDetector(null);
+		Assertions.assertThrows(NullPointerException.class, () -> this.detector.setDistanceDetector(null));
 	}
 	
 	/**
 	 * Tests the creation of the class with a null detector.
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createWithNullDistanceDetector() {
-		new ConservativeAdvancement(null);
+		Assertions.assertThrows(NullPointerException.class, () -> new ConservativeAdvancement(null));
 	}
 	
 	/**
@@ -357,9 +357,9 @@ public class ConservativeAdvancementTest {
 		DistanceDetector dd = new Gjk();
 		ConservativeAdvancement ca = new ConservativeAdvancement(dd);
 		
-		TestCase.assertEquals(dd, ca.getDistanceDetector());
-		TestCase.assertEquals(ConservativeAdvancement.DEFAULT_DISTANCE_EPSILON, ca.getDistanceEpsilon());
-		TestCase.assertEquals(ConservativeAdvancement.DEFAULT_MAX_ITERATIONS, ca.getMaxIterations());
+		Assertions.assertEquals(dd, ca.getDistanceDetector());
+		Assertions.assertEquals(ConservativeAdvancement.DEFAULT_DISTANCE_EPSILON, ca.getDistanceEpsilon());
+		Assertions.assertEquals(ConservativeAdvancement.DEFAULT_MAX_ITERATIONS, ca.getMaxIterations());
 	}
 	
 	/**
@@ -368,26 +368,26 @@ public class ConservativeAdvancementTest {
 	@Test
 	public void setTolerance() {
 		this.detector.setDistanceEpsilon(0.3);
-		TestCase.assertEquals(0.3, this.detector.getDistanceEpsilon());
+		Assertions.assertEquals(0.3, this.detector.getDistanceEpsilon());
 		
 		this.detector.setDistanceEpsilon(0.000002);
-		TestCase.assertEquals(0.000002, this.detector.getDistanceEpsilon());
+		Assertions.assertEquals(0.000002, this.detector.getDistanceEpsilon());
 	}
 	
 	/**
 	 * Tests the set tolerance method passing a zero value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setZeroTolerance() {
-		this.detector.setDistanceEpsilon(0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> this.detector.setDistanceEpsilon(0));
 	}
 	
 	/**
 	 * Tests the set tolerance method passing a negative value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeTolerance() {
-		this.detector.setDistanceEpsilon(-0.00003);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> this.detector.setDistanceEpsilon(-0.00003));
 	}
 	
 	/**
@@ -396,34 +396,34 @@ public class ConservativeAdvancementTest {
 	@Test
 	public void setMaxIterations() {
 		this.detector.setMaxIterations(23);
-		TestCase.assertEquals(23, this.detector.getMaxIterations());
+		Assertions.assertEquals(23, this.detector.getMaxIterations());
 		
 		this.detector.setMaxIterations(10);
-		TestCase.assertEquals(10, this.detector.getMaxIterations());
+		Assertions.assertEquals(10, this.detector.getMaxIterations());
 	}
 	
 	/**
 	 * Tests the set max iterations method passing a zero value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setZeroMaxIterations() {
-		this.detector.setMaxIterations(0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> this.detector.setMaxIterations(0));
 	}
 	
 	/**
 	 * Tests the set max iterations method passing a negative value.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setNegativeMaxIterations() {
-		this.detector.setMaxIterations(-2);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> this.detector.setMaxIterations(-2));
 	}
 	
 	/**
 	 * Tests the set max iterations method passing a value less than 5.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setLessThanTenMaxIterations() {
-		this.detector.setMaxIterations(4);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> this.detector.setMaxIterations(4));
 	}
 	
 	/**
@@ -446,15 +446,15 @@ public class ConservativeAdvancementTest {
 		// detect the time of impact
 		TimeOfImpact toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(c1, t1, dp1, da1, c2, t2, dp2, 0.0, toi);
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		// get the final transform given the time of impact
 		Transform tx1f = t1.lerped(dp1, da1, toi.getTime());
 		
 		// make sure the time of impact is small in this case
-		TestCase.assertEquals(0.039, toi.getTime(), 1.0e-3);
+		Assertions.assertEquals(0.039, toi.getTime(), 1.0e-3);
 		// the rotation shouldn't be much more than -40
-		TestCase.assertEquals(-0.643, tx1f.getRotationAngle(), 1.0e-3);
+		Assertions.assertEquals(-0.643, tx1f.getRotationAngle(), 1.0e-3);
 	}
 	
 	/**
@@ -480,17 +480,17 @@ public class ConservativeAdvancementTest {
 		// detect the time of impact
 		TimeOfImpact toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(c1, t1, dp1, da1, c2, t2, dp2, da2, toi);
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		// get the final transform given the time of impact
 		Transform tx1f = t1.lerped(dp1, da1, toi.getTime());
 		Transform tx2f = t2.lerped(dp2, da2, toi.getTime());
 		
 		// make sure the time of impact is small in this case
-		TestCase.assertEquals(0.293, toi.getTime(), 1.0e-3);
+		Assertions.assertEquals(0.293, toi.getTime(), 1.0e-3);
 		// the rotation shouldn't be much more than -40
-		TestCase.assertEquals(-0.288, tx1f.getRotationAngle(), 1.0e-3);
-		TestCase.assertEquals(-0.041, tx2f.getRotationAngle(), 1.0e-3);
+		Assertions.assertEquals(-0.288, tx1f.getRotationAngle(), 1.0e-3);
+		Assertions.assertEquals(-0.041, tx2f.getRotationAngle(), 1.0e-3);
 	}
 	
 	/**
@@ -517,7 +517,7 @@ public class ConservativeAdvancementTest {
 		// detect the time of impact
 		TimeOfImpact toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(c1, t1, dp1, da1, c2, t2, dp2, da2, toi);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 	}
 
 	/**
@@ -540,7 +540,7 @@ public class ConservativeAdvancementTest {
 		// detect the time of impact
 		TimeOfImpact toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(c1, t1, dp1, da1, c2, t2, dp2, da2, toi);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 	}
 
 	/**
@@ -562,6 +562,6 @@ public class ConservativeAdvancementTest {
 		// detect the time of impact
 		TimeOfImpact toi = new TimeOfImpact();
 		boolean collision = this.detector.getTimeOfImpact(c1, t1, dp1, da1, c2, t2, dp2, da2, toi);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 	}
 }

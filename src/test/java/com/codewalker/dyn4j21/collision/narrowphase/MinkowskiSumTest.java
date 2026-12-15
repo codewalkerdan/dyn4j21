@@ -28,9 +28,9 @@ import com.codewalker.dyn4j21.geometry.Convex;
 import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.Transform;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Tests the {@link MinkowskiSum} class.
@@ -53,10 +53,10 @@ public class MinkowskiSumTest {
 		
 		MinkowskiSum sum = new MinkowskiSum(c1, tx1, c2, tx2);
 		
-		TestCase.assertEquals(c1, sum.getConvex1());
-		TestCase.assertEquals(tx1, sum.getTransform1());
-		TestCase.assertEquals(c2, sum.getConvex2());
-		TestCase.assertEquals(tx2, sum.getTransform2());
+		Assertions.assertEquals(c1, sum.getConvex1());
+		Assertions.assertEquals(tx1, sum.getTransform1());
+		Assertions.assertEquals(c2, sum.getConvex2());
+		Assertions.assertEquals(tx2, sum.getTransform2());
 	}
 	
 	/**
@@ -71,7 +71,7 @@ public class MinkowskiSumTest {
 		
 		MinkowskiSum sum = new MinkowskiSum(c1, tx1, c2, tx2);
 		
-		TestCase.assertNotNull(sum.toString());
+		Assertions.assertNotNull(sum.toString());
 	}
 	
 	/**
@@ -89,20 +89,20 @@ public class MinkowskiSumTest {
 		MinkowskiSum sum = new MinkowskiSum(c1, tx1, c2, tx2);
 		
 		Vector2 p = sum.getSupportPoint(new Vector2(0.0, 1.0));
-		TestCase.assertEquals(-1.000, p.x, 1e-3);
-		TestCase.assertEquals(2.000, p.y, 1e-3);
+		Assertions.assertEquals(-1.000, p.x, 1e-3);
+		Assertions.assertEquals(2.000, p.y, 1e-3);
 		
 		p = sum.getSupportPoint(new Vector2(0.0, -1.0));
-		TestCase.assertEquals(-1.000, p.x, 1e-3);
-		TestCase.assertEquals(-2.000, p.y, 1e-3);
+		Assertions.assertEquals(-1.000, p.x, 1e-3);
+		Assertions.assertEquals(-2.000, p.y, 1e-3);
 		
 		p = sum.getSupportPoint(new Vector2(1.0, 0.0));
-		TestCase.assertEquals(1.000, p.x, 1e-3);
-		TestCase.assertEquals(0.000, p.y, 1e-3);
+		Assertions.assertEquals(1.000, p.x, 1e-3);
+		Assertions.assertEquals(0.000, p.y, 1e-3);
 		
 		p = sum.getSupportPoint(new Vector2(-1.0, 0.0));
-		TestCase.assertEquals(-3.000, p.x, 1e-3);
-		TestCase.assertEquals(0.000, p.y, 1e-3);
+		Assertions.assertEquals(-3.000, p.x, 1e-3);
+		Assertions.assertEquals(0.000, p.y, 1e-3);
 	}
 	
 	/**
@@ -120,35 +120,35 @@ public class MinkowskiSumTest {
 		MinkowskiSum sum = new MinkowskiSum(c1, tx1, c2, tx2);
 		
 		MinkowskiSumPoint p = sum.getSupportPoints(new Vector2(0.0, 1.0));
-		TestCase.assertEquals(-1.000, p.point.x, 1e-3);
-		TestCase.assertEquals(2.000, p.point.y, 1e-3);
-		TestCase.assertEquals(0.000, p.supportPoint1.x, 1e-3);
-		TestCase.assertEquals(1.000, p.supportPoint1.y, 1e-3);
-		TestCase.assertEquals(1.000, p.supportPoint2.x, 1e-3);
-		TestCase.assertEquals(-1.000, p.supportPoint2.y, 1e-3);
+		Assertions.assertEquals(-1.000, p.point.x, 1e-3);
+		Assertions.assertEquals(2.000, p.point.y, 1e-3);
+		Assertions.assertEquals(0.000, p.supportPoint1.x, 1e-3);
+		Assertions.assertEquals(1.000, p.supportPoint1.y, 1e-3);
+		Assertions.assertEquals(1.000, p.supportPoint2.x, 1e-3);
+		Assertions.assertEquals(-1.000, p.supportPoint2.y, 1e-3);
 		
 		p = sum.getSupportPoints(new Vector2(0.0, -1.0));
-		TestCase.assertEquals(-1.000, p.point.x, 1e-3);
-		TestCase.assertEquals(-2.000, p.point.y, 1e-3);
-		TestCase.assertEquals(0.000, p.supportPoint1.x, 1e-3);
-		TestCase.assertEquals(-1.000, p.supportPoint1.y, 1e-3);
-		TestCase.assertEquals(1.000, p.supportPoint2.x, 1e-3);
-		TestCase.assertEquals(1.000, p.supportPoint2.y, 1e-3);
+		Assertions.assertEquals(-1.000, p.point.x, 1e-3);
+		Assertions.assertEquals(-2.000, p.point.y, 1e-3);
+		Assertions.assertEquals(0.000, p.supportPoint1.x, 1e-3);
+		Assertions.assertEquals(-1.000, p.supportPoint1.y, 1e-3);
+		Assertions.assertEquals(1.000, p.supportPoint2.x, 1e-3);
+		Assertions.assertEquals(1.000, p.supportPoint2.y, 1e-3);
 		
 		p = sum.getSupportPoints(new Vector2(1.0, 0.0));
-		TestCase.assertEquals(1.000, p.point.x, 1e-3);
-		TestCase.assertEquals(0.000, p.point.y, 1e-3);
-		TestCase.assertEquals(1.000, p.supportPoint1.x, 1e-3);
-		TestCase.assertEquals(0.000, p.supportPoint1.y, 1e-3);
-		TestCase.assertEquals(0.000, p.supportPoint2.x, 1e-3);
-		TestCase.assertEquals(0.000, p.supportPoint2.y, 1e-3);
+		Assertions.assertEquals(1.000, p.point.x, 1e-3);
+		Assertions.assertEquals(0.000, p.point.y, 1e-3);
+		Assertions.assertEquals(1.000, p.supportPoint1.x, 1e-3);
+		Assertions.assertEquals(0.000, p.supportPoint1.y, 1e-3);
+		Assertions.assertEquals(0.000, p.supportPoint2.x, 1e-3);
+		Assertions.assertEquals(0.000, p.supportPoint2.y, 1e-3);
 		
 		p = sum.getSupportPoints(new Vector2(-1.0, 0.0));
-		TestCase.assertEquals(-3.000, p.point.x, 1e-3);
-		TestCase.assertEquals(0.000, p.point.y, 1e-3);
-		TestCase.assertEquals(-1.000, p.supportPoint1.x, 1e-3);
-		TestCase.assertEquals(0.000, p.supportPoint1.y, 1e-3);
-		TestCase.assertEquals(2.000, p.supportPoint2.x, 1e-3);
-		TestCase.assertEquals(0.000, p.supportPoint2.y, 1e-3);
+		Assertions.assertEquals(-3.000, p.point.x, 1e-3);
+		Assertions.assertEquals(0.000, p.point.y, 1e-3);
+		Assertions.assertEquals(-1.000, p.supportPoint1.x, 1e-3);
+		Assertions.assertEquals(0.000, p.supportPoint1.y, 1e-3);
+		Assertions.assertEquals(2.000, p.supportPoint2.x, 1e-3);
+		Assertions.assertEquals(0.000, p.supportPoint2.y, 1e-3);
 	}
 }

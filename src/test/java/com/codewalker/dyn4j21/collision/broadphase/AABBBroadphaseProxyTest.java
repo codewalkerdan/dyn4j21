@@ -26,9 +26,9 @@ package com.codewalker.dyn4j21.collision.broadphase;
 
 import com.codewalker.dyn4j21.collision.TestCollisionBody;
 import com.codewalker.dyn4j21.geometry.AABB;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Class used to test the {@link AABBBroadphaseProxy} class.
@@ -43,7 +43,7 @@ public class AABBBroadphaseProxyTest {
 	@Test
 	public void helpers() {
 		AABBBroadphaseProxy<TestCollisionBody> proxy = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
-		TestCase.assertNotNull(proxy.toString());
+		Assertions.assertNotNull(proxy.toString());
 	}
 	
 	/**
@@ -64,15 +64,15 @@ public class AABBBroadphaseProxyTest {
 		proxy5.aabb.set(new AABB(0, 1, 5, 5));
 		
 		// larger minx
-		TestCase.assertEquals(-1, proxy1.compareTo(proxy2));
+		Assertions.assertEquals(-1, proxy1.compareTo(proxy2));
 		
 		// equal minx/miny
-		TestCase.assertFalse(0 == proxy1.compareTo(proxy3));
+		Assertions.assertFalse(0 == proxy1.compareTo(proxy3));
 		
 		// smaller minx
-		TestCase.assertEquals(1, proxy1.compareTo(proxy4));
+		Assertions.assertEquals(1, proxy1.compareTo(proxy4));
 		
 		// same minx, but different miny
-		TestCase.assertEquals(-1, proxy1.compareTo(proxy5));
+		Assertions.assertEquals(-1, proxy1.compareTo(proxy5));
 	}
 }

@@ -31,9 +31,9 @@ import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.geometry.Vector2;
 import com.codewalker.dyn4j21.world.World;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Used to test the {@link DistanceJoint} class in simulation.
@@ -77,7 +77,7 @@ public class DistanceJointSimulationTest {
 		
 		Vector2 v1 = g.getWorldCenter();
 		Vector2 v2 = b.getWorldCenter();
-		TestCase.assertEquals(2.0, v1.distance(v2));
+		Assertions.assertEquals(2.0, v1.distance(v2));
 		
 		// the way the distance joint is currently working is that it will immediately try to solve
 		// it to be the correct distance apart, but the position solver is bound by the default
@@ -92,13 +92,13 @@ public class DistanceJointSimulationTest {
 		
 		v1 = g.getWorldCenter();
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(v1.distance(v2), dj.getRestDistance(), 1e-5);	
+		Assertions.assertEquals(v1.distance(v2), dj.getRestDistance(), 1e-5);	
 		// always zero
-		TestCase.assertEquals(0.0, dj.getReactionTorque(invdt));
+		Assertions.assertEquals(0.0, dj.getReactionTorque(invdt));
 		// position correction doesn't store impulses
-		TestCase.assertEquals(0.0, dj.getReactionForce(invdt).x, 1e-3);
-		TestCase.assertEquals(0.0, dj.getReactionForce(invdt).y, 1e-3);
-		TestCase.assertEquals(0.0, dj.getSpringForce(invdt), 1e-3);
+		Assertions.assertEquals(0.0, dj.getReactionForce(invdt).x, 1e-3);
+		Assertions.assertEquals(0.0, dj.getReactionForce(invdt).y, 1e-3);
+		Assertions.assertEquals(0.0, dj.getSpringForce(invdt), 1e-3);
 	}
 	
 	/**
@@ -138,14 +138,14 @@ public class DistanceJointSimulationTest {
 		
 		Vector2 v1 = g.getWorldCenter();
 		Vector2 v2 = b.getWorldCenter();
-		TestCase.assertEquals(2.0, v1.distance(v2));
+		Assertions.assertEquals(2.0, v1.distance(v2));
 		
 		w.step(1);
 		
 		// since the bodies are already 2.0 units apparent, nothing should happen
 		v1 = g.getWorldCenter();
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(2.0, v1.distance(v2), 1e-5);
+		Assertions.assertEquals(2.0, v1.distance(v2), 1e-5);
 		
 		dj.setLimitsEnabled(6.0, 7.0);
 		w.step(1);
@@ -153,7 +153,7 @@ public class DistanceJointSimulationTest {
 		// the bodies should be placed at the lower limit
 		v1 = g.getWorldCenter();
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(6.0, v1.distance(v2), 1e-5);
+		Assertions.assertEquals(6.0, v1.distance(v2), 1e-5);
 		
 		dj.setLimitsEnabled(1.0, 3.0);
 		w.step(1);
@@ -161,7 +161,7 @@ public class DistanceJointSimulationTest {
 		// the bodies should be placed at the upper limit
 		v1 = g.getWorldCenter();
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(3.0, v1.distance(v2), 1e-5);
+		Assertions.assertEquals(3.0, v1.distance(v2), 1e-5);
 		
 		dj.setLimitsEnabled(5.0, 10.0);
 		dj.setLowerLimitEnabled(false);
@@ -171,7 +171,7 @@ public class DistanceJointSimulationTest {
 		// limit is disabled it should keep them at 3.0
 		v1 = g.getWorldCenter();
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(3.0, v1.distance(v2), 1e-5);
+		Assertions.assertEquals(3.0, v1.distance(v2), 1e-5);
 
 		dj.setLimitsEnabled(0.0, 2.0);
 		dj.setUpperLimitEnabled(false);
@@ -181,7 +181,7 @@ public class DistanceJointSimulationTest {
 		// limit is disabled it should keep them at 3.0
 		v1 = g.getWorldCenter();
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(3.0, v1.distance(v2), 1e-5);
+		Assertions.assertEquals(3.0, v1.distance(v2), 1e-5);
 	}
 
 	/**
@@ -225,7 +225,7 @@ public class DistanceJointSimulationTest {
 		
 		Vector2 v1 = g.getWorldCenter();
 		Vector2 v2 = b.getWorldCenter();
-		TestCase.assertEquals(2.0, v1.distance(v2));
+		Assertions.assertEquals(2.0, v1.distance(v2));
 		
 		w.step(10);
 		
@@ -233,7 +233,7 @@ public class DistanceJointSimulationTest {
 		// upper limit of 5.0
 		v1 = g.getWorldCenter();
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(5.0, v1.distance(v2), 1e-5);
+		Assertions.assertEquals(5.0, v1.distance(v2), 1e-5);
 	}
 	
 	/**
@@ -277,7 +277,7 @@ public class DistanceJointSimulationTest {
 		
 		Vector2 v1 = g.getWorldCenter();
 		Vector2 v2 = b.getWorldCenter();
-		TestCase.assertEquals(2.0, v1.distance(v2));
+		Assertions.assertEquals(2.0, v1.distance(v2));
 		
 		w.step(10);
 		
@@ -285,7 +285,7 @@ public class DistanceJointSimulationTest {
 		// lower limit of 3.0
 		v1 = g.getWorldCenter();
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(3.0, v1.distance(v2), 1e-5);
+		Assertions.assertEquals(3.0, v1.distance(v2), 1e-5);
 	}
 
 	/**
@@ -329,7 +329,7 @@ public class DistanceJointSimulationTest {
 		
 		Vector2 v1 = g.getWorldCenter();
 		Vector2 v2 = b.getWorldCenter();
-		TestCase.assertEquals(2.0, v1.distance(v2));
+		Assertions.assertEquals(2.0, v1.distance(v2));
 		
 		w.step(30);
 		
@@ -337,7 +337,7 @@ public class DistanceJointSimulationTest {
 		// 3.0 since it's between the upper and lower limit
 		v1 = g.getWorldCenter();
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(3.0, v1.distance(v2), 1e-3);
+		Assertions.assertEquals(3.0, v1.distance(v2), 1e-3);
 	}
 	
 	/**
@@ -380,7 +380,7 @@ public class DistanceJointSimulationTest {
 		
 		Vector2 v1 = g.getWorldCenter();
 		Vector2 v2 = b.getWorldCenter();
-		TestCase.assertEquals(2.0, v1.distance(v2));
+		Assertions.assertEquals(2.0, v1.distance(v2));
 		
 		w.step(30);
 		
@@ -390,12 +390,12 @@ public class DistanceJointSimulationTest {
 		// 3.0 since it's between the upper and lower limit
 		v1 = g.getWorldCenter();
 		v2 = b.getWorldCenter();
-		TestCase.assertEquals(3.0, v1.distance(v2), 1e-3);
+		Assertions.assertEquals(3.0, v1.distance(v2), 1e-3);
 		// always zero
-		TestCase.assertEquals(0.0, dj.getReactionTorque(invdt));
+		Assertions.assertEquals(0.0, dj.getReactionTorque(invdt));
 		// position correction doesn't store impulses
-		TestCase.assertEquals(0.0, dj.getReactionForce(invdt).x, 1e-3);
-		TestCase.assertEquals(-0.045, dj.getReactionForce(invdt).y, 1e-3);
+		Assertions.assertEquals(0.0, dj.getReactionForce(invdt).x, 1e-3);
+		Assertions.assertEquals(-0.045, dj.getReactionForce(invdt).y, 1e-3);
 	}
 	
 
@@ -441,7 +441,7 @@ public class DistanceJointSimulationTest {
 		
 		Vector2 v1 = g.getWorldCenter();
 		Vector2 v2 = b.getWorldCenter();
-		TestCase.assertEquals(2.0, v1.distance(v2));
+		Assertions.assertEquals(2.0, v1.distance(v2));
 		
 		w.step(1);
 		
@@ -451,13 +451,13 @@ public class DistanceJointSimulationTest {
 		// 3.0 since it's between the upper and lower limit
 		v1 = g.getWorldCenter();
 		v2 = b.getWorldCenter();
-		TestCase.assertTrue(v1.distance(v2) > 2.0);
+		Assertions.assertTrue(v1.distance(v2) > 2.0);
 		// always zero
-		TestCase.assertEquals(0.0, dj.getReactionTorque(invdt));
+		Assertions.assertEquals(0.0, dj.getReactionTorque(invdt));
 		// position correction doesn't store impulses
-		TestCase.assertEquals(0.0, dj.getReactionForce(invdt).x, 1e-3);
-		TestCase.assertEquals(-200.0, dj.getReactionForce(invdt).y, 1e-3);
-		TestCase.assertEquals(200.0, dj.getSpringForce(invdt), 1e-3);
+		Assertions.assertEquals(0.0, dj.getReactionForce(invdt).x, 1e-3);
+		Assertions.assertEquals(-200.0, dj.getReactionForce(invdt).y, 1e-3);
+		Assertions.assertEquals(200.0, dj.getSpringForce(invdt), 1e-3);
 		
 		
 		// apply limits and it should be the same
@@ -468,11 +468,11 @@ public class DistanceJointSimulationTest {
 		// 3.0 since it's between the upper and lower limit
 		v1 = g.getWorldCenter();
 		v2 = b.getWorldCenter();
-		TestCase.assertTrue(v1.distance(v2) > 2.0);
+		Assertions.assertTrue(v1.distance(v2) > 2.0);
 		// always zero
-		TestCase.assertEquals(0.0, dj.getReactionTorque(invdt));
+		Assertions.assertEquals(0.0, dj.getReactionTorque(invdt));
 		// position correction doesn't store impulses
-		TestCase.assertEquals(0.0, dj.getReactionForce(invdt).x, 1e-3);
-		TestCase.assertEquals(-200.0, dj.getReactionForce(invdt).y, 1e-3);
+		Assertions.assertEquals(0.0, dj.getReactionForce(invdt).x, 1e-3);
+		Assertions.assertEquals(-200.0, dj.getReactionForce(invdt).y, 1e-3);
 	}
 }

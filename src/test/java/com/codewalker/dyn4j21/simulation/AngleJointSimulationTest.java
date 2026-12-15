@@ -31,9 +31,9 @@ import com.codewalker.dyn4j21.geometry.Geometry;
 import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.geometry.Vector2;
 import com.codewalker.dyn4j21.world.World;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Used to test the {@link AngleJoint} class.
@@ -80,29 +80,29 @@ public class AngleJointSimulationTest {
 		
 		// since g was NOT moving and b was, and they are equal in mass/inertia then
 		// the angular velocity is split between them
-		TestCase.assertEquals(-Math.toRadians(15), g.getAngularVelocity());
-		TestCase.assertEquals(-Math.toRadians(15), b.getAngularVelocity());
-		TestCase.assertEquals(new Vector2(0.0, 0.0), aj.getReactionForce(invdt));
-		TestCase.assertEquals(1.542, aj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(-Math.toRadians(15), g.getAngularVelocity());
+		Assertions.assertEquals(-Math.toRadians(15), b.getAngularVelocity());
+		Assertions.assertEquals(new Vector2(0.0, 0.0), aj.getReactionForce(invdt));
+		Assertions.assertEquals(1.542, aj.getReactionTorque(invdt), 1e-3);
 		
 		aj.setRatio(0.5);
 		w.step(1);
 		
 		// since limits are enabled, they will continue to move at the same rate
-		TestCase.assertEquals(-Math.toRadians(15), g.getAngularVelocity());
-		TestCase.assertEquals(-Math.toRadians(15), b.getAngularVelocity());
-		TestCase.assertEquals(new Vector2(0.0, 0.0), aj.getReactionForce(invdt));
-		TestCase.assertEquals(0.0, aj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(-Math.toRadians(15), g.getAngularVelocity());
+		Assertions.assertEquals(-Math.toRadians(15), b.getAngularVelocity());
+		Assertions.assertEquals(new Vector2(0.0, 0.0), aj.getReactionForce(invdt));
+		Assertions.assertEquals(0.0, aj.getReactionTorque(invdt), 1e-3);
 		
 		aj.setLimitsEnabled(false);
 		w.step(1);
 		
 		// with limits disabled, the ratio should take effect causing body1 to
 		// move at half the rate of body2
-		TestCase.assertEquals(-Math.toRadians(20), g.getAngularVelocity(), 1e-8);
-		TestCase.assertEquals(-Math.toRadians(10), b.getAngularVelocity(), 1e-8);
-		TestCase.assertEquals(new Vector2(0.0, 0.0), aj.getReactionForce(invdt));
-		TestCase.assertEquals(0.514, aj.getReactionTorque(invdt), 1e-3);
+		Assertions.assertEquals(-Math.toRadians(20), g.getAngularVelocity(), 1e-8);
+		Assertions.assertEquals(-Math.toRadians(10), b.getAngularVelocity(), 1e-8);
+		Assertions.assertEquals(new Vector2(0.0, 0.0), aj.getReactionForce(invdt));
+		Assertions.assertEquals(0.514, aj.getReactionTorque(invdt), 1e-3);
 	}
 	
 	/**
@@ -142,14 +142,14 @@ public class AngleJointSimulationTest {
 		w.step(40);
 		
 		// normal motion for both
-		TestCase.assertEquals(0.0, g.getAngularVelocity());
-		TestCase.assertEquals(Math.toRadians(30), b.getAngularVelocity());
+		Assertions.assertEquals(0.0, g.getAngularVelocity());
+		Assertions.assertEquals(Math.toRadians(30), b.getAngularVelocity());
 		
 		w.step(40);
 		
 		// we hit the upper limit so velocity for b should be zero
-		TestCase.assertEquals(0.0, g.getAngularVelocity(), 1e-9);
-		TestCase.assertEquals(0.0, b.getAngularVelocity(), 1e-9);
+		Assertions.assertEquals(0.0, g.getAngularVelocity(), 1e-9);
+		Assertions.assertEquals(0.0, b.getAngularVelocity(), 1e-9);
 	}
 	
 
@@ -190,13 +190,13 @@ public class AngleJointSimulationTest {
 		w.step(40);
 		
 		// normal motion for both
-		TestCase.assertEquals(0.0, g.getAngularVelocity());
-		TestCase.assertEquals(Math.toRadians(-30), b.getAngularVelocity());
+		Assertions.assertEquals(0.0, g.getAngularVelocity());
+		Assertions.assertEquals(Math.toRadians(-30), b.getAngularVelocity());
 		
 		w.step(40);
 		
 		// we hit the upper limit so velocity for b should be zero
-		TestCase.assertEquals(0.0, g.getAngularVelocity(), 1e-9);
-		TestCase.assertEquals(0.0, b.getAngularVelocity(), 1e-9);
+		Assertions.assertEquals(0.0, g.getAngularVelocity(), 1e-9);
+		Assertions.assertEquals(0.0, b.getAngularVelocity(), 1e-9);
 	}
 }

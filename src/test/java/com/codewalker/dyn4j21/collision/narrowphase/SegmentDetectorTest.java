@@ -28,9 +28,9 @@ import com.codewalker.dyn4j21.geometry.Ray;
 import com.codewalker.dyn4j21.geometry.Segment;
 import com.codewalker.dyn4j21.geometry.Transform;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link SegmentDetector} class
@@ -53,12 +53,12 @@ public class SegmentDetectorTest {
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
 		
 		// should not intersect
-		TestCase.assertFalse(collision);
-		TestCase.assertEquals(raycast.getNormal().x, 0.0);
-		TestCase.assertEquals(raycast.getNormal().y, 0.0);
-		TestCase.assertEquals(raycast.getPoint().x, 0.0);
-		TestCase.assertEquals(raycast.getPoint().y, 0.0);
-		TestCase.assertEquals(0.0, raycast.getDistance());
+		Assertions.assertFalse(collision);
+		Assertions.assertEquals(raycast.getNormal().x, 0.0);
+		Assertions.assertEquals(raycast.getNormal().y, 0.0);
+		Assertions.assertEquals(raycast.getPoint().x, 0.0);
+		Assertions.assertEquals(raycast.getPoint().y, 0.0);
+		Assertions.assertEquals(0.0, raycast.getDistance());
 	}
 	
 	/**
@@ -75,16 +75,16 @@ public class SegmentDetectorTest {
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
 		
 		// should intersect
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		Vector2 point = raycast.getPoint();
 		Vector2 normal = raycast.getNormal();
 		
-		TestCase.assertEquals(-0.649, point.x, 1.0e-3);
-		TestCase.assertEquals(0.680, point.y, 1.0e-3);
-		TestCase.assertEquals(0.000, normal.x, 1.0e-3);
-		TestCase.assertEquals(-1.000, normal.y, 1.0e-3);
-		TestCase.assertEquals(0.282, raycast.getDistance(), 1.0e-3);
+		Assertions.assertEquals(-0.649, point.x, 1.0e-3);
+		Assertions.assertEquals(0.680, point.y, 1.0e-3);
+		Assertions.assertEquals(0.000, normal.x, 1.0e-3);
+		Assertions.assertEquals(-1.000, normal.y, 1.0e-3);
+		Assertions.assertEquals(0.282, raycast.getDistance(), 1.0e-3);
 	}
 	
 	/**
@@ -101,12 +101,12 @@ public class SegmentDetectorTest {
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
 		
 		// should not intersect
-		TestCase.assertFalse(collision);
-		TestCase.assertEquals(raycast.getNormal().x, 0.0);
-		TestCase.assertEquals(raycast.getNormal().y, 0.0);
-		TestCase.assertEquals(raycast.getPoint().x, 0.0);
-		TestCase.assertEquals(raycast.getPoint().y, 0.0);
-		TestCase.assertEquals(0.0, raycast.getDistance());
+		Assertions.assertFalse(collision);
+		Assertions.assertEquals(raycast.getNormal().x, 0.0);
+		Assertions.assertEquals(raycast.getNormal().y, 0.0);
+		Assertions.assertEquals(raycast.getPoint().x, 0.0);
+		Assertions.assertEquals(raycast.getPoint().y, 0.0);
+		Assertions.assertEquals(0.0, raycast.getDistance());
 	}
 	
 	/**
@@ -123,16 +123,16 @@ public class SegmentDetectorTest {
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
 		
 		// should intersect
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		Vector2 point = raycast.getPoint();
 		Vector2 normal = raycast.getNormal();
 		
-		TestCase.assertEquals(-0.58, point.x, 1.0e-3);
-		TestCase.assertEquals(0.75, point.y, 1.0e-3);
-		TestCase.assertEquals(-1.000, normal.x, 1.0e-3);
-		TestCase.assertEquals(0.000, normal.y, 1.0e-3);
-		TestCase.assertEquals(0.381, raycast.getDistance(), 1.0e-3);
+		Assertions.assertEquals(-0.58, point.x, 1.0e-3);
+		Assertions.assertEquals(0.75, point.y, 1.0e-3);
+		Assertions.assertEquals(-1.000, normal.x, 1.0e-3);
+		Assertions.assertEquals(0.000, normal.y, 1.0e-3);
+		Assertions.assertEquals(0.381, raycast.getDistance(), 1.0e-3);
 	}
 	
 	/**
@@ -146,20 +146,20 @@ public class SegmentDetectorTest {
 		Raycast raycast = new Raycast();
 		
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 		
 		// try the other way
 		ray = new Ray(new Vector2(-3.0, 0.0), new Vector2(-1.0, 0.0));
 		c = new Segment(new Vector2(0.0, 0.0), new Vector2(-2.0, 0.0));
 		
 		collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 		
 		// try reversed winding
 		c = new Segment(new Vector2(-2.0, 0.0), new Vector2(0.0, 0.0));
 		
 		collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 	}
 
 	/**
@@ -173,44 +173,44 @@ public class SegmentDetectorTest {
 		Raycast raycast = new Raycast();
 		
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		Vector2 point = raycast.getPoint();
 		Vector2 normal = raycast.getNormal();
-		TestCase.assertEquals(0.0, point.x, 1.0e-3);
-		TestCase.assertEquals(0.0, point.y, 1.0e-3);
-		TestCase.assertEquals(-1.000, normal.x, 1.0e-3);
-		TestCase.assertEquals(0.000, normal.y, 1.0e-3);
-		TestCase.assertEquals(1.000, raycast.getDistance(), 1.0e-3);
+		Assertions.assertEquals(0.0, point.x, 1.0e-3);
+		Assertions.assertEquals(0.0, point.y, 1.0e-3);
+		Assertions.assertEquals(-1.000, normal.x, 1.0e-3);
+		Assertions.assertEquals(0.000, normal.y, 1.0e-3);
+		Assertions.assertEquals(1.000, raycast.getDistance(), 1.0e-3);
 		
 		// try the other way
 		ray = new Ray(new Vector2(3.0, 0.0), new Vector2(-1.0, 0.0));
 		c = new Segment(new Vector2(0.0, 0.0), new Vector2(2.0, 0.0));
 		
 		collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		point = raycast.getPoint();
 		normal = raycast.getNormal();
-		TestCase.assertEquals(2.0, point.x, 1.0e-3);
-		TestCase.assertEquals(0.0, point.y, 1.0e-3);
-		TestCase.assertEquals(1.000, normal.x, 1.0e-3);
-		TestCase.assertEquals(0.000, normal.y, 1.0e-3);
-		TestCase.assertEquals(1.000, raycast.getDistance(), 1.0e-3);
+		Assertions.assertEquals(2.0, point.x, 1.0e-3);
+		Assertions.assertEquals(0.0, point.y, 1.0e-3);
+		Assertions.assertEquals(1.000, normal.x, 1.0e-3);
+		Assertions.assertEquals(0.000, normal.y, 1.0e-3);
+		Assertions.assertEquals(1.000, raycast.getDistance(), 1.0e-3);
 		
 		// try reversed winding
 		c = new Segment(new Vector2(2.0, 0.0), new Vector2(0.0, 0.0));
 		
 		collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
-		TestCase.assertTrue(collision);
+		Assertions.assertTrue(collision);
 		
 		point = raycast.getPoint();
 		normal = raycast.getNormal();
-		TestCase.assertEquals(2.0, point.x, 1.0e-3);
-		TestCase.assertEquals(0.0, point.y, 1.0e-3);
-		TestCase.assertEquals(1.000, normal.x, 1.0e-3);
-		TestCase.assertEquals(0.000, normal.y, 1.0e-3);
-		TestCase.assertEquals(1.000, raycast.getDistance(), 1.0e-3);
+		Assertions.assertEquals(2.0, point.x, 1.0e-3);
+		Assertions.assertEquals(0.0, point.y, 1.0e-3);
+		Assertions.assertEquals(1.000, normal.x, 1.0e-3);
+		Assertions.assertEquals(0.000, normal.y, 1.0e-3);
+		Assertions.assertEquals(1.000, raycast.getDistance(), 1.0e-3);
 	}
 	
 	/**
@@ -224,38 +224,38 @@ public class SegmentDetectorTest {
 		Raycast raycast = new Raycast();
 		
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 		
 		// reverse the ray
 		ray = new Ray(new Vector2(1.0, 0.0), new Vector2(-1.0, 0.0));
 		
 		collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 		
 		// try the other way
 		ray = new Ray(new Vector2(-1.0, 0.0), new Vector2(-1.0, 0.0));
 		c = new Segment(new Vector2(0.0, 0.0), new Vector2(-2.0, 0.0));
 		
 		collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 		
 		// reverse the ray
 		ray = new Ray(new Vector2(-1.0, 0.0), new Vector2(1.0, 0.0));
 		
 		collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 		
 		// try reversed winding
 		c = new Segment(new Vector2(-2.0, 0.0), new Vector2(0.0, 0.0));
 		
 		collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 		
 		// reverse the ray
 		ray = new Ray(new Vector2(-1.0, 0.0), new Vector2(-1.0, 0.0));
 		
 		collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 		
 	}
 	
@@ -273,6 +273,6 @@ public class SegmentDetectorTest {
 		Raycast raycast = new Raycast();
 		
 		boolean collision = SegmentDetector.raycast(ray, 0.0, c, t, raycast);
-		TestCase.assertFalse(collision);
+		Assertions.assertFalse(collision);
 	}
 }

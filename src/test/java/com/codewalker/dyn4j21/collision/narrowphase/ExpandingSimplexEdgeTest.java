@@ -25,9 +25,9 @@
 package com.codewalker.dyn4j21.collision.narrowphase;
 
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Tests the {@link ExpandingSimplexEdge} class.
@@ -47,48 +47,48 @@ public class ExpandingSimplexEdgeTest {
 		
 		ExpandingSimplexEdge edge = new ExpandingSimplexEdge(a, b, 1);
 		
-		TestCase.assertEquals(-1.0, edge.point1.x, 1e-3);
-		TestCase.assertEquals(-1.0, edge.point1.y, 1e-3);
-		TestCase.assertEquals(2.0, edge.point2.x, 1e-3);
-		TestCase.assertEquals(-1.0, edge.point2.y, 1e-3);
-		TestCase.assertEquals(1.0, edge.distance, 1e-3);
-		TestCase.assertEquals(0.0, edge.normal.x, 1e-3);
-		TestCase.assertEquals(-1.0, edge.normal.y, 1e-3);
-		TestCase.assertEquals(1.000, edge.normal.getMagnitude(), 1e-3);
+		Assertions.assertEquals(-1.0, edge.point1.x, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point1.y, 1e-3);
+		Assertions.assertEquals(2.0, edge.point2.x, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point2.y, 1e-3);
+		Assertions.assertEquals(1.0, edge.distance, 1e-3);
+		Assertions.assertEquals(0.0, edge.normal.x, 1e-3);
+		Assertions.assertEquals(-1.0, edge.normal.y, 1e-3);
+		Assertions.assertEquals(1.000, edge.normal.getMagnitude(), 1e-3);
 		
 		edge = new ExpandingSimplexEdge(b, c, 1);
 		
-		TestCase.assertEquals(2.0, edge.point1.x, 1e-3);
-		TestCase.assertEquals(-1.0, edge.point1.y, 1e-3);
-		TestCase.assertEquals(0.0, edge.point2.x, 1e-3);
-		TestCase.assertEquals(2.0, edge.point2.y, 1e-3);
-		TestCase.assertEquals(1.109, edge.distance, 1e-3);
-		TestCase.assertEquals(0.832, edge.normal.x, 1e-3);
-		TestCase.assertEquals(0.554, edge.normal.y, 1e-3);
-		TestCase.assertEquals(1.000, edge.normal.getMagnitude(), 1e-3);
+		Assertions.assertEquals(2.0, edge.point1.x, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point1.y, 1e-3);
+		Assertions.assertEquals(0.0, edge.point2.x, 1e-3);
+		Assertions.assertEquals(2.0, edge.point2.y, 1e-3);
+		Assertions.assertEquals(1.109, edge.distance, 1e-3);
+		Assertions.assertEquals(0.832, edge.normal.x, 1e-3);
+		Assertions.assertEquals(0.554, edge.normal.y, 1e-3);
+		Assertions.assertEquals(1.000, edge.normal.getMagnitude(), 1e-3);
 		
 		edge = new ExpandingSimplexEdge(c, a, 1);
 		
-		TestCase.assertEquals(0.0, edge.point1.x, 1e-3);
-		TestCase.assertEquals(2.0, edge.point1.y, 1e-3);
-		TestCase.assertEquals(-1.0, edge.point2.x, 1e-3);
-		TestCase.assertEquals(-1.0, edge.point2.y, 1e-3);
-		TestCase.assertEquals(0.632, edge.distance, 1e-3);
-		TestCase.assertEquals(-0.948, edge.normal.x, 1e-3);
-		TestCase.assertEquals(0.316, edge.normal.y, 1e-3);
-		TestCase.assertEquals(1.000, edge.normal.getMagnitude(), 1e-3);
+		Assertions.assertEquals(0.0, edge.point1.x, 1e-3);
+		Assertions.assertEquals(2.0, edge.point1.y, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point2.x, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point2.y, 1e-3);
+		Assertions.assertEquals(0.632, edge.distance, 1e-3);
+		Assertions.assertEquals(-0.948, edge.normal.x, 1e-3);
+		Assertions.assertEquals(0.316, edge.normal.y, 1e-3);
+		Assertions.assertEquals(1.000, edge.normal.getMagnitude(), 1e-3);
 		
 		// test opposite winding
 		edge = new ExpandingSimplexEdge(a, c, -1);
 		
-		TestCase.assertEquals(-1.0, edge.point1.x, 1e-3);
-		TestCase.assertEquals(-1.0, edge.point1.y, 1e-3);
-		TestCase.assertEquals(0.0, edge.point2.x, 1e-3);
-		TestCase.assertEquals(2.0, edge.point2.y, 1e-3);
-		TestCase.assertEquals(0.632, edge.distance, 1e-3);
-		TestCase.assertEquals(-0.948, edge.normal.x, 1e-3);
-		TestCase.assertEquals(0.316, edge.normal.y, 1e-3);
-		TestCase.assertEquals(1.000, edge.normal.getMagnitude(), 1e-3);
+		Assertions.assertEquals(-1.0, edge.point1.x, 1e-3);
+		Assertions.assertEquals(-1.0, edge.point1.y, 1e-3);
+		Assertions.assertEquals(0.0, edge.point2.x, 1e-3);
+		Assertions.assertEquals(2.0, edge.point2.y, 1e-3);
+		Assertions.assertEquals(0.632, edge.distance, 1e-3);
+		Assertions.assertEquals(-0.948, edge.normal.x, 1e-3);
+		Assertions.assertEquals(0.316, edge.normal.y, 1e-3);
+		Assertions.assertEquals(1.000, edge.normal.getMagnitude(), 1e-3);
 	}
 	
 	/**
@@ -104,12 +104,12 @@ public class ExpandingSimplexEdgeTest {
 		ExpandingSimplexEdge edge2 = new ExpandingSimplexEdge(b, c, 1);
 		ExpandingSimplexEdge edge3 = new ExpandingSimplexEdge(c, a, 1);
 		
-		TestCase.assertEquals(-1, edge1.compareTo(edge2));
-		TestCase.assertEquals(1, edge2.compareTo(edge1));
-		TestCase.assertEquals(1, edge1.compareTo(edge3));
-		TestCase.assertEquals(-1, edge3.compareTo(edge1));
+		Assertions.assertEquals(-1, edge1.compareTo(edge2));
+		Assertions.assertEquals(1, edge2.compareTo(edge1));
+		Assertions.assertEquals(1, edge1.compareTo(edge3));
+		Assertions.assertEquals(-1, edge3.compareTo(edge1));
 		
-		TestCase.assertEquals(0, edge1.compareTo(edge1));
+		Assertions.assertEquals(0, edge1.compareTo(edge1));
 	}
 	
 	/**
@@ -122,6 +122,6 @@ public class ExpandingSimplexEdgeTest {
 		
 		ExpandingSimplexEdge edge1 = new ExpandingSimplexEdge(a, b, 1);
 		
-		TestCase.assertNotNull(edge1.toString());
+		Assertions.assertNotNull(edge1.toString());
 	}
 }

@@ -28,9 +28,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link DouglasPeucker} class.
@@ -42,25 +42,25 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 	/**
 	 * Tests invalid VCR tolerance
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createInvalidTolerance() {
-		new DouglasPeucker(-1, 0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new DouglasPeucker(-1, 0));
 	}
 	
 	/**
 	 * Tests invalid epsilon
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createInvalidEpsilon() {
-		new DouglasPeucker(0, -1);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new DouglasPeucker(0, -1));
 	}
 
 	/**
 	 * Tests invalid epsilon
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createInvalidBoth() {
-		new DouglasPeucker(-1, -1);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new DouglasPeucker(-1, -1));
 	}
 	
 	/**
@@ -72,7 +72,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = this.load(DouglasPeuckerTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/bird.dat"));
 		Vector2[] simplified = simplifier.simplify(vertices);
 		
-		TestCase.assertEquals(vertices.length, simplified.length);
+		Assertions.assertEquals(vertices.length, simplified.length);
 	}
 	
 	/**
@@ -83,7 +83,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = new Vector2[0];
 		Simplifier simplifier = new DouglasPeucker(0, 0);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(0, vertices.length);
+		Assertions.assertEquals(0, vertices.length);
 	}
 
 	/**
@@ -94,7 +94,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		List<Vector2> vertices = new ArrayList<Vector2>();
 		Simplifier simplifier = new DouglasPeucker(0, 0);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(0, vertices.size());
+		Assertions.assertEquals(0, vertices.size());
 	}
 
 	/**
@@ -103,7 +103,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 	@Test
 	public void nullArray() {
 		Simplifier simplifier = new DouglasPeucker(0, 0);
-		TestCase.assertNull(simplifier.simplify((Vector2[])null));
+		Assertions.assertNull(simplifier.simplify((Vector2[])null));
 	}
 
 	/**
@@ -112,7 +112,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 	@Test
 	public void nullList() {
 		Simplifier simplifier = new DouglasPeucker(0, 0);
-		TestCase.assertNull(simplifier.simplify((List<Vector2>)null));
+		Assertions.assertNull(simplifier.simplify((List<Vector2>)null));
 	}
 	
 	/**
@@ -127,7 +127,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		};
 		Simplifier simplifier = new DouglasPeucker(0, 0);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(1, vertices.length);
+		Assertions.assertEquals(1, vertices.length);
 	}
 	
 	/**
@@ -144,7 +144,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		};
 		Simplifier simplifier = new DouglasPeucker(0, 0);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(2, vertices.length);
+		Assertions.assertEquals(2, vertices.length);
 	}
 	
 	/**
@@ -165,7 +165,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		};
 		Simplifier simplifier = new DouglasPeucker(0.11, 0.1);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(2, vertices.length);
+		Assertions.assertEquals(2, vertices.length);
 	}
 
 	/**
@@ -180,7 +180,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		};
 		Simplifier simplifier = new DouglasPeucker(0, 0);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(0, vertices.length);
+		Assertions.assertEquals(0, vertices.length);
 	}
 	
 	/**
@@ -198,7 +198,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		};
 		Simplifier simplifier = new DouglasPeucker(0.0, 1.0);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(2, vertices.length);
+		Assertions.assertEquals(2, vertices.length);
 	}
 	
 	/**
@@ -209,7 +209,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = this.load(DouglasPeuckerTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/bird.dat"));
 		Simplifier simplifier = new DouglasPeucker(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(38, vertices.length);
+		Assertions.assertEquals(38, vertices.length);
 	}
 	
 	/**
@@ -221,7 +221,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Simplifier simplifier = new DouglasPeucker(10.0, 10.0);
 		vertices = simplifier.simplify(vertices);
 		// the original shape is so optimized we can't get much more out of it
-		TestCase.assertEquals(21, vertices.length);
+		Assertions.assertEquals(21, vertices.length);
 	}
 	
 	/**
@@ -245,7 +245,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Simplifier simplifier = new DouglasPeucker(2.0, 1.0);
 		vertices = simplifier.simplify(vertices);
 		// this would generate a self-intersection, but it doesn't because we're preventing them
-		TestCase.assertEquals(6, vertices.length);
+		Assertions.assertEquals(6, vertices.length);
 	}
 	
 	/**
@@ -256,7 +256,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = this.load(DouglasPeuckerTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nazca_monkey.dat"));
 		Simplifier simplifier = new DouglasPeucker(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(304, vertices.length);
+		Assertions.assertEquals(304, vertices.length);
 	}
 	
 	/**
@@ -267,7 +267,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = this.load(DouglasPeuckerTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nazca_heron.dat"));
 		Simplifier simplifier = new DouglasPeucker(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(115, vertices.length);
+		Assertions.assertEquals(115, vertices.length);
 	}
 
 	/**
@@ -278,7 +278,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = this.load(DouglasPeuckerTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom1.dat"));
 		Simplifier simplifier = new DouglasPeucker(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(41, vertices.length);
+		Assertions.assertEquals(41, vertices.length);
 	}
 
 	/**
@@ -289,7 +289,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = this.load(DouglasPeuckerTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom2.dat"));
 		Simplifier simplifier = new DouglasPeucker(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(47, vertices.length);
+		Assertions.assertEquals(47, vertices.length);
 	}
 
 	/**
@@ -300,7 +300,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = this.load(DouglasPeuckerTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom3.dat"));
 		Simplifier simplifier = new DouglasPeucker(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(37, vertices.length);
+		Assertions.assertEquals(37, vertices.length);
 	}
 
 	/**
@@ -311,7 +311,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = this.load(DouglasPeuckerTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom4.dat"));
 		Simplifier simplifier = new DouglasPeucker(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(28, vertices.length);
+		Assertions.assertEquals(28, vertices.length);
 	}
 
 	/**
@@ -322,7 +322,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = this.load(DouglasPeuckerTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom5.dat"));
 		Simplifier simplifier = new DouglasPeucker(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(35, vertices.length);
+		Assertions.assertEquals(35, vertices.length);
 	}
 
 	/**
@@ -333,7 +333,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = this.load(DouglasPeuckerTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom6.dat"));
 		Simplifier simplifier = new DouglasPeucker(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(42, vertices.length);
+		Assertions.assertEquals(42, vertices.length);
 	}
 
 	/**
@@ -344,7 +344,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = this.load(DouglasPeuckerTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/zoom7.dat"));
 		Simplifier simplifier = new DouglasPeucker(0.5, 0.5);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(22, vertices.length);
+		Assertions.assertEquals(22, vertices.length);
 	}
 	
 	/**
@@ -355,7 +355,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = this.load(DouglasPeuckerTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol1.dat"));
 		Simplifier simplifier = new DouglasPeucker(1.5, 0.5);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(18, vertices.length);
+		Assertions.assertEquals(18, vertices.length);
 	}
 	
 	/**
@@ -366,7 +366,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = this.load(DouglasPeuckerTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol2.dat"));
 		Simplifier simplifier = new DouglasPeucker(1.5, 0.5);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(11, vertices.length);
+		Assertions.assertEquals(11, vertices.length);
 	}
 	
 	/**
@@ -377,7 +377,7 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = this.load(DouglasPeuckerTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/tridol3.dat"));
 		Simplifier simplifier = new DouglasPeucker(1.5, 0.5);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(17, vertices.length);
+		Assertions.assertEquals(17, vertices.length);
 	}
 	
 	/**
@@ -388,6 +388,6 @@ public class DouglasPeuckerTest extends AbstractSimplifyTest {
 		Vector2[] vertices = this.load(DouglasPeuckerTest.class.getResourceAsStream("/com/codewalker/dyn4j21/data/nsoft1.dat"));
 		Simplifier simplifier = new DouglasPeucker(0.1, 0.1);
 		vertices = simplifier.simplify(vertices);
-		TestCase.assertEquals(11, vertices.length);
+		Assertions.assertEquals(11, vertices.length);
 	}
 }

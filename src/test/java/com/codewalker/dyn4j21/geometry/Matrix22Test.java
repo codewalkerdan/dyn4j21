@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.geometry;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test cases for the {@link Matrix22} class.
@@ -39,36 +39,36 @@ public class Matrix22Test {
 	 * Test the creation method passing a null matrix.
 	 * @since 4.2.2
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullMatrix() {
-		new Matrix22((Matrix22)null);
+		Assertions.assertThrows(NullPointerException.class, () -> new Matrix22((Matrix22)null));
 	}
 	
 	/**
 	 * Test the creation method passing a null array.
 	 * @since 4.2.2
 	 */
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void createNullArray() {
-		new Matrix22((double[])null);
+		Assertions.assertThrows(NullPointerException.class, () -> new Matrix22((double[])null));
 	}
 	
 	/**
 	 * Test the creation method passing a incorrectly sized array.
 	 * @since 4.2.2
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void createLessThanFourElements() {
-		new Matrix22(new double[] { 0.0, 1.0, 5.0 });
+		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> new Matrix22(new double[] { 0.0, 1.0, 5.0 }));
 	}
 
 	/**
 	 * Test the creation method passing a incorrectly sized array.
 	 * @since 4.2.2
 	 */
-	@Test(expected = IndexOutOfBoundsException.class)
+	@Test
 	public void createMoreThanFourElements() {
-		new Matrix22(new double[] { 0.0, 1.0, 5.0, 4.0, 2.0 });
+		Assertions.assertThrows(IndexOutOfBoundsException.class, () -> new Matrix22(new double[] { 0.0, 1.0, 5.0, 4.0, 2.0 }));
 	}
 	
 	/**
@@ -78,11 +78,11 @@ public class Matrix22Test {
 	public void createFull() {
 		Matrix22 m = new Matrix22(1.0, 2.0, 
 				             -3.0, 8.0);
-		TestCase.assertEquals(1.0, m.m00);
-		TestCase.assertEquals(2.0, m.m01);
-		TestCase.assertEquals(-3.0, m.m10);
-		TestCase.assertEquals(8.0, m.m11);
-		TestCase.assertNotNull(m.toString());
+		Assertions.assertEquals(1.0, m.m00);
+		Assertions.assertEquals(2.0, m.m01);
+		Assertions.assertEquals(-3.0, m.m10);
+		Assertions.assertEquals(8.0, m.m11);
+		Assertions.assertNotNull(m.toString());
 	}
 	
 	/**
@@ -92,10 +92,10 @@ public class Matrix22Test {
 	public void createFullArray() {
 		Matrix22 m = new Matrix22(new double[] {1.0, 2.0, 
 				                           -3.0, 8.0});
-		TestCase.assertEquals(1.0, m.m00);
-		TestCase.assertEquals(2.0, m.m01);
-		TestCase.assertEquals(-3.0, m.m10);
-		TestCase.assertEquals(8.0, m.m11);
+		Assertions.assertEquals(1.0, m.m00);
+		Assertions.assertEquals(2.0, m.m01);
+		Assertions.assertEquals(-3.0, m.m10);
+		Assertions.assertEquals(8.0, m.m11);
 	}
 	
 	/**
@@ -110,10 +110,10 @@ public class Matrix22Test {
 		// make a copy
 		Matrix22 m2 = new Matrix22(m1);
 		// test the values
-		TestCase.assertEquals(m1.m00, m2.m00);
-		TestCase.assertEquals(m1.m01, m2.m01);
-		TestCase.assertEquals(m1.m10, m2.m10);
-		TestCase.assertEquals(m1.m11, m2.m11);
+		Assertions.assertEquals(m1.m00, m2.m00);
+		Assertions.assertEquals(m1.m01, m2.m01);
+		Assertions.assertEquals(m1.m10, m2.m10);
+		Assertions.assertEquals(m1.m11, m2.m11);
 	}
 	
 	/**
@@ -127,10 +127,10 @@ public class Matrix22Test {
 				               0.0, 4.5);
 		m1.add(m2);
 		// test the values
-		TestCase.assertEquals(1.3, m1.m00);
-		TestCase.assertEquals(2.3, m1.m01);
-		TestCase.assertEquals(3.5, m1.m10);
-		TestCase.assertEquals(5.7, m1.m11);
+		Assertions.assertEquals(1.3, m1.m00);
+		Assertions.assertEquals(2.3, m1.m01);
+		Assertions.assertEquals(3.5, m1.m10);
+		Assertions.assertEquals(5.7, m1.m11);
 	}
 
 	/**
@@ -144,12 +144,12 @@ public class Matrix22Test {
 				               0.0, 4.5);
 		Matrix22 m3 = m1.sum(m2);
 		// test the values
-		TestCase.assertEquals(1.3, m3.m00);
-		TestCase.assertEquals(2.3, m3.m01);
-		TestCase.assertEquals(3.5, m3.m10);
-		TestCase.assertEquals(5.7, m3.m11);
+		Assertions.assertEquals(1.3, m3.m00);
+		Assertions.assertEquals(2.3, m3.m01);
+		Assertions.assertEquals(3.5, m3.m10);
+		Assertions.assertEquals(5.7, m3.m11);
 		// make sure we didnt modify the first matrix
-		TestCase.assertFalse(m1.equals(m3));
+		Assertions.assertFalse(m1.equals(m3));
 	}
 
 	/**
@@ -163,10 +163,10 @@ public class Matrix22Test {
 				               0.0, 4.5);
 		m1.subtract(m2);
 		// test the values
-		TestCase.assertEquals(-1.3, m1.m00);
-		TestCase.assertEquals(1.7, m1.m01);
-		TestCase.assertEquals(3.5, m1.m10);
-		TestCase.assertEquals(-3.3, m1.m11);
+		Assertions.assertEquals(-1.3, m1.m00);
+		Assertions.assertEquals(1.7, m1.m01);
+		Assertions.assertEquals(3.5, m1.m10);
+		Assertions.assertEquals(-3.3, m1.m11);
 	}
 
 	/**
@@ -180,12 +180,12 @@ public class Matrix22Test {
 				               0.0, 4.5);
 		Matrix22 m3 = m1.difference(m2);
 		// test the values
-		TestCase.assertEquals(-1.3, m3.m00);
-		TestCase.assertEquals(1.7, m3.m01);
-		TestCase.assertEquals(3.5, m3.m10);
-		TestCase.assertEquals(-3.3, m3.m11);
+		Assertions.assertEquals(-1.3, m3.m00);
+		Assertions.assertEquals(1.7, m3.m01);
+		Assertions.assertEquals(3.5, m3.m10);
+		Assertions.assertEquals(-3.3, m3.m11);
 		// make sure we didnt modify the first matrix
-		TestCase.assertFalse(m1.equals(m3));
+		Assertions.assertFalse(m1.equals(m3));
 	}
 	
 	/**
@@ -198,10 +198,10 @@ public class Matrix22Test {
 		Matrix22 m2 = new Matrix22(4.0, 3.0, 
 				               2.0, 1.0);
 		m1.multiply(m2);
-		TestCase.assertEquals(8.0, m1.m00);
-		TestCase.assertEquals(5.0, m1.m01);
-		TestCase.assertEquals(20.0, m1.m10);
-		TestCase.assertEquals(13.0, m1.m11);
+		Assertions.assertEquals(8.0, m1.m00);
+		Assertions.assertEquals(5.0, m1.m01);
+		Assertions.assertEquals(20.0, m1.m10);
+		Assertions.assertEquals(13.0, m1.m11);
 	}
 	
 	/**
@@ -214,12 +214,12 @@ public class Matrix22Test {
 		Matrix22 m2 = new Matrix22(4.0, 3.0, 
 				               2.0, 1.0);
 		Matrix22 m3 = m1.product(m2);
-		TestCase.assertEquals(8.0, m3.m00);
-		TestCase.assertEquals(5.0, m3.m01);
-		TestCase.assertEquals(20.0, m3.m10);
-		TestCase.assertEquals(13.0, m3.m11);
+		Assertions.assertEquals(8.0, m3.m00);
+		Assertions.assertEquals(5.0, m3.m01);
+		Assertions.assertEquals(20.0, m3.m10);
+		Assertions.assertEquals(13.0, m3.m11);
 		// make sure we didnt modify the first matrix
-		TestCase.assertFalse(m1.equals(m3));
+		Assertions.assertFalse(m1.equals(m3));
 	}
 	
 	/** 
@@ -231,8 +231,8 @@ public class Matrix22Test {
 	                           3.0, 4.0);
 		Vector2 v1 = new Vector2(1.0, -1.0);
 		m1.multiply(v1);
-		TestCase.assertEquals(-1.0, v1.x);
-		TestCase.assertEquals(-1.0, v1.y);
+		Assertions.assertEquals(-1.0, v1.x);
+		Assertions.assertEquals(-1.0, v1.y);
 	}
 
 	/** 
@@ -244,10 +244,10 @@ public class Matrix22Test {
 	                           3.0, 4.0);
 		Vector2 v1 = new Vector2(1.0, -1.0);
 		Vector2 v2 = m1.product(v1);
-		TestCase.assertEquals(-1.0, v2.x);
-		TestCase.assertEquals(-1.0, v2.y);
+		Assertions.assertEquals(-1.0, v2.x);
+		Assertions.assertEquals(-1.0, v2.y);
 		// make sure we didnt modify the first vector
-		TestCase.assertFalse(v1.equals(v2));
+		Assertions.assertFalse(v1.equals(v2));
 	}
 
 	/** 
@@ -259,8 +259,8 @@ public class Matrix22Test {
 	                           3.0, 4.0);
 		Vector2 v1 = new Vector2(1.0, -1.0);
 		m1.multiplyT(v1);
-		TestCase.assertEquals(-2.0, v1.x);
-		TestCase.assertEquals(-2.0, v1.y);
+		Assertions.assertEquals(-2.0, v1.x);
+		Assertions.assertEquals(-2.0, v1.y);
 	}
 
 	/** 
@@ -272,10 +272,10 @@ public class Matrix22Test {
 	                           3.0, 4.0);
 		Vector2 v1 = new Vector2(1.0, -1.0);
 		Vector2 v2 = m1.productT(v1);
-		TestCase.assertEquals(-2.0, v2.x);
-		TestCase.assertEquals(-2.0, v2.y);
+		Assertions.assertEquals(-2.0, v2.x);
+		Assertions.assertEquals(-2.0, v2.y);
 		// make sure we didnt modify the first vector
-		TestCase.assertFalse(v1.equals(v2));
+		Assertions.assertFalse(v1.equals(v2));
 	}
 	
 	/** 
@@ -286,10 +286,10 @@ public class Matrix22Test {
 		Matrix22 m1 = new Matrix22(1.0, 2.0, 
 	                           3.0, 4.0);
 		m1.multiply(2.0);
-		TestCase.assertEquals(2.0, m1.m00);
-		TestCase.assertEquals(4.0, m1.m01);
-		TestCase.assertEquals(6.0, m1.m10);
-		TestCase.assertEquals(8.0, m1.m11);
+		Assertions.assertEquals(2.0, m1.m00);
+		Assertions.assertEquals(4.0, m1.m01);
+		Assertions.assertEquals(6.0, m1.m10);
+		Assertions.assertEquals(8.0, m1.m11);
 	}
 
 	/** 
@@ -300,12 +300,12 @@ public class Matrix22Test {
 		Matrix22 m1 = new Matrix22(1.0, 2.0, 
                 3.0, 4.0);
 		Matrix22 m2 = m1.product(2.0);
-		TestCase.assertEquals(2.0, m2.m00);
-		TestCase.assertEquals(4.0, m2.m01);
-		TestCase.assertEquals(6.0, m2.m10);
-		TestCase.assertEquals(8.0, m2.m11);
+		Assertions.assertEquals(2.0, m2.m00);
+		Assertions.assertEquals(4.0, m2.m01);
+		Assertions.assertEquals(6.0, m2.m10);
+		Assertions.assertEquals(8.0, m2.m11);
 		// make sure we didnt modify the first matrix
-		TestCase.assertFalse(m1.equals(m2));
+		Assertions.assertFalse(m1.equals(m2));
 	}
 	
 	/**
@@ -316,10 +316,10 @@ public class Matrix22Test {
 		Matrix22 m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		m1.identity();
-		TestCase.assertEquals(1.0, m1.m00);
-		TestCase.assertEquals(0.0, m1.m01);
-		TestCase.assertEquals(0.0, m1.m10);
-		TestCase.assertEquals(1.0, m1.m11);
+		Assertions.assertEquals(1.0, m1.m00);
+		Assertions.assertEquals(0.0, m1.m01);
+		Assertions.assertEquals(0.0, m1.m10);
+		Assertions.assertEquals(1.0, m1.m11);
 	}
 	
 	/**
@@ -330,10 +330,10 @@ public class Matrix22Test {
 		Matrix22 m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		m1.transpose();
-		TestCase.assertEquals(1.0, m1.m00);
-		TestCase.assertEquals(3.0, m1.m01);
-		TestCase.assertEquals(2.0, m1.m10);
-		TestCase.assertEquals(4.0, m1.m11);
+		Assertions.assertEquals(1.0, m1.m00);
+		Assertions.assertEquals(3.0, m1.m01);
+		Assertions.assertEquals(2.0, m1.m10);
+		Assertions.assertEquals(4.0, m1.m11);
 	}
 	
 	/**
@@ -344,12 +344,12 @@ public class Matrix22Test {
 		Matrix22 m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		Matrix22 m2 = m1.getTranspose();
-		TestCase.assertEquals(1.0, m2.m00);
-		TestCase.assertEquals(3.0, m2.m01);
-		TestCase.assertEquals(2.0, m2.m10);
-		TestCase.assertEquals(4.0, m2.m11);
+		Assertions.assertEquals(1.0, m2.m00);
+		Assertions.assertEquals(3.0, m2.m01);
+		Assertions.assertEquals(2.0, m2.m10);
+		Assertions.assertEquals(4.0, m2.m11);
 		// make sure we didnt modify the first matrix
-		TestCase.assertFalse(m1.equals(m2));
+		Assertions.assertFalse(m1.equals(m2));
 	}
 	
 	/**
@@ -360,7 +360,7 @@ public class Matrix22Test {
 		Matrix22 m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		double det = m1.determinant();
-		TestCase.assertEquals(-2.0, det);
+		Assertions.assertEquals(-2.0, det);
 	}
 	
 	/**
@@ -372,22 +372,22 @@ public class Matrix22Test {
                                3.0, 4.0);
 		
 		m1.invert();
-		TestCase.assertEquals(-2.0, m1.m00);
-		TestCase.assertEquals(1.0, m1.m01);
-		TestCase.assertEquals(1.5, m1.m10);
-		TestCase.assertEquals(-0.5, m1.m11);
+		Assertions.assertEquals(-2.0, m1.m00);
+		Assertions.assertEquals(1.0, m1.m01);
+		Assertions.assertEquals(1.5, m1.m10);
+		Assertions.assertEquals(-0.5, m1.m11);
 		
 		Matrix22 m2 = new Matrix22();
 		m1.invert(m2);
-		TestCase.assertEquals(1.0, m2.m00);
-		TestCase.assertEquals(2.0, m2.m01);
-		TestCase.assertEquals(3.0, m2.m10);
-		TestCase.assertEquals(4.0, m2.m11);
+		Assertions.assertEquals(1.0, m2.m00);
+		Assertions.assertEquals(2.0, m2.m01);
+		Assertions.assertEquals(3.0, m2.m10);
+		Assertions.assertEquals(4.0, m2.m11);
 		
-		TestCase.assertEquals(-2.0, m1.m00);
-		TestCase.assertEquals(1.0, m1.m01);
-		TestCase.assertEquals(1.5, m1.m10);
-		TestCase.assertEquals(-0.5, m1.m11);
+		Assertions.assertEquals(-2.0, m1.m00);
+		Assertions.assertEquals(1.0, m1.m01);
+		Assertions.assertEquals(1.5, m1.m10);
+		Assertions.assertEquals(-0.5, m1.m11);
 	}
 	
 	/**
@@ -398,12 +398,12 @@ public class Matrix22Test {
 		Matrix22 m1 = new Matrix22(1.0, 2.0, 
                                3.0, 4.0);
 		Matrix22 m2 = m1.getInverse();
-		TestCase.assertEquals(-2.0, m2.m00);
-		TestCase.assertEquals(1.0, m2.m01);
-		TestCase.assertEquals(1.5, m2.m10);
-		TestCase.assertEquals(-0.5, m2.m11);
+		Assertions.assertEquals(-2.0, m2.m00);
+		Assertions.assertEquals(1.0, m2.m01);
+		Assertions.assertEquals(1.5, m2.m10);
+		Assertions.assertEquals(-0.5, m2.m11);
 		// make sure we didnt modify the first matrix
-		TestCase.assertFalse(m1.equals(m2));
+		Assertions.assertFalse(m1.equals(m2));
 	}
 	
 	/**
@@ -415,8 +415,8 @@ public class Matrix22Test {
                 			 -1.0, -1.0);
 		Vector2 b = new Vector2(2.0, 6.0);
 		Vector2 x = A.solve(b);
-		TestCase.assertEquals(-1.0, x.x);
-		TestCase.assertEquals(-5.0, x.y);
+		Assertions.assertEquals(-1.0, x.x);
+		Assertions.assertEquals(-5.0, x.y);
 	}
 
 	/**
@@ -429,16 +429,16 @@ public class Matrix22Test {
                 			 -1.0, -1.0);
 		
 		double n1 = A.norm1();
-		TestCase.assertEquals(4.0, n1);
+		Assertions.assertEquals(4.0, n1);
 		
 		double nf = A.normFrobenius();
-		TestCase.assertEquals(3.464, nf, 1e-3);
+		Assertions.assertEquals(3.464, nf, 1e-3);
 		
 		double ni = A.normInfinity();
-		TestCase.assertEquals(4.0, ni);
+		Assertions.assertEquals(4.0, ni);
 		
 		double nm = A.normMax();
-		TestCase.assertEquals(3.0, nm);
+		Assertions.assertEquals(3.0, nm);
 	}
 
 	/**
@@ -451,15 +451,15 @@ public class Matrix22Test {
 		Matrix22 B = new Matrix22(3, -1, -1, -1);
 		Matrix22 C = new Matrix22(4, 2, 5, 0);
 		
-		TestCase.assertEquals(A, B);
-		TestCase.assertEquals(A.hashCode(), B.hashCode());
-		TestCase.assertEquals(A, A);
-		TestCase.assertEquals(A.hashCode(), A.hashCode());
-		TestCase.assertFalse(A.equals(null));
-		TestCase.assertFalse(A.equals((Object)null));
-		TestCase.assertFalse(A.equals(C));
-		TestCase.assertFalse(A.hashCode() == C.hashCode());
-		TestCase.assertFalse(A.equals((Object)C));
-		TestCase.assertTrue(A.equals((Object)B));
+		Assertions.assertEquals(A, B);
+		Assertions.assertEquals(A.hashCode(), B.hashCode());
+		Assertions.assertEquals(A, A);
+		Assertions.assertEquals(A.hashCode(), A.hashCode());
+		Assertions.assertFalse(A.equals(null));
+		Assertions.assertFalse(A.equals((Object)null));
+		Assertions.assertFalse(A.equals(C));
+		Assertions.assertFalse(A.hashCode() == C.hashCode());
+		Assertions.assertFalse(A.equals((Object)C));
+		Assertions.assertTrue(A.equals((Object)B));
 	}
 }

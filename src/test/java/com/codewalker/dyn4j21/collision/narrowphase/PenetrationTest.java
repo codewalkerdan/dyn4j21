@@ -25,9 +25,9 @@
 package com.codewalker.dyn4j21.collision.narrowphase;
 
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link Penetration} class.
@@ -43,19 +43,19 @@ public class PenetrationTest {
 	public void create() {
 		Penetration pen = new Penetration();
 		
-		TestCase.assertEquals(0.0, pen.getDepth());
-		TestCase.assertEquals(0.0, pen.getNormal().x);
-		TestCase.assertEquals(0.0, pen.getNormal().y);
+		Assertions.assertEquals(0.0, pen.getDepth());
+		Assertions.assertEquals(0.0, pen.getNormal().x);
+		Assertions.assertEquals(0.0, pen.getNormal().y);
 		
 		Vector2 n = new Vector2(1.0, 1.0);
 		pen = new Penetration(n, 2.0);
 		
-		TestCase.assertEquals(2.0, pen.getDepth());
-		TestCase.assertNotSame(n, pen.getNormal());
-		TestCase.assertEquals(1.0, pen.getNormal().x);
-		TestCase.assertEquals(1.0, pen.getNormal().y);
+		Assertions.assertEquals(2.0, pen.getDepth());
+		Assertions.assertNotSame(n, pen.getNormal());
+		Assertions.assertEquals(1.0, pen.getNormal().x);
+		Assertions.assertEquals(1.0, pen.getNormal().y);
 		
-		TestCase.assertNotNull(pen.toString());
+		Assertions.assertNotNull(pen.toString());
 	}
 	
 	/**
@@ -65,24 +65,24 @@ public class PenetrationTest {
 	public void getSet() {
 		Penetration pen = new Penetration();
 		
-		TestCase.assertEquals(0.0, pen.getDepth());
-		TestCase.assertEquals(0.0, pen.getNormal().x);
-		TestCase.assertEquals(0.0, pen.getNormal().y);
+		Assertions.assertEquals(0.0, pen.getDepth());
+		Assertions.assertEquals(0.0, pen.getNormal().x);
+		Assertions.assertEquals(0.0, pen.getNormal().y);
 		
 		Vector2 n = new Vector2(1.0, 1.0);
 		pen.setNormal(n);
 		
-		TestCase.assertEquals(0.0, pen.getDepth());
-		TestCase.assertNotSame(n, pen.getNormal());
-		TestCase.assertEquals(1.0, pen.getNormal().x);
-		TestCase.assertEquals(1.0, pen.getNormal().y);
+		Assertions.assertEquals(0.0, pen.getDepth());
+		Assertions.assertNotSame(n, pen.getNormal());
+		Assertions.assertEquals(1.0, pen.getNormal().x);
+		Assertions.assertEquals(1.0, pen.getNormal().y);
 		
 		pen.setDepth(3.0);
 		
-		TestCase.assertEquals(3.0, pen.getDepth());
-		TestCase.assertNotSame(n, pen.getNormal());
-		TestCase.assertEquals(1.0, pen.getNormal().x);
-		TestCase.assertEquals(1.0, pen.getNormal().y);
+		Assertions.assertEquals(3.0, pen.getDepth());
+		Assertions.assertNotSame(n, pen.getNormal());
+		Assertions.assertEquals(1.0, pen.getNormal().x);
+		Assertions.assertEquals(1.0, pen.getNormal().y);
 	}
 	
 	/**
@@ -93,15 +93,15 @@ public class PenetrationTest {
 		Vector2 n = new Vector2(1.0, 1.0);
 		Penetration pen = new Penetration(n, 2.0);
 		
-		TestCase.assertEquals(2.0, pen.getDepth());
-		TestCase.assertEquals(1.0, pen.getNormal().x);
-		TestCase.assertEquals(1.0, pen.getNormal().y);
+		Assertions.assertEquals(2.0, pen.getDepth());
+		Assertions.assertEquals(1.0, pen.getNormal().x);
+		Assertions.assertEquals(1.0, pen.getNormal().y);
 		
 		pen.clear();
 		
-		TestCase.assertEquals(0.0, pen.getDepth());
-		TestCase.assertEquals(0.0, pen.getNormal().x);
-		TestCase.assertEquals(0.0, pen.getNormal().y);
+		Assertions.assertEquals(0.0, pen.getDepth());
+		Assertions.assertEquals(0.0, pen.getNormal().x);
+		Assertions.assertEquals(0.0, pen.getNormal().y);
 	}
 	
 	/**
@@ -114,18 +114,18 @@ public class PenetrationTest {
 		Penetration pen2 = new Penetration();
 		
 		pen2.set(pen1);
-		TestCase.assertEquals(2.0, pen2.getDepth());
-		TestCase.assertNotSame(n, pen2.getNormal());
-		TestCase.assertNotSame(pen1.getNormal(), pen2.getNormal());
-		TestCase.assertEquals(1.0, pen2.getNormal().x);
-		TestCase.assertEquals(1.0, pen2.getNormal().y);
+		Assertions.assertEquals(2.0, pen2.getDepth());
+		Assertions.assertNotSame(n, pen2.getNormal());
+		Assertions.assertNotSame(pen1.getNormal(), pen2.getNormal());
+		Assertions.assertEquals(1.0, pen2.getNormal().x);
+		Assertions.assertEquals(1.0, pen2.getNormal().y);
 		
 		Penetration pen3 = pen1.copy();
-		TestCase.assertEquals(2.0, pen3.getDepth());
-		TestCase.assertNotSame(n, pen3.getNormal());
-		TestCase.assertNotSame(pen1.getNormal(), pen3.getNormal());
-		TestCase.assertEquals(1.0, pen3.getNormal().x);
-		TestCase.assertEquals(1.0, pen3.getNormal().y);
+		Assertions.assertEquals(2.0, pen3.getDepth());
+		Assertions.assertNotSame(n, pen3.getNormal());
+		Assertions.assertNotSame(pen1.getNormal(), pen3.getNormal());
+		Assertions.assertEquals(1.0, pen3.getNormal().x);
+		Assertions.assertEquals(1.0, pen3.getNormal().y);
 	}
 	
 	/**
@@ -136,14 +136,14 @@ public class PenetrationTest {
 		Vector2 n = new Vector2(1.0, 1.0);
 		Penetration pen = new Penetration(n, 2.0);
 		
-		TestCase.assertEquals(2.0, pen.getDepth());
-		TestCase.assertEquals(1.0, pen.getNormal().x);
-		TestCase.assertEquals(1.0, pen.getNormal().y);
+		Assertions.assertEquals(2.0, pen.getDepth());
+		Assertions.assertEquals(1.0, pen.getNormal().x);
+		Assertions.assertEquals(1.0, pen.getNormal().y);
 		
 		// nothing should change
 		pen.shift(new Vector2(3.0, -2.0));
-		TestCase.assertEquals(2.0, pen.getDepth());
-		TestCase.assertEquals(1.0, pen.getNormal().x);
-		TestCase.assertEquals(1.0, pen.getNormal().y);
+		Assertions.assertEquals(2.0, pen.getDepth());
+		Assertions.assertEquals(1.0, pen.getNormal().x);
+		Assertions.assertEquals(1.0, pen.getNormal().y);
 	}
 }

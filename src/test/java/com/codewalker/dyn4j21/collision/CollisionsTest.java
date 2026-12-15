@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.collision;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link Collisions} class.
@@ -40,10 +40,10 @@ public class CollisionsTest {
 	 */
 	@Test
 	public void estimates() {
-		TestCase.assertEquals(0, Collisions.getEstimatedCollisionPairs(0));
-		TestCase.assertTrue(Collisions.getEstimatedCollisionPairs(2) > 0);
-		TestCase.assertTrue(Collisions.getEstimatedCollisionsPerObject() > 0);
-		TestCase.assertEquals(1, Collisions.getEstimatedRaycastCollisions(0));
-		TestCase.assertTrue(Collisions.getEstimatedRaycastCollisions(2) > 0);
+		Assertions.assertEquals(0, Collisions.getEstimatedCollisionPairs(0));
+		Assertions.assertTrue(Collisions.getEstimatedCollisionPairs(2) > 0);
+		Assertions.assertTrue(Collisions.getEstimatedCollisionsPerObject() > 0);
+		Assertions.assertEquals(1, Collisions.getEstimatedRaycastCollisions(0));
+		Assertions.assertTrue(Collisions.getEstimatedRaycastCollisions(2) > 0);
 	}
 }

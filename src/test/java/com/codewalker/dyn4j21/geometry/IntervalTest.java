@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.geometry;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test case for the {@link Interval} class.
@@ -38,9 +38,9 @@ public class IntervalTest {
 	/**
 	 * Tests the min > max.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createMinGreaterThanMax() {
-		new Interval(0.0, -1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new Interval(0.0, -1.0));
 	}
 
 	/**
@@ -49,7 +49,7 @@ public class IntervalTest {
 	@Test
 	public void create() {
 		Interval i = new Interval(0.0, 2.0);
-		TestCase.assertNotNull(i.toString());
+		Assertions.assertNotNull(i.toString());
 	}
 	
 	/**
@@ -60,18 +60,18 @@ public class IntervalTest {
 		Interval i1 = new Interval(-1.0, 2.0);
 		Interval i2 = new Interval(i1);
 		
-		TestCase.assertNotSame(i2, i1);
-		TestCase.assertEquals(i1.min, i2.min);
-		TestCase.assertEquals(i1.max, i2.max);
+		Assertions.assertNotSame(i2, i1);
+		Assertions.assertEquals(i1.min, i2.min);
+		Assertions.assertEquals(i1.max, i2.max);
 	}
 	
 	/**
 	 * Tests an invalid max.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setInvalidMax() {
 		Interval i = new Interval(0.0, 2.0);
-		i.setMax(-1.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> i.setMax(-1.0));
 	}
 	
 	/**
@@ -86,10 +86,10 @@ public class IntervalTest {
 	/**
 	 * Tests an invalid min.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void setInvalidMin() {
 		Interval i = new Interval(0.0, 2.0);
-		i.setMin(3.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> i.setMin(3.0));
 	}
 
 	/**
@@ -108,23 +108,23 @@ public class IntervalTest {
 	public void includes() {
 		Interval i = new Interval(-2.5, 100.521);
 		
-		TestCase.assertTrue(i.includesExclusive(50.0));
-		TestCase.assertTrue(!i.includesExclusive(100.521));
-		TestCase.assertTrue(!i.includesExclusive(-3.0));
+		Assertions.assertTrue(i.includesExclusive(50.0));
+		Assertions.assertTrue(!i.includesExclusive(100.521));
+		Assertions.assertTrue(!i.includesExclusive(-3.0));
 		
-		TestCase.assertTrue(i.includesInclusive(50.0));
-		TestCase.assertTrue(i.includesInclusive(-2.5));
-		TestCase.assertTrue(!i.includesInclusive(-3.0));
+		Assertions.assertTrue(i.includesInclusive(50.0));
+		Assertions.assertTrue(i.includesInclusive(-2.5));
+		Assertions.assertTrue(!i.includesInclusive(-3.0));
 		
-		TestCase.assertTrue(i.includesInclusiveMax(50.0));
-		TestCase.assertTrue(i.includesInclusiveMax(100.521));
-		TestCase.assertTrue(!i.includesInclusiveMax(-2.5));
-		TestCase.assertTrue(!i.includesInclusiveMax(200.0));
+		Assertions.assertTrue(i.includesInclusiveMax(50.0));
+		Assertions.assertTrue(i.includesInclusiveMax(100.521));
+		Assertions.assertTrue(!i.includesInclusiveMax(-2.5));
+		Assertions.assertTrue(!i.includesInclusiveMax(200.0));
 		
-		TestCase.assertTrue(i.includesInclusiveMin(50.0));
-		TestCase.assertTrue(i.includesInclusiveMin(-2.5));
-		TestCase.assertTrue(!i.includesInclusiveMin(100.521));
-		TestCase.assertTrue(!i.includesInclusiveMin(-3.0));
+		Assertions.assertTrue(i.includesInclusiveMin(50.0));
+		Assertions.assertTrue(i.includesInclusiveMin(-2.5));
+		Assertions.assertTrue(!i.includesInclusiveMin(100.521));
+		Assertions.assertTrue(!i.includesInclusiveMin(-3.0));
 	}
 	
 	/**
@@ -135,22 +135,22 @@ public class IntervalTest {
 		Interval i1 = new Interval(-2.0, 5.0);
 		Interval i2 = new Interval(-4.0, 1.0);
 		
-		TestCase.assertTrue(i1.overlaps(i2));
+		Assertions.assertTrue(i1.overlaps(i2));
 		// the reverse should work also
-		TestCase.assertTrue(i2.overlaps(i1));
+		Assertions.assertTrue(i2.overlaps(i1));
 		
 		// distance should return zero
-		TestCase.assertEquals(0.0, i1.distance(i2));
-		TestCase.assertEquals(0.0, i2.distance(i1));
+		Assertions.assertEquals(0.0, i1.distance(i2));
+		Assertions.assertEquals(0.0, i2.distance(i1));
 		
 		double ov1 = i1.getOverlap(i2);
 		double ov2 = i2.getOverlap(i1);
 		
-		TestCase.assertEquals(3.0, ov1);
-		TestCase.assertEquals(3.0, ov2);
+		Assertions.assertEquals(3.0, ov1);
+		Assertions.assertEquals(3.0, ov2);
 		
 		double ov0 = i1.getOverlap(new Interval(-10.0, -6.0));
-		TestCase.assertEquals(0.0, ov0);
+		Assertions.assertEquals(0.0, ov0);
 	}
 	
 	/**
@@ -162,14 +162,14 @@ public class IntervalTest {
 		Interval i2 = new Interval(-1.0, 3.0);
 
 		// contains
-		TestCase.assertTrue(i1.containsExclusive(i2));
-		TestCase.assertFalse(i2.containsExclusive(i1));
-		TestCase.assertTrue(i1.containsInclusive(i2));
-		TestCase.assertFalse(i2.containsInclusive(i1));
-		TestCase.assertTrue(i1.containsInclusiveMax(i2));
-		TestCase.assertFalse(i2.containsInclusiveMax(i1));
-		TestCase.assertTrue(i1.containsInclusiveMin(i2));
-		TestCase.assertFalse(i2.containsInclusiveMin(i1));
+		Assertions.assertTrue(i1.containsExclusive(i2));
+		Assertions.assertFalse(i2.containsExclusive(i1));
+		Assertions.assertTrue(i1.containsInclusive(i2));
+		Assertions.assertFalse(i2.containsInclusive(i1));
+		Assertions.assertTrue(i1.containsInclusiveMax(i2));
+		Assertions.assertFalse(i2.containsInclusiveMax(i1));
+		Assertions.assertTrue(i1.containsInclusiveMin(i2));
+		Assertions.assertFalse(i2.containsInclusiveMin(i1));
 		
 		// now test min inclusivity
 		
@@ -177,14 +177,14 @@ public class IntervalTest {
 		i2 = new Interval(-1.0, 3.0);
 
 		// contains should return false
-		TestCase.assertFalse(i1.containsExclusive(i2));
-		TestCase.assertFalse(i2.containsExclusive(i1));
-		TestCase.assertTrue(i1.containsInclusive(i2));
-		TestCase.assertFalse(i2.containsInclusive(i1));
-		TestCase.assertFalse(i1.containsInclusiveMax(i2));
-		TestCase.assertFalse(i2.containsInclusiveMax(i1));
-		TestCase.assertTrue(i1.containsInclusiveMin(i2));
-		TestCase.assertFalse(i2.containsInclusiveMin(i1));
+		Assertions.assertFalse(i1.containsExclusive(i2));
+		Assertions.assertFalse(i2.containsExclusive(i1));
+		Assertions.assertTrue(i1.containsInclusive(i2));
+		Assertions.assertFalse(i2.containsInclusive(i1));
+		Assertions.assertFalse(i1.containsInclusiveMax(i2));
+		Assertions.assertFalse(i2.containsInclusiveMax(i1));
+		Assertions.assertTrue(i1.containsInclusiveMin(i2));
+		Assertions.assertFalse(i2.containsInclusiveMin(i1));
 		
 		// now test max inclusivity
 		
@@ -192,14 +192,14 @@ public class IntervalTest {
 		i2 = new Interval(-1.0, 5.0);
 
 		// contains should return false
-		TestCase.assertFalse(i1.containsExclusive(i2));
-		TestCase.assertFalse(i2.containsExclusive(i1));
-		TestCase.assertTrue(i1.containsInclusive(i2));
-		TestCase.assertFalse(i2.containsInclusive(i1));
-		TestCase.assertTrue(i1.containsInclusiveMax(i2));
-		TestCase.assertFalse(i2.containsInclusiveMax(i1));
-		TestCase.assertFalse(i1.containsInclusiveMin(i2));
-		TestCase.assertFalse(i2.containsInclusiveMin(i1));
+		Assertions.assertFalse(i1.containsExclusive(i2));
+		Assertions.assertFalse(i2.containsExclusive(i1));
+		Assertions.assertTrue(i1.containsInclusive(i2));
+		Assertions.assertFalse(i2.containsInclusive(i1));
+		Assertions.assertTrue(i1.containsInclusiveMax(i2));
+		Assertions.assertFalse(i2.containsInclusiveMax(i1));
+		Assertions.assertFalse(i1.containsInclusiveMin(i2));
+		Assertions.assertFalse(i2.containsInclusiveMin(i1));
 		
 		// now test total inclusivity
 		
@@ -207,14 +207,14 @@ public class IntervalTest {
 		i2 = new Interval(-1.0, 5.0);
 
 		// contains should return false
-		TestCase.assertFalse(i1.containsExclusive(i2));
-		TestCase.assertFalse(i2.containsExclusive(i1));
-		TestCase.assertTrue(i1.containsInclusive(i2));
-		TestCase.assertTrue(i2.containsInclusive(i1));
-		TestCase.assertFalse(i1.containsInclusiveMax(i2));
-		TestCase.assertFalse(i2.containsInclusiveMax(i1));
-		TestCase.assertFalse(i1.containsInclusiveMin(i2));
-		TestCase.assertFalse(i2.containsInclusiveMin(i1));
+		Assertions.assertFalse(i1.containsExclusive(i2));
+		Assertions.assertFalse(i2.containsExclusive(i1));
+		Assertions.assertTrue(i1.containsInclusive(i2));
+		Assertions.assertTrue(i2.containsInclusive(i1));
+		Assertions.assertFalse(i1.containsInclusiveMax(i2));
+		Assertions.assertFalse(i2.containsInclusiveMax(i1));
+		Assertions.assertFalse(i1.containsInclusiveMin(i2));
+		Assertions.assertFalse(i2.containsInclusiveMin(i1));
 	}
 	
 	/**
@@ -224,10 +224,10 @@ public class IntervalTest {
 	public void clamp() {
 		Interval i = new Interval(-1.0, 6.5);
 		
-		TestCase.assertEquals(2.0, i.clamp(2.0));
-		TestCase.assertEquals(2.0, Interval.clamp(2.0, -1.0, 6.5));
-		TestCase.assertEquals(-1.0, i.clamp(-2.0));
-		TestCase.assertEquals(6.5, i.clamp(7.0));
+		Assertions.assertEquals(2.0, i.clamp(2.0));
+		Assertions.assertEquals(2.0, Interval.clamp(2.0, -1.0, 6.5));
+		Assertions.assertEquals(-1.0, i.clamp(-2.0));
+		Assertions.assertEquals(6.5, i.clamp(7.0));
 	}
 	
 	/**
@@ -237,16 +237,16 @@ public class IntervalTest {
 	public void degenerate() {
 		Interval i = new Interval(2.0, 2.0);
 		
-		TestCase.assertTrue(i.isDegenerate());
+		Assertions.assertTrue(i.isDegenerate());
 		
 		i.expand(0.000001);
 		
-		TestCase.assertEquals(1.9999995, i.min);
-		TestCase.assertEquals(2.0000005, i.max);
+		Assertions.assertEquals(1.9999995, i.min);
+		Assertions.assertEquals(2.0000005, i.max);
 		
-		TestCase.assertTrue(!i.isDegenerate());
-		TestCase.assertTrue(!i.isDegenerate(0.0));
-		TestCase.assertTrue(i.isDegenerate(0.01));
+		Assertions.assertTrue(!i.isDegenerate());
+		Assertions.assertTrue(!i.isDegenerate(0.0));
+		Assertions.assertTrue(i.isDegenerate(0.01));
 	}
 	
 	/**
@@ -258,29 +258,29 @@ public class IntervalTest {
 		Interval i2 = new Interval(-1.0, 4.0);
 		
 		Interval u = i1.getUnion(i2);
-		TestCase.assertEquals(-2.0, u.min);
-		TestCase.assertEquals(4.0, u.max);
+		Assertions.assertEquals(-2.0, u.min);
+		Assertions.assertEquals(4.0, u.max);
 		
 		// test cumulativity
 		u = i2.getUnion(i1);
-		TestCase.assertEquals(-2.0, u.min);
-		TestCase.assertEquals(4.0, u.max);
+		Assertions.assertEquals(-2.0, u.min);
+		Assertions.assertEquals(4.0, u.max);
 		
 		// test intervals that dont overlap
 		Interval i3 = new Interval(-3.0, -2.5);
 		u = i1.getUnion(i3);
-		TestCase.assertEquals(-3.0, u.min);
-		TestCase.assertEquals(3.0, u.max);
+		Assertions.assertEquals(-3.0, u.min);
+		Assertions.assertEquals(3.0, u.max);
 		
 		i1.union(i2);
-		TestCase.assertEquals(-2.0, i1.min);
-		TestCase.assertEquals(4.0, i1.max);
+		Assertions.assertEquals(-2.0, i1.min);
+		Assertions.assertEquals(4.0, i1.max);
 		
 		i1.setMin(-2.0);
 		i1.setMax(3.0);
 		i1.union(i3);
-		TestCase.assertEquals(-3.0, i1.min);
-		TestCase.assertEquals(3.0, i1.max);
+		Assertions.assertEquals(-3.0, i1.min);
+		Assertions.assertEquals(3.0, i1.max);
 	}
 	
 	/**
@@ -292,29 +292,29 @@ public class IntervalTest {
 		Interval i2 = new Interval(-1.0, 4.0);
 		
 		Interval u = i1.getIntersection(i2);
-		TestCase.assertEquals(-1.0, u.min);
-		TestCase.assertEquals(3.0, u.max);
+		Assertions.assertEquals(-1.0, u.min);
+		Assertions.assertEquals(3.0, u.max);
 		
 		// test cumulativity
 		u = i2.getIntersection(i1);
-		TestCase.assertEquals(-1.0, u.min);
-		TestCase.assertEquals(3.0, u.max);
+		Assertions.assertEquals(-1.0, u.min);
+		Assertions.assertEquals(3.0, u.max);
 		
 		// test intervals that dont overlap
 		Interval i3 = new Interval(-3.0, -2.5);
 		u = i1.getIntersection(i3);
-		TestCase.assertEquals(0.0, u.min);
-		TestCase.assertEquals(0.0, u.max);
+		Assertions.assertEquals(0.0, u.min);
+		Assertions.assertEquals(0.0, u.max);
 		
 		i1.intersection(i2);
-		TestCase.assertEquals(-1.0, i1.min);
-		TestCase.assertEquals(3.0, i1.max);
+		Assertions.assertEquals(-1.0, i1.min);
+		Assertions.assertEquals(3.0, i1.max);
 		
 		i1.setMin(-2.0);
 		i1.setMax(3.0);
 		i1.intersection(i3);
-		TestCase.assertEquals(0.0, i1.min);
-		TestCase.assertEquals(0.0, i1.max);
+		Assertions.assertEquals(0.0, i1.min);
+		Assertions.assertEquals(0.0, i1.max);
 	}
 	
 	/**
@@ -327,12 +327,12 @@ public class IntervalTest {
 		Interval i2 = new Interval(-1.0, 4.0);
 		
 		// overlapping intervals should return 0
-		TestCase.assertEquals(0.0, i1.distance(i2));
+		Assertions.assertEquals(0.0, i1.distance(i2));
 		
 		i2 = new Interval(4.0, 6.0);
 		
-		TestCase.assertEquals(1.0, i1.distance(i2));
-		TestCase.assertEquals(1.0, i2.distance(i1));
+		Assertions.assertEquals(1.0, i1.distance(i2));
+		Assertions.assertEquals(1.0, i2.distance(i1));
 	}
 	
 	/**
@@ -346,47 +346,47 @@ public class IntervalTest {
 		
 		// test a normal expansion
 		ci = i.getExpanded(2.0);
-		TestCase.assertEquals(-3.0, ci.min, 1.0e-3);
-		TestCase.assertEquals( 3.0, ci.max, 1.0e-3);
+		Assertions.assertEquals(-3.0, ci.min, 1.0e-3);
+		Assertions.assertEquals( 3.0, ci.max, 1.0e-3);
 		i.expand(2.0);
-		TestCase.assertEquals(-3.0, i.min, 1.0e-3);
-		TestCase.assertEquals( 3.0, i.max, 1.0e-3);
+		Assertions.assertEquals(-3.0, i.min, 1.0e-3);
+		Assertions.assertEquals( 3.0, i.max, 1.0e-3);
 		
 		// test no expansion
 		ci = i.getExpanded(0.0);
-		TestCase.assertEquals(-3.0, ci.min, 1.0e-3);
-		TestCase.assertEquals( 3.0, ci.max, 1.0e-3);
+		Assertions.assertEquals(-3.0, ci.min, 1.0e-3);
+		Assertions.assertEquals( 3.0, ci.max, 1.0e-3);
 		i.expand(0.0);
-		TestCase.assertEquals(-3.0, i.min, 1.0e-3);
-		TestCase.assertEquals( 3.0, i.max, 1.0e-3);
+		Assertions.assertEquals(-3.0, i.min, 1.0e-3);
+		Assertions.assertEquals( 3.0, i.max, 1.0e-3);
 		
 		// test negative expansion
 		ci = i.getExpanded(-1.0);
-		TestCase.assertEquals(-2.5, ci.min, 1.0e-3);
-		TestCase.assertEquals( 2.5, ci.max, 1.0e-3);
+		Assertions.assertEquals(-2.5, ci.min, 1.0e-3);
+		Assertions.assertEquals( 2.5, ci.max, 1.0e-3);
 		i.expand(-1.0);
-		TestCase.assertEquals(-2.5, i.min, 1.0e-3);
-		TestCase.assertEquals( 2.5, i.max, 1.0e-3);
+		Assertions.assertEquals(-2.5, i.min, 1.0e-3);
+		Assertions.assertEquals( 2.5, i.max, 1.0e-3);
 		
 		// test large negative expansion (this should
 		// make the interval invalid, so the interval
 		// is instead reduced down to a degenerate
 		// interval at the mid point
 		ci = i.getExpanded(-6.0);
-		TestCase.assertEquals(0.0, ci.min, 1.0e-3);
-		TestCase.assertEquals(0.0, ci.max, 1.0e-3);
+		Assertions.assertEquals(0.0, ci.min, 1.0e-3);
+		Assertions.assertEquals(0.0, ci.max, 1.0e-3);
 		i.expand(-6.0);
-		TestCase.assertEquals(0.0, i.min, 1.0e-3);
-		TestCase.assertEquals(0.0, i.max, 1.0e-3);
+		Assertions.assertEquals(0.0, i.min, 1.0e-3);
+		Assertions.assertEquals(0.0, i.max, 1.0e-3);
 
 		// make a copy
 		i = new Interval(-2.5, 1.5);
 		ci = i.getExpanded(-6.0);
-		TestCase.assertEquals(-0.5, ci.min, 1.0e-3);
-		TestCase.assertEquals(-0.5, ci.max, 1.0e-3);
+		Assertions.assertEquals(-0.5, ci.min, 1.0e-3);
+		Assertions.assertEquals(-0.5, ci.max, 1.0e-3);
 		i.expand(-6.0);
-		TestCase.assertEquals(-0.5, i.min, 1.0e-3);
-		TestCase.assertEquals(-0.5, i.max, 1.0e-3);
+		Assertions.assertEquals(-0.5, i.min, 1.0e-3);
+		Assertions.assertEquals(-0.5, i.max, 1.0e-3);
 	}
 	
 	/**
@@ -395,23 +395,23 @@ public class IntervalTest {
 	@Test
 	public void getLength() {
 		Interval i = new Interval(-2.0, 2.0);
-		TestCase.assertEquals(4.0, i.getLength());
+		Assertions.assertEquals(4.0, i.getLength());
 		
 		i = new Interval(-1.0, 2.0);
-		TestCase.assertEquals(3.0, i.getLength());
+		Assertions.assertEquals(3.0, i.getLength());
 		
 		i = new Interval(-3.0, -1.0);
-		TestCase.assertEquals(2.0, i.getLength());
+		Assertions.assertEquals(2.0, i.getLength());
 		
 		i = new Interval(2.0, 3.0);
-		TestCase.assertEquals(1.0, i.getLength());
+		Assertions.assertEquals(1.0, i.getLength());
 		
 		i = new Interval(-1.0, 2.0);
 		i.expand(-4.0);
-		TestCase.assertEquals(0.0, i.getLength());
+		Assertions.assertEquals(0.0, i.getLength());
 		
 		i = new Interval(-1.0, -1.0);
-		TestCase.assertEquals(0.0, i.getLength());
+		Assertions.assertEquals(0.0, i.getLength());
 	}
 	
 	/**
@@ -422,9 +422,9 @@ public class IntervalTest {
 		Interval i = new Interval(-1, 0);
 		Interval copy = i.copy();
 		
-		TestCase.assertNotSame(i, copy);
-		TestCase.assertEquals(i.max, copy.max);
-		TestCase.assertEquals(i.min, copy.min);
+		Assertions.assertNotSame(i, copy);
+		Assertions.assertEquals(i.max, copy.max);
+		Assertions.assertEquals(i.min, copy.min);
 	}
 
 	/**
@@ -436,8 +436,8 @@ public class IntervalTest {
 		Interval o = new Interval(0, 0);
 		o.set(i);
 		
-		TestCase.assertNotSame(i, o);
-		TestCase.assertEquals(i.max, o.max);
-		TestCase.assertEquals(i.min, o.min);
+		Assertions.assertNotSame(i, o);
+		Assertions.assertEquals(i.max, o.max);
+		Assertions.assertEquals(i.min, o.min);
 	}
 }

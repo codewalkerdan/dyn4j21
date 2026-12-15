@@ -25,9 +25,9 @@
 package com.codewalker.dyn4j21.collision.narrowphase;
 
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link Raycast} class.
@@ -43,25 +43,25 @@ public class RaycastTest {
 	public void create() {
 		Raycast raycast = new Raycast();
 		
-		TestCase.assertEquals(0.0, raycast.getDistance());
-		TestCase.assertEquals(0.0, raycast.getNormal().x);
-		TestCase.assertEquals(0.0, raycast.getNormal().y);
-		TestCase.assertEquals(0.0, raycast.getPoint().x);
-		TestCase.assertEquals(0.0, raycast.getPoint().y);
+		Assertions.assertEquals(0.0, raycast.getDistance());
+		Assertions.assertEquals(0.0, raycast.getNormal().x);
+		Assertions.assertEquals(0.0, raycast.getNormal().y);
+		Assertions.assertEquals(0.0, raycast.getPoint().x);
+		Assertions.assertEquals(0.0, raycast.getPoint().y);
 		
 		Vector2 p = new Vector2(2.0, 2.0);
 		Vector2 n = new Vector2(1.0, 1.0);
 		raycast = new Raycast(p, n, 2.0);
 		
-		TestCase.assertEquals(2.0, raycast.getDistance());
-		TestCase.assertEquals(1.0, raycast.getNormal().x);
-		TestCase.assertEquals(1.0, raycast.getNormal().y);
-		TestCase.assertNotSame(n, raycast.getNormal());
-		TestCase.assertEquals(2.0, raycast.getPoint().x);
-		TestCase.assertEquals(2.0, raycast.getPoint().y);
-		TestCase.assertNotSame(p, raycast.getPoint());
+		Assertions.assertEquals(2.0, raycast.getDistance());
+		Assertions.assertEquals(1.0, raycast.getNormal().x);
+		Assertions.assertEquals(1.0, raycast.getNormal().y);
+		Assertions.assertNotSame(n, raycast.getNormal());
+		Assertions.assertEquals(2.0, raycast.getPoint().x);
+		Assertions.assertEquals(2.0, raycast.getPoint().y);
+		Assertions.assertNotSame(p, raycast.getPoint());
 		
-		TestCase.assertNotNull(raycast.toString());
+		Assertions.assertNotNull(raycast.toString());
 	}
 	
 	/**
@@ -71,42 +71,42 @@ public class RaycastTest {
 	public void getSet() {
 		Raycast raycast = new Raycast();
 		
-		TestCase.assertEquals(0.0, raycast.getDistance());
-		TestCase.assertEquals(0.0, raycast.getNormal().x);
-		TestCase.assertEquals(0.0, raycast.getNormal().y);
-		TestCase.assertEquals(0.0, raycast.getPoint().x);
-		TestCase.assertEquals(0.0, raycast.getPoint().y);
+		Assertions.assertEquals(0.0, raycast.getDistance());
+		Assertions.assertEquals(0.0, raycast.getNormal().x);
+		Assertions.assertEquals(0.0, raycast.getNormal().y);
+		Assertions.assertEquals(0.0, raycast.getPoint().x);
+		Assertions.assertEquals(0.0, raycast.getPoint().y);
 		
 		Vector2 n = new Vector2(1.0, 1.0);
 		raycast.setNormal(n);
 		
-		TestCase.assertEquals(0.0, raycast.getDistance());
-		TestCase.assertEquals(1.0, raycast.getNormal().x);
-		TestCase.assertEquals(1.0, raycast.getNormal().y);
-		TestCase.assertNotSame(n, raycast.getNormal());
-		TestCase.assertEquals(0.0, raycast.getPoint().x);
-		TestCase.assertEquals(0.0, raycast.getPoint().y);
+		Assertions.assertEquals(0.0, raycast.getDistance());
+		Assertions.assertEquals(1.0, raycast.getNormal().x);
+		Assertions.assertEquals(1.0, raycast.getNormal().y);
+		Assertions.assertNotSame(n, raycast.getNormal());
+		Assertions.assertEquals(0.0, raycast.getPoint().x);
+		Assertions.assertEquals(0.0, raycast.getPoint().y);
 		
 		Vector2 p = new Vector2(2.0, 2.0);
 		raycast.setPoint(p);
 		
-		TestCase.assertEquals(0.0, raycast.getDistance());
-		TestCase.assertEquals(1.0, raycast.getNormal().x);
-		TestCase.assertEquals(1.0, raycast.getNormal().y);
-		TestCase.assertNotSame(n, raycast.getNormal());
-		TestCase.assertEquals(2.0, raycast.getPoint().x);
-		TestCase.assertEquals(2.0, raycast.getPoint().y);
-		TestCase.assertNotSame(p, raycast.getPoint());
+		Assertions.assertEquals(0.0, raycast.getDistance());
+		Assertions.assertEquals(1.0, raycast.getNormal().x);
+		Assertions.assertEquals(1.0, raycast.getNormal().y);
+		Assertions.assertNotSame(n, raycast.getNormal());
+		Assertions.assertEquals(2.0, raycast.getPoint().x);
+		Assertions.assertEquals(2.0, raycast.getPoint().y);
+		Assertions.assertNotSame(p, raycast.getPoint());
 		
 		raycast.setDistance(4.0);
 		
-		TestCase.assertEquals(4.0, raycast.getDistance());
-		TestCase.assertEquals(1.0, raycast.getNormal().x);
-		TestCase.assertEquals(1.0, raycast.getNormal().y);
-		TestCase.assertNotSame(n, raycast.getNormal());
-		TestCase.assertEquals(2.0, raycast.getPoint().x);
-		TestCase.assertEquals(2.0, raycast.getPoint().y);
-		TestCase.assertNotSame(p, raycast.getPoint());
+		Assertions.assertEquals(4.0, raycast.getDistance());
+		Assertions.assertEquals(1.0, raycast.getNormal().x);
+		Assertions.assertEquals(1.0, raycast.getNormal().y);
+		Assertions.assertNotSame(n, raycast.getNormal());
+		Assertions.assertEquals(2.0, raycast.getPoint().x);
+		Assertions.assertEquals(2.0, raycast.getPoint().y);
+		Assertions.assertNotSame(p, raycast.getPoint());
 	}
 	
 	/**
@@ -118,21 +118,21 @@ public class RaycastTest {
 		Vector2 n = new Vector2(1.0, 1.0);
 		Raycast raycast = new Raycast(p, n, 2.0);
 		
-		TestCase.assertEquals(2.0, raycast.getDistance());
-		TestCase.assertEquals(1.0, raycast.getNormal().x);
-		TestCase.assertEquals(1.0, raycast.getNormal().y);
-		TestCase.assertNotSame(n, raycast.getNormal());
-		TestCase.assertEquals(2.0, raycast.getPoint().x);
-		TestCase.assertEquals(2.0, raycast.getPoint().y);
-		TestCase.assertNotSame(p, raycast.getPoint());
+		Assertions.assertEquals(2.0, raycast.getDistance());
+		Assertions.assertEquals(1.0, raycast.getNormal().x);
+		Assertions.assertEquals(1.0, raycast.getNormal().y);
+		Assertions.assertNotSame(n, raycast.getNormal());
+		Assertions.assertEquals(2.0, raycast.getPoint().x);
+		Assertions.assertEquals(2.0, raycast.getPoint().y);
+		Assertions.assertNotSame(p, raycast.getPoint());
 		
 		raycast.clear();
 		
-		TestCase.assertEquals(0.0, raycast.getDistance());
-		TestCase.assertEquals(0.0, raycast.getNormal().x);
-		TestCase.assertEquals(0.0, raycast.getNormal().y);
-		TestCase.assertEquals(0.0, raycast.getPoint().x);
-		TestCase.assertEquals(0.0, raycast.getPoint().y);
+		Assertions.assertEquals(0.0, raycast.getDistance());
+		Assertions.assertEquals(0.0, raycast.getNormal().x);
+		Assertions.assertEquals(0.0, raycast.getNormal().y);
+		Assertions.assertEquals(0.0, raycast.getPoint().x);
+		Assertions.assertEquals(0.0, raycast.getPoint().y);
 	}
 	
 	/**
@@ -145,35 +145,35 @@ public class RaycastTest {
 		Raycast raycast1 = new Raycast(p, n, 2.0);
 		Raycast raycast2 = new Raycast();
 		
-		TestCase.assertEquals(2.0, raycast1.getDistance());
-		TestCase.assertEquals(1.0, raycast1.getNormal().x);
-		TestCase.assertEquals(1.0, raycast1.getNormal().y);
-		TestCase.assertNotSame(n, raycast1.getNormal());
-		TestCase.assertEquals(2.0, raycast1.getPoint().x);
-		TestCase.assertEquals(2.0, raycast1.getPoint().y);
-		TestCase.assertNotSame(p, raycast1.getPoint());
+		Assertions.assertEquals(2.0, raycast1.getDistance());
+		Assertions.assertEquals(1.0, raycast1.getNormal().x);
+		Assertions.assertEquals(1.0, raycast1.getNormal().y);
+		Assertions.assertNotSame(n, raycast1.getNormal());
+		Assertions.assertEquals(2.0, raycast1.getPoint().x);
+		Assertions.assertEquals(2.0, raycast1.getPoint().y);
+		Assertions.assertNotSame(p, raycast1.getPoint());
 		
 		raycast2.set(raycast1);
-		TestCase.assertEquals(2.0, raycast2.getDistance());
-		TestCase.assertEquals(1.0, raycast2.getNormal().x);
-		TestCase.assertEquals(1.0, raycast2.getNormal().y);
-		TestCase.assertNotSame(n, raycast2.getNormal());
-		TestCase.assertNotSame(raycast1.getNormal(), raycast2.getNormal());
-		TestCase.assertEquals(2.0, raycast2.getPoint().x);
-		TestCase.assertEquals(2.0, raycast2.getPoint().y);
-		TestCase.assertNotSame(p, raycast2.getPoint());
-		TestCase.assertNotSame(raycast1.getPoint(), raycast2.getPoint());
+		Assertions.assertEquals(2.0, raycast2.getDistance());
+		Assertions.assertEquals(1.0, raycast2.getNormal().x);
+		Assertions.assertEquals(1.0, raycast2.getNormal().y);
+		Assertions.assertNotSame(n, raycast2.getNormal());
+		Assertions.assertNotSame(raycast1.getNormal(), raycast2.getNormal());
+		Assertions.assertEquals(2.0, raycast2.getPoint().x);
+		Assertions.assertEquals(2.0, raycast2.getPoint().y);
+		Assertions.assertNotSame(p, raycast2.getPoint());
+		Assertions.assertNotSame(raycast1.getPoint(), raycast2.getPoint());
 		
 		Raycast raycast3 = raycast1.copy();
-		TestCase.assertEquals(2.0, raycast3.getDistance());
-		TestCase.assertEquals(1.0, raycast3.getNormal().x);
-		TestCase.assertEquals(1.0, raycast3.getNormal().y);
-		TestCase.assertNotSame(n, raycast3.getNormal());
-		TestCase.assertNotSame(raycast1.getNormal(), raycast3.getNormal());
-		TestCase.assertEquals(2.0, raycast3.getPoint().x);
-		TestCase.assertEquals(2.0, raycast3.getPoint().y);
-		TestCase.assertNotSame(p, raycast3.getPoint());
-		TestCase.assertNotSame(raycast1.getPoint(), raycast3.getPoint());
+		Assertions.assertEquals(2.0, raycast3.getDistance());
+		Assertions.assertEquals(1.0, raycast3.getNormal().x);
+		Assertions.assertEquals(1.0, raycast3.getNormal().y);
+		Assertions.assertNotSame(n, raycast3.getNormal());
+		Assertions.assertNotSame(raycast1.getNormal(), raycast3.getNormal());
+		Assertions.assertEquals(2.0, raycast3.getPoint().x);
+		Assertions.assertEquals(2.0, raycast3.getPoint().y);
+		Assertions.assertNotSame(p, raycast3.getPoint());
+		Assertions.assertNotSame(raycast1.getPoint(), raycast3.getPoint());
 	}
 	
 	/**
@@ -185,23 +185,23 @@ public class RaycastTest {
 		Vector2 n = new Vector2(1.0, 1.0);
 		Raycast raycast = new Raycast(p, n, 2.0);
 		
-		TestCase.assertEquals(2.0, raycast.getDistance());
-		TestCase.assertEquals(1.0, raycast.getNormal().x);
-		TestCase.assertEquals(1.0, raycast.getNormal().y);
-		TestCase.assertNotSame(n, raycast.getNormal());
-		TestCase.assertEquals(2.0, raycast.getPoint().x);
-		TestCase.assertEquals(2.0, raycast.getPoint().y);
-		TestCase.assertNotSame(p, raycast.getPoint());
+		Assertions.assertEquals(2.0, raycast.getDistance());
+		Assertions.assertEquals(1.0, raycast.getNormal().x);
+		Assertions.assertEquals(1.0, raycast.getNormal().y);
+		Assertions.assertNotSame(n, raycast.getNormal());
+		Assertions.assertEquals(2.0, raycast.getPoint().x);
+		Assertions.assertEquals(2.0, raycast.getPoint().y);
+		Assertions.assertNotSame(p, raycast.getPoint());
 		
 		// only the point should change
 		raycast.shift(new Vector2(3.0, -2.0));
 		
-		TestCase.assertEquals(2.0, raycast.getDistance());
-		TestCase.assertEquals(1.0, raycast.getNormal().x);
-		TestCase.assertEquals(1.0, raycast.getNormal().y);
-		TestCase.assertNotSame(n, raycast.getNormal());
-		TestCase.assertEquals(5.0, raycast.getPoint().x);
-		TestCase.assertEquals(0.0, raycast.getPoint().y);
-		TestCase.assertNotSame(p, raycast.getPoint());
+		Assertions.assertEquals(2.0, raycast.getDistance());
+		Assertions.assertEquals(1.0, raycast.getNormal().x);
+		Assertions.assertEquals(1.0, raycast.getNormal().y);
+		Assertions.assertNotSame(n, raycast.getNormal());
+		Assertions.assertEquals(5.0, raycast.getPoint().x);
+		Assertions.assertEquals(0.0, raycast.getPoint().y);
+		Assertions.assertNotSame(p, raycast.getPoint());
 	}
 }

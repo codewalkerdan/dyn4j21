@@ -33,9 +33,9 @@ import com.codewalker.dyn4j21.geometry.Rectangle;
 import com.codewalker.dyn4j21.geometry.Segment;
 import com.codewalker.dyn4j21.geometry.Triangle;
 import com.codewalker.dyn4j21.geometry.Vector2;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link AxisAlignedBounds} class.
@@ -50,40 +50,40 @@ public class AxisAlignedBoundsTest {
 	@Test
 	public void create() {
 		AxisAlignedBounds ab = new AxisAlignedBounds(10.0, 7.0);
-		TestCase.assertEquals(10.0, ab.getWidth());
-		TestCase.assertEquals(7.0, ab.getHeight());
+		Assertions.assertEquals(10.0, ab.getWidth());
+		Assertions.assertEquals(7.0, ab.getHeight());
 	}
 	
 	/**
 	 * Tests creating one with zero width.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createZeroWidth() {
-		new AxisAlignedBounds(0.0, 7.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new AxisAlignedBounds(0.0, 7.0));
 	}
 
 	/**
 	 * Tests creating one with zero height.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createZeroHeight() {
-		new AxisAlignedBounds(10.0, 0.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new AxisAlignedBounds(10.0, 0.0));
 	}
 	
 	/**
 	 * Tests creating one with negative width.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createNegativeWidth() {
-		new AxisAlignedBounds(-10.0, 7.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new AxisAlignedBounds(-10.0, 7.0));
 	}
 	
 	/**
 	 * Tests creating one with negative height.
 	 */
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void createNegativeHeight() {
-		new AxisAlignedBounds(10.0, -40.0);
+		Assertions.assertThrows(IllegalArgumentException.class, () -> new AxisAlignedBounds(10.0, -40.0));
 	}
 	
 	/**
@@ -95,18 +95,18 @@ public class AxisAlignedBoundsTest {
 		
 		AABB aabb = bounds.getBounds();
 		// should be centered about the origin
-		TestCase.assertEquals(-10.0, aabb.getMinX());
-		TestCase.assertEquals(-10.0, aabb.getMinY());
-		TestCase.assertEquals(10.0, aabb.getMaxX());
-		TestCase.assertEquals(10.0, aabb.getMaxY());
+		Assertions.assertEquals(-10.0, aabb.getMinX());
+		Assertions.assertEquals(-10.0, aabb.getMinY());
+		Assertions.assertEquals(10.0, aabb.getMaxX());
+		Assertions.assertEquals(10.0, aabb.getMaxY());
 		
 		// move it a bit
 		bounds.translate(1.0, -2.0);
 		aabb = bounds.getBounds();
-		TestCase.assertEquals(-9.0, aabb.getMinX());
-		TestCase.assertEquals(-12.0, aabb.getMinY());
-		TestCase.assertEquals(11.0, aabb.getMaxX());
-		TestCase.assertEquals(8.0, aabb.getMaxY());
+		Assertions.assertEquals(-9.0, aabb.getMinX());
+		Assertions.assertEquals(-12.0, aabb.getMinY());
+		Assertions.assertEquals(11.0, aabb.getMaxX());
+		Assertions.assertEquals(8.0, aabb.getMaxY());
 	}
 	
 	/**
@@ -117,8 +117,8 @@ public class AxisAlignedBoundsTest {
 		AxisAlignedBounds bounds = new AxisAlignedBounds(20.0, 20.0);
 		
 		String str = bounds.toString();
-		TestCase.assertNotNull(str);
-		TestCase.assertTrue(str.length() > 0);
+		Assertions.assertNotNull(str);
+		Assertions.assertTrue(str.length() > 0);
 	}
 	
 	/**
@@ -133,34 +133,34 @@ public class AxisAlignedBoundsTest {
 		TestCollisionBody ct = new TestCollisionBody(c);
 		
 		// should be in
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test half way in and out
 		ct.transform.translate(9.5, 0.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test all the way out
 		ct.transform.translate(1.6, 0.0);
-		TestCase.assertTrue(bounds.isOutside(ct));
+		Assertions.assertTrue(bounds.isOutside(ct));
 		
 		// test half way out a corner
 		ct.transform.translate(-1.5, 9.5);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test moving the bounds
 		bounds.translate(2.0, 1.0);
 		
 		// test half way in and out
 		ct.transform.translate(2.0, 0.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test all the way out
 		ct.transform.translate(1.6, 0.0);
-		TestCase.assertTrue(bounds.isOutside(ct));
+		Assertions.assertTrue(bounds.isOutside(ct));
 		
 		// test half way out a corner
 		ct.transform.translate(-1.5, 1.5);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 	}
 	
 	/**
@@ -175,34 +175,34 @@ public class AxisAlignedBoundsTest {
 		TestCollisionBody ct = new TestCollisionBody(c);
 		
 		// should be in
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test half way in and out
 		ct.transform.translate(9.5, 0.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test all the way out
 		ct.transform.translate(1.6, 0.0);
-		TestCase.assertTrue(bounds.isOutside(ct));
+		Assertions.assertTrue(bounds.isOutside(ct));
 		
 		// test half way out a corner
 		ct.transform.translate(-1.5, 9.5);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test moving the bounds
 		bounds.translate(2.0, 1.0);
 		
 		// test half way in and out
 		ct.transform.translate(2.0, 0.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test all the way out
 		ct.transform.translate(1.6, 0.0);
-		TestCase.assertTrue(bounds.isOutside(ct));
+		Assertions.assertTrue(bounds.isOutside(ct));
 		
 		// test half way out a corner
 		ct.transform.translate(-1.5, 1.5);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 	}
 	
 	/**
@@ -217,34 +217,34 @@ public class AxisAlignedBoundsTest {
 		TestCollisionBody ct = new TestCollisionBody(r);
 		
 		// should be in
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test half way in and out
 		ct.transform.translate(10.0, 0.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test all the way out
 		ct.transform.translate(0.6, 0.0);
-		TestCase.assertTrue(bounds.isOutside(ct));
+		Assertions.assertTrue(bounds.isOutside(ct));
 		
 		// test half way out a corner
 		ct.transform.translate(-0.6, 10.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test moving the bounds
 		bounds.translate(2.0, 1.0);
 		
 		// test half way in and out
 		ct.transform.translate(2.0, 0.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test all the way out
 		ct.transform.translate(1.6, 0.0);
-		TestCase.assertTrue(bounds.isOutside(ct));
+		Assertions.assertTrue(bounds.isOutside(ct));
 		
 		// test half way out a corner
 		ct.transform.translate(-1.5, 1.5);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 	}
 	
 	/**
@@ -259,34 +259,34 @@ public class AxisAlignedBoundsTest {
 		TestCollisionBody ct = new TestCollisionBody(p);
 		
 		// should be in
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test half way in and out
 		ct.transform.translate(10.0, 0.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test all the way out
 		ct.transform.translate(0.6, 0.0);
-		TestCase.assertTrue(bounds.isOutside(ct));
+		Assertions.assertTrue(bounds.isOutside(ct));
 		
 		// test half way out a corner
 		ct.transform.translate(-0.6, 10.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test moving the bounds
 		bounds.translate(2.0, 1.0);
 		
 		// test half way in and out
 		ct.transform.translate(2.0, 0.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test all the way out
 		ct.transform.translate(1.6, 0.0);
-		TestCase.assertTrue(bounds.isOutside(ct));
+		Assertions.assertTrue(bounds.isOutside(ct));
 		
 		// test half way out a corner
 		ct.transform.translate(-1.5, 1.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 	}
 	
 	/**
@@ -305,34 +305,34 @@ public class AxisAlignedBoundsTest {
 		TestCollisionBody ct = new TestCollisionBody(t);
 		
 		// should be in
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test half way in and out
 		ct.transform.translate(10.0, 0.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test all the way out
 		ct.transform.translate(0.6, 0.0);
-		TestCase.assertTrue(bounds.isOutside(ct));
+		Assertions.assertTrue(bounds.isOutside(ct));
 		
 		// test half way out a corner
 		ct.transform.translate(-0.6, 10.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test moving the bounds
 		bounds.translate(2.0, 1.0);
 		
 		// test half way in and out
 		ct.transform.translate(2.0, 0.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test all the way out
 		ct.transform.translate(1.6, 0.0);
-		TestCase.assertTrue(bounds.isOutside(ct));
+		Assertions.assertTrue(bounds.isOutside(ct));
 		
 		// test half way out a corner
 		ct.transform.translate(-1.5, 1.5);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 	}
 	
 	/**
@@ -347,34 +347,34 @@ public class AxisAlignedBoundsTest {
 		TestCollisionBody ct = new TestCollisionBody(s);
 		
 		// should be in
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test half way in and out
 		ct.transform.translate(10.0, 0.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test all the way out
 		ct.transform.translate(0.6, 0.0);
-		TestCase.assertTrue(bounds.isOutside(ct));
+		Assertions.assertTrue(bounds.isOutside(ct));
 		
 		// test half way out a corner
 		ct.transform.translate(-0.6, 10.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test moving the bounds
 		bounds.translate(2.0, 1.0);
 		
 		// test half way in and out
 		ct.transform.translate(2.0, 0.0);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 		
 		// test all the way out
 		ct.transform.translate(1.6, 0.0);
-		TestCase.assertTrue(bounds.isOutside(ct));
+		Assertions.assertTrue(bounds.isOutside(ct));
 		
 		// test half way out a corner
 		ct.transform.translate(-1.5, 1.5);
-		TestCase.assertFalse(bounds.isOutside(ct));
+		Assertions.assertFalse(bounds.isOutside(ct));
 	}
 	
 	/**
@@ -389,41 +389,41 @@ public class AxisAlignedBoundsTest {
 		AABB aabb = new AABB(0,0,1,1);
 		
 		// should be in
-		TestCase.assertFalse(bounds.isOutside(aabb));
-		TestCase.assertFalse(bounds.isOutside(aabb, null, null));
+		Assertions.assertFalse(bounds.isOutside(aabb));
+		Assertions.assertFalse(bounds.isOutside(aabb, null, null));
 		
 		// test half way in and out
 		aabb.translate(9.5, 0.0);
-		TestCase.assertFalse(bounds.isOutside(aabb));
-		TestCase.assertFalse(bounds.isOutside(aabb, null, null));
+		Assertions.assertFalse(bounds.isOutside(aabb));
+		Assertions.assertFalse(bounds.isOutside(aabb, null, null));
 		
 		// test all the way out
 		aabb.translate(1.5, 0.0);
-		TestCase.assertTrue(bounds.isOutside(aabb));
-		TestCase.assertTrue(bounds.isOutside(aabb, null, null));
+		Assertions.assertTrue(bounds.isOutside(aabb));
+		Assertions.assertTrue(bounds.isOutside(aabb, null, null));
 		
 		// test half way out a corner
 		aabb.translate(-1.5, 9.5);
-		TestCase.assertFalse(bounds.isOutside(aabb));
-		TestCase.assertFalse(bounds.isOutside(aabb, null, null));
+		Assertions.assertFalse(bounds.isOutside(aabb));
+		Assertions.assertFalse(bounds.isOutside(aabb, null, null));
 		
 		// test moving the bounds
 		bounds.translate(2.0, 1.0);
 		
 		// test half way in and out
 		aabb.translate(2.0, 0.0);
-		TestCase.assertFalse(bounds.isOutside(aabb));
-		TestCase.assertFalse(bounds.isOutside(aabb, null, null));
+		Assertions.assertFalse(bounds.isOutside(aabb));
+		Assertions.assertFalse(bounds.isOutside(aabb, null, null));
 		
 		// test all the way out
 		aabb.translate(1.0, 0.0);
-		TestCase.assertTrue(bounds.isOutside(aabb));
-		TestCase.assertTrue(bounds.isOutside(aabb, null, null));
+		Assertions.assertTrue(bounds.isOutside(aabb));
+		Assertions.assertTrue(bounds.isOutside(aabb, null, null));
 		
 		// test half way out a corner
 		aabb.translate(-0.5, 1.0);
-		TestCase.assertFalse(bounds.isOutside(aabb));
-		TestCase.assertFalse(bounds.isOutside(aabb, null, null));
+		Assertions.assertFalse(bounds.isOutside(aabb));
+		Assertions.assertFalse(bounds.isOutside(aabb, null, null));
 	}
 	
 	/**
@@ -434,17 +434,17 @@ public class AxisAlignedBoundsTest {
 		AxisAlignedBounds aab = new AxisAlignedBounds(1, 1);
 		AxisAlignedBounds copy = aab.copy();
 		
-		TestCase.assertNotSame(aab, copy);
-		TestCase.assertNotSame(aab.transform, copy.transform);
-		TestCase.assertEquals(aab.transform.getCost(), copy.transform.getCost());
-		TestCase.assertEquals(aab.transform.getSint(), copy.transform.getSint());
-		TestCase.assertEquals(aab.transform.getTranslationX(), copy.transform.getTranslationX());
-		TestCase.assertEquals(aab.transform.getTranslationY(), copy.transform.getTranslationY());
-		TestCase.assertNotSame(aab.aabb, copy.aabb);
-		TestCase.assertEquals(aab.aabb.getMinX(), copy.aabb.getMinX());
-		TestCase.assertEquals(aab.aabb.getMinY(), copy.aabb.getMinY());
-		TestCase.assertEquals(aab.aabb.getMaxX(), copy.aabb.getMaxX());
-		TestCase.assertEquals(aab.aabb.getMaxY(), copy.aabb.getMaxY());
+		Assertions.assertNotSame(aab, copy);
+		Assertions.assertNotSame(aab.transform, copy.transform);
+		Assertions.assertEquals(aab.transform.getCost(), copy.transform.getCost());
+		Assertions.assertEquals(aab.transform.getSint(), copy.transform.getSint());
+		Assertions.assertEquals(aab.transform.getTranslationX(), copy.transform.getTranslationX());
+		Assertions.assertEquals(aab.transform.getTranslationY(), copy.transform.getTranslationY());
+		Assertions.assertNotSame(aab.aabb, copy.aabb);
+		Assertions.assertEquals(aab.aabb.getMinX(), copy.aabb.getMinX());
+		Assertions.assertEquals(aab.aabb.getMinY(), copy.aabb.getMinY());
+		Assertions.assertEquals(aab.aabb.getMaxX(), copy.aabb.getMaxX());
+		Assertions.assertEquals(aab.aabb.getMaxY(), copy.aabb.getMaxY());
 		
 	}
 }

@@ -24,9 +24,9 @@
  */
 package com.codewalker.dyn4j21.collision;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
 
 /**
  * Test case for the {@link BasicCollisionPair} class.
@@ -45,10 +45,10 @@ public class BasicCollisionPairCollisionBodyTest {
 		
 		BasicCollisionPair<TestCollisionBody> pair = new BasicCollisionPair<TestCollisionBody>(body1, body2);
 		
-		TestCase.assertEquals(body1, pair.getFirst());
-		TestCase.assertEquals(body2, pair.getSecond());
+		Assertions.assertEquals(body1, pair.getFirst());
+		Assertions.assertEquals(body2, pair.getSecond());
 		
-		TestCase.assertFalse(0 == pair.hashCode());
+		Assertions.assertFalse(0 == pair.hashCode());
 	}
 	
 	/**
@@ -63,11 +63,11 @@ public class BasicCollisionPairCollisionBodyTest {
 		BasicCollisionPair<TestCollisionBody> pair2 = new BasicCollisionPair<TestCollisionBody>(body2, body1);
 		BasicCollisionPair<TestCollisionBody> pair3 = new BasicCollisionPair<TestCollisionBody>(body1, body1);
 		
-		TestCase.assertEquals(pair1.hashCode(), pair2.hashCode());
-		TestCase.assertTrue(pair1.equals(pair1));
-		TestCase.assertTrue(pair1.equals(pair2));
-		TestCase.assertFalse(pair1.equals(pair3));
-		TestCase.assertFalse(pair3.hashCode() == pair2.hashCode());
+		Assertions.assertEquals(pair1.hashCode(), pair2.hashCode());
+		Assertions.assertTrue(pair1.equals(pair1));
+		Assertions.assertTrue(pair1.equals(pair2));
+		Assertions.assertFalse(pair1.equals(pair3));
+		Assertions.assertFalse(pair3.hashCode() == pair2.hashCode());
 	}
 	
 	/**
@@ -82,10 +82,10 @@ public class BasicCollisionPairCollisionBodyTest {
 		
 		BasicCollisionPair<TestCollisionBody> copy = pair.copy();
 		
-		TestCase.assertEquals(pair.getFirst(), copy.getFirst());
-		TestCase.assertEquals(pair.getSecond(), copy.getSecond());
-		TestCase.assertEquals(pair.hashCode(), copy.hashCode());
-		TestCase.assertFalse(pair == copy);
-		TestCase.assertTrue(pair.equals(copy));
+		Assertions.assertEquals(pair.getFirst(), copy.getFirst());
+		Assertions.assertEquals(pair.getSecond(), copy.getSecond());
+		Assertions.assertEquals(pair.hashCode(), copy.hashCode());
+		Assertions.assertFalse(pair == copy);
+		Assertions.assertTrue(pair.equals(copy));
 	}
 }
