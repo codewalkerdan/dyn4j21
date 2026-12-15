@@ -85,17 +85,6 @@ public class RaycastResult<T extends CollisionBody<E>, E extends Fixture> extend
 	}
 	
 	/**
-	 * Copies (deep) the given result to this result.
-	 * @param result the result to copy
-	 * @deprecated Deprecated in 6.0.0. Use {@link #set(DetectResult)} instead.
-	 */
-	@Deprecated
-	public void copy(RaycastResult<T, E> result) {
-		super.set(result);
-		this.raycast.set(result.raycast);
-	}
-	
-	/**
 	 * Sets this result to the given result.
 	 * @param result the result to use
 	 * @since 6.0.0

@@ -521,17 +521,6 @@ public class AngleJoint<T extends PhysicsBody> extends AbstractPairedBodyJoint<T
 	/**
 	 * Returns the relative angle between the two {@link PhysicsBody}s in radians in the range [-&pi;, &pi;].
 	 * @return double
-	 * @since 3.1.0
-	 * @deprecated Deprecated in 6.0.0. Use {@link #getAngularTranslation()} instead.
-	 */
-	@Deprecated
-	public double getJointAngle() {
-		return this.getAngularTranslation();
-	}
-	
-	/**
-	 * Returns the relative angle between the two {@link PhysicsBody}s in radians in the range [-&pi;, &pi;].
-	 * @return double
 	 * @since 6.0.0
 	 */
 	public double getAngularTranslation() {

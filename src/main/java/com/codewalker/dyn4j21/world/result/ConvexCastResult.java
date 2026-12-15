@@ -93,17 +93,6 @@ public class ConvexCastResult<T extends CollisionBody<E>, E extends Fixture> ext
 	}
 	
 	/**
-	 * Copies (deep) the given result to this result.
-	 * @param result the result to copy
-	 * @deprecated Deprecated in 6.0.0.  Use {@link #set(ConvexCastResult)} instead.
-	 */
-	@Deprecated
-	public void copy(ConvexCastResult<T, E> result) {
-		super.set(result);
-		this.timeOfImpact.set(result.timeOfImpact);
-	}
-	
-	/**
 	 * Sets this result to the given result.
 	 * @param result the result to use
 	 * @since 6.0.0

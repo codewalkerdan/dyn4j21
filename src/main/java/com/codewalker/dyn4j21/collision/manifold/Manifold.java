@@ -151,17 +151,6 @@ public class Manifold implements Shiftable, Copyable<Manifold> {
 	}
 	
 	/**
-	 * Copies (deep) the given {@link Manifold} to this {@link Manifold}.
-	 * @param manifold the manifold to copy
-	 * @since 4.0.0
-	 * @deprecated Deprecated in 6.0.0. Use {@link #set(Manifold)} instead.
-	 */
-	@Deprecated
-	public void copy(Manifold manifold) {
-		this.set(manifold);
-	}
-	
-	/**
 	 * Sets this {@link Manifold} data to the given {@link Manifold}.
 	 * <p>
 	 * NOTE: Object data is deep copied.

@@ -418,20 +418,6 @@ public final class ContactConstraint<T extends PhysicsBody> implements Shiftable
 	}
 	
 	/**
-	 * Sets the coefficient of friction for this contact constraint.
-	 * @param friction the friction; must be 0 or greater
-	 * @since 3.0.2
-	 * @deprecated Removed in 5.0.1. Set the body friction coefficients instead.
-	 */
-	@Deprecated
-	public void setFriction(double friction) {
-		if (friction < 0) 
-			throw new ValueOutOfRangeException("friction", friction, ValueOutOfRangeException.MUST_BE_GREATER_THAN_OR_EQUAL_TO, 0.0);
-		
-		this.friction = friction;
-	}
-	
-	/**
 	 * Returns the coefficient of restitution for this contact constraint.
 	 * @return double
 	 */
@@ -439,20 +425,6 @@ public final class ContactConstraint<T extends PhysicsBody> implements Shiftable
 		return this.restitution;
 	}
 
-	/**
-	 * Sets the coefficient of restitution for this contact constraint.
-	 * @param restitution the restitution; must be zero or greater
-	 * @since 3.0.2
-	 * @deprecated Removed in 5.0.1. Set the body restitution coefficients instead.
-	 */
-	@Deprecated
-	public void setRestitution(double restitution) {
-		if (restitution < 0) 
-			throw new ValueOutOfRangeException("restitution", restitution, ValueOutOfRangeException.MUST_BE_GREATER_THAN_OR_EQUAL_TO, 0.0);
-		
-		this.restitution = restitution;
-	}
-	
 	/**
 	 * Returns the minimum velocity required for restitution to be applied.
 	 * @return double
@@ -463,36 +435,12 @@ public final class ContactConstraint<T extends PhysicsBody> implements Shiftable
 	}
 	
 	/**
-	 * Sets the minimum velocity required for restitution to be applied.
-	 * @param restitutionVelocity the restitution velocity
-	 * @since 4.2.0
-	 * @deprecated Removed in 5.0.1. Set the body restitution velocity instead.
-	 */
-	@Deprecated
-	public void setRestitutionVelocity(double restitutionVelocity) {
-		this.restitutionVelocity = restitutionVelocity;
-	}
-	
-	/**
 	 * Returns true if this {@link ContactConstraint} is a sensor.
 	 * @return boolean
 	 * @since 1.0.1
 	 */
 	public boolean isSensor() {
 		return this.sensor;
-	}
-	
-	/**
-	 * Sets this contact constraint to a sensor if flag is true.
-	 * <p>
-	 * A sensor constraint is not solved.
-	 * @param flag true if this contact constraint should be a sensor
-	 * @since 3.0.2
-	 * @deprecated Removed in 5.0.1. Set the body fixture sensor flag instead.
-	 */
-	@Deprecated
-	public void setSensor(boolean flag) {
-		this.sensor = flag;
 	}
 	
 	/**

@@ -118,20 +118,6 @@ class AdaptiveDecimal implements Copyable<AdaptiveDecimal> {
 	}
 	
 	/**
-	 * Copies the components of another {@link AdaptiveDecimal} into this.
-	 * The capacity of the this {@link AdaptiveDecimal} is not modified and it should
-	 * be enough to hold all the components.
-	 * 
-	 * @param other The {@link AdaptiveDecimal} to copy from
-	 * @deprecated Deprecated in 6.0.0.  Use {@link #set(AdaptiveDecimal)} instead.
-	 */
-	@Deprecated
-	public void copyFrom(AdaptiveDecimal other) {
-		System.arraycopy(other.components, 0, this.components, 0, other.size());
-		this.size = other.size;
-	}
-	
-	/**
 	 * Sets the components of this {@link AdaptiveDecimal} to the given {@link AdaptiveDecimal}.
 	 * The capacity of the this {@link AdaptiveDecimal} is not modified and it should
 	 * be enough to hold all the components.

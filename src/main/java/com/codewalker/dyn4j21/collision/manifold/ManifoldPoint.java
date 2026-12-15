@@ -138,17 +138,6 @@ public class ManifoldPoint implements Shiftable, Copyable<ManifoldPoint> {
 	}
 	
 	/**
-	 * Copies (deep) the given {@link ManifoldPoint} to this {@link ManifoldPoint}.
-	 * @param manifoldPoint the manifold point to copy
-	 * @since 4.0.0
-	 * @deprecated Deprecated in 6.0.0. Use {@link #set(ManifoldPoint)} instead.
-	 */
-	@Deprecated
-	public void copy(ManifoldPoint manifoldPoint) {
-		this.set(manifoldPoint);
-	}
-	
-	/**
 	 * Sets this {@link ManifoldPoint} data to the given {@link ManifoldPoint}.
 	 * <p>
 	 * NOTE: Object data is deep copied.

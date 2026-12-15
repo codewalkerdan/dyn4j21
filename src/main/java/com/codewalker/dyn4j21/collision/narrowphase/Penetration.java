@@ -130,17 +130,6 @@ public class Penetration implements Shiftable, Copyable<Penetration> {
 	}
 	
 	/**
-	 * Copies (deep) the given {@link Penetration} information to this {@link Penetration}.
-	 * @param penetration the penetration to copy
-	 * @since 4.0.0
-	 * @deprecated Deprecated in 6.0.0. Use {@link #set(Penetration)} instead.
-	 */
-	@Deprecated
-	public void copy(Penetration penetration) {
-		this.set(penetration);
-	}
-	
-	/**
 	 * Sets this {@link Penetration} to the given {@link Penetration}.
 	 * @param penetration the penetration to use
 	 * @since 6.0.0

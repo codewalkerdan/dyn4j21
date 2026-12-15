@@ -101,17 +101,6 @@ public class DetectResult<T extends CollisionBody<E>, E extends Fixture> impleme
 	}
 
 	/**
-	 * Copies (deep) the given result to this result.
-	 * @param result the result to copy
-	 * @deprecated Deprecated in 6.0.0.  Use {@link #set(DetectResult)} instead.
-	 */
-	@Deprecated
-	public void copy(DetectResult<T, E> result) {
-		this.body = result.body;
-		this.fixture = result.fixture;
-	}
-	
-	/**
 	 * Sets this result to the given result.
 	 * @param result the result to use
 	 * @since 6.0.0

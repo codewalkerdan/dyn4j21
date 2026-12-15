@@ -94,16 +94,6 @@ public class Containment implements Copyable<Containment> {
 	}
 	
 	/**
-	 * Copies (deep) the given {@link Containment} information to this {@link Containment}.
-	 * @param containment the containment to copy
-	 * @deprecated Use {@link #set(Containment)} instead
-	 */
-	@Deprecated
-	public void copy(Containment containment) {
-		this.set(containment);
-	}
-	
-	/**
 	 * Sets this containment to the given containment.
 	 * @param containment the containment to use
 	 * @since 6.0.0

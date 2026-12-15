@@ -63,13 +63,6 @@ public class Settings implements Copyable<Settings> {
 	public static final double DEFAULT_MINIMUM_AT_REST_TIME = 0.5;
 
 	/** 
-	 * The default number of solver iterations
-	 * @deprecated Deprecated in 5.0.2. Use {@link #DEFAULT_VELOCITY_CONSTRAINT_SOLVER_ITERATIONS} or {@link #DEFAULT_POSITION_CONSTRAINT_SOLVER_ITERATIONS} instead. 
-	 */
-	@Deprecated
-	public static final int DEFAULT_SOLVER_ITERATIONS = 10;
-	
-	/** 
 	 * The default number of velocity constraint solver iterations
 	 * @since 5.0.2 
 	 */
@@ -250,19 +243,8 @@ public class Settings implements Copyable<Settings> {
 	@Override
 	public Settings copy() {
 		var settings = new Settings();
-		settings.copy(this);
+		settings.set(this);
 		return settings;
-	}
-	
-	/**
-	 * Copies all the settings from the given settings to this settings.
-	 * @param settings the settings to copy
-	 * @since 4.0.0
-	 * @deprecated Deprecated in 6.0.0. Use {@link #set(Settings)} instead.
-	 */
-	@Deprecated
-	public void copy(Settings settings) {
-		this.set(settings);
 	}
 	
 	/**

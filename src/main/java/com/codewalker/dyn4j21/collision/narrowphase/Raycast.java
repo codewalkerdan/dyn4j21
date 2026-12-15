@@ -158,17 +158,6 @@ public class Raycast implements Shiftable, Copyable<Raycast> {
 	}
 	
 	/**
-	 * Copies (deep) the given {@link Raycast} information to this {@link Raycast}.
-	 * @param raycast the raycast to copy
-	 * @since 4.0.0
-	 * @deprecated Deprecated in 6.0.0.  Use {@link #set(Raycast)} instead.
-	 */
-	@Deprecated
-	public void copy(Raycast raycast) {
-		this.set(raycast);
-	}
-	
-	/**
 	 * Sets this {@link Raycast} to the given {@link Raycast}.
 	 * @param raycast the raycast to use
 	 * @since 6.0.0

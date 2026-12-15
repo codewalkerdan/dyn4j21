@@ -181,17 +181,6 @@ public class Separation implements Shiftable, Copyable<Separation> {
 	}
 	
 	/**
-	 * Copies (deep) the given {@link Separation} information to this {@link Separation}.
-	 * @param separation the separation to copy
-	 * @since 4.0.0
-	 * @deprecated Deprecated in 6.0.0.  Use {@link #set(Separation)} instead.
-	 */
-	@Deprecated
-	public void copy(Separation separation) {
-		this.set(separation);
-	}
-	
-	/**
 	 * Sets this separation to the given separation.
 	 * @param separation the separation to use
 	 * @since 6.0.0

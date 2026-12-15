@@ -108,17 +108,6 @@ public class TimeOfImpact implements Copyable<TimeOfImpact> {
 	}
 	
 	/**
-	 * Copies (deep) the given {@link TimeOfImpact} to this {@link TimeOfImpact}.
-	 * @param toi the time of impact data to copy
-	 * @since 4.0.0
-	 * @deprecated Deprecated in 6.0.0. Use {@link #set(TimeOfImpact)} instead.
-	 */
-	@Deprecated
-	public void copy(TimeOfImpact toi) {
-		this.set(toi);
-	}
-	
-	/**
 	 * Sets this {@link TimeOfImpact} to the given {@link TimeOfImpact}.
 	 * @param toi the time of impact to use
 	 * @since 6.0.0

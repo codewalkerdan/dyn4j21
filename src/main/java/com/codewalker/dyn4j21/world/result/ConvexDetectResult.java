@@ -85,17 +85,6 @@ public class ConvexDetectResult<T extends CollisionBody<E>, E extends Fixture> e
 	}
 	
 	/**
-	 * Copies (deep) the given result data to this result.
-	 * @param result the result to copy
-	 * @deprecated Deprecated in 6.0.0. Use {@link #set(ConvexDetectResult)} instead.
-	 */
-	@Deprecated
-	public void copy(ConvexDetectResult<T, E> result) {
-		super.set(result);
-		this.penetration.set(result.penetration);
-	}
-	
-	/**
 	 * Sets this result to the given result.
 	 * @param result the result to use
 	 * @since 6.0.0
