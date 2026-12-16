@@ -3,6 +3,7 @@
 ![Actions Status](https://github.com/codewalkerdan/dyn4j21/workflows/Maven%20CI/badge.svg)
 ![License](https://img.shields.io/github/license/codewalkerdan/dyn4j21)
 ![Java](https://img.shields.io/badge/java-21+-orange)
+[![JitPack](https://jitpack.io/v/codewalkerdan/dyn4j21.svg)](https://jitpack.io/#codewalkerdan/dyn4j21)
 
 A 100% Java 2D collision detection and physics engine, modernized for Java 21.
 Rigid bodies, convex shapes, joints, continuous collision detection, raycasts
