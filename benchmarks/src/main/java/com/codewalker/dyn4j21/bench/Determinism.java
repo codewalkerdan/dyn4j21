@@ -11,7 +11,15 @@ import java.util.HexFormat;
 import java.util.function.DoubleBinaryOperator;
 import java.util.function.DoubleUnaryOperator;
 
+import com.codewalker.dyn4j21.collision.broadphase.CollisionItemAABBProducer;
+import com.codewalker.dyn4j21.collision.broadphase.CollisionItemBroadphaseDetectorAdapter;
+import com.codewalker.dyn4j21.collision.broadphase.CollisionItemBroadphaseFilter;
+import com.codewalker.dyn4j21.collision.broadphase.Sap;
+import com.codewalker.dyn4j21.collision.broadphase.StaticValueAABBExpansionMethod;
 import com.codewalker.dyn4j21.dynamics.Body;
+import com.codewalker.dyn4j21.dynamics.BodyFixture;
+import com.codewalker.dyn4j21.geometry.Geometry;
+import com.codewalker.dyn4j21.geometry.MassType;
 import com.codewalker.dyn4j21.world.World;
 
 /**
@@ -47,7 +55,7 @@ public final class Determinism {
 		Files.writeString(out.resolve("platform.txt"), platform + "\n");
 		System.out.println(platform);
 
-		for (String scene : new String[] {"PYRAMID", "MIXED_PILE", "CHAIN"}) {
+		for (String scene : new String[] {"PYRAMID", "MIXED_PILE", "CHAIN", "SAP_DUPLICATES"}) {
 			simulate(scene, out);
 		}
 		probeMath(out);
@@ -58,6 +66,23 @@ public final class Determinism {
 		switch (scene) {
 			case "PYRAMID" -> WorldStepBenchmark.buildPyramid(world, 20);
 			case "MIXED_PILE" -> WorldStepBenchmark.buildMixedPile(world, 400, 42L);
+			case "SAP_DUPLICATES" -> {
+				// the sweep-and-prune broadphase, plus pairs of bodies created at exactly the
+				// same place: their AABBs are identical, which exercises the tie-break order
+				world.setBroadphaseDetector(new CollisionItemBroadphaseDetectorAdapter<Body, BodyFixture>(new Sap<>(
+					new CollisionItemBroadphaseFilter<>(), new CollisionItemAABBProducer<>(),
+					new StaticValueAABBExpansionMethod<>(0.2))));
+				WorldStepBenchmark.buildMixedPile(world, 200, 7L);
+				for (int i = 0; i < 20; i++) {
+					for (int copy = 0; copy < 2; copy++) {
+						var body = new Body();
+						body.addFixture(Geometry.createSquare(0.5));
+						body.translate(-10.0 + i, 25.0);
+						body.setMass(MassType.NORMAL);
+						world.addBody(body);
+					}
+				}
+			}
 			default -> WorldStepBenchmark.buildChain(world, 100);
 		}
 		return world;

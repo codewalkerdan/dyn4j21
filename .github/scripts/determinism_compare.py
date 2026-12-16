@@ -3,6 +3,10 @@
 
 usage: determinism_compare.py <results-dir> <reference-platform>
 
+Exits with status 1 if any platform's simulation differs from the reference
+(or its results are missing), so CI fails on a determinism regression. The
+Math-vs-StrictMath probe is informational only: the library uses StrictMath.
+
 <results-dir> holds one sub-directory per platform. The report is printed,
 added to the GitHub job summary, and emitted as ::notice annotations (which
 can be read through the public check-runs API).
@@ -11,7 +15,7 @@ import os
 import pathlib
 import sys
 
-SCENES = ['PYRAMID', 'MIXED_PILE', 'CHAIN']
+SCENES = ['PYRAMID', 'MIXED_PILE', 'CHAIN', 'SAP_DUPLICATES']
 
 
 def load(d):
@@ -30,7 +34,11 @@ def load(d):
 def main():
     root, ref_name = pathlib.Path(sys.argv[1]), sys.argv[2]
     runs = {d.name: load(d) for d in sorted(root.iterdir()) if d.is_dir()}
+    if ref_name not in runs:
+        print(f'::error title=Determinism::reference results {ref_name} are missing')
+        sys.exit(1)
     ref = runs[ref_name]
+    deterministic = True
     out = [f'Reference: {ref_name} ({ref["platform"]})', '']
 
     out.append('Simulation (600 steps; "same" = bit-identical every step, else first differing step):')
@@ -41,9 +49,11 @@ def main():
             a, b = ref[s], r[s]
             if b is None:
                 cells.append('missing')
+                deterministic = False
             elif a == b:
                 cells.append('same')
             else:
+                deterministic = False
                 first = next(i for i, (x, y) in enumerate(zip(a, b)) if x != y) + 1
                 cells.append(f'step {first}')
         out.append('%-28s %s' % (name, '  '.join('%-12s' % c for c in cells)))
@@ -81,6 +91,9 @@ def main():
             chunk = []
     if chunk:
         print('::notice title=Determinism::' + '%0A'.join(chunk))
+    if not deterministic:
+        print('::error title=Determinism::simulation results differ between platforms (see the table above)')
+        sys.exit(1)
 
 
 if __name__ == '__main__':

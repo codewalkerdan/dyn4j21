@@ -1,36 +1,58 @@
 name: Determinism check
 
-# Measures whether simulations give bit-identical results across operating
-# systems, CPU architectures, JDK versions and vendors.
+# Verifies that simulations give bit-identical results across operating
+# systems, CPU architectures, JDK versions and vendors. Pushes and pull
+# requests run one job per OS/CPU; a manual run can cover the full matrix.
 on:
   push:
-    branches: [determinism-check]
+    branches: [master]
+  pull_request:
   workflow_dispatch:
+    inputs:
+      full:
+        description: Also cover JDK 25, Zulu, Corretto and interpreter-only mode (11 jobs)
+        type: boolean
+        default: true
 
 defaults:
   run:
     shell: bash
 
 jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      include: ${{ steps.pick.outputs.include }}
+    steps:
+      - id: pick
+        env:
+          FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full }}
+        run: |
+          base='
+            {"name": "linux-x64-temurin21",   "os": "ubuntu-latest",    "distribution": "temurin", "java": 21},
+            {"name": "linux-arm64-temurin21", "os": "ubuntu-24.04-arm", "distribution": "temurin", "java": 21},
+            {"name": "windows-x64-temurin21", "os": "windows-latest",   "distribution": "temurin", "java": 21},
+            {"name": "macos-arm64-temurin21", "os": "macos-latest",     "distribution": "temurin", "java": 21}'
+          extra='
+            {"name": "linux-x64-temurin25",      "os": "ubuntu-latest",    "distribution": "temurin",  "java": 25},
+            {"name": "linux-x64-zulu21",         "os": "ubuntu-latest",    "distribution": "zulu",     "java": 21},
+            {"name": "linux-x64-corretto21",     "os": "ubuntu-latest",    "distribution": "corretto", "java": 21},
+            {"name": "linux-x64-temurin21-xint", "os": "ubuntu-latest",    "distribution": "temurin",  "java": 21, "opts": "-Xint"},
+            {"name": "linux-arm64-temurin25",    "os": "ubuntu-24.04-arm", "distribution": "temurin",  "java": 25},
+            {"name": "windows-x64-temurin25",    "os": "windows-latest",   "distribution": "temurin",  "java": 25},
+            {"name": "macos-arm64-temurin25",    "os": "macos-latest",     "distribution": "temurin",  "java": 25}'
+          if [ "$FULL" = true ]; then list="$base,$extra"; else list="$base"; fi
+          echo "include=$(echo "[$list]" | tr -d '\n' | tr -s ' ')" >> "$GITHUB_OUTPUT"
+
   run:
     name: ${{ matrix.name }}
+    needs: matrix
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { name: linux-x64-temurin21,       os: ubuntu-latest,    distribution: temurin,  java: 21 }
-          - { name: linux-x64-temurin25,       os: ubuntu-latest,    distribution: temurin,  java: 25 }
-          - { name: linux-x64-zulu21,          os: ubuntu-latest,    distribution: zulu,     java: 21 }
-          - { name: linux-x64-corretto21,      os: ubuntu-latest,    distribution: corretto, java: 21 }
-          - { name: linux-x64-temurin21-xint,  os: ubuntu-latest,    distribution: temurin,  java: 21, opts: -Xint }
-          - { name: linux-arm64-temurin21,     os: ubuntu-24.04-arm, distribution: temurin,  java: 21 }
-          - { name: linux-arm64-temurin25,     os: ubuntu-24.04-arm, distribution: temurin,  java: 25 }
-          - { name: windows-x64-temurin21,     os: windows-latest,   distribution: temurin,  java: 21 }
-          - { name: windows-x64-temurin25,     os: windows-latest,   distribution: temurin,  java: 25 }
-          - { name: macos-arm64-temurin21,     os: macos-latest,     distribution: temurin,  java: 21 }
-          - { name: macos-arm64-temurin25,     os: macos-latest,     distribution: temurin,  java: 25 }
+        include: ${{ fromJSON(needs.matrix.outputs.include) }}
     steps:
       - uses: actions/checkout@v5
 
@@ -65,5 +87,5 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: results
-      - name: Compare platforms
+      - name: Compare platforms (fails if any simulation step differs)
         run: python3 .github/scripts/determinism_compare.py results linux-x64-temurin21
