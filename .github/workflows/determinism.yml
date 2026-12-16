@@ -1,0 +1,64 @@
+name: Determinism check
+
+# Measures whether simulations give bit-identical results across operating
+# systems, CPU architectures, JDK versions and vendors.
+on:
+  push:
+    branches: [determinism-check]
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  run:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-x64-temurin21,       os: ubuntu-latest,    distribution: temurin,  java: 21 }
+          - { name: linux-x64-temurin25,       os: ubuntu-latest,    distribution: temurin,  java: 25 }
+          - { name: linux-x64-zulu21,          os: ubuntu-latest,    distribution: zulu,     java: 21 }
+          - { name: linux-x64-corretto21,      os: ubuntu-latest,    distribution: corretto, java: 21 }
+          - { name: linux-x64-temurin21-xint,  os: ubuntu-latest,    distribution: temurin,  java: 21, opts: -Xint }
+          - { name: linux-arm64-temurin21,     os: ubuntu-24.04-arm, distribution: temurin,  java: 21 }
+          - { name: linux-arm64-temurin25,     os: ubuntu-24.04-arm, distribution: temurin,  java: 25 }
+          - { name: windows-x64-temurin21,     os: windows-latest,   distribution: temurin,  java: 21 }
+          - { name: windows-x64-temurin25,     os: windows-latest,   distribution: temurin,  java: 25 }
+          - { name: macos-arm64-temurin21,     os: macos-latest,     distribution: temurin,  java: 21 }
+          - { name: macos-arm64-temurin25,     os: macos-latest,     distribution: temurin,  java: 25 }
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: ${{ matrix.distribution }}
+          java-version: ${{ matrix.java }}
+          cache: maven
+
+      - name: Build benchmarks jar
+        run: ./mvnw -B -q -f benchmarks/pom.xml package
+
+      - name: Run determinism scenes and Math probe
+        run: java ${{ matrix.opts }} -cp benchmarks/target/benchmarks.jar com.codewalker.dyn4j21.bench.Determinism out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: out/
+
+  compare:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: results
+      - name: Compare platforms
+        run: python3 .github/scripts/determinism_compare.py results linux-x64-temurin21
