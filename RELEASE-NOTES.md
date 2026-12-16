@@ -1,3 +1,41 @@
+## v7.1.0 (dyn4j21) - December 15th, 2026
+
+[Tag](https://github.com/codewalkerdan/dyn4j21/tree/7.1.0) |
+[JitPack](https://jitpack.io/#codewalkerdan/dyn4j21/7.1.0)
+
+This release makes simulations **cross-platform deterministic**: the same inputs give
+bit-identical results on Windows, Linux and macOS, on x64 and ARM, and on any Java 21+
+JDK. See the Determinism section of the [README](README.md#determinism) for what an
+application must do to rely on it.
+
+**NOTE**: simulation results differ from 7.0.0 wherever trigonometric functions are
+involved (rotations, capsules, joints). The API is unchanged; no code changes are needed.
+
+### Changes
+
+* The library uses `StrictMath` instead of `Math` for transcendental functions (`sin`,
+  `cos`, `atan2`, `acos`, `log`, `pow`, `cbrt`, `hypot`). The `Math` versions return
+  different results on x64 and ARM, and `pow`/`cbrt` even differ between JDK versions
+  and vendors on the same CPU; with them, ARM simulations diverged from x64 within
+  1-69 steps. `StrictMath` is specified to be bit-identical everywhere. A test keeps
+  new non-strict calls out of the library. No measurable performance change.
+* `Sap` and `BruteForceBroadphase` order proxies with identical AABBs by insertion
+  order instead of by identity hash code, which depended on how many hash codes the
+  application had used before. The previous comparison (`hashCode() - hashCode()`)
+  could also overflow and give an inconsistent order.
+* `Sap` iterates its proxies in insertion order (it used a `HashMap` keyed by identity
+  hash codes).
+
+### Verification
+
+* New `Determinism check` workflow: runs four benchmark scenes (including the `Sap`
+  broadphase with bodies at identical positions) for 600 steps on Linux x64 and ARM64,
+  Windows x64 and macOS Apple Silicon, and fails if any step differs. On demand it also
+  covers JDK 21 and 25, Temurin, Zulu and Corretto, and interpreter-only mode
+  (11 combinations, all bit-identical).
+* The tool behind it, `bench.Determinism`, is in `benchmarks/`; it also compares each
+  `Math` function with `StrictMath` on the platform it runs on.
+
 ## v7.0.0 (dyn4j21) - December 15th, 2026
 
 [Tag](https://github.com/codewalkerdan/dyn4j21/tree/7.0.0) |

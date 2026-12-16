@@ -45,7 +45,7 @@ Maven:
 <dependency>
     <groupId>com.github.codewalkerdan</groupId>
     <artifactId>dyn4j21</artifactId>
-    <version>7.0.0</version>
+    <version>7.1.0</version>
 </dependency>
 ```
 
@@ -57,12 +57,12 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.codewalkerdan:dyn4j21:7.0.0'
+    implementation 'com.github.codewalkerdan:dyn4j21:7.1.0'
 }
 ```
 
 To build it yourself instead, run `./mvnw clean install`; that installs it in
-your local Maven repository as `com.codewalker:dyn4j21:7.0.0`.
+your local Maven repository as `com.codewalker:dyn4j21:7.1.0`.
 
 dyn4j21 is a Java module. In a modular application add:
 
@@ -166,9 +166,32 @@ for (RaycastResult<Body, BodyFixture> hit : hits) {
 The samples above are compiled and run as part of the test suite
 (`ReadmeExamplesTest`), so they always match the current API.
 
+## Determinism
+
+Simulations are deterministic, also across platforms: the same inputs give
+bit-identical results on Windows, Linux and macOS, on x64 and ARM, and on any
+Java 21+ JDK. That makes lockstep multiplayer, replays and server-side
+verification possible. The `Determinism check` CI workflow verifies it on every
+change.
+
+The guarantee holds when the application:
+
+* advances the world in fixed time steps with `world.step(...)`;
+  `world.update(elapsedTime)` depends on the measured frame time
+* creates bodies, fixtures and joints and calls the world in the same order,
+  with the same values, on every machine
+* uses the same dyn4j21 version everywhere; any release may change results
+* uses each world from a single thread
+
+Code of your own that feeds the simulation (forces, spawn positions, AI) must be
+deterministic too: use `StrictMath` instead of `Math` for `sin`, `cos`, `pow`,
+`log` and similar functions, whose `Math` versions differ between CPUs and JDKs,
+and do not iterate over `HashMap`s or `HashSet`s whose keys use identity hash
+codes. Basic arithmetic and `Math.sqrt` are exact on every platform.
+
 ## Coming from dyn4j
 
-dyn4j21 7.0.0 is based on dyn4j 6.0.0. To migrate:
+dyn4j21 is based on dyn4j 6.0.0. To migrate:
 
 * change the dependency to `com.github.codewalkerdan:dyn4j21` (see [Installation](#installation)) and the imports from
   `org.dyn4j.*` to `com.codewalker.dyn4j21.*` (and `requires org.dyn4j` to

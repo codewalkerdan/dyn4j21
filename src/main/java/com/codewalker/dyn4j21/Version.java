@@ -27,7 +27,7 @@ package com.codewalker.dyn4j21;
 /**
  * The version of the engine.
  * @author William Bittle
- * @version 7.0.0
+ * @version 7.1.0
  * @since 1.0.0
  */
 public final class Version {
@@ -35,7 +35,7 @@ public final class Version {
 	private static final int MAJOR = 7;
 	
 	/** The minor version number; medium impact changes; minor API changes, minor enhancements, major bug fixes, etc. */
-	private static final int MINOR = 0;
+	private static final int MINOR = 1;
 	
 	/** The revision number; low impact changes; deprecating API changes, minor bug fixes, etc. */
 	private static final int REVISION = 0;

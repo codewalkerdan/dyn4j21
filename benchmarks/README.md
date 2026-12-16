@@ -100,3 +100,28 @@ the warm-up before that optimization happens. Confirm a hotspot with
 engine's speed; the time is in the solver loops and collision detection
 themselves. Meaningful gains would need algorithmic changes, for example in
 broadphase pair handling or the constraint solver.
+
+## Determinism (7.1.0)
+
+`bench.Determinism` writes a hash of every body's state after each step of four
+scenes, plus a comparison of the transcendental `Math` functions with
+`StrictMath`; the `Determinism check` CI workflow runs it on several platforms
+and compares the output (`.github/scripts/determinism_compare.py`).
+
+With `Math`, x64 and ARM gave different results for `sin`, `cos` and `log`, and
+`pow`/`cbrt` differed even between JDK versions and vendors on x64; ARM
+simulations diverged from x64 after 1-69 steps. With `StrictMath` all 11 tested
+combinations are bit-identical. The cost is not measurable (`results/strictmath/`,
+two interleaved rounds; positive is slower):
+
+| Benchmark | `Math` | `StrictMath` | Change |
+|---|---|---|---|
+| World step `PYRAMID` | 84.1 ms | 77.9 ms | -7.3% |
+| World step `MIXED_PILE` | 86.0 ms | 85.6 ms | -0.4% |
+| World step `CHAIN` | 12.4 ms | 11.1 ms | -10.8% |
+| GJK/EPA penetration | 250 ns | 273 ns | +9.3% (one outlier round) |
+
+The apparent speedups are machine drift and, for `CHAIN`, a slightly different
+trajectory; trigonometric functions run a few times per body per step, not in
+the inner loops.
+
