@@ -117,7 +117,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	 */
 	@Override
 	public void rotate(double theta) {
-		this.rotate(Math.cos(theta), Math.sin(theta));
+		this.rotate(StrictMath.cos(theta), StrictMath.sin(theta));
 	}
 	
 	/* (non-Javadoc)
@@ -155,7 +155,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	 */
 	@Override
 	public void rotate(double theta, double x, double y) {
-		this.rotate(Math.cos(theta), Math.sin(theta), x, y);
+		this.rotate(StrictMath.cos(theta), StrictMath.sin(theta), x, y);
 	}
 	
 	/* (non-Javadoc)
@@ -533,7 +533,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 	 */
 	public double getRotationAngle() {
 		// Copied from Rotation class; See there for more info
-		double acos = Math.acos(this.cost);
+		double acos = StrictMath.acos(this.cost);
 		double angle = (this.sint >= 0)? acos: -acos;
 		return angle;
 	}
@@ -559,8 +559,8 @@ public class Transform implements Transformable, Copyable<Transform> {
 		double r = this.getRotationAngle();
 		
 		// get rid of the current rotation and rotate by the new theta
-		this.cost = Math.cos(theta);
-		this.sint = Math.sin(theta);
+		this.cost = StrictMath.cos(theta);
+		this.sint = StrictMath.sin(theta);
 		
 		// return the previous amount
 		return r;
@@ -655,8 +655,8 @@ public class Transform implements Transformable, Copyable<Transform> {
 		// this.rotate(a);
 		// this.translate(x, y);
 		
-		this.cost = Math.cos(a);
-		this.sint = Math.sin(a);
+		this.cost = StrictMath.cos(a);
+		this.sint = StrictMath.sin(a);
 		this.x   = x;
 		this.y   = y;
 	}
@@ -711,8 +711,8 @@ public class Transform implements Transformable, Copyable<Transform> {
 		// result.rotate(a);
 		// result.translate(x, y);
 		
-		result.cost = Math.cos(a);
-		result.sint = Math.sin(a);
+		result.cost = StrictMath.cos(a);
+		result.sint = StrictMath.sin(a);
 		result.x   = x;
 		result.y   = y;
 	}
@@ -725,8 +725,8 @@ public class Transform implements Transformable, Copyable<Transform> {
 	 */
 	private void rotateOnly(double theta) {
 		//perform rotation by theta but leave x and y intact
-		double cos = Math.cos(theta);
-		double sin = Math.sin(theta);
+		double cos = StrictMath.cos(theta);
+		double sin = StrictMath.sin(theta);
 		
 		double cost = Interval.clamp(cos * this.cost - sin * this.sint, -1.0, 1.0);
 		double sint = Interval.clamp(sin * this.cost + cos * this.sint, -1.0, 1.0);
@@ -826,7 +826,7 @@ public class Transform implements Transformable, Copyable<Transform> {
 		// the following performs the following calculations:
 		// tx.rotate(a);
 		// tx.translate(x, y);
-		var tx = new Transform(Math.cos(a), Math.sin(a), x, y);
+		var tx = new Transform(StrictMath.cos(a), StrictMath.sin(a), x, y);
 		return tx;
 	}
 }

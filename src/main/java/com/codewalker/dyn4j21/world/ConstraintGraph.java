@@ -92,7 +92,7 @@ public final class ConstraintGraph<T extends PhysicsBody> {
 		if (initialJointCount <= 0) initialJointCount = 16;
 		
 		int contactConstraintCount = Collisions.getEstimatedCollisionPairs(initialBodyCount);
-		int stackSize = Math.max((int)Math.log(initialBodyCount), 8);
+		int stackSize = Math.max((int)StrictMath.log(initialBodyCount), 8);
 		int totalSize = Math.max(initialBodyCount + initialJointCount + contactConstraintCount, 64);
 		
 		this.graph = new LinkedHashMap<>(initialBodyCount);

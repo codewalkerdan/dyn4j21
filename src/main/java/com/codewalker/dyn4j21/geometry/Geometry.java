@@ -971,16 +971,16 @@ public final class Geometry {
 		// make sure the resulting output is an even number of vertices
 		final Vector2[] vertices = new Vector2[count];
 		
-		final double c = Math.cos(pin);
-		final double s = Math.sin(pin);
+		final double c = StrictMath.cos(pin);
+		final double s = StrictMath.sin(pin);
 		double t = 0;
 
 		double x = radius;
 		double y = 0;
 		// initialize at theta if necessary
 		if (theta != 0) {
-			x = radius * Math.cos(theta);
-			y = radius * Math.sin(theta);
+			x = radius * StrictMath.cos(theta);
+			y = radius * StrictMath.sin(theta);
 		}
 		
 		for(int i = 0; i < count; i++) {
@@ -1023,13 +1023,13 @@ public final class Geometry {
 		// make sure the resulting output is an even number of vertices
 		final Vector2[] vertices = new Vector2[count + 3];
 		
-		final double c = Math.cos(pin);
-		final double s = Math.sin(pin);
+		final double c = StrictMath.cos(pin);
+		final double s = StrictMath.sin(pin);
 		double t = 0;
 
 		// initialize at minus theta
-		double x = radius * Math.cos(-theta * 0.5);
-		double y = radius * Math.sin(-theta * 0.5);
+		double x = radius * StrictMath.cos(-theta * 0.5);
+		double y = radius * StrictMath.sin(-theta * 0.5);
 		
 		// set the first and last points of the arc
 		vertices[0] = new Vector2(x, y);
@@ -1113,8 +1113,8 @@ public final class Geometry {
 			// since the under side of the ellipse is the same
 			// as the top side, only with a negated y, lets save
 			// some time by creating the under side at the same time
-			final double x = a * Math.cos(t);
-			final double y = b * Math.sin(t);
+			final double x = a * StrictMath.cos(t);
+			final double y = b * StrictMath.sin(t);
 			if (i > 0) {
 				vertices[vertices.length - j] = new Vector2(x, -y);
 			}
@@ -1172,8 +1172,8 @@ public final class Geometry {
 			// since the under side of the ellipse is the same
 			// as the top side, only with a negated y, lets save
 			// some time by creating the under side at the same time
-			final double x = a * Math.cos(t);
-			final double y = b * Math.sin(t);
+			final double x = a * StrictMath.cos(t);
+			final double y = b * StrictMath.sin(t);
 			vertices[i] = new Vector2(x, y);
 		}
 		
@@ -1235,8 +1235,8 @@ public final class Geometry {
 		// 4 rect verts plus 2 * circle half verts
 		final Vector2[] vertices = new Vector2[4 + 2 * count];
 		
-		final double c = Math.cos(pin);
-		final double s = Math.sin(pin);
+		final double c = StrictMath.cos(pin);
+		final double s = StrictMath.sin(pin);
 		double t = 0;
 
 		// get the major and minor axes
@@ -1268,8 +1268,8 @@ public final class Geometry {
 		
 		// right cap
 		double ao = vertical ? 0 : Math.PI * 0.5;
-		double x = radius * Math.cos(pin - ao);
-		double y = radius * Math.sin(pin - ao);
+		double x = radius * StrictMath.cos(pin - ao);
+		double y = radius * StrictMath.sin(pin - ao);
 		for(int i = 0; i < count; i++) {
 			vertices[n++] = new Vector2(x + ox, y + oy);
 
@@ -1290,8 +1290,8 @@ public final class Geometry {
 		
 		// left cap
 		ao = vertical ? Math.PI : Math.PI * 0.5;
-		x = radius * Math.cos(pin + ao);
-		y = radius * Math.sin(pin + ao);
+		x = radius * StrictMath.cos(pin + ao);
+		y = radius * StrictMath.sin(pin + ao);
 		for(int i = 0; i < count; i++) {
 			vertices[n++] = new Vector2(x - ox, y - oy);
 
@@ -1789,8 +1789,8 @@ public final class Geometry {
 			// compute the angular increment
 			final double pin = theta / (count + 1);
 			
-			final double c = Math.cos(pin);
-			final double s = Math.sin(pin);
+			final double c = StrictMath.cos(pin);
+			final double s = StrictMath.sin(pin);
 			double t = 0;
 
 			// compute the start theta
@@ -1800,8 +1800,8 @@ public final class Geometry {
 			}
 			
 			// initialize at minus theta
-			double x = radius * Math.cos(sTheta);
-			double y = radius * Math.sin(sTheta);
+			double x = radius * StrictMath.cos(sTheta);
+			double y = radius * StrictMath.sin(sTheta);
 			
 			for(int k = 0; k < count; k++) {
 				//apply the rotation matrix

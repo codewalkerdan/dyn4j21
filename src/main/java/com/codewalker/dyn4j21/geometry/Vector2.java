@@ -112,8 +112,8 @@ public class Vector2 implements Copyable<Vector2> {
 	 * @since 3.0.1
 	 */
 	public Vector2(double direction) {
-		this.x = Math.cos(direction);
-		this.y = Math.sin(direction);
+		this.x = StrictMath.cos(direction);
+		this.y = StrictMath.sin(direction);
 	}
 	
 	/**
@@ -123,8 +123,8 @@ public class Vector2 implements Copyable<Vector2> {
 	 * @return {@link Vector2}
 	 */
 	public static Vector2 create(double magnitude, double direction) {
-		double x = magnitude * Math.cos(direction);
-		double y = magnitude * Math.sin(direction);
+		double x = magnitude * StrictMath.cos(direction);
+		double y = magnitude * StrictMath.sin(direction);
 		return new Vector2(x, y);
 	}
 	
@@ -143,7 +143,7 @@ public class Vector2 implements Copyable<Vector2> {
 	 * @return double
 	 */
 	public double distance(double x, double y) {
-		//return Math.hypot(this.x - x, this.y - y);
+		//return StrictMath.hypot(this.x - x, this.y - y);
 		double dx = this.x - x;
 		double dy = this.y - y;
 		return Math.sqrt(dx * dx + dy * dy);
@@ -155,7 +155,7 @@ public class Vector2 implements Copyable<Vector2> {
 	 * @return double
 	 */
 	public double distance(Vector2 point) {
-		//return Math.hypot(this.x - point.x, this.y - point.y);
+		//return StrictMath.hypot(this.x - point.x, this.y - point.y);
 		double dx = this.x - point.x;
 		double dy = this.y - point.y;
 		return Math.sqrt(dx * dx + dy * dy);
@@ -427,7 +427,7 @@ public class Vector2 implements Copyable<Vector2> {
 	 * @return double angle in radians [-&pi;, &pi;]
 	 */
 	public double getDirection() {
-		return Math.atan2(this.y, this.x);
+		return StrictMath.atan2(this.y, this.x);
 	}
 	
 	/**
@@ -436,10 +436,10 @@ public class Vector2 implements Copyable<Vector2> {
 	 * @return {@link Vector2} this vector
 	 */
 	public Vector2 setDirection(double angle) {
-		//double magnitude = Math.hypot(this.x, this.y);
+		//double magnitude = StrictMath.hypot(this.x, this.y);
 		double magnitude = Math.sqrt(this.x * this.x + this.y * this.y);
-		this.x = magnitude * Math.cos(angle);
-		this.y = magnitude * Math.sin(angle);
+		this.x = magnitude * StrictMath.cos(angle);
+		this.y = magnitude * StrictMath.sin(angle);
 		return this;
 	}
 	
@@ -729,7 +729,7 @@ public class Vector2 implements Copyable<Vector2> {
 	 * @return {@link Vector2} this vector
 	 */
 	public Vector2 rotate(double theta) {
-		return this.rotate(Math.cos(theta), Math.sin(theta));
+		return this.rotate(StrictMath.cos(theta), StrictMath.sin(theta));
 	}
 	
 	/**
@@ -749,7 +749,7 @@ public class Vector2 implements Copyable<Vector2> {
 	 * @since 3.4.0
 	 */
 	public Vector2 inverseRotate(double theta) {
-		return this.rotate(Math.cos(theta), -Math.sin(theta));
+		return this.rotate(StrictMath.cos(theta), -StrictMath.sin(theta));
 	}
 	
 	/**
@@ -789,7 +789,7 @@ public class Vector2 implements Copyable<Vector2> {
 	 * @return {@link Vector2} this vector
 	 */
 	public Vector2 rotate(double theta, double x, double y) {
-		return this.rotate(Math.cos(theta), Math.sin(theta), x, y);
+		return this.rotate(StrictMath.cos(theta), StrictMath.sin(theta), x, y);
 	}
 	
 	/**
@@ -813,7 +813,7 @@ public class Vector2 implements Copyable<Vector2> {
 	 * @since 3.4.0
 	 */
 	public Vector2 inverseRotate(double theta, double x, double y) {
-		return this.rotate(Math.cos(theta), -Math.sin(theta), x, y);
+		return this.rotate(StrictMath.cos(theta), -StrictMath.sin(theta), x, y);
 	}
 	
 	/**
@@ -962,7 +962,7 @@ public class Vector2 implements Copyable<Vector2> {
 	 * @return angle in radians [-&pi;, &pi;]
 	 */
 	public double getAngleBetween(Vector2 vector) {
-		double a = Math.atan2(vector.y, vector.x) - Math.atan2(this.y, this.x);
+		double a = StrictMath.atan2(vector.y, vector.x) - StrictMath.atan2(this.y, this.x);
 		if (a > Math.PI) return a - Geometry.TWO_PI;
 		if (a < -Math.PI) return a + Geometry.TWO_PI;
 		return a;
@@ -977,7 +977,7 @@ public class Vector2 implements Copyable<Vector2> {
 	 * @since 3.4.0
 	 */
 	public double getAngleBetween(double otherAngle) {
-		double a = otherAngle - Math.atan2(this.y, this.x);
+		double a = otherAngle - StrictMath.atan2(this.y, this.x);
 		if (a > Math.PI) return a - Geometry.TWO_PI;
 		if (a < -Math.PI) return a + Geometry.TWO_PI;
 		return a;

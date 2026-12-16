@@ -162,7 +162,7 @@ public class Rectangle extends Polygon implements Convex, Wound, Shape, Transfor
 		// we can get the rotation by comparing it to the positive x-axis
 		// since the normal vectors are rotated with the vertices when
 		// a shape is rotated
-		return Math.atan2(this.normals[1].y, this.normals[1].x);
+		return StrictMath.atan2(this.normals[1].y, this.normals[1].x);
 	}
 	
 	/**

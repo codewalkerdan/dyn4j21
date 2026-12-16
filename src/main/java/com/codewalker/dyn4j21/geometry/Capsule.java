@@ -436,7 +436,7 @@ public class Capsule extends AbstractShape implements Convex, Shape, Transformab
 	 * @return double the rotation in radians
 	 */
 	public double getRotationAngle() {
-		return Math.atan2(this.localXAxis.y, this.localXAxis.x);
+		return StrictMath.atan2(this.localXAxis.y, this.localXAxis.x);
 	}
 	
 	/**

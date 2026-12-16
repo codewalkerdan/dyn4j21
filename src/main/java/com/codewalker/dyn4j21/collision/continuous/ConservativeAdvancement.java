@@ -47,7 +47,7 @@ import com.codewalker.dyn4j21.geometry.Vector2;
  */
 public class ConservativeAdvancement implements TimeOfImpactDetector {
 	/** The default distance epsilon */
-	public static final double DEFAULT_DISTANCE_EPSILON = Math.cbrt(Epsilon.E);
+	public static final double DEFAULT_DISTANCE_EPSILON = StrictMath.cbrt(Epsilon.E);
 	
 	/** The default maximum number of iterations */
 	public static final int DEFAULT_MAX_ITERATIONS = 30;
