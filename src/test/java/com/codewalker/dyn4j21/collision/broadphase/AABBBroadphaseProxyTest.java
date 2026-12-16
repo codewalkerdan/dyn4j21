@@ -42,7 +42,7 @@ class AABBBroadphaseProxyTest {
 	 */
 	@Test
 	void helpers() {
-		var proxy = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
+		var proxy = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody(), 1);
 		Assertions.assertNotNull(proxy.toString());
 	}
 	
@@ -51,11 +51,11 @@ class AABBBroadphaseProxyTest {
 	 */
 	@Test
 	void compareTo() {
-		var proxy1 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
-		var proxy2 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
-		var proxy3 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
-		var proxy4 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
-		var proxy5 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody());
+		var proxy1 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody(), 2);
+		var proxy2 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody(), 3);
+		var proxy3 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody(), 4);
+		var proxy4 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody(), 5);
+		var proxy5 = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody(), 6);
 		
 		proxy1.aabb.set(new AABB(0, 0, 10, 10));
 		proxy2.aabb.set(new AABB(1, 1, 2, 2));
@@ -74,5 +74,28 @@ class AABBBroadphaseProxyTest {
 		
 		// same minx, but different miny
 		Assertions.assertEquals(-1, proxy1.compareTo(proxy5));
+	}
+
+	/**
+	 * Tests that identical AABBs are ordered by insertion sequence, not by hash code.
+	 */
+	@Test
+	void compareToIdenticalAABBs() {
+		var first = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody(), 0);
+		var second = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody(), 1);
+		first.aabb.set(new AABB(0, 0, 1, 1));
+		second.aabb.set(new AABB(0, 0, 1, 1));
+
+		Assertions.assertTrue(first.compareTo(second) < 0);
+		Assertions.assertTrue(second.compareTo(first) > 0);
+		Assertions.assertEquals(0, first.compareTo(first));
+
+		// extreme sequence numbers must not overflow
+		var low = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody(), Long.MIN_VALUE);
+		var high = new AABBBroadphaseProxy<TestCollisionBody>(new TestCollisionBody(), Long.MAX_VALUE);
+		low.aabb.set(new AABB(0, 0, 1, 1));
+		high.aabb.set(new AABB(0, 0, 1, 1));
+		Assertions.assertTrue(low.compareTo(high) < 0);
+		Assertions.assertTrue(high.compareTo(low) > 0);
 	}
 }

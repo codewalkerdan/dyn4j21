@@ -57,6 +57,9 @@ public final class BruteForceBroadphase<T> extends AbstractBroadphaseDetector<T>
 	/** Id to node map for fast lookup */
 	private final Map<T, AABBBroadphaseProxy<T>> map;
 	
+	/** The sequence number for the next proxy */
+	private long nextSequence;
+	
 	/**
 	 * Default constructor.
 	 * @param broadphaseFilter the broadphase filter
@@ -81,7 +84,7 @@ public final class BruteForceBroadphase<T> extends AbstractBroadphaseDetector<T>
 			node.aabb.set(aabb);
 		} else {
 			// else add the new node
-			node = new AABBBroadphaseProxy<>(object);
+			node = new AABBBroadphaseProxy<>(object, this.nextSequence++);
 			node.aabb.set(aabb);
 			this.map.put(object, node);
 		}

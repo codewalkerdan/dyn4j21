@@ -43,12 +43,20 @@ final class AABBBroadphaseProxy<T> implements Comparable<AABBBroadphaseProxy<T>>
 	final AABB aabb;
 	
 	/**
+	 * The order in which the proxy was added to its broadphase; breaks ties between
+	 * identical AABBs deterministically (identity hash codes differ from run to run)
+	 */
+	final long sequence;
+	
+	/**
 	 * Full constructor.
 	 * @param item the collision item
+	 * @param sequence the order in which the proxy was added to its broadphase
 	 */
-	public AABBBroadphaseProxy(T item) {
+	public AABBBroadphaseProxy(T item, long sequence) {
 		this.item = item;
 		this.aabb = new AABB(0,0,0,0);
+		this.sequence = sequence;
 	}
 	
 	/* (non-Javadoc)
@@ -83,9 +91,9 @@ final class AABBBroadphaseProxy<T> implements Comparable<AABBBroadphaseProxy<T>>
 						// the BinarySearchTree they'll be put in cannot have duplicate
 						// values
 						
-						// since we don't know the type of T, then hashcode is the only
-						// thing we have to go on
-						return this.item.hashCode() - o.item.hashCode();
+						// the insertion order is unique per broadphase and, unlike hash
+						// codes, the same on every run
+						return Long.compare(this.sequence, o.sequence);
 					}
 				}
 			}

@@ -64,6 +64,9 @@ public final class Sap<T> extends AbstractBroadphaseDetector<T> implements Broad
 	/** Id to proxy map for fast lookup */
 	private final Map<T, AABBBroadphaseProxy<T>> updated;
 	
+	/** The sequence number for the next proxy (deterministic tie-break for identical AABBs) */
+	private long nextSequence;
+	
 	/** A reusable {@link AABB} for updates to reduce allocation */
 	private final AABB updatedAABB;
 	
@@ -97,7 +100,7 @@ public final class Sap<T> extends AbstractBroadphaseDetector<T> implements Broad
 		// 0.75 = 3/4, we can garuantee that the hashmap will not need to be rehashed
 		// if we take capacity / load factor
 		// the default load factor is 0.75 according to the javadocs, but lets assign it to be sure
-		this.nodes = new HashMap<>(initialCapacity * 4 / 3 + 1, 0.75f);
+		this.nodes = new LinkedHashMap<>(initialCapacity * 4 / 3 + 1, 0.75f);
 		this.updated = new LinkedHashMap<>(initialCapacity * 4 / 3 + 1, 0.75f);
 		this.updatedAABB = new AABB(0,0,0,0);
 	}
@@ -127,7 +130,7 @@ public final class Sap<T> extends AbstractBroadphaseDetector<T> implements Broad
 		// expand the aabb
 		this.aabbExpansionMethod.expand(object, this.updatedAABB);
 		// create a new node for the body
-		var proxy = new AABBBroadphaseProxy<T>(object);
+		var proxy = new AABBBroadphaseProxy<T>(object, this.nextSequence++);
 		proxy.aabb.set(this.updatedAABB);
 		// add the proxy to the map
 		this.nodes.put(object, proxy);
